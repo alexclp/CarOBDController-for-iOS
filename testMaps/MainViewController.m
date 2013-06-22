@@ -1,0 +1,138 @@
+//
+//  MainViewController.m
+//  testMaps
+//
+//  Created by Alexandru Clapa on 22.06.2013.
+//  Copyright (c) 2013 Alexandru Clapa. All rights reserved.
+//
+
+#import "MainViewController.h"
+#import "CSMapRouteLayerView.h"
+#import "CSMapAnnotation.h"
+#import "CarInfoDatabase.h"
+#import "TrafficData.h"
+
+@interface MainViewController ()
+
+@end
+
+@implementation MainViewController
+
+@synthesize mapView;
+@synthesize routeView;
+@synthesize carDataArray;
+
+- (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
+{
+    self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
+    if (self) {
+        // Custom initialization
+    }
+    return self;
+}
+
+- (NSMutableArray *)getArrayOfPoints
+{
+	NSMutableArray *arrayToAdd = [NSMutableArray array];
+	for (TrafficData *tdata in self.carDataArray) {
+		CLLocationDegrees latitude = tdata.latitude.doubleValue;
+		CLLocationDegrees longitude = tdata.longitude.doubleValue;
+		CLLocation *location = [[CLLocation alloc] initWithLatitude:latitude longitude:longitude];
+		[arrayToAdd addObject:location];
+	}
+	return arrayToAdd;
+}
+
+#pragma mark delegate
+
+- (void)mapView:(MKMapView *)mapView regionWillChangeAnimated:(BOOL)animated
+{
+	// turn off the view of the route as the map is chaning regions. This prevents
+	// the line from being displayed at an incorrect positoin on the map during the
+	// transition.
+	self.routeView.hidden = YES;
+}
+- (void)mapView:(MKMapView *)mapView regionDidChangeAnimated:(BOOL)animated
+{
+	// re-enable and re-poosition the route display.
+	self.routeView.hidden = NO;
+	[self.routeView setNeedsDisplay];
+}
+
+- (MKAnnotationView *)mapView:(MKMapView *)mapView viewForAnnotation:(id <MKAnnotation>)annotation
+{
+	MKAnnotationView* annotationView = nil;
+	
+	// determine the type of annotation, and produce the correct type of annotation view for it.
+	CSMapAnnotation* csAnnotation = (CSMapAnnotation*)annotation;
+	if(csAnnotation.annotationType == CSMapAnnotationTypeStart ||
+	   csAnnotation.annotationType == CSMapAnnotationTypeEnd)
+	{
+		NSString *identifier = @"Pin";
+		MKPinAnnotationView* pin = (MKPinAnnotationView*)[self.mapView dequeueReusableAnnotationViewWithIdentifier:identifier];
+		
+		if(nil == pin)
+		{
+			pin = [[[MKPinAnnotationView alloc] initWithAnnotation:csAnnotation reuseIdentifier:identifier] autorelease];
+		}
+		
+		[pin setPinColor:(csAnnotation.annotationType == CSMapAnnotationTypeEnd) ? MKPinAnnotationColorRed : MKPinAnnotationColorGreen];
+		
+		annotationView = pin;
+	}
+	
+	[annotationView setEnabled:YES];
+	[annotationView setCanShowCallout:YES];
+	
+	return annotationView;
+	
+}
+
+
+#pragma mark View Lifecycle
+
+- (void)viewDidLoad
+{
+    [super viewDidLoad];
+    // Do any additional setup after loading the view from its nib.
+	
+	self.carDataArray = [[NSArray alloc] initWithArray:[[CarInfoDatabase database] dataBaseInfo]];
+	
+	
+	NSMutableArray *points = [[NSMutableArray alloc] initWithArray:[self getArrayOfPoints]];
+	
+	NSLog(@"points = %@", points);
+	
+	//
+	// Create our map view and add it as as subview.
+	//
+	self.mapView = [[MKMapView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, self.view.frame.size.height)];
+	[self.view addSubview:self.mapView];
+	[self.mapView setDelegate:self];
+	
+	
+	// CREATE THE ANNOTATIONS AND ADD THEM TO THE MAP
+	CSMapAnnotation* annotation = nil;
+	
+	// create the start annotation and add it to the array
+	annotation = [[[CSMapAnnotation alloc] initWithCoordinate:[[points objectAtIndex:0] coordinate]
+											   annotationType:CSMapAnnotationTypeStart
+														title:@"Start Point"] autorelease];
+	[self.mapView addAnnotation:annotation];
+	
+	
+	// create the end annotation and add it to the array
+	annotation = [[[CSMapAnnotation alloc] initWithCoordinate:[[points objectAtIndex:points.count - 1] coordinate]
+											   annotationType:CSMapAnnotationTypeEnd
+														title:@"End Point"] autorelease];
+	[self.mapView addAnnotation:annotation];
+	self.routeView = [[CSMapRouteLayerView alloc] initWithRoute:points mapView:self.mapView];
+}
+
+- (void)didReceiveMemoryWarning
+{
+    [super didReceiveMemoryWarning];
+    // Dispose of any resources that can be recreated.
+}
+
+@end
