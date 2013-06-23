@@ -1,16 +1,18 @@
 //
 //  MainViewController.m
-//  testMaps
+//  CarController
 //
-//  Created by Alexandru Clapa on 22.06.2013.
+//  Created by Alexandru Clapa on 16.06.2013.
 //  Copyright (c) 2013 Alexandru Clapa. All rights reserved.
 //
 
 #import "MainViewController.h"
-#import "CSMapRouteLayerView.h"
-#import "CSMapAnnotation.h"
+#import "Car.h"
 #import "CarInfoDatabase.h"
-#import "TrafficData.h"
+#import "FLECUSensor.h"
+#import "FLLogging.h"
+#import "MeterView.h"
+#import "ModalViewController.h"
 
 @interface MainViewController ()
 
@@ -18,9 +20,14 @@
 
 @implementation MainViewController
 
-@synthesize mapView;
-@synthesize routeView;
-@synthesize carDataArray;
+@synthesize scanTool;
+@synthesize carInfo;
+@synthesize speedometerView;
+@synthesize rpmView;
+@synthesize carData;
+@synthesize locationManager;
+@synthesize modalVC;
+@synthesize lastLocation;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -31,102 +38,244 @@
     return self;
 }
 
-- (NSMutableArray *)getArrayOfPoints
-{
-	NSMutableArray *arrayToAdd = [NSMutableArray array];
-	for (TrafficData *tdata in self.carDataArray) {
-		CLLocationDegrees latitude = tdata.latitude.doubleValue;
-		CLLocationDegrees longitude = tdata.longitude.doubleValue;
-		CLLocation *location = [[CLLocation alloc] initWithLatitude:latitude longitude:longitude];
-		[arrayToAdd addObject:location];
-	}
-	return arrayToAdd;
-}
+#pragma mark FLScanTool Delegate Methods
 
-#pragma mark delegate
-
-- (void)mapView:(MKMapView *)mapView regionWillChangeAnimated:(BOOL)animated
+- (void)scanDidStart:(FLScanTool*)scanTool
 {
-	// turn off the view of the route as the map is chaning regions. This prevents
-	// the line from being displayed at an incorrect positoin on the map during the
-	// transition.
-	self.routeView.hidden = YES;
-}
-- (void)mapView:(MKMapView *)mapView regionDidChangeAnimated:(BOOL)animated
-{
-	// re-enable and re-poosition the route display.
-	self.routeView.hidden = NO;
-	[self.routeView setNeedsDisplay];
-}
-
-- (MKAnnotationView *)mapView:(MKMapView *)mapView viewForAnnotation:(id <MKAnnotation>)annotation
-{
-	MKAnnotationView* annotationView = nil;
 	
-	// determine the type of annotation, and produce the correct type of annotation view for it.
-	CSMapAnnotation* csAnnotation = (CSMapAnnotation*)annotation;
-	if(csAnnotation.annotationType == CSMapAnnotationTypeStart ||
-	   csAnnotation.annotationType == CSMapAnnotationTypeEnd)
-	{
-		NSString *identifier = @"Pin";
-		MKPinAnnotationView* pin = (MKPinAnnotationView*)[self.mapView dequeueReusableAnnotationViewWithIdentifier:identifier];
+}
+
+- (void)scanDidPause:(FLScanTool*)scanTool
+{
+	
+}
+
+- (void)scanDidCancel:(FLScanTool*)scanTool
+{
+	
+}
+
+- (void)scanToolDidConnect:(FLScanTool*)scanTool
+{
+	
+}
+
+- (void)scanToolDidDisconnect:(FLScanTool*)scanTool
+{
+	
+}
+
+
+- (void)scanToolWillSleep:(FLScanTool*)scanTool
+{
+	
+}
+
+- (void)scanToolDidFailToInitialize:(FLScanTool*)scanTool
+{
+	
+}
+
+
+- (void)scanToolDidInitialize:(FLScanTool*)scanTool
+{
+	[self.scanTool setSensorScanTargets:[NSArray arrayWithObjects:
+									 [NSNumber numberWithInt:0x0C], // Engine RPM
+									 [NSNumber numberWithInt:0x0D], // Vehicle Speed
+									 nil]];
+}
+
+
+- (void)scanTool:(FLScanTool*)scanTool didSendCommand:(FLScanToolCommand*)command
+{
+	
+}
+
+
+- (void)scanTool:(FLScanTool*)scanTool didReceiveResponse:(NSArray*)responses
+{	
+	FLECUSensor* sensor	=	nil;
+	[self dismissViewControllerAnimated:YES completion:nil];
+	
+	for (FLScanToolResponse* response in responses) {
 		
-		if(nil == pin)
-		{
-			pin = [[[MKPinAnnotationView alloc] initWithAnnotation:csAnnotation reuseIdentifier:identifier] autorelease];
+		sensor	= [FLECUSensor sensorForPID:response.pid];
+		[sensor setCurrentResponse:response];
+		
+		if (response.pid == 0x0C) {
+			// Update RPM Display
+			
+			self.rpmView.value = [[NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]] floatValue]/1000;
+			
+			self.carData[4] = [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]];
+			
+//			NSLog(@"RPM = %@", [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]]);
+			
 		}
-		
-		[pin setPinColor:(csAnnotation.annotationType == CSMapAnnotationTypeEnd) ? MKPinAnnotationColorRed : MKPinAnnotationColorGreen];
-		
-		annotationView = pin;
+		else if(response.pid == 0x0D) {
+//			Update Speed display
+			
+			self.speedometerView.value = [[NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]] floatValue];
+			
+			self.carData[5] = [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]];
+			
+//			NSLog(@"SPEED = %@", [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]]);
+		}
 	}
-	
-	[annotationView setEnabled:YES];
-	[annotationView setCanShowCallout:YES];
-	
-	return annotationView;
+	NSDate *currentDate = [NSDate date];
+	NSDateFormatter *df = [[NSDateFormatter alloc] init];
+	[df setDateFormat:@"dd/MM/yyy HH:mm:ss"];
+	NSString *stringFromDate = [df stringFromDate:currentDate];
+	self.carData[1] = stringFromDate;
+	[self getNewLocation];
+
+	[[CarInfoDatabase database] insertData:self.carData];
+
+}
+
+
+- (void)scanTool:(FLScanTool*)scanTool didReceiveVoltage:(NSString*)voltage
+{
 	
 }
 
 
-#pragma mark View Lifecycle
+- (void)scanTool:(FLScanTool*)scanTool didTimeoutOnCommand:(FLScanToolCommand*)command
+{
+	
+}
+
+
+- (void)scanTool:(FLScanTool*)scanTool didReceiveError:(NSError*)error
+{
+	
+}
+
+#pragma mark Location Manager Delegate
+
+- (void)locationManager:(CLLocationManager *)manager didUpdateToLocation:(CLLocation *)newLocation fromLocation:(CLLocation *)oldLocation
+{
+    if (!self.lastLocation) {
+        self.lastLocation = newLocation;
+    }
+	
+    if (newLocation.coordinate.latitude != self.lastLocation.coordinate.latitude &&
+        newLocation.coordinate.longitude != self.lastLocation.coordinate.longitude) {
+        self.lastLocation = newLocation;
+        NSLog(@"New location: %f, %f",
+              self.lastLocation.coordinate.latitude,
+              self.lastLocation.coordinate.longitude);
+        [self.locationManager stopUpdatingLocation];
+    }
+}
+
+- (void)getNewLocation
+{
+    [self.locationManager startUpdatingLocation];
+    NSLog(@"Old location: %f, %f",
+          self.lastLocation.coordinate.latitude,
+          self.lastLocation.coordinate.longitude);
+	self.carData[3] = [NSString stringWithFormat:@"%f", self.lastLocation.coordinate.latitude];
+	self.carData[2] = [NSString stringWithFormat:@"%f", self.lastLocation.coordinate.longitude];
+}
+
+#pragma mark Connection to Device
+
+- (void)startScan
+{
+	scanTool = [FLScanTool scanToolForDeviceType:kScanToolDeviceTypeELM327];
+	scanTool.useLocation = YES;
+	scanTool.delegate = self;
+	
+	if (scanTool.isWifiScanTool) {
+		scanTool.host = @"192.168.0.10";
+		scanTool.port = 35000;
+	}
+	[scanTool startScan];
+}
+
+- (void)stopScan
+{
+	if (scanTool.isWifiScanTool) {
+		[scanTool cancelScan];
+	}
+	scanTool.sensorScanTargets = nil;
+	scanTool.delegate = nil;
+}
+
+
+#pragma mark View Lifecyle
+
+- (void)customizeGauges
+{
+	self.speedometerView.textLabel.text = @"km/h";
+	self.speedometerView.textLabel.font = [UIFont fontWithName:@"HelveticaNeue-UltraLight" size:18.0];
+	self.speedometerView.lineWidth = 2.5;
+	self.speedometerView.minorTickLength = 15.0;
+	self.speedometerView.needle.width = 3.0;
+	self.speedometerView.maxNumber = 200.0;
+	self.speedometerView.minNumber = 0.0;
+	self.speedometerView.textLabel.textColor = [UIColor colorWithRed:0.7 green:1.0 blue:1.0 alpha:1.0];
+	
+	self.speedometerView.value = 0.0;
+	
+	self.rpmView.textLabel.text = @"rpm*100";
+	self.rpmView.textLabel.font = [UIFont fontWithName:@"HelveticaNeue-UltraLight" size:18.0];
+	self.rpmView.lineWidth = 2.5;
+	self.rpmView.minorTickLength = 15.0;
+	self.rpmView.needle.width = 3.0;
+	self.rpmView.maxNumber = 7.0;
+	self.rpmView.minNumber = 0.5;
+	self.rpmView.textLabel.textColor = [UIColor colorWithRed:0.7 green:1.0 blue:1.0 alpha:1.0];
+	
+	self.rpmView.value = 0.0;
+}
+
+- (void)viewWillAppear:(BOOL)animated
+{
+	[super viewWillAppear:animated];
+	
+	[self startScan];
+}
+
+- (void)viewWillDisappear:(BOOL)animated
+{
+	[super viewWillDisappear:animated];
+//	[self stopScan];
+}
+
+- (void)viewDidAppear:(BOOL)animated
+{
+	self.modalVC = [[ModalViewController alloc] init];
+	[self presentViewController:self.modalVC animated:NO completion:nil];
+	[super viewDidAppear:animated];
+}
 
 - (void)viewDidLoad
 {
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
 	
-	self.carDataArray = [[NSArray alloc] initWithArray:[[CarInfoDatabase database] dataBaseInfo]];
+	[self customizeGauges];
+	
+	self.carInfo = [CarInfoDatabase database].dataBaseInfo;
+	
+	self.carData = [[NSMutableArray alloc] initWithObjects:@"", @"", @"", @"", @"", @"", @"", @"", @"", @"", nil];
+	self.carData[0] = @"01";
+		self.locationManager = [[CLLocationManager alloc] init];
+    self.locationManager.distanceFilter = kCLDistanceFilterNone; // whenever we move
+    self.locationManager.desiredAccuracy = kCLLocationAccuracyHundredMeters; // 100 m
+    [self.locationManager startUpdatingLocation];
+	NSString *theLocation = [NSString stringWithFormat:@"latitude: %f longitude: %f", locationManager.location.coordinate.latitude, locationManager.location.coordinate.longitude];
+	NSString *lng = [NSString stringWithFormat:@"%f", locationManager.location.coordinate.longitude];
+	NSString *lat = [NSString stringWithFormat:@"%f", locationManager.location.coordinate.latitude];
+	self.carData[2] = lng;
+	self.carData[3] = lat;
+	self.carData[6] = @"8";
 	
 	
-	NSMutableArray *points = [[NSMutableArray alloc] initWithArray:[self getArrayOfPoints]];
-	
-	NSLog(@"points = %@", points);
-	
-	//
-	// Create our map view and add it as as subview.
-	//
-	self.mapView = [[MKMapView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, self.view.frame.size.height)];
-	[self.view addSubview:self.mapView];
-	[self.mapView setDelegate:self];
-	
-	
-	// CREATE THE ANNOTATIONS AND ADD THEM TO THE MAP
-	CSMapAnnotation* annotation = nil;
-	
-	// create the start annotation and add it to the array
-	annotation = [[[CSMapAnnotation alloc] initWithCoordinate:[[points objectAtIndex:0] coordinate]
-											   annotationType:CSMapAnnotationTypeStart
-														title:@"Start Point"] autorelease];
-	[self.mapView addAnnotation:annotation];
-	
-	
-	// create the end annotation and add it to the array
-	annotation = [[[CSMapAnnotation alloc] initWithCoordinate:[[points objectAtIndex:points.count - 1] coordinate]
-											   annotationType:CSMapAnnotationTypeEnd
-														title:@"End Point"] autorelease];
-	[self.mapView addAnnotation:annotation];
-	self.routeView = [[CSMapRouteLayerView alloc] initWithRoute:points mapView:self.mapView];
+//	NSArray *sampleArray = [NSArray arrayWithObjects:@"1", @"2", @"3", @"4", @"5", @"6", @"7", nil];
+//	[[CarInfoDatabase database] insertData:sampleArray];
 }
 
 - (void)didReceiveMemoryWarning

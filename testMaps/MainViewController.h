@@ -1,21 +1,32 @@
 //
 //  MainViewController.h
-//  testMaps
+//  CarController
 //
-//  Created by Alexandru Clapa on 22.06.2013.
+//  Created by Alexandru Clapa on 16.06.2013.
 //  Copyright (c) 2013 Alexandru Clapa. All rights reserved.
 //
 
 #import <UIKit/UIKit.h>
+#import "FLScanTool.h"
 #import <CoreLocation/CoreLocation.h>
-#import <MapKit/MapKit.h>
 
-@class CSMapRouteLayerView;
+@class MeterView;
+@class ModalViewController;
 
-@interface MainViewController : UIViewController <MKMapViewDelegate>
+@interface MainViewController : UIViewController <FLScanToolDelegate, CLLocationManagerDelegate>
 
-@property (strong, nonatomic) MKMapView *mapView;
-@property (strong, nonatomic) CSMapRouteLayerView *routeView;
-@property (strong, nonatomic) NSArray *carDataArray;
+@property (strong, nonatomic) FLScanTool *scanTool;
+@property (strong, nonatomic) NSArray *carInfo;
+
+@property (strong, nonatomic) IBOutlet MeterView *speedometerView;
+@property (strong, nonatomic) IBOutlet MeterView *rpmView;
+
+@property (strong, nonatomic) NSMutableArray *carData;
+@property (strong, nonatomic) CLLocationManager *locationManager;
+@property (strong, nonatomic) CLLocation *lastLocation;
+@property (strong, nonatomic) ModalViewController *modalVC;
+
+- (void)startScan;
+- (void)stopScan;
 
 @end

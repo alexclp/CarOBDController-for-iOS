@@ -7,6 +7,7 @@
 //
 
 #import "AppDelegate.h"
+#import "StatsViewController.h"
 #import "MainViewController.h"
 
 @implementation AppDelegate
@@ -23,6 +24,7 @@
     // Override point for customization after application launch.
     self.window.backgroundColor = [UIColor whiteColor];
 	
+//	StatsViewController *svc = [[StatsViewController alloc] init];
 	MainViewController *mvc = [[MainViewController alloc] init];
 	[self.window addSubview:mvc.view];
 	

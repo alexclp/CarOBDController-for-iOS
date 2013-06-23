@@ -16,17 +16,43 @@
 		FA55B0BB1775B6790019DF23 /* Default.png in Resources */ = {isa = PBXBuildFile; fileRef = FA55B0BA1775B6790019DF23 /* Default.png */; };
 		FA55B0BD1775B6790019DF23 /* Default@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA55B0BC1775B6790019DF23 /* Default@2x.png */; };
 		FA55B0BF1775B6790019DF23 /* Default-568h@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA55B0BE1775B6790019DF23 /* Default-568h@2x.png */; };
-		FA55B0C81775B68B0019DF23 /* MainViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA55B0C61775B68B0019DF23 /* MainViewController.m */; };
-		FA55B0C91775B68B0019DF23 /* MainViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA55B0C71775B68B0019DF23 /* MainViewController.xib */; };
+		FA55B0C81775B68B0019DF23 /* StatsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA55B0C61775B68B0019DF23 /* StatsViewController.m */; };
+		FA55B0C91775B68B0019DF23 /* StatsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA55B0C71775B68B0019DF23 /* StatsViewController.xib */; };
 		FA55B0CE1775B6E20019DF23 /* CSMapAnnotation.m in Sources */ = {isa = PBXBuildFile; fileRef = FA55B0CB1775B6E20019DF23 /* CSMapAnnotation.m */; };
 		FA55B0CF1775B6E20019DF23 /* CSMapRouteLayerView.m in Sources */ = {isa = PBXBuildFile; fileRef = FA55B0CD1775B6E20019DF23 /* CSMapRouteLayerView.m */; };
-		FA55B0D11775BAD60019DF23 /* route.csv in Resources */ = {isa = PBXBuildFile; fileRef = FA55B0D01775BAD60019DF23 /* route.csv */; };
 		FA55B0D31775BB8A0019DF23 /* CoreLocation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA55B0D21775BB8A0019DF23 /* CoreLocation.framework */; };
 		FA55B0D51775BB8F0019DF23 /* MapKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA55B0D41775BB8F0019DF23 /* MapKit.framework */; };
 		FA55B0DA1775BD3C0019DF23 /* CarInfoDatabase.m in Sources */ = {isa = PBXBuildFile; fileRef = FA55B0D71775BD3B0019DF23 /* CarInfoDatabase.m */; };
 		FA55B0DB1775BD3C0019DF23 /* TrafficData.m in Sources */ = {isa = PBXBuildFile; fileRef = FA55B0D91775BD3C0019DF23 /* TrafficData.m */; };
-		FA55B0DF1775BE170019DF23 /* CarData.db in Resources */ = {isa = PBXBuildFile; fileRef = FA55B0DE1775BE170019DF23 /* CarData.db */; };
 		FA55B0E11775BFB40019DF23 /* libsqlite3.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = FA55B0E01775BFB40019DF23 /* libsqlite3.dylib */; };
+		FA55B1101775CDEA0019DF23 /* FLSimScanTool.m in Sources */ = {isa = PBXBuildFile; fileRef = FA55B0E91775CDEA0019DF23 /* FLSimScanTool.m */; };
+		FA55B1111775CDEA0019DF23 /* ELM327.m in Sources */ = {isa = PBXBuildFile; fileRef = FA55B0EC1775CDEA0019DF23 /* ELM327.m */; };
+		FA55B1121775CDEA0019DF23 /* ELM327Command.m in Sources */ = {isa = PBXBuildFile; fileRef = FA55B0EE1775CDEA0019DF23 /* ELM327Command.m */; };
+		FA55B1131775CDEA0019DF23 /* ELM327ResponseParser.m in Sources */ = {isa = PBXBuildFile; fileRef = FA55B0F01775CDEA0019DF23 /* ELM327ResponseParser.m */; };
+		FA55B1141775CDEA0019DF23 /* GoLink.m in Sources */ = {isa = PBXBuildFile; fileRef = FA55B0F31775CDEA0019DF23 /* GoLink.m */; };
+		FA55B1151775CDEA0019DF23 /* GoLinkCommand.m in Sources */ = {isa = PBXBuildFile; fileRef = FA55B0F51775CDEA0019DF23 /* GoLinkCommand.m */; };
+		FA55B1161775CDEA0019DF23 /* GoLinkResponseParser.m in Sources */ = {isa = PBXBuildFile; fileRef = FA55B0F71775CDEA0019DF23 /* GoLinkResponseParser.m */; };
+		FA55B1171775CDEA0019DF23 /* FLEAController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA55B0F91775CDEA0019DF23 /* FLEAController.m */; };
+		FA55B1181775CDEA0019DF23 /* FLEAScanTool.m in Sources */ = {isa = PBXBuildFile; fileRef = FA55B0FB1775CDEA0019DF23 /* FLEAScanTool.m */; };
+		FA55B1191775CDEA0019DF23 /* FLECUSensor.m in Sources */ = {isa = PBXBuildFile; fileRef = FA55B0FD1775CDEA0019DF23 /* FLECUSensor.m */; };
+		FA55B11A1775CDEA0019DF23 /* FLScanTool.m in Sources */ = {isa = PBXBuildFile; fileRef = FA55B0FF1775CDEA0019DF23 /* FLScanTool.m */; };
+		FA55B11B1775CDEA0019DF23 /* FLScanToolCommand.m in Sources */ = {isa = PBXBuildFile; fileRef = FA55B1011775CDEA0019DF23 /* FLScanToolCommand.m */; };
+		FA55B11C1775CDEA0019DF23 /* FLScanToolController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA55B1031775CDEA0019DF23 /* FLScanToolController.m */; };
+		FA55B11D1775CDEA0019DF23 /* FLScanToolResponse.m in Sources */ = {isa = PBXBuildFile; fileRef = FA55B1051775CDEA0019DF23 /* FLScanToolResponse.m */; };
+		FA55B11E1775CDEA0019DF23 /* FLScanToolResponseParser.m in Sources */ = {isa = PBXBuildFile; fileRef = FA55B1071775CDEA0019DF23 /* FLScanToolResponseParser.m */; };
+		FA55B11F1775CDEA0019DF23 /* FLWifiScanTool.m in Sources */ = {isa = PBXBuildFile; fileRef = FA55B1091775CDEA0019DF23 /* FLWifiScanTool.m */; };
+		FA55B1201775CDEA0019DF23 /* Base64Extensions.m in Sources */ = {isa = PBXBuildFile; fileRef = FA55B10C1775CDEA0019DF23 /* Base64Extensions.m */; };
+		FA55B1211775CDEA0019DF23 /* NSStreamAdditions.m in Sources */ = {isa = PBXBuildFile; fileRef = FA55B10F1775CDEA0019DF23 /* NSStreamAdditions.m */; };
+		FA55B1291775CE550019DF23 /* Car.m in Sources */ = {isa = PBXBuildFile; fileRef = FA55B1231775CE550019DF23 /* Car.m */; };
+		FA55B12A1775CE550019DF23 /* MainViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA55B1251775CE550019DF23 /* MainViewController.m */; };
+		FA55B12B1775CE550019DF23 /* MainViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA55B1261775CE550019DF23 /* MainViewController.xib */; };
+		FA55B12C1775CE550019DF23 /* MeterView.m in Sources */ = {isa = PBXBuildFile; fileRef = FA55B1281775CE550019DF23 /* MeterView.m */; };
+		FA55B12E1775CEBD0019DF23 /* ExternalAccessory.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA55B12D1775CEBD0019DF23 /* ExternalAccessory.framework */; };
+		FA55B1301775CECA0019DF23 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA55B12F1775CECA0019DF23 /* QuartzCore.framework */; };
+		FA55B1321775CED10019DF23 /* CFNetwork.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA55B1311775CED00019DF23 /* CFNetwork.framework */; };
+		FA55B1371775D4CC0019DF23 /* ModalViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA55B1351775D4CB0019DF23 /* ModalViewController.m */; };
+		FA55B1381775D4CC0019DF23 /* ModalViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA55B1361775D4CB0019DF23 /* ModalViewController.xib */; };
+		FA55B13A177604130019DF23 /* CarData.db in Resources */ = {isa = PBXBuildFile; fileRef = FA55B139177604130019DF23 /* CarData.db */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -43,22 +69,71 @@
 		FA55B0BA1775B6790019DF23 /* Default.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Default.png; sourceTree = "<group>"; };
 		FA55B0BC1775B6790019DF23 /* Default@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default@2x.png"; sourceTree = "<group>"; };
 		FA55B0BE1775B6790019DF23 /* Default-568h@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-568h@2x.png"; sourceTree = "<group>"; };
-		FA55B0C51775B68B0019DF23 /* MainViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MainViewController.h; sourceTree = "<group>"; };
-		FA55B0C61775B68B0019DF23 /* MainViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MainViewController.m; sourceTree = "<group>"; };
-		FA55B0C71775B68B0019DF23 /* MainViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = MainViewController.xib; sourceTree = "<group>"; };
+		FA55B0C51775B68B0019DF23 /* StatsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StatsViewController.h; sourceTree = "<group>"; };
+		FA55B0C61775B68B0019DF23 /* StatsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = StatsViewController.m; sourceTree = "<group>"; };
+		FA55B0C71775B68B0019DF23 /* StatsViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = StatsViewController.xib; sourceTree = "<group>"; };
 		FA55B0CA1775B6E20019DF23 /* CSMapAnnotation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CSMapAnnotation.h; sourceTree = "<group>"; };
 		FA55B0CB1775B6E20019DF23 /* CSMapAnnotation.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CSMapAnnotation.m; sourceTree = "<group>"; };
 		FA55B0CC1775B6E20019DF23 /* CSMapRouteLayerView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CSMapRouteLayerView.h; sourceTree = "<group>"; };
 		FA55B0CD1775B6E20019DF23 /* CSMapRouteLayerView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CSMapRouteLayerView.m; sourceTree = "<group>"; };
-		FA55B0D01775BAD60019DF23 /* route.csv */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = route.csv; sourceTree = "<group>"; };
 		FA55B0D21775BB8A0019DF23 /* CoreLocation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreLocation.framework; path = System/Library/Frameworks/CoreLocation.framework; sourceTree = SDKROOT; };
 		FA55B0D41775BB8F0019DF23 /* MapKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = MapKit.framework; path = System/Library/Frameworks/MapKit.framework; sourceTree = SDKROOT; };
 		FA55B0D61775BD3B0019DF23 /* CarInfoDatabase.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CarInfoDatabase.h; sourceTree = "<group>"; };
 		FA55B0D71775BD3B0019DF23 /* CarInfoDatabase.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CarInfoDatabase.m; sourceTree = "<group>"; };
 		FA55B0D81775BD3B0019DF23 /* TrafficData.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TrafficData.h; sourceTree = "<group>"; };
 		FA55B0D91775BD3C0019DF23 /* TrafficData.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = TrafficData.m; sourceTree = "<group>"; };
-		FA55B0DE1775BE170019DF23 /* CarData.db */ = {isa = PBXFileReference; lastKnownFileType = file; path = CarData.db; sourceTree = "<group>"; };
 		FA55B0E01775BFB40019DF23 /* libsqlite3.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libsqlite3.dylib; path = usr/lib/libsqlite3.dylib; sourceTree = SDKROOT; };
+		FA55B0E81775CDEA0019DF23 /* FLSimScanTool.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FLSimScanTool.h; sourceTree = "<group>"; };
+		FA55B0E91775CDEA0019DF23 /* FLSimScanTool.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FLSimScanTool.m; sourceTree = "<group>"; };
+		FA55B0EB1775CDEA0019DF23 /* ELM327.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ELM327.h; sourceTree = "<group>"; };
+		FA55B0EC1775CDEA0019DF23 /* ELM327.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ELM327.m; sourceTree = "<group>"; };
+		FA55B0ED1775CDEA0019DF23 /* ELM327Command.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ELM327Command.h; sourceTree = "<group>"; };
+		FA55B0EE1775CDEA0019DF23 /* ELM327Command.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ELM327Command.m; sourceTree = "<group>"; };
+		FA55B0EF1775CDEA0019DF23 /* ELM327ResponseParser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ELM327ResponseParser.h; sourceTree = "<group>"; };
+		FA55B0F01775CDEA0019DF23 /* ELM327ResponseParser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ELM327ResponseParser.m; sourceTree = "<group>"; };
+		FA55B0F21775CDEA0019DF23 /* GoLink.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GoLink.h; sourceTree = "<group>"; };
+		FA55B0F31775CDEA0019DF23 /* GoLink.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GoLink.m; sourceTree = "<group>"; };
+		FA55B0F41775CDEA0019DF23 /* GoLinkCommand.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GoLinkCommand.h; sourceTree = "<group>"; };
+		FA55B0F51775CDEA0019DF23 /* GoLinkCommand.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GoLinkCommand.m; sourceTree = "<group>"; };
+		FA55B0F61775CDEA0019DF23 /* GoLinkResponseParser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = GoLinkResponseParser.h; sourceTree = "<group>"; };
+		FA55B0F71775CDEA0019DF23 /* GoLinkResponseParser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = GoLinkResponseParser.m; sourceTree = "<group>"; };
+		FA55B0F81775CDEA0019DF23 /* FLEAController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FLEAController.h; sourceTree = "<group>"; };
+		FA55B0F91775CDEA0019DF23 /* FLEAController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FLEAController.m; sourceTree = "<group>"; };
+		FA55B0FA1775CDEA0019DF23 /* FLEAScanTool.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FLEAScanTool.h; sourceTree = "<group>"; };
+		FA55B0FB1775CDEA0019DF23 /* FLEAScanTool.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FLEAScanTool.m; sourceTree = "<group>"; };
+		FA55B0FC1775CDEA0019DF23 /* FLECUSensor.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FLECUSensor.h; sourceTree = "<group>"; };
+		FA55B0FD1775CDEA0019DF23 /* FLECUSensor.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FLECUSensor.m; sourceTree = "<group>"; };
+		FA55B0FE1775CDEA0019DF23 /* FLScanTool.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FLScanTool.h; sourceTree = "<group>"; };
+		FA55B0FF1775CDEA0019DF23 /* FLScanTool.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FLScanTool.m; sourceTree = "<group>"; };
+		FA55B1001775CDEA0019DF23 /* FLScanToolCommand.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FLScanToolCommand.h; sourceTree = "<group>"; };
+		FA55B1011775CDEA0019DF23 /* FLScanToolCommand.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FLScanToolCommand.m; sourceTree = "<group>"; };
+		FA55B1021775CDEA0019DF23 /* FLScanToolController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FLScanToolController.h; sourceTree = "<group>"; };
+		FA55B1031775CDEA0019DF23 /* FLScanToolController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FLScanToolController.m; sourceTree = "<group>"; };
+		FA55B1041775CDEA0019DF23 /* FLScanToolResponse.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FLScanToolResponse.h; sourceTree = "<group>"; };
+		FA55B1051775CDEA0019DF23 /* FLScanToolResponse.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FLScanToolResponse.m; sourceTree = "<group>"; };
+		FA55B1061775CDEA0019DF23 /* FLScanToolResponseParser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FLScanToolResponseParser.h; sourceTree = "<group>"; };
+		FA55B1071775CDEA0019DF23 /* FLScanToolResponseParser.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FLScanToolResponseParser.m; sourceTree = "<group>"; };
+		FA55B1081775CDEA0019DF23 /* FLWifiScanTool.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FLWifiScanTool.h; sourceTree = "<group>"; };
+		FA55B1091775CDEA0019DF23 /* FLWifiScanTool.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FLWifiScanTool.m; sourceTree = "<group>"; };
+		FA55B10B1775CDEA0019DF23 /* Base64Extensions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Base64Extensions.h; sourceTree = "<group>"; };
+		FA55B10C1775CDEA0019DF23 /* Base64Extensions.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Base64Extensions.m; sourceTree = "<group>"; };
+		FA55B10D1775CDEA0019DF23 /* FLLogging.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FLLogging.h; sourceTree = "<group>"; };
+		FA55B10E1775CDEA0019DF23 /* NSStreamAdditions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = NSStreamAdditions.h; sourceTree = "<group>"; };
+		FA55B10F1775CDEA0019DF23 /* NSStreamAdditions.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = NSStreamAdditions.m; sourceTree = "<group>"; };
+		FA55B1221775CE550019DF23 /* Car.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = Car.h; sourceTree = "<group>"; };
+		FA55B1231775CE550019DF23 /* Car.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = Car.m; sourceTree = "<group>"; };
+		FA55B1241775CE550019DF23 /* MainViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MainViewController.h; sourceTree = "<group>"; };
+		FA55B1251775CE550019DF23 /* MainViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MainViewController.m; sourceTree = "<group>"; };
+		FA55B1261775CE550019DF23 /* MainViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = MainViewController.xib; sourceTree = "<group>"; };
+		FA55B1271775CE550019DF23 /* MeterView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MeterView.h; sourceTree = "<group>"; };
+		FA55B1281775CE550019DF23 /* MeterView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MeterView.m; sourceTree = "<group>"; };
+		FA55B12D1775CEBD0019DF23 /* ExternalAccessory.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ExternalAccessory.framework; path = System/Library/Frameworks/ExternalAccessory.framework; sourceTree = SDKROOT; };
+		FA55B12F1775CECA0019DF23 /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
+		FA55B1311775CED00019DF23 /* CFNetwork.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CFNetwork.framework; path = System/Library/Frameworks/CFNetwork.framework; sourceTree = SDKROOT; };
+		FA55B1341775D4CB0019DF23 /* ModalViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ModalViewController.h; sourceTree = "<group>"; };
+		FA55B1351775D4CB0019DF23 /* ModalViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ModalViewController.m; sourceTree = "<group>"; };
+		FA55B1361775D4CB0019DF23 /* ModalViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = ModalViewController.xib; sourceTree = "<group>"; };
+		FA55B139177604130019DF23 /* CarData.db */ = {isa = PBXFileReference; lastKnownFileType = file; path = CarData.db; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -66,6 +141,9 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FA55B1321775CED10019DF23 /* CFNetwork.framework in Frameworks */,
+				FA55B1301775CECA0019DF23 /* QuartzCore.framework in Frameworks */,
+				FA55B12E1775CEBD0019DF23 /* ExternalAccessory.framework in Frameworks */,
 				FA55B0E11775BFB40019DF23 /* libsqlite3.dylib in Frameworks */,
 				FA55B0D51775BB8F0019DF23 /* MapKit.framework in Frameworks */,
 				FA55B0D31775BB8A0019DF23 /* CoreLocation.framework in Frameworks */,
@@ -81,7 +159,7 @@
 		FA55B09C1775B6790019DF23 = {
 			isa = PBXGroup;
 			children = (
-				FA55B0DE1775BE170019DF23 /* CarData.db */,
+				FA55B139177604130019DF23 /* CarData.db */,
 				FA55B0AE1775B6790019DF23 /* testMaps */,
 				FA55B0A71775B6790019DF23 /* Frameworks */,
 				FA55B0A61775B6790019DF23 /* Products */,
@@ -99,6 +177,9 @@
 		FA55B0A71775B6790019DF23 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				FA55B1311775CED00019DF23 /* CFNetwork.framework */,
+				FA55B12F1775CECA0019DF23 /* QuartzCore.framework */,
+				FA55B12D1775CEBD0019DF23 /* ExternalAccessory.framework */,
 				FA55B0D41775BB8F0019DF23 /* MapKit.framework */,
 				FA55B0D21775BB8A0019DF23 /* CoreLocation.framework */,
 				FA55B0E01775BFB40019DF23 /* libsqlite3.dylib */,
@@ -116,16 +197,22 @@
 				FA55B0B81775B6790019DF23 /* AppDelegate.m */,
 				FA55B0D61775BD3B0019DF23 /* CarInfoDatabase.h */,
 				FA55B0D71775BD3B0019DF23 /* CarInfoDatabase.m */,
+				FA55B1221775CE550019DF23 /* Car.h */,
+				FA55B1231775CE550019DF23 /* Car.m */,
 				FA55B0D81775BD3B0019DF23 /* TrafficData.h */,
 				FA55B0D91775BD3C0019DF23 /* TrafficData.m */,
-				FA55B0C51775B68B0019DF23 /* MainViewController.h */,
-				FA55B0C61775B68B0019DF23 /* MainViewController.m */,
-				FA55B0C71775B68B0019DF23 /* MainViewController.xib */,
-				FA55B0CA1775B6E20019DF23 /* CSMapAnnotation.h */,
-				FA55B0CB1775B6E20019DF23 /* CSMapAnnotation.m */,
-				FA55B0CC1775B6E20019DF23 /* CSMapRouteLayerView.h */,
-				FA55B0CD1775B6E20019DF23 /* CSMapRouteLayerView.m */,
-				FA55B0D01775BAD60019DF23 /* route.csv */,
+				FA55B0C51775B68B0019DF23 /* StatsViewController.h */,
+				FA55B0C61775B68B0019DF23 /* StatsViewController.m */,
+				FA55B0C71775B68B0019DF23 /* StatsViewController.xib */,
+				FA55B1241775CE550019DF23 /* MainViewController.h */,
+				FA55B1251775CE550019DF23 /* MainViewController.m */,
+				FA55B1261775CE550019DF23 /* MainViewController.xib */,
+				FA55B1341775D4CB0019DF23 /* ModalViewController.h */,
+				FA55B1351775D4CB0019DF23 /* ModalViewController.m */,
+				FA55B1361775D4CB0019DF23 /* ModalViewController.xib */,
+				FA55B1331775D0830019DF23 /* MeterView */,
+				FA55B0E41775CD590019DF23 /* MapAnnotation */,
+				FA55B0E51775CDCD0019DF23 /* ODB2 */,
 				FA55B0AF1775B6790019DF23 /* Supporting Files */,
 			);
 			path = testMaps;
@@ -143,6 +230,111 @@
 				FA55B0BE1775B6790019DF23 /* Default-568h@2x.png */,
 			);
 			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+		FA55B0E41775CD590019DF23 /* MapAnnotation */ = {
+			isa = PBXGroup;
+			children = (
+				FA55B0CA1775B6E20019DF23 /* CSMapAnnotation.h */,
+				FA55B0CB1775B6E20019DF23 /* CSMapAnnotation.m */,
+				FA55B0CC1775B6E20019DF23 /* CSMapRouteLayerView.h */,
+				FA55B0CD1775B6E20019DF23 /* CSMapRouteLayerView.m */,
+			);
+			name = MapAnnotation;
+			sourceTree = "<group>";
+		};
+		FA55B0E51775CDCD0019DF23 /* ODB2 */ = {
+			isa = PBXGroup;
+			children = (
+				FA55B0E61775CDEA0019DF23 /* device_drivers */,
+				FA55B0F81775CDEA0019DF23 /* FLEAController.h */,
+				FA55B0F91775CDEA0019DF23 /* FLEAController.m */,
+				FA55B0FA1775CDEA0019DF23 /* FLEAScanTool.h */,
+				FA55B0FB1775CDEA0019DF23 /* FLEAScanTool.m */,
+				FA55B0FC1775CDEA0019DF23 /* FLECUSensor.h */,
+				FA55B0FD1775CDEA0019DF23 /* FLECUSensor.m */,
+				FA55B0FE1775CDEA0019DF23 /* FLScanTool.h */,
+				FA55B0FF1775CDEA0019DF23 /* FLScanTool.m */,
+				FA55B1001775CDEA0019DF23 /* FLScanToolCommand.h */,
+				FA55B1011775CDEA0019DF23 /* FLScanToolCommand.m */,
+				FA55B1021775CDEA0019DF23 /* FLScanToolController.h */,
+				FA55B1031775CDEA0019DF23 /* FLScanToolController.m */,
+				FA55B1041775CDEA0019DF23 /* FLScanToolResponse.h */,
+				FA55B1051775CDEA0019DF23 /* FLScanToolResponse.m */,
+				FA55B1061775CDEA0019DF23 /* FLScanToolResponseParser.h */,
+				FA55B1071775CDEA0019DF23 /* FLScanToolResponseParser.m */,
+				FA55B1081775CDEA0019DF23 /* FLWifiScanTool.h */,
+				FA55B1091775CDEA0019DF23 /* FLWifiScanTool.m */,
+				FA55B10A1775CDEA0019DF23 /* Utils */,
+			);
+			name = ODB2;
+			path = ..;
+			sourceTree = "<group>";
+		};
+		FA55B0E61775CDEA0019DF23 /* device_drivers */ = {
+			isa = PBXGroup;
+			children = (
+				FA55B0E71775CDEA0019DF23 /* ecusim */,
+				FA55B0EA1775CDEA0019DF23 /* elm327 */,
+				FA55B0F11775CDEA0019DF23 /* gl1 */,
+			);
+			path = device_drivers;
+			sourceTree = "<group>";
+		};
+		FA55B0E71775CDEA0019DF23 /* ecusim */ = {
+			isa = PBXGroup;
+			children = (
+				FA55B0E81775CDEA0019DF23 /* FLSimScanTool.h */,
+				FA55B0E91775CDEA0019DF23 /* FLSimScanTool.m */,
+			);
+			path = ecusim;
+			sourceTree = "<group>";
+		};
+		FA55B0EA1775CDEA0019DF23 /* elm327 */ = {
+			isa = PBXGroup;
+			children = (
+				FA55B0EB1775CDEA0019DF23 /* ELM327.h */,
+				FA55B0EC1775CDEA0019DF23 /* ELM327.m */,
+				FA55B0ED1775CDEA0019DF23 /* ELM327Command.h */,
+				FA55B0EE1775CDEA0019DF23 /* ELM327Command.m */,
+				FA55B0EF1775CDEA0019DF23 /* ELM327ResponseParser.h */,
+				FA55B0F01775CDEA0019DF23 /* ELM327ResponseParser.m */,
+			);
+			path = elm327;
+			sourceTree = "<group>";
+		};
+		FA55B0F11775CDEA0019DF23 /* gl1 */ = {
+			isa = PBXGroup;
+			children = (
+				FA55B0F21775CDEA0019DF23 /* GoLink.h */,
+				FA55B0F31775CDEA0019DF23 /* GoLink.m */,
+				FA55B0F41775CDEA0019DF23 /* GoLinkCommand.h */,
+				FA55B0F51775CDEA0019DF23 /* GoLinkCommand.m */,
+				FA55B0F61775CDEA0019DF23 /* GoLinkResponseParser.h */,
+				FA55B0F71775CDEA0019DF23 /* GoLinkResponseParser.m */,
+			);
+			path = gl1;
+			sourceTree = "<group>";
+		};
+		FA55B10A1775CDEA0019DF23 /* Utils */ = {
+			isa = PBXGroup;
+			children = (
+				FA55B10B1775CDEA0019DF23 /* Base64Extensions.h */,
+				FA55B10C1775CDEA0019DF23 /* Base64Extensions.m */,
+				FA55B10D1775CDEA0019DF23 /* FLLogging.h */,
+				FA55B10E1775CDEA0019DF23 /* NSStreamAdditions.h */,
+				FA55B10F1775CDEA0019DF23 /* NSStreamAdditions.m */,
+			);
+			path = Utils;
+			sourceTree = "<group>";
+		};
+		FA55B1331775D0830019DF23 /* MeterView */ = {
+			isa = PBXGroup;
+			children = (
+				FA55B1271775CE550019DF23 /* MeterView.h */,
+				FA55B1281775CE550019DF23 /* MeterView.m */,
+			);
+			name = MeterView;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -200,9 +392,10 @@
 				FA55B0BB1775B6790019DF23 /* Default.png in Resources */,
 				FA55B0BD1775B6790019DF23 /* Default@2x.png in Resources */,
 				FA55B0BF1775B6790019DF23 /* Default-568h@2x.png in Resources */,
-				FA55B0C91775B68B0019DF23 /* MainViewController.xib in Resources */,
-				FA55B0D11775BAD60019DF23 /* route.csv in Resources */,
-				FA55B0DF1775BE170019DF23 /* CarData.db in Resources */,
+				FA55B0C91775B68B0019DF23 /* StatsViewController.xib in Resources */,
+				FA55B12B1775CE550019DF23 /* MainViewController.xib in Resources */,
+				FA55B1381775D4CC0019DF23 /* ModalViewController.xib in Resources */,
+				FA55B13A177604130019DF23 /* CarData.db in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -215,11 +408,33 @@
 			files = (
 				FA55B0B51775B6790019DF23 /* main.m in Sources */,
 				FA55B0B91775B6790019DF23 /* AppDelegate.m in Sources */,
-				FA55B0C81775B68B0019DF23 /* MainViewController.m in Sources */,
+				FA55B0C81775B68B0019DF23 /* StatsViewController.m in Sources */,
 				FA55B0CE1775B6E20019DF23 /* CSMapAnnotation.m in Sources */,
 				FA55B0CF1775B6E20019DF23 /* CSMapRouteLayerView.m in Sources */,
 				FA55B0DA1775BD3C0019DF23 /* CarInfoDatabase.m in Sources */,
 				FA55B0DB1775BD3C0019DF23 /* TrafficData.m in Sources */,
+				FA55B1101775CDEA0019DF23 /* FLSimScanTool.m in Sources */,
+				FA55B1111775CDEA0019DF23 /* ELM327.m in Sources */,
+				FA55B1121775CDEA0019DF23 /* ELM327Command.m in Sources */,
+				FA55B1131775CDEA0019DF23 /* ELM327ResponseParser.m in Sources */,
+				FA55B1141775CDEA0019DF23 /* GoLink.m in Sources */,
+				FA55B1151775CDEA0019DF23 /* GoLinkCommand.m in Sources */,
+				FA55B1161775CDEA0019DF23 /* GoLinkResponseParser.m in Sources */,
+				FA55B1171775CDEA0019DF23 /* FLEAController.m in Sources */,
+				FA55B1181775CDEA0019DF23 /* FLEAScanTool.m in Sources */,
+				FA55B1191775CDEA0019DF23 /* FLECUSensor.m in Sources */,
+				FA55B11A1775CDEA0019DF23 /* FLScanTool.m in Sources */,
+				FA55B11B1775CDEA0019DF23 /* FLScanToolCommand.m in Sources */,
+				FA55B11C1775CDEA0019DF23 /* FLScanToolController.m in Sources */,
+				FA55B11D1775CDEA0019DF23 /* FLScanToolResponse.m in Sources */,
+				FA55B11E1775CDEA0019DF23 /* FLScanToolResponseParser.m in Sources */,
+				FA55B11F1775CDEA0019DF23 /* FLWifiScanTool.m in Sources */,
+				FA55B1201775CDEA0019DF23 /* Base64Extensions.m in Sources */,
+				FA55B1211775CDEA0019DF23 /* NSStreamAdditions.m in Sources */,
+				FA55B1291775CE550019DF23 /* Car.m in Sources */,
+				FA55B12A1775CE550019DF23 /* MainViewController.m in Sources */,
+				FA55B12C1775CE550019DF23 /* MeterView.m in Sources */,
+				FA55B1371775D4CC0019DF23 /* ModalViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -332,6 +547,7 @@
 				FA55B0C41775B6790019DF23 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
 	};

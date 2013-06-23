@@ -37,6 +37,7 @@ static CarInfoDatabase *database;
 - (void)dealloc
 {
 	sqlite3_close(database);
+	[super dealloc];
 }
 
 - (void)insertData:(NSArray *)data
