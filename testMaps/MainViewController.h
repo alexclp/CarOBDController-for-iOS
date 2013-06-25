@@ -25,6 +25,9 @@
 @property (strong, nonatomic) CLLocationManager *locationManager;
 @property (strong, nonatomic) CLLocation *lastLocation;
 @property (strong, nonatomic) ModalViewController *modalVC;
+@property (strong, nonatomic) NSString *sessionID;
+
+@property (assign, nonatomic) BOOL connected;
 
 - (void)startScan;
 - (void)stopScan;

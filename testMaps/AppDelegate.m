@@ -7,8 +7,9 @@
 //
 
 #import "AppDelegate.h"
-#import "StatsViewController.h"
+#import "MapViewController.h"
 #import "MainViewController.h"
+#import "RootViewController.h"
 
 @implementation AppDelegate
 
@@ -24,9 +25,14 @@
     // Override point for customization after application launch.
     self.window.backgroundColor = [UIColor whiteColor];
 	
-//	StatsViewController *svc = [[StatsViewController alloc] init];
-	MainViewController *mvc = [[MainViewController alloc] init];
-	[self.window addSubview:mvc.view];
+//	MapViewController *svc = [[MapViewController alloc] init];
+//	[self.window addSubview:svc.view];
+//	MainViewController *mvc = [[MainViewController alloc] init];
+//	[self.window addSubview:mvc.view];
+	
+	RootViewController *rvc = [[RootViewController alloc] init];
+	UINavigationController *navcon = [[UINavigationController alloc] initWithRootViewController:rvc];
+	[self.window addSubview:navcon.view];
 	
     [self.window makeKeyAndVisible];
     return YES;

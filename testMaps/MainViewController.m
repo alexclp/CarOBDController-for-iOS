@@ -28,6 +28,8 @@
 @synthesize locationManager;
 @synthesize modalVC;
 @synthesize lastLocation;
+@synthesize connected;
+@synthesize sessionID;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -36,6 +38,15 @@
         // Custom initialization
     }
     return self;
+}
+
+- (NSString *)getCurrentDate
+{
+	NSDate *date = [NSDate date];
+	NSDateFormatter *df = [[NSDateFormatter alloc] init];
+	[df setDateFormat:@"dd/MM/yyyy HH:mm:ss"];
+	NSString *stringFromDate = [df stringFromDate:date];
+	return stringFromDate;
 }
 
 #pragma mark FLScanTool Delegate Methods
@@ -93,9 +104,16 @@
 
 
 - (void)scanTool:(FLScanTool*)scanTool didReceiveResponse:(NSArray*)responses
-{	
-	FLECUSensor* sensor	=	nil;
-	[self dismissViewControllerAnimated:YES completion:nil];
+{
+	FLECUSensor *sensor	=	nil;
+	
+	if (!self.connected){
+		self.connected = YES;
+		[self dismissViewControllerAnimated:YES completion:nil];
+		NSString *currentDate = [self getCurrentDate];
+		[[CarInfoDatabase database] createNewSessionWithDate:currentDate];
+		self.sessionID = [[NSString alloc] initWithString:[[CarInfoDatabase database] getSessionID]];
+	}
 	
 	for (FLScanToolResponse* response in responses) {
 		
@@ -107,29 +125,25 @@
 			
 			self.rpmView.value = [[NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]] floatValue]/1000;
 			
-			self.carData[4] = [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]];
+			self.carData[5] = [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]];
 			
 //			NSLog(@"RPM = %@", [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]]);
 			
 		}
 		else if(response.pid == 0x0D) {
 //			Update Speed display
-			
+			 
 			self.speedometerView.value = [[NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]] floatValue];
-			
-			self.carData[5] = [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]];
+			self.carData[4] = [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]];
 			
 //			NSLog(@"SPEED = %@", [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]]);
 		}
 	}
-	NSDate *currentDate = [NSDate date];
-	NSDateFormatter *df = [[NSDateFormatter alloc] init];
-	[df setDateFormat:@"dd/MM/yyy HH:mm:ss"];
-	NSString *stringFromDate = [df stringFromDate:currentDate];
-	self.carData[1] = stringFromDate;
+	
+	self.carData[1] = [self getCurrentDate];
 	[self getNewLocation];
 
-	[[CarInfoDatabase database] insertData:self.carData];
+	[[CarInfoDatabase database] insertData:self.carData withSessionID:self.sessionID];
 
 }
 
@@ -154,11 +168,11 @@
 #pragma mark Location Manager Delegate
 
 - (void)locationManager:(CLLocationManager *)manager didUpdateToLocation:(CLLocation *)newLocation fromLocation:(CLLocation *)oldLocation
-{
+{/*
     if (!self.lastLocation) {
         self.lastLocation = newLocation;
     }
-	
+	*/
     if (newLocation.coordinate.latitude != self.lastLocation.coordinate.latitude &&
         newLocation.coordinate.longitude != self.lastLocation.coordinate.longitude) {
         self.lastLocation = newLocation;
@@ -247,7 +261,9 @@
 - (void)viewDidAppear:(BOOL)animated
 {
 	self.modalVC = [[ModalViewController alloc] init];
-	[self presentViewController:self.modalVC animated:NO completion:nil];
+	if (!self.connected) {
+		[self presentViewController:self.modalVC animated:NO completion:nil];
+	}
 	[super viewDidAppear:animated];
 }
 
@@ -258,24 +274,19 @@
 	
 	[self customizeGauges];
 	
-	self.carInfo = [CarInfoDatabase database].dataBaseInfo;
-	
 	self.carData = [[NSMutableArray alloc] initWithObjects:@"", @"", @"", @"", @"", @"", @"", @"", @"", @"", nil];
 	self.carData[0] = @"01";
-		self.locationManager = [[CLLocationManager alloc] init];
+	self.locationManager = [[CLLocationManager alloc] init];
+	self.locationManager.delegate = self;
     self.locationManager.distanceFilter = kCLDistanceFilterNone; // whenever we move
     self.locationManager.desiredAccuracy = kCLLocationAccuracyHundredMeters; // 100 m
     [self.locationManager startUpdatingLocation];
 	NSString *theLocation = [NSString stringWithFormat:@"latitude: %f longitude: %f", locationManager.location.coordinate.latitude, locationManager.location.coordinate.longitude];
-	NSString *lng = [NSString stringWithFormat:@"%f", locationManager.location.coordinate.longitude];
-	NSString *lat = [NSString stringWithFormat:@"%f", locationManager.location.coordinate.latitude];
+	NSString *lng = [NSString stringWithFormat:@"%f", self.locationManager.location.coordinate.longitude];
+	NSString *lat = [NSString stringWithFormat:@"%f", self.locationManager.location.coordinate.latitude];
 	self.carData[2] = lng;
 	self.carData[3] = lat;
 	self.carData[6] = @"8";
-	
-	
-//	NSArray *sampleArray = [NSArray arrayWithObjects:@"1", @"2", @"3", @"4", @"5", @"6", @"7", nil];
-//	[[CarInfoDatabase database] insertData:sampleArray];
 }
 
 - (void)didReceiveMemoryWarning

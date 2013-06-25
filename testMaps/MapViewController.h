@@ -12,7 +12,7 @@
 
 @class CSMapRouteLayerView;
 
-@interface StatsViewController : UIViewController <MKMapViewDelegate>
+@interface MapViewController : UIViewController <MKMapViewDelegate>
 
 @property (strong, nonatomic) MKMapView *mapView;
 @property (strong, nonatomic) CSMapRouteLayerView *routeView;

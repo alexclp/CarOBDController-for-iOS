@@ -15,10 +15,14 @@
 }
 
 @property (strong, nonatomic) NSString *pathToDatabase;
+@property (strong, nonatomic) NSString *currentDate;
 
 + (CarInfoDatabase *)database;
-- (NSArray *)dataBaseInfo;
-- (void)insertData:(NSArray *)data;
+- (NSArray *)dataBaseInfoWithSessionID:(NSString *)sessionID;
+- (void)insertData:(NSArray *)data withSessionID:(NSString *)ID;
 - (void)updateDataWithData:(NSArray *)data;
+- (void)createNewSessionWithDate:(NSString *)date;
+- (NSString *)getSessionID;
+- (NSString *)getAverageSpeedFromSession:(NSString *)sessionID;
 
 @end

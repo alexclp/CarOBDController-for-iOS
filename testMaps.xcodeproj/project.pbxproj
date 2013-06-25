@@ -16,8 +16,8 @@
 		FA55B0BB1775B6790019DF23 /* Default.png in Resources */ = {isa = PBXBuildFile; fileRef = FA55B0BA1775B6790019DF23 /* Default.png */; };
 		FA55B0BD1775B6790019DF23 /* Default@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA55B0BC1775B6790019DF23 /* Default@2x.png */; };
 		FA55B0BF1775B6790019DF23 /* Default-568h@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA55B0BE1775B6790019DF23 /* Default-568h@2x.png */; };
-		FA55B0C81775B68B0019DF23 /* StatsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA55B0C61775B68B0019DF23 /* StatsViewController.m */; };
-		FA55B0C91775B68B0019DF23 /* StatsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA55B0C71775B68B0019DF23 /* StatsViewController.xib */; };
+		FA55B0C81775B68B0019DF23 /* MapViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA55B0C61775B68B0019DF23 /* MapViewController.m */; };
+		FA55B0C91775B68B0019DF23 /* MapViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA55B0C71775B68B0019DF23 /* MapViewController.xib */; };
 		FA55B0CE1775B6E20019DF23 /* CSMapAnnotation.m in Sources */ = {isa = PBXBuildFile; fileRef = FA55B0CB1775B6E20019DF23 /* CSMapAnnotation.m */; };
 		FA55B0CF1775B6E20019DF23 /* CSMapRouteLayerView.m in Sources */ = {isa = PBXBuildFile; fileRef = FA55B0CD1775B6E20019DF23 /* CSMapRouteLayerView.m */; };
 		FA55B0D31775BB8A0019DF23 /* CoreLocation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA55B0D21775BB8A0019DF23 /* CoreLocation.framework */; };
@@ -52,7 +52,14 @@
 		FA55B1321775CED10019DF23 /* CFNetwork.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA55B1311775CED00019DF23 /* CFNetwork.framework */; };
 		FA55B1371775D4CC0019DF23 /* ModalViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA55B1351775D4CB0019DF23 /* ModalViewController.m */; };
 		FA55B1381775D4CC0019DF23 /* ModalViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA55B1361775D4CB0019DF23 /* ModalViewController.xib */; };
-		FA55B13A177604130019DF23 /* CarData.db in Resources */ = {isa = PBXBuildFile; fileRef = FA55B139177604130019DF23 /* CarData.db */; };
+		FA96332E1778668A00849035 /* CarData.db in Resources */ = {isa = PBXBuildFile; fileRef = FA96332D1778668A00849035 /* CarData.db */; };
+		FA9633321779B5BE00849035 /* RootViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA9633301779B5BE00849035 /* RootViewController.m */; };
+		FA9633331779B5BE00849035 /* RootViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA9633311779B5BE00849035 /* RootViewController.xib */; };
+		FA9633371779DA6E00849035 /* SessionsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA9633351779DA6D00849035 /* SessionsViewController.m */; };
+		FA9633381779DA6E00849035 /* SessionsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA9633361779DA6E00849035 /* SessionsViewController.xib */; };
+		FA96333C1779DF8300849035 /* SessionCustomCell.m in Sources */ = {isa = PBXBuildFile; fileRef = FA96333B1779DF8300849035 /* SessionCustomCell.m */; };
+		FA96333F1779DFB300849035 /* SubclassSessionCell.m in Sources */ = {isa = PBXBuildFile; fileRef = FA96333E1779DFB300849035 /* SubclassSessionCell.m */; };
+		FA9633411779DFC600849035 /* SubclassSessionCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA9633401779DFC600849035 /* SubclassSessionCell.xib */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -69,9 +76,9 @@
 		FA55B0BA1775B6790019DF23 /* Default.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Default.png; sourceTree = "<group>"; };
 		FA55B0BC1775B6790019DF23 /* Default@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default@2x.png"; sourceTree = "<group>"; };
 		FA55B0BE1775B6790019DF23 /* Default-568h@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-568h@2x.png"; sourceTree = "<group>"; };
-		FA55B0C51775B68B0019DF23 /* StatsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = StatsViewController.h; sourceTree = "<group>"; };
-		FA55B0C61775B68B0019DF23 /* StatsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = StatsViewController.m; sourceTree = "<group>"; };
-		FA55B0C71775B68B0019DF23 /* StatsViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = StatsViewController.xib; sourceTree = "<group>"; };
+		FA55B0C51775B68B0019DF23 /* MapViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MapViewController.h; sourceTree = "<group>"; };
+		FA55B0C61775B68B0019DF23 /* MapViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MapViewController.m; sourceTree = "<group>"; };
+		FA55B0C71775B68B0019DF23 /* MapViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = MapViewController.xib; sourceTree = "<group>"; };
 		FA55B0CA1775B6E20019DF23 /* CSMapAnnotation.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CSMapAnnotation.h; sourceTree = "<group>"; };
 		FA55B0CB1775B6E20019DF23 /* CSMapAnnotation.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CSMapAnnotation.m; sourceTree = "<group>"; };
 		FA55B0CC1775B6E20019DF23 /* CSMapRouteLayerView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CSMapRouteLayerView.h; sourceTree = "<group>"; };
@@ -133,7 +140,18 @@
 		FA55B1341775D4CB0019DF23 /* ModalViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ModalViewController.h; sourceTree = "<group>"; };
 		FA55B1351775D4CB0019DF23 /* ModalViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ModalViewController.m; sourceTree = "<group>"; };
 		FA55B1361775D4CB0019DF23 /* ModalViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = ModalViewController.xib; sourceTree = "<group>"; };
-		FA55B139177604130019DF23 /* CarData.db */ = {isa = PBXFileReference; lastKnownFileType = file; path = CarData.db; sourceTree = "<group>"; };
+		FA96332D1778668A00849035 /* CarData.db */ = {isa = PBXFileReference; lastKnownFileType = file; path = CarData.db; sourceTree = "<group>"; };
+		FA96332F1779B5BE00849035 /* RootViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RootViewController.h; sourceTree = "<group>"; };
+		FA9633301779B5BE00849035 /* RootViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RootViewController.m; sourceTree = "<group>"; };
+		FA9633311779B5BE00849035 /* RootViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = RootViewController.xib; sourceTree = "<group>"; };
+		FA9633341779DA6D00849035 /* SessionsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SessionsViewController.h; sourceTree = "<group>"; };
+		FA9633351779DA6D00849035 /* SessionsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SessionsViewController.m; sourceTree = "<group>"; };
+		FA9633361779DA6E00849035 /* SessionsViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = SessionsViewController.xib; sourceTree = "<group>"; };
+		FA96333A1779DF8300849035 /* SessionCustomCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SessionCustomCell.h; path = ../SessionCustomCell.h; sourceTree = "<group>"; };
+		FA96333B1779DF8300849035 /* SessionCustomCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; name = SessionCustomCell.m; path = ../SessionCustomCell.m; sourceTree = "<group>"; };
+		FA96333D1779DFB300849035 /* SubclassSessionCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SubclassSessionCell.h; sourceTree = "<group>"; };
+		FA96333E1779DFB300849035 /* SubclassSessionCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SubclassSessionCell.m; sourceTree = "<group>"; };
+		FA9633401779DFC600849035 /* SubclassSessionCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = SubclassSessionCell.xib; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -159,7 +177,7 @@
 		FA55B09C1775B6790019DF23 = {
 			isa = PBXGroup;
 			children = (
-				FA55B139177604130019DF23 /* CarData.db */,
+				FA96332D1778668A00849035 /* CarData.db */,
 				FA55B0AE1775B6790019DF23 /* testMaps */,
 				FA55B0A71775B6790019DF23 /* Frameworks */,
 				FA55B0A61775B6790019DF23 /* Products */,
@@ -201,18 +219,22 @@
 				FA55B1231775CE550019DF23 /* Car.m */,
 				FA55B0D81775BD3B0019DF23 /* TrafficData.h */,
 				FA55B0D91775BD3C0019DF23 /* TrafficData.m */,
-				FA55B0C51775B68B0019DF23 /* StatsViewController.h */,
-				FA55B0C61775B68B0019DF23 /* StatsViewController.m */,
-				FA55B0C71775B68B0019DF23 /* StatsViewController.xib */,
+				FA9633341779DA6D00849035 /* SessionsViewController.h */,
+				FA9633351779DA6D00849035 /* SessionsViewController.m */,
+				FA9633361779DA6E00849035 /* SessionsViewController.xib */,
+				FA55B0C51775B68B0019DF23 /* MapViewController.h */,
+				FA55B0C61775B68B0019DF23 /* MapViewController.m */,
+				FA55B0C71775B68B0019DF23 /* MapViewController.xib */,
 				FA55B1241775CE550019DF23 /* MainViewController.h */,
 				FA55B1251775CE550019DF23 /* MainViewController.m */,
 				FA55B1261775CE550019DF23 /* MainViewController.xib */,
+				FA96332F1779B5BE00849035 /* RootViewController.h */,
+				FA9633301779B5BE00849035 /* RootViewController.m */,
+				FA9633311779B5BE00849035 /* RootViewController.xib */,
 				FA55B1341775D4CB0019DF23 /* ModalViewController.h */,
 				FA55B1351775D4CB0019DF23 /* ModalViewController.m */,
 				FA55B1361775D4CB0019DF23 /* ModalViewController.xib */,
-				FA55B1331775D0830019DF23 /* MeterView */,
-				FA55B0E41775CD590019DF23 /* MapAnnotation */,
-				FA55B0E51775CDCD0019DF23 /* ODB2 */,
+				FA9633391779DE2A00849035 /* Resources */,
 				FA55B0AF1775B6790019DF23 /* Supporting Files */,
 			);
 			path = testMaps;
@@ -337,6 +359,29 @@
 			name = MeterView;
 			sourceTree = "<group>";
 		};
+		FA9633391779DE2A00849035 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				FA9633421779E0CD00849035 /* Session Cell */,
+				FA55B1331775D0830019DF23 /* MeterView */,
+				FA55B0E41775CD590019DF23 /* MapAnnotation */,
+				FA55B0E51775CDCD0019DF23 /* ODB2 */,
+			);
+			name = Resources;
+			sourceTree = "<group>";
+		};
+		FA9633421779E0CD00849035 /* Session Cell */ = {
+			isa = PBXGroup;
+			children = (
+				FA96333A1779DF8300849035 /* SessionCustomCell.h */,
+				FA96333B1779DF8300849035 /* SessionCustomCell.m */,
+				FA96333D1779DFB300849035 /* SubclassSessionCell.h */,
+				FA96333E1779DFB300849035 /* SubclassSessionCell.m */,
+				FA9633401779DFC600849035 /* SubclassSessionCell.xib */,
+			);
+			name = "Session Cell";
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -392,10 +437,13 @@
 				FA55B0BB1775B6790019DF23 /* Default.png in Resources */,
 				FA55B0BD1775B6790019DF23 /* Default@2x.png in Resources */,
 				FA55B0BF1775B6790019DF23 /* Default-568h@2x.png in Resources */,
-				FA55B0C91775B68B0019DF23 /* StatsViewController.xib in Resources */,
+				FA55B0C91775B68B0019DF23 /* MapViewController.xib in Resources */,
 				FA55B12B1775CE550019DF23 /* MainViewController.xib in Resources */,
 				FA55B1381775D4CC0019DF23 /* ModalViewController.xib in Resources */,
-				FA55B13A177604130019DF23 /* CarData.db in Resources */,
+				FA96332E1778668A00849035 /* CarData.db in Resources */,
+				FA9633331779B5BE00849035 /* RootViewController.xib in Resources */,
+				FA9633381779DA6E00849035 /* SessionsViewController.xib in Resources */,
+				FA9633411779DFC600849035 /* SubclassSessionCell.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -408,7 +456,7 @@
 			files = (
 				FA55B0B51775B6790019DF23 /* main.m in Sources */,
 				FA55B0B91775B6790019DF23 /* AppDelegate.m in Sources */,
-				FA55B0C81775B68B0019DF23 /* StatsViewController.m in Sources */,
+				FA55B0C81775B68B0019DF23 /* MapViewController.m in Sources */,
 				FA55B0CE1775B6E20019DF23 /* CSMapAnnotation.m in Sources */,
 				FA55B0CF1775B6E20019DF23 /* CSMapRouteLayerView.m in Sources */,
 				FA55B0DA1775BD3C0019DF23 /* CarInfoDatabase.m in Sources */,
@@ -435,6 +483,10 @@
 				FA55B12A1775CE550019DF23 /* MainViewController.m in Sources */,
 				FA55B12C1775CE550019DF23 /* MeterView.m in Sources */,
 				FA55B1371775D4CC0019DF23 /* ModalViewController.m in Sources */,
+				FA9633321779B5BE00849035 /* RootViewController.m in Sources */,
+				FA9633371779DA6E00849035 /* SessionsViewController.m in Sources */,
+				FA96333C1779DF8300849035 /* SessionCustomCell.m in Sources */,
+				FA96333F1779DFB300849035 /* SubclassSessionCell.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

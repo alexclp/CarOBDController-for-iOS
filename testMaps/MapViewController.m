@@ -6,17 +6,17 @@
 //  Copyright (c) 2013 Alexandru Clapa. All rights reserved.
 //
 
-#import "StatsViewController.h"
+#import "MapViewController.h"
 #import "CSMapRouteLayerView.h"
 #import "CSMapAnnotation.h"
 #import "CarInfoDatabase.h"
 #import "TrafficData.h"
 
-@interface StatsViewController ()
+@interface MapViewController ()
 
 @end
 
-@implementation StatsViewController
+@implementation MapViewController
 
 @synthesize mapView;
 @synthesize routeView;
@@ -96,7 +96,7 @@
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
 	
-	self.carDataArray = [[NSArray alloc] initWithArray:[[CarInfoDatabase database] dataBaseInfo]];
+	self.carDataArray = [[NSArray alloc] initWithArray:[[CarInfoDatabase database] dataBaseInfoWithSessionID:@"1"]];
 	
 	
 	NSMutableArray *points = [[NSMutableArray alloc] initWithArray:[self getArrayOfPoints]];

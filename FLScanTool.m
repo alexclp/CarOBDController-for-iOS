@@ -71,7 +71,6 @@
 	NSString* protocolString	= nil;
 	
 	switch (protocol) {		
-			
 		case kScanToolProtocolISO9141Keywords0808:
 			protocolString		= NSLocalizedString(@"ISO 9141-2 Keywords 0808", @"ISO 9141-2 Keywords 0808");
 			break;
