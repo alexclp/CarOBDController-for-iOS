@@ -70,6 +70,7 @@
 {
 	[self.tableView deselectRowAtIndexPath:indexPath animated:YES];
 	MapViewController *mvc = [[MapViewController alloc] init];
+	mvc.session = [[NSString alloc] initWithString:[NSString stringWithFormat:@"%d", indexPath.row+1]];
 	[self.navigationController pushViewController:mvc animated:YES];
 }
 

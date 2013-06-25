@@ -21,6 +21,7 @@
 @synthesize mapView;
 @synthesize routeView;
 @synthesize carDataArray;
+@synthesize session;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -96,8 +97,8 @@
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
 	
-	self.carDataArray = [[NSArray alloc] initWithArray:[[CarInfoDatabase database] dataBaseInfoWithSessionID:@"1"]];
-	
+	self.carDataArray = [[NSArray alloc] initWithArray:[[CarInfoDatabase database] dataBaseInfoWithSessionID:self.session]];
+	NSLog(@"cardata = %@", self.carDataArray);
 	
 	NSMutableArray *points = [[NSMutableArray alloc] initWithArray:[self getArrayOfPoints]];
 	

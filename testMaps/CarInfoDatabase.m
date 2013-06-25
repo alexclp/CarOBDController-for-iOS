@@ -97,10 +97,8 @@ static CarInfoDatabase *database;
 	sqlite3_stmt *statement;
 	
 	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
-	NSLog(@"path = %@", self.pathToDatabase);
 	const char *dbpath = [self.pathToDatabase UTF8String];
 	
-	NSLog(@"cardata = %@", data);
 	if (sqlite3_open(dbpath, &database) == SQLITE_OK)
 	{
 		NSString *insertSQL = [NSString stringWithFormat:@"INSERT INTO TrafficData (carID, date, lng, lat, speed, rpm, consumption, session_id) VALUES (\"%@\", \"%@\", \"%@\", \"%@\", \"%@\", \"%@\", \"%@\", \"%@\")", [data objectAtIndex:0], [data objectAtIndex:1], [data objectAtIndex:2], [data objectAtIndex:3], [data objectAtIndex:4], [data objectAtIndex:5], [data objectAtIndex:6], ID];
@@ -109,7 +107,6 @@ static CarInfoDatabase *database;
 		const char *insert_stmt = [insertSQL UTF8String];
 		
 		sqlite3_prepare_v2(database, insert_stmt, -1, &statement, NULL);
-		NSLog(@"statement = %d", sqlite3_step(statement));
 		if (sqlite3_step(statement) == SQLITE_DONE)
 		{
 			NSLog(@"added data");
@@ -134,8 +131,6 @@ static CarInfoDatabase *database;
 {
 	NSString *averageSpeed = [NSString string];
 	NSString *query = [NSString stringWithFormat:@"SELECT avg(replace(speed,\"km/h\",\"\")) FROM TrafficData WHERE session_id=%@", sessionID];
-	NSLog(@"query = %@", query);
-	NSLog(@"session id = %@", sessionID);
 	sqlite3_stmt *statement;
 	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
@@ -154,6 +149,7 @@ static CarInfoDatabase *database;
 {
 	NSMutableArray *toAdd = [[NSMutableArray alloc] init];
 	NSString *query = [NSString stringWithFormat:@"SELECT carID, date, lng, lat, speed, rpm, consumption FROM TrafficData WHERE session_id=%@", sessionID];
+	NSLog(@"query = %@", query);
 	sqlite3_stmt *statement;
 	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbpath = [self.pathToDatabase UTF8String];

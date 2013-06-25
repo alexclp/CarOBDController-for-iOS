@@ -17,5 +17,6 @@
 @property (strong, nonatomic) MKMapView *mapView;
 @property (strong, nonatomic) CSMapRouteLayerView *routeView;
 @property (strong, nonatomic) NSArray *carDataArray;
+@property (strong, nonatomic) NSString *session;
 
 @end
