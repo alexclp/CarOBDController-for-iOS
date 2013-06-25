@@ -11,5 +11,7 @@
 @interface SessionsViewController : UIViewController <UITableViewDataSource, UITableViewDelegate>
 
 @property (strong, nonatomic) IBOutlet UITableView *tableView;
+@property (assign, nonatomic) NSInteger numberOfSessions;
+@property (strong, nonatomic) NSMutableArray *averageSpeeds;
 
 @end

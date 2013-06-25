@@ -133,7 +133,9 @@ static CarInfoDatabase *database;
 - (NSString *)getAverageSpeedFromSession:(NSString *)sessionID
 {
 	NSString *averageSpeed = [NSString string];
-	NSString *query = @"SELECT avg(replace(speed,\"km/h\",\"\")) FROM TrafficData WHERE session_id=1";
+	NSString *query = [NSString stringWithFormat:@"SELECT avg(replace(speed,\"km/h\",\"\")) FROM TrafficData WHERE session_id=%@", sessionID];
+	NSLog(@"query = %@", query);
+	NSLog(@"session id = %@", sessionID);
 	sqlite3_stmt *statement;
 	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];

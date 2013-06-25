@@ -17,7 +17,8 @@
 
 @implementation SessionsViewController
 
-@synthesize tableView;
+@synthesize tableView, numberOfSessions;
+@synthesize averageSpeeds;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -30,7 +31,13 @@
 
 #pragma mark Data Handling
 
-
+- (void)getDataFromDatabase
+{
+	self.averageSpeeds = [[NSMutableArray alloc] initWithCapacity:numberOfSessions+1];
+	for (int i = 0; i < self.numberOfSessions; i++) {
+		[self.averageSpeeds addObject:[[CarInfoDatabase database] getAverageSpeedFromSession:[NSString stringWithFormat:@"%d", i+1]]];
+	}
+}
 
 #pragma mark UITableView Delegate Methods
 
@@ -45,7 +52,7 @@
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
-	NSInteger rows = 1;
+	NSInteger rows = self.numberOfSessions;
 	return rows;
 }
 
@@ -58,10 +65,7 @@
 	}
 	
 	cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
-	
-	cell.averageSpeed.text = [[CarInfoDatabase database] getAverageSpeedFromSession:@"1"];
-	NSLog(@"avg speed = %@", cell.averageSpeed.text);
-	cell.sessionTitle.text = @"Session 1";
+	cell.averageSpeed.text = [self.averageSpeeds objectAtIndex:indexPath.row];
 	
 	return cell;
 }
@@ -72,6 +76,8 @@
 {
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
+	self.numberOfSessions = 2;
+	[self getDataFromDatabase];
 }
 
 - (void)didReceiveMemoryWarning

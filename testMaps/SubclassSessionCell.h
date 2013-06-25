@@ -10,7 +10,6 @@
 
 @interface SubclassSessionCell : SessionCustomCell
 
-@property (strong, nonatomic) IBOutlet UILabel *sessionTitle;
 @property (strong, nonatomic) IBOutlet UILabel *averageSpeed;
 @property (strong, nonatomic) IBOutlet UILabel *distance;
 

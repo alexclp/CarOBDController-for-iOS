@@ -11,7 +11,6 @@
 @implementation SubclassSessionCell
 
 @synthesize averageSpeed;
-@synthesize sessionTitle;
 @synthesize distance;
 
 - (id)initWithFrame:(CGRect)frame
