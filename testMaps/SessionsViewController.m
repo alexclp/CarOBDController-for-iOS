@@ -10,6 +10,7 @@
 #import "SubclassSessionCell.h"
 #import "CarInfoDatabase.h"
 #import "MapViewController.h"
+#import "TrafficData.h"
 
 @interface SessionsViewController ()
 
@@ -19,6 +20,7 @@
 
 @synthesize tableView, numberOfSessions;
 @synthesize averageSpeeds;
+@synthesize distancesArray;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -37,6 +39,29 @@
 	for (int i = 0; i < self.numberOfSessions; i++) {
 		[self.averageSpeeds addObject:[[CarInfoDatabase database] getAverageSpeedFromSession:[NSString stringWithFormat:@"%d", i+1]]];
 	}
+	self.distancesArray = [[NSMutableArray alloc] initWithCapacity:numberOfSessions+1];
+	NSArray *arrayFromRequest = [NSArray array];
+	for (int i = 0; i < self.numberOfSessions; i++) {
+		arrayFromRequest = [[CarInfoDatabase database] dataBaseInfoWithSessionID:[NSString stringWithFormat:@"%d", i+1]];
+		[self.distancesArray addObject:[self computeDistancesFromArray:arrayFromRequest]];
+	}
+}
+
+- (NSString *)computeDistancesFromArray:(NSArray *)array
+{
+	TrafficData *firstTrafficData = [[TrafficData alloc] init];
+	TrafficData *secondTrafficData = [[TrafficData alloc] init];
+	firstTrafficData = [array objectAtIndex:0];
+	int distance = 0;
+	CLLocation *firstLocation = [[CLLocation alloc] initWithLatitude:firstTrafficData.latitude.doubleValue longitude:firstTrafficData.longitude.doubleValue];
+	for (int i = 1; i < array.count; i++) {
+		secondTrafficData = [array objectAtIndex:i];
+		CLLocation *secondLocation = [[CLLocation alloc] initWithLatitude:secondTrafficData.latitude.doubleValue longitude:secondTrafficData.longitude.doubleValue];
+		distance += [secondLocation distanceFromLocation:firstLocation];
+		firstLocation = secondLocation;
+	}
+	
+	return [NSString stringWithFormat:@"%d", distance];
 }
 
 #pragma mark UITableView Delegate Methods
@@ -66,6 +91,7 @@
 	
 	cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
 	cell.averageSpeed.text = [self.averageSpeeds objectAtIndex:indexPath.row];
+	cell.distance.text = [NSString stringWithFormat:@"%@ m", [self.distancesArray objectAtIndex:indexPath.row]];
 	
 	return cell;
 }

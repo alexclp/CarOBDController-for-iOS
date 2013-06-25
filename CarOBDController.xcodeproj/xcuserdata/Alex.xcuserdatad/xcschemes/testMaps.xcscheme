@@ -16,8 +16,8 @@
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "FA55B0A41775B6790019DF23"
                BuildableName = "testMaps.app"
-               BlueprintName = "testMaps"
-               ReferencedContainer = "container:testMaps.xcodeproj">
+               BlueprintName = "CarOBDController"
+               ReferencedContainer = "container:CarOBDController.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -34,8 +34,8 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "FA55B0A41775B6790019DF23"
             BuildableName = "testMaps.app"
-            BlueprintName = "testMaps"
-            ReferencedContainer = "container:testMaps.xcodeproj">
+            BlueprintName = "CarOBDController"
+            ReferencedContainer = "container:CarOBDController.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
    </TestAction>
@@ -53,8 +53,8 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "FA55B0A41775B6790019DF23"
             BuildableName = "testMaps.app"
-            BlueprintName = "testMaps"
-            ReferencedContainer = "container:testMaps.xcodeproj">
+            BlueprintName = "CarOBDController"
+            ReferencedContainer = "container:CarOBDController.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
       <AdditionalOptions>
@@ -71,8 +71,8 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "FA55B0A41775B6790019DF23"
             BuildableName = "testMaps.app"
-            BlueprintName = "testMaps"
-            ReferencedContainer = "container:testMaps.xcodeproj">
+            BlueprintName = "CarOBDController"
+            ReferencedContainer = "container:CarOBDController.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>

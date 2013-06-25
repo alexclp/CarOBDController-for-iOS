@@ -63,14 +63,14 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		FA55B0A51775B6790019DF23 /* testMaps.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = testMaps.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		FA55B0A51775B6790019DF23 /* CarOBDController.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CarOBDController.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FA55B0A81775B6790019DF23 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
 		FA55B0AA1775B6790019DF23 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
 		FA55B0AC1775B6790019DF23 /* CoreGraphics.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreGraphics.framework; path = System/Library/Frameworks/CoreGraphics.framework; sourceTree = SDKROOT; };
-		FA55B0B01775B6790019DF23 /* testMaps-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "testMaps-Info.plist"; sourceTree = "<group>"; };
+		FA55B0B01775B6790019DF23 /* CarOBDController-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "CarOBDController-Info.plist"; sourceTree = "<group>"; };
 		FA55B0B21775B6790019DF23 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		FA55B0B41775B6790019DF23 /* main.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = main.m; sourceTree = "<group>"; };
-		FA55B0B61775B6790019DF23 /* testMaps-Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "testMaps-Prefix.pch"; sourceTree = "<group>"; };
+		FA55B0B61775B6790019DF23 /* CarOBDController-Prefix.pch */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = "CarOBDController-Prefix.pch"; sourceTree = "<group>"; };
 		FA55B0B71775B6790019DF23 /* AppDelegate.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = AppDelegate.h; sourceTree = "<group>"; };
 		FA55B0B81775B6790019DF23 /* AppDelegate.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = AppDelegate.m; sourceTree = "<group>"; };
 		FA55B0BA1775B6790019DF23 /* Default.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Default.png; sourceTree = "<group>"; };
@@ -187,7 +187,7 @@
 		FA55B0A61775B6790019DF23 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				FA55B0A51775B6790019DF23 /* testMaps.app */,
+				FA55B0A51775B6790019DF23 /* CarOBDController.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -243,10 +243,10 @@
 		FA55B0AF1775B6790019DF23 /* Supporting Files */ = {
 			isa = PBXGroup;
 			children = (
-				FA55B0B01775B6790019DF23 /* testMaps-Info.plist */,
+				FA55B0B01775B6790019DF23 /* CarOBDController-Info.plist */,
 				FA55B0B11775B6790019DF23 /* InfoPlist.strings */,
 				FA55B0B41775B6790019DF23 /* main.m */,
-				FA55B0B61775B6790019DF23 /* testMaps-Prefix.pch */,
+				FA55B0B61775B6790019DF23 /* CarOBDController-Prefix.pch */,
 				FA55B0BA1775B6790019DF23 /* Default.png */,
 				FA55B0BC1775B6790019DF23 /* Default@2x.png */,
 				FA55B0BE1775B6790019DF23 /* Default-568h@2x.png */,
@@ -385,9 +385,9 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
-		FA55B0A41775B6790019DF23 /* testMaps */ = {
+		FA55B0A41775B6790019DF23 /* CarOBDController */ = {
 			isa = PBXNativeTarget;
-			buildConfigurationList = FA55B0C21775B6790019DF23 /* Build configuration list for PBXNativeTarget "testMaps" */;
+			buildConfigurationList = FA55B0C21775B6790019DF23 /* Build configuration list for PBXNativeTarget "CarOBDController" */;
 			buildPhases = (
 				FA55B0A11775B6790019DF23 /* Sources */,
 				FA55B0A21775B6790019DF23 /* Frameworks */,
@@ -397,9 +397,9 @@
 			);
 			dependencies = (
 			);
-			name = testMaps;
+			name = CarOBDController;
 			productName = testMaps;
-			productReference = FA55B0A51775B6790019DF23 /* testMaps.app */;
+			productReference = FA55B0A51775B6790019DF23 /* CarOBDController.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -411,7 +411,7 @@
 				LastUpgradeCheck = 0460;
 				ORGANIZATIONNAME = "Alexandru Clapa";
 			};
-			buildConfigurationList = FA55B0A01775B6790019DF23 /* Build configuration list for PBXProject "testMaps" */;
+			buildConfigurationList = FA55B0A01775B6790019DF23 /* Build configuration list for PBXProject "CarOBDController" */;
 			compatibilityVersion = "Xcode 3.2";
 			developmentRegion = English;
 			hasScannedForEncodings = 0;
@@ -423,7 +423,7 @@
 			projectDirPath = "";
 			projectRoot = "";
 			targets = (
-				FA55B0A41775B6790019DF23 /* testMaps */,
+				FA55B0A41775B6790019DF23 /* CarOBDController */,
 			);
 		};
 /* End PBXProject section */
@@ -562,9 +562,9 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
-				GCC_PREFIX_HEADER = "testMaps/testMaps-Prefix.pch";
-				INFOPLIST_FILE = "testMaps/testMaps-Info.plist";
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				GCC_PREFIX_HEADER = "testMaps/CarOBDController-Prefix.pch";
+				INFOPLIST_FILE = "testMaps/CarOBDController-Info.plist";
+				PRODUCT_NAME = CarOBDController;
 				WRAPPER_EXTENSION = app;
 			};
 			name = Debug;
@@ -573,9 +573,9 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				GCC_PRECOMPILE_PREFIX_HEADER = YES;
-				GCC_PREFIX_HEADER = "testMaps/testMaps-Prefix.pch";
-				INFOPLIST_FILE = "testMaps/testMaps-Info.plist";
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				GCC_PREFIX_HEADER = "testMaps/CarOBDController-Prefix.pch";
+				INFOPLIST_FILE = "testMaps/CarOBDController-Info.plist";
+				PRODUCT_NAME = CarOBDController;
 				WRAPPER_EXTENSION = app;
 			};
 			name = Release;
@@ -583,7 +583,7 @@
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
-		FA55B0A01775B6790019DF23 /* Build configuration list for PBXProject "testMaps" */ = {
+		FA55B0A01775B6790019DF23 /* Build configuration list for PBXProject "CarOBDController" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				FA55B0C01775B6790019DF23 /* Debug */,
@@ -592,7 +592,7 @@
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
 		};
-		FA55B0C21775B6790019DF23 /* Build configuration list for PBXNativeTarget "testMaps" */ = {
+		FA55B0C21775B6790019DF23 /* Build configuration list for PBXNativeTarget "CarOBDController" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				FA55B0C31775B6790019DF23 /* Debug */,
