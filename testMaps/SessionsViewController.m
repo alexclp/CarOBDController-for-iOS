@@ -21,6 +21,7 @@
 @synthesize tableView, numberOfSessions;
 @synthesize averageSpeeds;
 @synthesize distancesArray;
+@synthesize accelerationsArray;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -46,6 +47,9 @@
 		arrayFromRequest = [[CarInfoDatabase database] dataBaseInfoWithSessionID:[sessions objectAtIndex:i]];
 		[self.distancesArray addObject:[self computeDistancesFromArray:arrayFromRequest]];
 	}
+	
+	self.accelerationsArray = [[NSArray alloc] initWithArray:[[CarInfoDatabase database] getNumberOfAccelerationsOfEverySession]];
+	NSLog(@"accelerations = %@", self.accelerationsArray);
 }
 
 - (NSString *)computeDistancesFromArray:(NSArray *)array
