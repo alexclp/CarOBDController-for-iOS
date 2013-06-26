@@ -207,9 +207,9 @@ static CarInfoDatabase *database;
 	return array.copy;
 }
 
-- (NSDictionary *)getNumberOfAccelerationsOfEverySession
+- (NSArray *)getNumberOfAccelerationsOfEverySession
 {
-	NSMutableDictionary *dictionary = [NSMutableDictionary dictionary];
+	NSMutableArray *array = [NSMutableArray array];
 	sqlite3_stmt *statement;
 	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
@@ -221,14 +221,13 @@ static CarInfoDatabase *database;
 		if (sqlite3_prepare_v2(database, query_stmt, -1, &statement, NULL) == SQLITE_OK) {
 			while (sqlite3_step(statement) == SQLITE_ROW) {
 				NSString *numberOfAcc = [NSString stringWithUTF8String:(char *) sqlite3_column_text(statement, 0)];
-				NSString *session = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 1)];
-				[dictionary setObject:numberOfAcc forKey:session];
+				[array addObject:numberOfAcc];
 			}
 			sqlite3_finalize(statement);
 		}
 		sqlite3_close(database);
 	}
-	return dictionary.copy;
+	return array.copy;
 }
 
 @end

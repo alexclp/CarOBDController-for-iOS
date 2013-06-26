@@ -26,6 +26,6 @@
 - (NSString *)getAverageSpeedFromSession:(NSString *)sessionID;
 - (void)insertCarDocument:(NSArray *)data;
 - (NSArray *)getLastSessions;
-- (NSDictionary *)getNumberOfAccelerationsOfEverySession;
+- (NSArray *)getNumberOfAccelerationsOfEverySession;
 
 @end
