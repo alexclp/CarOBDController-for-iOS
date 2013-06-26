@@ -12,5 +12,6 @@
 
 - (IBAction)pushMapsViewController:(UIButton *)button;
 - (IBAction)pushGaugesViewController:(UIButton *)button;
+- (IBAction)pushCarDocsViewController:(UIButton *)button;
 
 @end

@@ -10,6 +10,7 @@
 #import "MainViewController.h"
 #import "MapViewController.h"
 #import "SessionsViewController.h"
+#import "CarDocsViewController.h"
 
 @interface RootViewController ()
 
@@ -38,6 +39,12 @@
 {
 	MainViewController *mvc = [[MainViewController alloc] init];
 	[self.navigationController pushViewController:mvc animated:YES];
+}
+
+- (IBAction)pushCarDocsViewController:(UIButton *)button
+{
+	CarDocsViewController *cvc = [[CarDocsViewController alloc] init];
+	[self.navigationController pushViewController:cvc animated:YES];
 }
 
 #pragma mark View Lifecycle
