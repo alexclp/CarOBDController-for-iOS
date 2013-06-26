@@ -12,6 +12,7 @@
 
 @synthesize averageSpeed;
 @synthesize distance;
+@synthesize numberOfAccelerations;
 
 - (id)initWithFrame:(CGRect)frame
 {

@@ -68,7 +68,7 @@
 									<int key="type">1</int>
 									<double key="pointSize">17</double>
 								</object>
-								<object class="NSFont" key="IBUIFont" id="197486365">
+								<object class="NSFont" key="IBUIFont" id="983861366">
 									<string key="NSName">Helvetica</string>
 									<double key="NSSize">17</double>
 									<int key="NSfFlags">16</int>
@@ -81,6 +81,7 @@
 								<string key="NSFrame">{{229, 7}, {64, 21}}</string>
 								<reference key="NSSuperview" ref="121150335"/>
 								<reference key="NSWindow"/>
+								<reference key="NSNextKeyView" ref="200857162"/>
 								<string key="NSReuseIdentifierKey">_NS:9</string>
 								<bool key="IBUIOpaque">NO</bool>
 								<bool key="IBUIClipsSubviews">YES</bool>
@@ -92,14 +93,34 @@
 								<reference key="IBUIHighlightedColor" ref="984886345"/>
 								<int key="IBUIBaselineAdjustment">0</int>
 								<reference key="IBUIFontDescription" ref="860331464"/>
-								<reference key="IBUIFont" ref="197486365"/>
+								<reference key="IBUIFont" ref="983861366"/>
+								<bool key="IBUIAdjustsFontSizeToFit">NO</bool>
+							</object>
+							<object class="IBUILabel" id="200857162">
+								<reference key="NSNextResponder" ref="121150335"/>
+								<int key="NSvFlags">292</int>
+								<string key="NSFrame">{{7, 29}, {103, 21}}</string>
+								<reference key="NSSuperview" ref="121150335"/>
+								<reference key="NSWindow"/>
+								<string key="NSReuseIdentifierKey">_NS:9</string>
+								<bool key="IBUIOpaque">NO</bool>
+								<bool key="IBUIClipsSubviews">YES</bool>
+								<int key="IBUIContentMode">7</int>
+								<bool key="IBUIUserInteractionEnabled">NO</bool>
+								<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
+								<string key="IBUIText">numberOfacc</string>
+								<reference key="IBUITextColor" ref="421661597"/>
+								<reference key="IBUIHighlightedColor" ref="984886345"/>
+								<int key="IBUIBaselineAdjustment">0</int>
+								<reference key="IBUIFontDescription" ref="860331464"/>
+								<reference key="IBUIFont" ref="983861366"/>
 								<bool key="IBUIAdjustsFontSizeToFit">NO</bool>
 							</object>
 						</array>
 						<string key="NSFrameSize">{320, 58}</string>
 						<reference key="NSSuperview" ref="595916605"/>
 						<reference key="NSWindow"/>
-						<reference key="NSNextKeyView"/>
+						<reference key="NSNextKeyView" ref="364282376"/>
 						<string key="NSReuseIdentifierKey">_NS:11</string>
 						<object class="NSColor" key="IBUIBackgroundColor">
 							<int key="NSColorSpace">3</int>
@@ -141,6 +162,14 @@
 					</object>
 					<int key="connectionID">19</int>
 				</object>
+				<object class="IBConnectionRecord">
+					<object class="IBCocoaTouchOutletConnection" key="connection">
+						<string key="label">numberOfAccelerations</string>
+						<reference key="source" ref="595916605"/>
+						<reference key="destination" ref="200857162"/>
+					</object>
+					<int key="connectionID">28</int>
+				</object>
 			</array>
 			<object class="IBMutableOrderedSet" key="objectRecords">
 				<array key="orderedObjects">
@@ -165,7 +194,7 @@
 						<int key="objectID">2</int>
 						<reference key="object" ref="595916605"/>
 						<array class="NSMutableArray" key="children">
-							<object class="IBNSLayoutConstraint" id="915914390">
+							<object class="IBNSLayoutConstraint" id="189711108">
 								<reference key="firstItem" ref="595916605"/>
 								<int key="firstAttribute">6</int>
 								<int key="relation">0</int>
@@ -187,6 +216,38 @@
 								<int key="relation">0</int>
 								<reference key="secondItem" ref="364282376"/>
 								<int key="secondAttribute">11</int>
+								<float key="multiplier">1</float>
+								<object class="IBLayoutConstant" key="constant">
+									<double key="value">0.0</double>
+								</object>
+								<float key="priority">1000</float>
+								<reference key="containingView" ref="595916605"/>
+								<int key="scoringType">6</int>
+								<float key="scoringTypeFloat">24</float>
+								<int key="contentType">2</int>
+							</object>
+							<object class="IBNSLayoutConstraint" id="1017719615">
+								<reference key="firstItem" ref="200857162"/>
+								<int key="firstAttribute">3</int>
+								<int key="relation">0</int>
+								<reference key="secondItem" ref="595916605"/>
+								<int key="secondAttribute">3</int>
+								<float key="multiplier">1</float>
+								<object class="IBLayoutConstant" key="constant">
+									<double key="value">29</double>
+								</object>
+								<float key="priority">1000</float>
+								<reference key="containingView" ref="595916605"/>
+								<int key="scoringType">3</int>
+								<float key="scoringTypeFloat">9</float>
+								<int key="contentType">3</int>
+							</object>
+							<object class="IBNSLayoutConstraint" id="251712501">
+								<reference key="firstItem" ref="200857162"/>
+								<int key="firstAttribute">9</int>
+								<int key="relation">0</int>
+								<reference key="secondItem" ref="364282376"/>
+								<int key="secondAttribute">9</int>
 								<float key="multiplier">1</float>
 								<object class="IBLayoutConstant" key="constant">
 									<double key="value">0.0</double>
@@ -231,6 +292,7 @@
 							</object>
 							<reference ref="364282376"/>
 							<reference ref="533787221"/>
+							<reference ref="200857162"/>
 						</array>
 						<reference key="parent" ref="0"/>
 					</object>
@@ -261,7 +323,22 @@
 					</object>
 					<object class="IBObjectRecord">
 						<int key="objectID">23</int>
-						<reference key="object" ref="915914390"/>
+						<reference key="object" ref="189711108"/>
+						<reference key="parent" ref="595916605"/>
+					</object>
+					<object class="IBObjectRecord">
+						<int key="objectID">24</int>
+						<reference key="object" ref="200857162"/>
+						<reference key="parent" ref="595916605"/>
+					</object>
+					<object class="IBObjectRecord">
+						<int key="objectID">26</int>
+						<reference key="object" ref="251712501"/>
+						<reference key="parent" ref="595916605"/>
+					</object>
+					<object class="IBObjectRecord">
+						<int key="objectID">27</int>
+						<reference key="object" ref="1017719615"/>
 						<reference key="parent" ref="595916605"/>
 					</object>
 				</array>
@@ -279,12 +356,18 @@
 				<array class="NSMutableArray" key="2.IBViewMetadataConstraints">
 					<reference ref="126185387"/>
 					<reference ref="313287695"/>
+					<reference ref="251712501"/>
+					<reference ref="1017719615"/>
 					<reference ref="739015372"/>
-					<reference ref="915914390"/>
+					<reference ref="189711108"/>
 				</array>
 				<string key="20.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="22.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="23.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
+				<string key="24.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
+				<boolean value="NO" key="24.IBViewMetadataTranslatesAutoresizingMaskIntoConstraints"/>
+				<string key="26.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
+				<string key="27.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="9.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<boolean value="NO" key="9.IBViewMetadataTranslatesAutoresizingMaskIntoConstraints"/>
 			</dictionary>
@@ -292,7 +375,7 @@
 			<nil key="activeLocalization"/>
 			<dictionary class="NSMutableDictionary" key="localizations"/>
 			<nil key="sourceID"/>
-			<int key="maxID">23</int>
+			<int key="maxID">28</int>
 		</object>
 		<object class="IBClassDescriber" key="IBDocument.Classes">
 			<array class="NSMutableArray" key="referencedPartialClassDescriptions">
@@ -318,6 +401,7 @@
 					<dictionary class="NSMutableDictionary" key="outlets">
 						<string key="averageSpeed">UILabel</string>
 						<string key="distance">UILabel</string>
+						<string key="numberOfAccelerations">UILabel</string>
 					</dictionary>
 					<dictionary class="NSMutableDictionary" key="toOneOutletInfosByName">
 						<object class="IBToOneOutletInfo" key="averageSpeed">
@@ -326,6 +410,10 @@
 						</object>
 						<object class="IBToOneOutletInfo" key="distance">
 							<string key="name">distance</string>
+							<string key="candidateClassName">UILabel</string>
+						</object>
+						<object class="IBToOneOutletInfo" key="numberOfAccelerations">
+							<string key="name">numberOfAccelerations</string>
 							<string key="candidateClassName">UILabel</string>
 						</object>
 					</dictionary>

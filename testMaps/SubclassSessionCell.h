@@ -12,5 +12,6 @@
 
 @property (strong, nonatomic) IBOutlet UILabel *averageSpeed;
 @property (strong, nonatomic) IBOutlet UILabel *distance;
+@property (strong, nonatomic) IBOutlet UILabel *numberOfAccelerations;
 
 @end

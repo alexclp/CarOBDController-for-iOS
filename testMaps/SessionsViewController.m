@@ -36,12 +36,13 @@
 
 - (void)getDataFromDatabase
 {
-	self.averageSpeeds = [[NSMutableArray alloc] initWithCapacity:numberOfSessions+1];
+	self.averageSpeeds = [[NSMutableArray alloc] init];
 	NSArray *sessions = [[NSArray alloc] initWithArray:[[CarInfoDatabase database] getLastSessions]];
+	self.numberOfSessions = sessions.count;
 	for (int i = 0; i < sessions.count; i++) {
 		[self.averageSpeeds addObject:[[CarInfoDatabase database] getAverageSpeedFromSession:[sessions objectAtIndex:i]]];
 	}
-	self.distancesArray = [[NSMutableArray alloc] initWithCapacity:numberOfSessions+1];
+	self.distancesArray = [[NSMutableArray alloc] init];
 	NSArray *arrayFromRequest = [NSArray array];
 	for (int i = 0; i < sessions.count; i++) {
 		arrayFromRequest = [[CarInfoDatabase database] dataBaseInfoWithSessionID:[sessions objectAtIndex:i]];
@@ -49,7 +50,6 @@
 	}
 	
 	self.accelerationsArray = [[NSArray alloc] initWithArray:[[CarInfoDatabase database] getNumberOfAccelerationsOfEverySession]];
-	NSLog(@"accelerations = %@", self.accelerationsArray);
 }
 
 - (NSString *)computeDistancesFromArray:(NSArray *)array
@@ -96,8 +96,9 @@
 	}
 	
 	cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
-	cell.averageSpeed.text = [self.averageSpeeds objectAtIndex:indexPath.row];
-	cell.distance.text = [NSString stringWithFormat:@"%@ m", [self.distancesArray objectAtIndex:indexPath.row]];
+	cell.averageSpeed.text = [self.averageSpeeds objectAtIndex:self.numberOfSessions - indexPath.row - 1];
+	cell.distance.text = [NSString stringWithFormat:@"%@ m", [self.distancesArray objectAtIndex:self.numberOfSessions - indexPath.row - 1]];
+	cell.numberOfAccelerations.text = [self.accelerationsArray objectAtIndex:self.numberOfSessions - indexPath.row - 1];
 	
 	return cell;
 }
@@ -108,7 +109,6 @@
 {
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
-	self.numberOfSessions = 2;
 	[self getDataFromDatabase];
 }
 
