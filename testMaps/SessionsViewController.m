@@ -36,13 +36,14 @@
 - (void)getDataFromDatabase
 {
 	self.averageSpeeds = [[NSMutableArray alloc] initWithCapacity:numberOfSessions+1];
-	for (int i = 0; i < self.numberOfSessions; i++) {
-		[self.averageSpeeds addObject:[[CarInfoDatabase database] getAverageSpeedFromSession:[NSString stringWithFormat:@"%d", i+1]]];
+	NSArray *sessions = [[NSArray alloc] initWithArray:[[CarInfoDatabase database] getLastSessions]];
+	for (int i = 0; i < sessions.count; i++) {
+		[self.averageSpeeds addObject:[[CarInfoDatabase database] getAverageSpeedFromSession:[sessions objectAtIndex:i]]];
 	}
 	self.distancesArray = [[NSMutableArray alloc] initWithCapacity:numberOfSessions+1];
 	NSArray *arrayFromRequest = [NSArray array];
-	for (int i = 0; i < self.numberOfSessions; i++) {
-		arrayFromRequest = [[CarInfoDatabase database] dataBaseInfoWithSessionID:[NSString stringWithFormat:@"%d", i+1]];
+	for (int i = 0; i < sessions.count; i++) {
+		arrayFromRequest = [[CarInfoDatabase database] dataBaseInfoWithSessionID:[sessions objectAtIndex:i]];
 		[self.distancesArray addObject:[self computeDistancesFromArray:arrayFromRequest]];
 	}
 }

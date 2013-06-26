@@ -24,5 +24,7 @@
 - (void)createNewSessionWithDate:(NSString *)date;
 - (NSString *)getSessionID;
 - (NSString *)getAverageSpeedFromSession:(NSString *)sessionID;
+- (void)insertCarDocument:(NSArray *)data;
+- (NSArray *)getLastSessions;
 
 @end
