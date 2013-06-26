@@ -41,58 +41,6 @@ static CarInfoDatabase *database;
 	[super dealloc];
 }
 
-- (NSString *)getSessionID
-{
-	NSString *sessionID = [NSString string];
-	NSLog(@"current date = %@", self.currentDate);
-	sqlite3_stmt *statement;
-	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
-	const char *dbPath = [self.pathToDatabase UTF8String];
-	
-	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
-		NSString *querySQL = [NSString stringWithFormat:@"SELECT session_id FROM Session where session_date = \"%@\"", self.currentDate];
-		const char *query_stmt = [querySQL UTF8String];
-		
-		if (sqlite3_prepare_v2(database, query_stmt, -1, &statement, NULL) == SQLITE_OK) {
-			if (sqlite3_step(statement) == SQLITE_ROW) {
-				sessionID = [NSString stringWithUTF8String:(const char *) sqlite3_column_text(statement, 0)];
-			} else {
-				NSLog(@"failed to get data");
-			}
-			sqlite3_finalize(statement);
-		}
-		sqlite3_close(database);
-	}
-	return sessionID;
-}
-
-- (NSArray *)getLastSessions
-{
-	NSMutableArray *array = [NSMutableArray array];
-//	select session_id from (select session_id from trafficdata group by session_id   order by session_id desc) limit 5
-	sqlite3_stmt *statement;
-	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
-	const char *dbPath = [self.pathToDatabase UTF8String];
-	
-	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
-		NSString *query = @"select session_id from (select session_id from trafficdata group by session_id order by session_id desc) limit 5";
-		const char *query_stmt = [query UTF8String];
-		
-		if (sqlite3_prepare_v2(database, query_stmt, -1, &statement, NULL) == SQLITE_OK) {
-			while (sqlite3_step(statement) == SQLITE_ROW) {
-				char *session = (char *)sqlite3_column_text(statement, 0);
-				NSLog(@"session = %s", session);
-				NSString *sessionID = [NSString stringWithUTF8String:(char *) sqlite3_column_text(statement, 0)];
-				[array addObject:sessionID];
-			}
-			sqlite3_finalize(statement);
-		}
-	sqlite3_close(database);
-
-	}
-	return array.copy;
-}
-
 - (void)createNewSessionWithDate:(NSString *)date
 {
 	self.currentDate = [[NSString alloc] initWithString:date];
@@ -168,7 +116,6 @@ static CarInfoDatabase *database;
 {
 	NSString *averageSpeed = [NSString string];
 	NSString *query = [NSString stringWithFormat:@"SELECT avg(replace(speed,\"km/h\",\"\")) FROM TrafficData WHERE session_id=%@", sessionID];
-	NSLog(@"query = %@", query);
 	sqlite3_stmt *statement;
 	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
@@ -176,8 +123,6 @@ static CarInfoDatabase *database;
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
 		if (sqlite3_prepare_v2(database, [query UTF8String], -1, &statement, nil) == SQLITE_OK) {
 			if (sqlite3_step(statement) == SQLITE_ROW) {
-				char *avg = (char *)sqlite3_column_text(statement, 0);
-				NSLog(@"average speed = %s", avg);
 				averageSpeed = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 0)];
 			}
 		}
@@ -211,6 +156,79 @@ static CarInfoDatabase *database;
 		}
 	}
 	return toAdd.copy;
+}
+
+- (NSString *)getSessionID
+{
+	NSString *sessionID = [NSString string];
+	sqlite3_stmt *statement;
+	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
+	const char *dbPath = [self.pathToDatabase UTF8String];
+	
+	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
+		NSString *querySQL = [NSString stringWithFormat:@"SELECT session_id FROM Session where session_date = \"%@\"", self.currentDate];
+		const char *query_stmt = [querySQL UTF8String];
+		
+		if (sqlite3_prepare_v2(database, query_stmt, -1, &statement, NULL) == SQLITE_OK) {
+			if (sqlite3_step(statement) == SQLITE_ROW) {
+				sessionID = [NSString stringWithUTF8String:(const char *) sqlite3_column_text(statement, 0)];
+			} else {
+				NSLog(@"failed to get data");
+			}
+			sqlite3_finalize(statement);
+		}
+		sqlite3_close(database);
+	}
+	return sessionID;
+}
+
+- (NSArray *)getLastSessions
+{
+	NSMutableArray *array = [NSMutableArray array];
+	//	select session_id from (select session_id from trafficdata group by session_id   order by session_id desc) limit 5
+	sqlite3_stmt *statement;
+	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
+	const char *dbPath = [self.pathToDatabase UTF8String];
+	
+	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
+		NSString *query = @"select session_id from (select session_id from trafficdata group by session_id order by session_id desc) limit 5";
+		const char *query_stmt = [query UTF8String];
+		
+		if (sqlite3_prepare_v2(database, query_stmt, -1, &statement, NULL) == SQLITE_OK) {
+			while (sqlite3_step(statement) == SQLITE_ROW) {
+				NSString *sessionID = [NSString stringWithUTF8String:(char *) sqlite3_column_text(statement, 0)];
+				[array addObject:sessionID];
+			}
+			sqlite3_finalize(statement);
+		}
+		sqlite3_close(database);
+		
+	}
+	return array.copy;
+}
+
+- (NSDictionary *)getNumberOfAccelerationsOfEverySession
+{
+	NSMutableDictionary *dictionary = [NSMutableDictionary dictionary];
+	sqlite3_stmt *statement;
+	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
+	const char *dbPath = [self.pathToDatabase UTF8String];
+	
+	if (sqlite3_open (dbPath, &database) == SQLITE_OK) {
+		NSString *query = @"select  count(trim(replace(rpm,'RPM',''))), session_id  from trafficdata where cast (rpm as integer)>(SELECT  VALOARE FROM CARPARAM WHERE PARAM='ACC') group by  session_id order by session_id desc";
+		const char *query_stmt = [query UTF8String];
+		
+		if (sqlite3_prepare_v2(database, query_stmt, -1, &statement, NULL) == SQLITE_OK) {
+			while (sqlite3_step(statement) == SQLITE_ROW) {
+				NSString *numberOfAcc = [NSString stringWithUTF8String:(char *) sqlite3_column_text(statement, 0)];
+				NSString *session = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 1)];
+				[dictionary setObject:numberOfAcc forKey:session];
+			}
+			sqlite3_finalize(statement);
+		}
+		sqlite3_close(database);
+	}
+	return dictionary.copy;
 }
 
 @end
