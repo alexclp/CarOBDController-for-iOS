@@ -10,4 +10,10 @@
 
 @interface CarErrorViewController : UIViewController
 
+@property (strong, nonatomic) IBOutlet UILabel *errorCodeLabel;
+@property (strong, nonatomic) IBOutlet UITextView *errorDescriptionText;
+
+- (IBAction)turnOffEngineLight:(UIButton *)button;
+- (IBAction)sendError:(UIButton *)button;
+
 @end

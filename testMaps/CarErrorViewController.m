@@ -7,12 +7,16 @@
 //
 
 #import "CarErrorViewController.h"
+#import "CarInfoDatabase.h"
 
 @interface CarErrorViewController ()
 
 @end
 
 @implementation CarErrorViewController
+
+@synthesize errorCodeLabel;
+@synthesize errorDescriptionText;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -23,10 +27,31 @@
     return self;
 }
 
+- (void)getErrorInfo
+{
+	
+}
+
+#pragma mark User Interaction
+
+- (IBAction)turnOffEngineLight:(UIButton *)button
+{
+	
+}
+
+- (IBAction)sendError:(UIButton *)button
+{
+	
+}
+
+#pragma mark View Lifecycle
+
 - (void)viewDidLoad
 {
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
+	self.title = @"Error";
+	[self getErrorInfo];
 }
 
 - (void)didReceiveMemoryWarning
