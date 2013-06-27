@@ -7,6 +7,7 @@
 //
 
 #import "CarDocsViewController.h"
+#import "DocsDataViewController.h"
 
 @interface CarDocsViewController ()
 
@@ -30,14 +31,23 @@
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
 	[self.tableView deselectRowAtIndexPath:indexPath animated:YES];
+	DocsDataViewController *vc = [[DocsDataViewController alloc] init];
 	if (indexPath.row == 0) {
-		
+		vc.documentData = [[NSMutableDictionary alloc] init];
+		[vc.documentData setObject:@"RCA" forKey:@"title"];
+		[self.navigationController pushViewController:vc animated:YES];
 	} else if (indexPath.row == 1) {
-		
+		vc.documentData = [[NSMutableDictionary alloc] init];
+		[vc.documentData setObject:@"ITP" forKey:@"title"];
+		[self.navigationController pushViewController:vc animated:YES];
 	} else if (indexPath.row == 2) {
-		
+		vc.documentData = [[NSMutableDictionary alloc] init];
+		[vc.documentData setObject:@"Casco" forKey:@"title"];
+		[self.navigationController pushViewController:vc animated:YES];
 	} else if (indexPath.row == 3) {
-		
+		vc.documentData = [[NSMutableDictionary alloc] init];
+		[vc.documentData setObject:@"Revizie" forKey:@"title"];
+		[self.navigationController pushViewController:vc animated:YES];
 	}
 }
 

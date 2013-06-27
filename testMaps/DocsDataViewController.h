@@ -8,6 +8,16 @@
 
 #import <UIKit/UIKit.h>
 
-@interface DocsDataViewController : UIViewController
+@interface DocsDataViewController : UIViewController <UIActionSheetDelegate>
+
+@property (strong, nonatomic) NSMutableDictionary *documentData;
+@property (strong, nonatomic) UIDatePicker *datePicker;
+
+@property (strong, nonatomic) IBOutlet UILabel *expirationDate;
+@property (strong, nonatomic) IBOutlet UILabel *duration;
+
+- (IBAction)selectDate:(UIButton *)button;
+- (IBAction)selectDuration:(UIButton *)button;
+- (IBAction)saveData:(UIButton *)button;
 
 @end
