@@ -14,6 +14,8 @@
 
 @implementation CarDocsViewController
 
+@synthesize tableView;
+
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
     self = [super initWithNibName:nibNameOrNil bundle:nibBundleOrNil];
@@ -22,6 +24,55 @@
     }
     return self;
 }
+
+#pragma mark UITableView Delegate Methods
+
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
+{
+	[self.tableView deselectRowAtIndexPath:indexPath animated:YES];
+	if (indexPath.row == 0) {
+		
+	} else if (indexPath.row == 1) {
+		
+	} else if (indexPath.row == 2) {
+		
+	} else if (indexPath.row == 3) {
+		
+	}
+}
+
+#pragma mark UITableView Data Source Methods
+
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
+{
+	NSInteger rows = 4;
+	return rows;
+}
+
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
+{
+	UITableViewCell *cell = nil;
+	static NSString *identifier = @"cell";
+	cell = [self.tableView dequeueReusableCellWithIdentifier:identifier];
+	if (cell == nil) {
+		cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:identifier];
+	}
+	cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+	
+	if (indexPath.row == 0) {
+		cell.textLabel.text = @"RCA";
+	} else if (indexPath.row == 1) {
+		cell.textLabel.text = @"ITP";
+	} else if (indexPath.row == 2) {
+		cell.textLabel.text = @"Casco";
+	} else if (indexPath.row == 3) {
+		cell.textLabel.text = @"Revizie";
+	}
+
+	return cell;
+}
+
+#pragma mark View Lifecycle
 
 - (void)viewDidLoad
 {

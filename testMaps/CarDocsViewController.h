@@ -8,6 +8,8 @@
 
 #import <UIKit/UIKit.h>
 
-@interface CarDocsViewController : UIViewController
+@interface CarDocsViewController : UIViewController <UITableViewDataSource, UITableViewDelegate>
+
+@property (strong, nonatomic) IBOutlet UITableView *tableView;
 
 @end
