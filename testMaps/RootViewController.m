@@ -11,6 +11,7 @@
 #import "MapViewController.h"
 #import "SessionsViewController.h"
 #import "CarDocsViewController.h"
+#import "CarErrorViewController.h"
 
 @interface RootViewController ()
 
@@ -45,6 +46,12 @@
 {
 	CarDocsViewController *cvc = [[CarDocsViewController alloc] init];
 	[self.navigationController pushViewController:cvc animated:YES];
+}
+
+- (IBAction)pushErrorViewController:(UIButton *)sender
+{
+	CarErrorViewController *err = [[CarErrorViewController alloc] init];
+	[self.navigationController pushViewController:err animated:YES];
 }
 
 #pragma mark View Lifecycle

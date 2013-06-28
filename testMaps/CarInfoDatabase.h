@@ -27,10 +27,7 @@
 - (void)insertCarDocument:(NSArray *)data;
 - (NSArray *)getLastSessions;
 - (NSArray *)getNumberOfAccelerationsOfEverySession;
-<<<<<<< HEAD
 - (void)addCarDocument:(NSDictionary *)document;
-=======
 - (NSString *)getErrorInfo:(NSString *)error;
->>>>>>> classConnection
 
 @end
