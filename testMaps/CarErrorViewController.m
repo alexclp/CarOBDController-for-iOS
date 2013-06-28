@@ -7,12 +7,20 @@
 //
 
 #import "CarErrorViewController.h"
+#import "CarInfoDatabase.h"
+#import "FLECUSensor.h"
+#import "FLLogging.h"
+#import "CarInfoDatabase.h"
 
 @interface CarErrorViewController ()
 
 @end
 
 @implementation CarErrorViewController
+
+@synthesize errorCodeLabel;
+@synthesize errorDescriptionText;
+@synthesize scanTool;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -23,10 +31,159 @@
     return self;
 }
 
+- (void)getErrorInfo
+{
+	
+}
+
+#pragma mark FLScanTool Delegate
+
+- (void)scanDidStart:(FLScanTool*)scanTool
+{
+	
+}
+
+- (void)scanDidPause:(FLScanTool*)scanTool
+{
+	
+}
+
+- (void)scanDidCancel:(FLScanTool*)scanTool
+{
+	
+}
+
+- (void)scanToolDidConnect:(FLScanTool*)scanTool
+{
+	
+}
+
+- (void)scanToolDidDisconnect:(FLScanTool*)scanTool
+{
+	
+}
+
+
+- (void)scanToolWillSleep:(FLScanTool*)scanTool
+{
+	
+}
+
+- (void)scanToolDidFailToInitialize:(FLScanTool*)scanTool
+{
+	
+}
+
+
+- (void)scanToolDidInitialize:(FLScanTool*)scanTool
+{
+	[self.scanTool setSensorScanTargets:[NSArray arrayWithObjects:
+										 [NSNumber numberWithInt:0x0C], // Engine RPM
+										 [NSNumber numberWithInt:0x0D], // Vehicle Speed
+										 nil]];
+}
+
+
+- (void)scanTool:(FLScanTool*)scanTool didSendCommand:(FLScanToolCommand*)command
+{
+	
+}
+
+
+- (void)scanTool:(FLScanTool*)scanTool didReceiveResponse:(NSArray*)responses
+{
+	FLECUSensor *sensor	=	nil;
+	
+	for (FLScanToolResponse* response in responses) {
+		
+		sensor	= [FLECUSensor sensorForPID:response.pid];
+		[sensor setCurrentResponse:response];
+		
+		if (response.pid == 0x0C) {
+
+			
+		}
+		else if(response.pid == 0x0D) {
+			
+		}
+	}
+	
+	
+	
+}
+
+- (void)scanTool:(FLScanTool*)scanTool didReceiveVoltage:(NSString*)voltage
+{
+	
+}
+
+- (void)scanTool:(FLScanTool*)scanTool didTimeoutOnCommand:(FLScanToolCommand*)command
+{
+	
+}
+
+- (void)scanTool:(FLScanTool*)scanTool didReceiveError:(NSError*)error
+{
+	
+}
+
+#pragma mark Car Connection
+
+- (void)startScan
+{
+	self.scanTool = [FLScanTool scanToolForDeviceType:kScanToolDeviceTypeELM327];
+	self.scanTool.useLocation = YES;
+	self.scanTool.delegate = self;
+	
+	if (self.scanTool.isWifiScanTool) {
+		self.scanTool.host = @"192.168.0.10";
+		self.scanTool.port = 35000;
+	}
+	[self.scanTool startScan];
+}
+
+- (void)stopScan
+{
+	if (self.scanTool.isWifiScanTool) {
+		[self.scanTool cancelScan];
+	}
+	self.scanTool.sensorScanTargets = nil;
+	self.scanTool.delegate = nil;
+}
+
+
+#pragma mark User Interaction
+
+- (IBAction)turnOffEngineLight:(UIButton *)button
+{
+	
+}
+
+- (IBAction)sendError:(UIButton *)button
+{
+	
+}
+
+#pragma mark View Lifecycle
+
 - (void)viewDidLoad
 {
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
+	self.title = @"Error";
+	[self getErrorInfo];
+}
+
+- (void)viewDidAppear:(BOOL)animated
+{
+	[self startScan];
+	[super viewDidAppear:animated];
+}
+
+- (void)viewDidDisappear:(BOOL)animated
+{
+	[self stopScan];
+	[super viewDidDisappear:animated];
 }
 
 - (void)didReceiveMemoryWarning
