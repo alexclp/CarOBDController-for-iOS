@@ -10,6 +10,7 @@
 #import "CarInfoDatabase.h"
 #import "FLECUSensor.h"
 #import "FLLogging.h"
+#import "CarInfoDatabase.h"
 
 @interface CarErrorViewController ()
 
@@ -171,6 +172,18 @@
     // Do any additional setup after loading the view from its nib.
 	self.title = @"Error";
 	[self getErrorInfo];
+}
+
+- (void)viewDidAppear:(BOOL)animated
+{
+	[self startScan];
+	[super viewDidAppear:animated];
+}
+
+- (void)viewDidDisappear:(BOOL)animated
+{
+	[self stopScan];
+	[super viewDidDisappear:animated];
 }
 
 - (void)didReceiveMemoryWarning

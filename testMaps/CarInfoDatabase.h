@@ -27,5 +27,6 @@
 - (void)insertCarDocument:(NSArray *)data;
 - (NSArray *)getLastSessions;
 - (NSArray *)getNumberOfAccelerationsOfEverySession;
+- (NSString *)getErrorInfo:(NSString *)error;
 
 @end
