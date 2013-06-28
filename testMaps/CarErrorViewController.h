@@ -7,8 +7,11 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "FLScanTool.h"
 
-@interface CarErrorViewController : UIViewController
+@interface CarErrorViewController : UIViewController <FLScanToolDelegate>
+
+@property (strong, nonatomic) FLScanTool *scanTool;
 
 @property (strong, nonatomic) IBOutlet UILabel *errorCodeLabel;
 @property (strong, nonatomic) IBOutlet UITextView *errorDescriptionText;

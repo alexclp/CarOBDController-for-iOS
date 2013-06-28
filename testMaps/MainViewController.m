@@ -147,18 +147,15 @@
 
 }
 
-
 - (void)scanTool:(FLScanTool*)scanTool didReceiveVoltage:(NSString*)voltage
 {
 	
 }
 
-
 - (void)scanTool:(FLScanTool*)scanTool didTimeoutOnCommand:(FLScanToolCommand*)command
 {
 	
 }
-
 
 - (void)scanTool:(FLScanTool*)scanTool didReceiveError:(NSError*)error
 {
