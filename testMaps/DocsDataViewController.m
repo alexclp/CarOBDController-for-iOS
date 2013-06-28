@@ -79,6 +79,7 @@
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
 	self.title = [self.documentData objectForKey:@"title"];
+	
 }
 
 - (void)didReceiveMemoryWarning
