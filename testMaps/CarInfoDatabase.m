@@ -263,7 +263,7 @@ static CarInfoDatabase *database;
 		
 		if (sqlite3_prepare_v2(database, query_stmt, -1, &statement, NULL) == SQLITE_OK) {
 			if (sqlite3_step(statement) == SQLITE_ROW) {
-				NSString *errorInfo = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 0)];
+				errorInfo = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 0)];
 			}
 			sqlite3_finalize(statement);
 		}
