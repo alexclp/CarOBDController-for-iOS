@@ -18,6 +18,7 @@
 @synthesize duration;
 @synthesize expirationDate;
 @synthesize datePicker;
+@synthesize textField;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -35,6 +36,7 @@
 	[df setDateFormat:@"dd/MM/yyyy"];
 	NSString *stringFromDate = [df stringFromDate:date];
 	[self.documentData setObject:stringFromDate forKey:@"initial date"];
+	self.textField.text = stringFromDate;
 }
 
 #pragma mark UIActionSheet protocol
@@ -80,6 +82,10 @@
     // Do any additional setup after loading the view from its nib.
 	self.title = [self.documentData objectForKey:@"title"];
 	
+	self.datePicker = [[[UIDatePicker alloc] init] autorelease];
+	self.datePicker.datePickerMode = UIDatePickerModeDate;
+	[self.datePicker addTarget:self action:@selector(selectedInitialDate) forControlEvents:UIControlEventValueChanged];
+	self.textField.inputView = datePicker;
 }
 
 - (void)didReceiveMemoryWarning
