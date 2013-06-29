@@ -508,9 +508,10 @@
 		[_priorityCommandQueue retain];
 	}
 	
-	[self enqueueCommand:[self commandForGenericOBD:kScanToolModeRequestEmissionRelatedDiagnosticTroubleCodes 
+	[self enqueueCommand:[self commandForGenericOBD:kScanToolModeRequestEmissionRelatedDiagnosticTroubleCodes
 												pid:-1 
 											   data:nil]];
+	NSLog(@"array with trouble codes = %@", _priorityCommandQueue);
 }
 
 

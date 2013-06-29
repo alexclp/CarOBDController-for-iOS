@@ -78,7 +78,7 @@
 - (void)scanToolDidInitialize:(FLScanTool*)scanTool
 {
 	[self.scanTool setSensorScanTargets:[NSArray arrayWithObjects:
-										 [NSNumber numberWithInt:0x0C], // Engine RPM
+										 [NSNumber numberWithInt:0x01], // Engine RPM
 										 [NSNumber numberWithInt:0x0D], // Vehicle Speed
 										 nil]];
 }
@@ -93,15 +93,18 @@
 - (void)scanTool:(FLScanTool*)scanTool didReceiveResponse:(NSArray*)responses
 {
 	FLECUSensor *sensor	=	nil;
+	NSLog(@"connected");
 	
 	for (FLScanToolResponse* response in responses) {
 		
 		sensor	= [FLECUSensor sensorForPID:response.pid];
 		[sensor setCurrentResponse:response];
 		
-		if (response.pid == 0x0C) {
-
-			
+		if (response.pid == 0x01) {
+			NSLog(@"got response");
+			NSLog(@"resuult = %@", [sensor valueForMeasurement1:NO]);
+			//			NSLog(@"RPM = %@", [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]]);
+			NSLog(@"response string = %@", [response responseString]);
 		}
 		else if(response.pid == 0x0D) {
 			
@@ -140,6 +143,7 @@
 		self.scanTool.port = 35000;
 	}
 	[self.scanTool startScan];
+	
 }
 
 - (void)stopScan
@@ -174,6 +178,8 @@
 	[self getErrorInfo];
 	NSString *error = @"P1000";
 	NSLog(@"description = %@", [[CarInfoDatabase database] getErrorInfo:error]);
+	[self.scanTool getTroubleCodes];
+	NSLog(@"test");
 }
 
 - (void)viewDidAppear:(BOOL)animated
