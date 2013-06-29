@@ -7,6 +7,7 @@
 //
 
 #import "DocsDataViewController.h"
+#import "CarInfoDatabase.h"
 
 @interface DocsDataViewController ()
 
@@ -35,7 +36,7 @@
 	NSDateFormatter *df = [[NSDateFormatter alloc] init];
 	[df setDateFormat:@"dd/MM/yyyy"];
 	NSString *stringFromDate = [df stringFromDate:date];
-	[self.documentData setObject:stringFromDate forKey:@"initial date"];
+	[self.documentData setObject:stringFromDate forKey:@"initialDate"];
 	self.textField.text = stringFromDate;
 }
 
@@ -52,17 +53,6 @@
 
 #pragma mark User Interaction
 
-- (IBAction)selectDate:(UIButton *)button
-{
-	self.datePicker = [[UIDatePicker alloc] initWithFrame:CGRectMake(0, 0, 200, 100)];
-	self.datePicker.datePickerMode = UIDatePickerModeDate;
-	self.datePicker.hidden = NO;
-    self.datePicker.date = [NSDate date];
-	self.datePicker.maximumDate = [NSDate date];
-	[self.datePicker addTarget:self action:@selector(selectedInitialDate) forControlEvents:UIControlEventValueChanged];
-	[self.view addSubview:self.datePicker];
-}
-
 - (IBAction)selectDuration:(UIButton *)button
 {
 	UIActionSheet *actionSheet = [[UIActionSheet alloc] initWithTitle:@"Durata" delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:nil otherButtonTitles:@"6 luni", @"1 an", nil];
@@ -71,7 +61,13 @@
 
 - (IBAction)saveData:(UIButton *)button;
 {
-	
+	if ([self.documentData objectForKey:@"duration"] && [self.documentData objectForKey:@"initialDate"]) {
+		[[CarInfoDatabase database] addCarDocument:self.documentData];
+	} else {
+		UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Atentie!" message:@"Nu ati selectat toate datele" delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil];
+		[alertView show];
+		[alertView release];
+	}
 }
 
 #pragma mark View Lifecycle
