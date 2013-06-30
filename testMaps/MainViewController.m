@@ -278,7 +278,6 @@
     self.locationManager.distanceFilter = kCLDistanceFilterNone; // whenever we move
     self.locationManager.desiredAccuracy = kCLLocationAccuracyHundredMeters; // 100 m
     [self.locationManager startUpdatingLocation];
-	NSString *theLocation = [NSString stringWithFormat:@"latitude: %f longitude: %f", locationManager.location.coordinate.latitude, locationManager.location.coordinate.longitude];
 	NSString *lng = [NSString stringWithFormat:@"%f", self.locationManager.location.coordinate.longitude];
 	NSString *lat = [NSString stringWithFormat:@"%f", self.locationManager.location.coordinate.latitude];
 	self.carData[2] = lng;
