@@ -176,10 +176,11 @@
     // Do any additional setup after loading the view from its nib.
 	self.title = @"Error";
 	[self getErrorInfo];
-	NSString *error = @"P1000";
+	NSString *error = @"P0001";
+	self.errorCodeLabel.text = error;
 	NSLog(@"description = %@", [[CarInfoDatabase database] getErrorInfo:error]);
 	[self.scanTool getTroubleCodes];
-	NSLog(@"test");
+	self.errorDescriptionText.text = [[CarInfoDatabase database] getErrorInfo:error];
 }
 
 - (void)viewDidAppear:(BOOL)animated

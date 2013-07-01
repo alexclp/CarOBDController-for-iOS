@@ -104,30 +104,32 @@
 	
 	NSLog(@"points = %@", points);
 	
-	//
-	// Create our map view and add it as as subview.
-	//
-	self.mapView = [[MKMapView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, self.view.frame.size.height)];
-	[self.view addSubview:self.mapView];
-	[self.mapView setDelegate:self];
-	
-	
-	// CREATE THE ANNOTATIONS AND ADD THEM TO THE MAP
-	CSMapAnnotation* annotation = nil;
-	
-	// create the start annotation and add it to the array
-	annotation = [[[CSMapAnnotation alloc] initWithCoordinate:[[points objectAtIndex:0] coordinate]
-											   annotationType:CSMapAnnotationTypeStart
-														title:@"Start Point"] autorelease];
-	[self.mapView addAnnotation:annotation];
-	
-	
-	// create the end annotation and add it to the array
-	annotation = [[[CSMapAnnotation alloc] initWithCoordinate:[[points objectAtIndex:points.count - 1] coordinate]
-											   annotationType:CSMapAnnotationTypeEnd
-														title:@"End Point"] autorelease];
-	[self.mapView addAnnotation:annotation];
-	self.routeView = [[CSMapRouteLayerView alloc] initWithRoute:points mapView:self.mapView];
+	if (points.count > 0) {
+		//
+		// Create our map view and add it as as subview.
+		//
+		self.mapView = [[MKMapView alloc] initWithFrame:CGRectMake(0, 0, self.view.frame.size.width, self.view.frame.size.height)];
+		[self.view addSubview:self.mapView];
+		[self.mapView setDelegate:self];
+		
+		
+		// CREATE THE ANNOTATIONS AND ADD THEM TO THE MAP
+		CSMapAnnotation* annotation = nil;
+		
+		// create the start annotation and add it to the array
+		annotation = [[[CSMapAnnotation alloc] initWithCoordinate:[[points objectAtIndex:0] coordinate]
+												   annotationType:CSMapAnnotationTypeStart
+															title:@"Start Point"] autorelease];
+		[self.mapView addAnnotation:annotation];
+		
+		
+		// create the end annotation and add it to the array
+		annotation = [[[CSMapAnnotation alloc] initWithCoordinate:[[points objectAtIndex:points.count - 1] coordinate]
+												   annotationType:CSMapAnnotationTypeEnd
+															title:@"End Point"] autorelease];
+		[self.mapView addAnnotation:annotation];
+		self.routeView = [[CSMapRouteLayerView alloc] initWithRoute:points mapView:self.mapView];
+	}
 }
 
 - (void)didReceiveMemoryWarning

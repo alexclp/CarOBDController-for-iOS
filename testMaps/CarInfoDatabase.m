@@ -235,18 +235,20 @@ static CarInfoDatabase *database;
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open (dbPath, &database) == SQLITE_OK) {
-		NSString *query = @"select  count(trim(replace(rpm,'RPM',''))), session_id  from trafficdata where cast (rpm as integer)>(SELECT  VALOARE FROM CARPARAM WHERE PARAM='ACC') group by  session_id order by session_id desc";
+		NSString *query = @"select  count(RPM), session_id  from trafficdata_v where cast (rpm as integer)>(SELECT  VALOARE FROM CARPARAM WHERE PARAM='ACC') group by  session_id order by session_id desc";
 		const char *query_stmt = [query UTF8String];
 		
 		if (sqlite3_prepare_v2(database, query_stmt, -1, &statement, NULL) == SQLITE_OK) {
 			while (sqlite3_step(statement) == SQLITE_ROW) {
 				NSString *numberOfAcc = [NSString stringWithUTF8String:(char *) sqlite3_column_text(statement, 0)];
+				NSLog(@"nr of acc = %@", numberOfAcc);
 				[array addObject:numberOfAcc];
 			}
 			sqlite3_finalize(statement);
 		}
 		sqlite3_close(database);
 	}
+	NSLog(@"array = %@", array);
 	return array.copy;
 }
 

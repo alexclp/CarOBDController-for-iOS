@@ -98,7 +98,11 @@
 	cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
 	cell.averageSpeed.text = [NSString stringWithFormat:@"%d km/h", [[self.averageSpeeds objectAtIndex:self.numberOfSessions - indexPath.row - 1] intValue]];
 	cell.distance.text = [NSString stringWithFormat:@"%@ m", [self.distancesArray objectAtIndex:self.numberOfSessions - indexPath.row - 1]];
-	cell.numberOfAccelerations.text = [NSString stringWithFormat:@"%@ accs", [self.accelerationsArray objectAtIndex:self.numberOfSessions - indexPath.row - 1]];
+	if (self.numberOfSessions - indexPath.row - 1 < self.accelerationsArray.count) {
+		cell.numberOfAccelerations.text = [NSString stringWithFormat:@"%@ accs", [self.accelerationsArray objectAtIndex:self.numberOfSessions - indexPath.row - 1]];
+	} else {
+		cell.numberOfAccelerations.text = @"0";
+	}
 	
 	return cell;
 }
