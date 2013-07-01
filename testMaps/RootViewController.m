@@ -61,6 +61,8 @@
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
 	self.title = @"Choose action";
+	NSString *imagePath = [[NSBundle mainBundle] pathForResource:@"rrevb" ofType:@"jpg"];
+	self.view.backgroundColor = [UIColor colorWithPatternImage:[UIImage imageWithContentsOfFile:imagePath]];
 }
 
 - (void)didReceiveMemoryWarning
