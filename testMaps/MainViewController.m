@@ -11,7 +11,6 @@
 #import "CarInfoDatabase.h"
 #import "FLECUSensor.h"
 #import "FLLogging.h"
-#import "MeterView.h"
 #import "ModalViewController.h"
 
 @interface MainViewController ()
@@ -22,8 +21,6 @@
 
 @synthesize scanTool;
 @synthesize carInfo;
-@synthesize speedometerView;
-@synthesize rpmView;
 @synthesize carData;
 @synthesize locationManager;
 @synthesize modalVC;

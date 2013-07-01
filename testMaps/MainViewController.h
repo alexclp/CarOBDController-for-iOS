@@ -10,16 +10,12 @@
 #import "FLScanTool.h"
 #import <CoreLocation/CoreLocation.h>
 
-@class MeterView;
 @class ModalViewController;
 
 @interface MainViewController : UIViewController <FLScanToolDelegate, CLLocationManagerDelegate>
 
 @property (strong, nonatomic) FLScanTool *scanTool;
 @property (strong, nonatomic) NSArray *carInfo;
-
-@property (strong, nonatomic) IBOutlet MeterView *speedometerView;
-@property (strong, nonatomic) IBOutlet MeterView *rpmView;
 
 @property (strong, nonatomic) NSMutableArray *carData;
 @property (strong, nonatomic) CLLocationManager *locationManager;

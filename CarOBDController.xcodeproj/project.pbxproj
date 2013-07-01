@@ -15,6 +15,7 @@
 		FA4874AD177C860600F9C023 /* CarErrorViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA4874AB177C860500F9C023 /* CarErrorViewController.xib */; };
 		FA4874AF178178AD00F9C023 /* rrevb.jpg in Resources */ = {isa = PBXBuildFile; fileRef = FA4874AE178178AD00F9C023 /* rrevb.jpg */; };
 		FA4874B1178198FC00F9C023 /* gear.png in Resources */ = {isa = PBXBuildFile; fileRef = FA4874B0178198FC00F9C023 /* gear.png */; };
+		FA4874B517819C3D00F9C023 /* F3BarGauge.m in Sources */ = {isa = PBXBuildFile; fileRef = FA4874B417819C3D00F9C023 /* F3BarGauge.m */; };
 		FA55B0A91775B6790019DF23 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA55B0A81775B6790019DF23 /* UIKit.framework */; };
 		FA55B0AB1775B6790019DF23 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA55B0AA1775B6790019DF23 /* Foundation.framework */; };
 		FA55B0AD1775B6790019DF23 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA55B0AC1775B6790019DF23 /* CoreGraphics.framework */; };
@@ -82,6 +83,8 @@
 		FA4874AB177C860500F9C023 /* CarErrorViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CarErrorViewController.xib; sourceTree = "<group>"; };
 		FA4874AE178178AD00F9C023 /* rrevb.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = rrevb.jpg; sourceTree = "<group>"; };
 		FA4874B0178198FC00F9C023 /* gear.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = gear.png; sourceTree = "<group>"; };
+		FA4874B317819C3D00F9C023 /* F3BarGauge.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = F3BarGauge.h; sourceTree = "<group>"; };
+		FA4874B417819C3D00F9C023 /* F3BarGauge.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = F3BarGauge.m; sourceTree = "<group>"; };
 		FA55B0A51775B6790019DF23 /* CarOBDController.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CarOBDController.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FA55B0A81775B6790019DF23 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
 		FA55B0AA1775B6790019DF23 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
@@ -235,6 +238,15 @@
 				FA4874AB177C860500F9C023 /* CarErrorViewController.xib */,
 			);
 			name = "View Controllers";
+			sourceTree = "<group>";
+		};
+		FA4874B217819C1E00F9C023 /* BarGauge */ = {
+			isa = PBXGroup;
+			children = (
+				FA4874B317819C3D00F9C023 /* F3BarGauge.h */,
+				FA4874B417819C3D00F9C023 /* F3BarGauge.m */,
+			);
+			name = BarGauge;
 			sourceTree = "<group>";
 		};
 		FA55B09C1775B6790019DF23 = {
@@ -409,6 +421,7 @@
 		FA9633391779DE2A00849035 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				FA4874B217819C1E00F9C023 /* BarGauge */,
 				FA9633421779E0CD00849035 /* Session Cell */,
 				FA55B1331775D0830019DF23 /* MeterView */,
 				FA55B0E41775CD590019DF23 /* MapAnnotation */,
@@ -542,6 +555,7 @@
 				FA4874A2177A680000F9C023 /* CarDocsViewController.m in Sources */,
 				FA4874A7177BBBD100F9C023 /* DocsDataViewController.m in Sources */,
 				FA4874AC177C860600F9C023 /* CarErrorViewController.m in Sources */,
+				FA4874B517819C3D00F9C023 /* F3BarGauge.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
