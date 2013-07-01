@@ -10,6 +10,10 @@
 
 @interface RootViewController : UIViewController
 
+@property (strong, nonatomic) IBOutlet UILabel *carName;
+@property (strong, nonatomic) IBOutlet UILabel *carVin;
+@property (strong, nonatomic) IBOutlet UILabel *ownerName;
+
 - (IBAction)pushMapsViewController:(UIButton *)button;
 - (IBAction)pushGaugesViewController:(UIButton *)button;
 - (IBAction)pushCarDocsViewController:(UIButton *)button;
