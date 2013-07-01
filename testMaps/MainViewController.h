@@ -19,8 +19,13 @@
 @property (strong, nonatomic) NSArray *carInfo;
 
 @property (strong, nonatomic) IBOutlet F3BarGauge *rpmBar;
+@property (strong, nonatomic) IBOutlet F3BarGauge *fuelBar;
 @property (strong, nonatomic) IBOutlet UILabel *speedLabel;
 @property (strong, nonatomic) IBOutlet UILabel *rpmLabel;
+@property (strong, nonatomic) IBOutlet UILabel *coolantTemp;
+@property (strong, nonatomic) IBOutlet UILabel *oilTemp;
+@property (strong, nonatomic) IBOutlet UILabel *batteryVoltage;
+@property (strong, nonatomic) IBOutlet UILabel *fuelPercentage;
 
 @property (strong, nonatomic) NSMutableArray *carData;
 @property (strong, nonatomic) CLLocationManager *locationManager;

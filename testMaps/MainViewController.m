@@ -30,6 +30,11 @@
 @synthesize sessionID;
 @synthesize rpmBar;
 @synthesize speedLabel;
+@synthesize coolantTemp;
+@synthesize oilTemp;
+@synthesize batteryVoltage;
+@synthesize fuelPercentage;
+@synthesize fuelBar;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
