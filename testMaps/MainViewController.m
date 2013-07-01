@@ -45,6 +45,17 @@
     return self;
 }
 
+- (void)customizeBars
+{
+	self.rpmBar.numBars = 8;
+	self.rpmBar.dangerThreshold = 5.0;
+	self.rpmBar.warnThreshold = 4.0;
+	
+	self.fuelBar.numBars = 10;
+	self.fuelBar.dangerBarColor = [UIColor clearColor];
+	self.rpmBar.warningBarColor = [UIColor clearColor];
+}
+
 - (NSString *)getCurrentDate
 {
 	NSDate *date = [NSDate date];
@@ -257,6 +268,8 @@
 {
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
+	
+	[self customizeBars];
 	
 	self.carData = [[NSMutableArray alloc] initWithObjects:@"", @"", @"", @"", @"", @"", @"", @"", @"", @"", nil];
 	self.carData[0] = @"01";
