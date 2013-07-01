@@ -28,6 +28,8 @@
 @synthesize lastLocation;
 @synthesize connected;
 @synthesize sessionID;
+@synthesize rpmBar;
+@synthesize speedLabel;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -89,9 +91,12 @@
 - (void)scanToolDidInitialize:(FLScanTool*)scanTool
 {
 	[self.scanTool setSensorScanTargets:[NSArray arrayWithObjects:
-									 [NSNumber numberWithInt:0x0C], // Engine RPM
-									 [NSNumber numberWithInt:0x0D], // Vehicle Speed
-									 nil]];
+										 [NSNumber numberWithInt:0x0C], // Engine RPM
+										 [NSNumber numberWithInt:0x0D], // Vehicle Speed
+										 [NSNumber numberWithInt:0x05], // Engine coolant temperature
+										 [NSNumber numberWithInt:0x5C], // Oil temp
+										 [NSNumber numberWithInt:0x2F], // Fuel level
+										 nil]];
 }
 
 
@@ -132,6 +137,15 @@
 			self.carData[4] = [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]];
 			
 //			NSLog(@"SPEED = %@", [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]]);
+		} else if(response.pid == 0x05) {
+//			engine coolant temp
+			
+		} else if(response.pid == 0x5C){
+//			Oil temp
+			
+		} else if(response.pid == 0x2F) {
+//			fuel level
+			
 		}
 	}
 	

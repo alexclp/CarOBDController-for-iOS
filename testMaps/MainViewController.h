@@ -18,6 +18,10 @@
 @property (strong, nonatomic) FLScanTool *scanTool;
 @property (strong, nonatomic) NSArray *carInfo;
 
+@property (strong, nonatomic) IBOutlet F3BarGauge *rpmBar;
+@property (strong, nonatomic) IBOutlet UILabel *speedLabel;
+@property (strong, nonatomic) IBOutlet UILabel *rpmLabel;
+
 @property (strong, nonatomic) NSMutableArray *carData;
 @property (strong, nonatomic) CLLocationManager *locationManager;
 @property (strong, nonatomic) CLLocation *lastLocation;
