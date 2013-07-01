@@ -11,6 +11,7 @@
 #import <CoreLocation/CoreLocation.h>
 
 @class ModalViewController;
+@class F3BarGauge;
 
 @interface MainViewController : UIViewController <FLScanToolDelegate, CLLocationManagerDelegate>
 

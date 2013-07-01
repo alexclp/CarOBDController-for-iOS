@@ -12,6 +12,7 @@
 #import "FLECUSensor.h"
 #import "FLLogging.h"
 #import "ModalViewController.h"
+#import "F3BarGauge.h"
 
 @interface MainViewController ()
 
@@ -120,8 +121,6 @@
 		if (response.pid == 0x0C) {
 			// Update RPM Display
 			
-			self.rpmView.value = [[NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]] floatValue]/1000;
-			
 			self.carData[5] = [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]];
 			
 //			NSLog(@"RPM = %@", [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]]);
@@ -130,7 +129,6 @@
 		else if(response.pid == 0x0D) {
 //			Update Speed display
 			 
-			self.speedometerView.value = [[NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]] floatValue];
 			self.carData[4] = [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]];
 			
 //			NSLog(@"SPEED = %@", [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]]);
@@ -214,31 +212,6 @@
 
 #pragma mark View Lifecyle
 
-- (void)customizeGauges
-{
-	self.speedometerView.textLabel.text = @"km/h";
-	self.speedometerView.textLabel.font = [UIFont fontWithName:@"HelveticaNeue-UltraLight" size:18.0];
-	self.speedometerView.lineWidth = 2.5;
-	self.speedometerView.minorTickLength = 15.0;
-	self.speedometerView.needle.width = 3.0;
-	self.speedometerView.maxNumber = 200.0;
-	self.speedometerView.minNumber = 0.0;
-	self.speedometerView.textLabel.textColor = [UIColor colorWithRed:0.7 green:1.0 blue:1.0 alpha:1.0];
-	
-	self.speedometerView.value = 0.0;
-	
-	self.rpmView.textLabel.text = @"rpm*100";
-	self.rpmView.textLabel.font = [UIFont fontWithName:@"HelveticaNeue-UltraLight" size:18.0];
-	self.rpmView.lineWidth = 2.5;
-	self.rpmView.minorTickLength = 15.0;
-	self.rpmView.needle.width = 3.0;
-	self.rpmView.maxNumber = 7.0;
-	self.rpmView.minNumber = 0.5;
-	self.rpmView.textLabel.textColor = [UIColor colorWithRed:0.7 green:1.0 blue:1.0 alpha:1.0];
-	
-	self.rpmView.value = 0.0;
-}
-
 - (void)viewWillAppear:(BOOL)animated
 {
 	[super viewWillAppear:animated];
@@ -265,8 +238,6 @@
 {
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
-	
-	[self customizeGauges];
 	
 	self.carData = [[NSMutableArray alloc] initWithObjects:@"", @"", @"", @"", @"", @"", @"", @"", @"", @"", nil];
 	self.carData[0] = @"01";
