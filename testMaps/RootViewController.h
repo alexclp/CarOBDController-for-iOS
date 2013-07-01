@@ -18,5 +18,6 @@
 - (IBAction)pushGaugesViewController:(UIButton *)button;
 - (IBAction)pushCarDocsViewController:(UIButton *)button;
 - (IBAction)pushErrorViewController:(UIButton *)sender;
+- (IBAction)pushSettingsViewController:(UIButton *)button;
 
 @end

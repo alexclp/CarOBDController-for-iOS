@@ -58,6 +58,11 @@
 	[self.navigationController pushViewController:err animated:YES];
 }
 
+- (IBAction)pushSettingsViewController:(UIButton *)button
+{
+	
+}
+
 #pragma mark View Lifecycle
 
 - (void)viewDidLoad
