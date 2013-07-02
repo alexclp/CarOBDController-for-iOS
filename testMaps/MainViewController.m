@@ -167,6 +167,7 @@
 			self.carData[5] = [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]];
 			
 //			NSLog(@"RPM = %@", [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]]);
+			self.rpmBar.value = [[NSString stringWithFormat:@"%@", [sensor valueForMeasurement1:NO]] floatValue];
 			
 			
 		}
@@ -174,19 +175,20 @@
 //			Update Speed display
 			 
 			self.carData[4] = [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]];
-			
+			self.speedLabel.text = [NSString stringWithFormat:@"%@", [sensor valueForMeasurement1:NO]];
 			
 //			NSLog(@"SPEED = %@", [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]]);
 		} else if(response.pid == 0x05) {
 //			engine coolant temp
-			
+			self.coolantTemp.text = [NSString stringWithFormat:@"%@ C", [sensor valueForMeasurement1:NO]];
 			
 		} else if(response.pid == 0x5C){
 //			Oil temp
-			
+			self.oilTemp.text = [NSString stringWithFormat:@"%@ C", [sensor valueForMeasurement1:NO]];
 		} else if(response.pid == 0x2F) {
 //			fuel level
-			
+			self.fuelPercentage.text = [NSString stringWithFormat:@"%@ ", [sensor valueForMeasurement1:NO]];
+			self.fuelBar.value = self.fuelPercentage.text.floatValue;
 		}
 	}
 	
