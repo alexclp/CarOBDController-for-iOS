@@ -93,18 +93,20 @@
 - (void)scanTool:(FLScanTool*)scanTool didReceiveResponse:(NSArray*)responses
 {
 	FLECUSensor *sensor	=	nil;
-	NSLog(@"connected");
 	
 	for (FLScanToolResponse* response in responses) {
 		
+		[response setMode:3];
 		sensor	= [FLECUSensor sensorForPID:response.pid];
 		[sensor setCurrentResponse:response];
+		NSLog(@"connected");
 		
 		if (response.pid == 0x01) {
-			NSLog(@"got response");
-			NSLog(@"resuult = %@", [sensor valueForMeasurement1:NO]);
-			//			NSLog(@"RPM = %@", [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]]);
-			NSLog(@"response string = %@", [response responseString]);
+			NSLog(@"entered if");
+			NSLog(@"datacodes = %@", [response data]);
+			NSString *string = [[NSString alloc] initWithData:[response data] encoding:NSUTF8StringEncoding];
+			NSLog(@"string = %@", string);
+			
 		}
 		else if(response.pid == 0x0D) {
 			
