@@ -157,6 +157,7 @@
 	
 	for (FLScanToolResponse* response in responses) {
 		
+		NSLog(@"mode = %d", [response mode]);
 		sensor	= [FLECUSensor sensorForPID:response.pid];
 		[sensor setCurrentResponse:response];
 		
