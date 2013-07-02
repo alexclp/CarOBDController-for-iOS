@@ -117,9 +117,9 @@ static CarInfoDatabase *database;
 	sqlite3_stmt *statement;
 	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
-	
+
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
-		NSString *insertSQL = [NSString stringWithFormat:@"INSERT INTO Car_DOC (Car_id, DOC, Init, Interval) VALUES (\"01\", %@\", \"%@\", \"%@\"", [document objectForKey:@"title"], [document objectForKey:@"intialDate"], [document objectForKey:@"duration"]];
+		NSString *insertSQL = [NSString stringWithFormat:@"INSERT INTO Car_DOC (Car_id, DOC, Init, Interval) VALUES (\"01\", \"%@\", \"%@\", \"%@\")", [document objectForKey:@"title"], [document objectForKey:@"initialDate"], [document objectForKey:@"duration"]];
 		const char *insert_stmt = [insertSQL UTF8String];
 		sqlite3_prepare_v2(database, insert_stmt, -1, &statement, NULL);
 		if (sqlite3_step(statement) == SQLITE_DONE) {
