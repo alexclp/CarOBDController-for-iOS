@@ -308,7 +308,7 @@
     // Do any additional setup after loading the view from its nib.
 	
 	[self customizeBars];
-	[self debug];
+//	[self debug];
 	
 	self.carData = [[NSMutableArray alloc] initWithObjects:@"", @"", @"", @"", @"", @"", @"", @"", @"", @"", nil];
 	self.carData[0] = @"01";

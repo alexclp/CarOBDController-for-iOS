@@ -276,9 +276,15 @@ static CarInfoDatabase *database;
 
 - (NSDictionary *)selectCarDocument:(NSString *)document
 {
+	BOOL gotResponse = NO;
 	NSMutableDictionary *dictionary = [[NSMutableDictionary alloc] init];
 	sqlite3_stmt *statement;
 	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
+	const char *dbPath = [self.pathToDatabase UTF8String];
+	
+	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
+		NSString *query = [NSString stringWithFormat:@"select "];
+	}
 }
 
 @end
