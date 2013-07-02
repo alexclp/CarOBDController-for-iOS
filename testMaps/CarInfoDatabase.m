@@ -274,4 +274,11 @@ static CarInfoDatabase *database;
 	return errorInfo;
 }
 
+- (NSDictionary *)selectCarDocument:(NSString *)document
+{
+	NSMutableDictionary *dictionary = [[NSMutableDictionary alloc] init];
+	sqlite3_stmt *statement;
+	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
+}
+
 @end

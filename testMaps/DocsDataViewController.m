@@ -30,6 +30,11 @@
     return self;
 }
 
+-(void)checkForDocumentInDatabase
+{
+	NSString *document = [self.documentData objectForKey:@"title"];
+}
+
 - (void)selectedInitialDate
 {
 	NSDate *date = self.datePicker.date;
