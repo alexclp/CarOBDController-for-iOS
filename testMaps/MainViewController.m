@@ -60,7 +60,7 @@
 
 - (void)customizeBars
 {
-	self.rpmBar.numBars = 8.0;
+	self.rpmBar.numBars = 16.0;
 //	self.rpmBar.dangerThreshold = 5.0;
 //	self.rpmBar.dangerBarColor = [UIColor redColor];
 //	self.rpmBar.warnThreshold = 4.0;
@@ -157,7 +157,6 @@
 	
 	for (FLScanToolResponse* response in responses) {
 		
-		NSLog(@"mode = %d", [response mode]);
 		sensor	= [FLECUSensor sensorForPID:response.pid];
 		[sensor setCurrentResponse:response];
 		
@@ -166,9 +165,11 @@
 			
 			self.carData[5] = [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]];
 			
-//			NSLog(@"RPM = %@", [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]]);
-			self.rpmBar.value = [[NSString stringWithFormat:@"%@", [sensor valueForMeasurement1:NO]] floatValue];
 			
+			NSLog(@"RPM = %@", [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]]);
+			self.rpmBar.value = [[NSString stringWithFormat:@"%@", [sensor valueForMeasurement1:NO]] floatValue]/1000;
+			self.rpmLabel.text = [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]];
+			[self.view setNeedsDisplay];
 			
 		}
 		else if(response.pid == 0x0D) {
@@ -176,19 +177,28 @@
 			 
 			self.carData[4] = [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]];
 			self.speedLabel.text = [NSString stringWithFormat:@"%@", [sensor valueForMeasurement1:NO]];
-			
+			[self.view setNeedsDisplay];
+
 //			NSLog(@"SPEED = %@", [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]]);
 		} else if(response.pid == 0x05) {
 //			engine coolant temp
-			self.coolantTemp.text = [NSString stringWithFormat:@"%@ C", [sensor valueForMeasurement1:NO]];
+			int temp = [[sensor valueForMeasurement1:NO] intValue];
+			self.coolantTemp.text = [NSString stringWithFormat:@"%d C", temp - 40];
+			[self.view setNeedsDisplay];
+
 			
 		} else if(response.pid == 0x5C){
 //			Oil temp
-			self.oilTemp.text = [NSString stringWithFormat:@"%@ C", [sensor valueForMeasurement1:NO]];
+			int temp = [[sensor valueForMeasurement1:NO] intValue];
+			self.oilTemp.text = [NSString stringWithFormat:@"%d C", temp - 40];
+			[self.view setNeedsDisplay];
+
 		} else if(response.pid == 0x2F) {
 //			fuel level
 			self.fuelPercentage.text = [NSString stringWithFormat:@"%@ ", [sensor valueForMeasurement1:NO]];
-			self.fuelBar.value = self.fuelPercentage.text.floatValue;
+			self.fuelBar.value = self.fuelPercentage.text.floatValue/10;
+			[self.view setNeedsDisplay];
+
 		}
 	}
 	
@@ -285,10 +295,10 @@
 - (void)viewDidAppear:(BOOL)animated
 {
 	self.modalVC = [[ModalViewController alloc] init];
-	/*
+	
 	if (!self.connected) {
 		[self presentViewController:self.modalVC animated:NO completion:nil];
-	}*/
+	}
 	[super viewDidAppear:animated];
 }
 
