@@ -182,20 +182,20 @@
 //			NSLog(@"SPEED = %@", [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]]);
 		} else if(response.pid == 0x05) {
 //			engine coolant temp
-			int temp = [[sensor valueForMeasurement1:NO] intValue];
+			int temp = [[sensor valueForMeasurement1:YES] intValue];
 			self.coolantTemp.text = [NSString stringWithFormat:@"%d C", temp - 40];
 			[self.view setNeedsDisplay];
 
 			
 		} else if(response.pid == 0x5C){
 //			Oil temp
-			int temp = [[sensor valueForMeasurement1:NO] intValue];
+			int temp = [[sensor valueForMeasurement1:YES] intValue];
 			self.oilTemp.text = [NSString stringWithFormat:@"%d C", temp - 40];
 			[self.view setNeedsDisplay];
 
 		} else if(response.pid == 0x2F) {
 //			fuel level
-			self.fuelPercentage.text = [NSString stringWithFormat:@"%@ ", [sensor valueForMeasurement1:NO]];
+			self.fuelPercentage.text = [NSString stringWithFormat:@"%@ ", [sensor valueForMeasurement1:YES]];
 			self.fuelBar.value = self.fuelPercentage.text.floatValue/10;
 			[self.view setNeedsDisplay];
 
