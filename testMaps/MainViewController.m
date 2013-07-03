@@ -166,7 +166,7 @@
 			self.carData[5] = [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:YES], [sensor metricUnitString]];
 			
 			
-			NSLog(@"RPM = %@", [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:YES], [sensor metricUnitString]]);
+//			NSLog(@"RPM = %@", [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:YES], [sensor metricUnitString]]);
 			self.rpmBar.value = [[NSString stringWithFormat:@"%@", [sensor valueForMeasurement1:YES]] floatValue]/1000;
 			self.rpmLabel.text = [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:YES], [sensor metricUnitString]];
 			[self.view setNeedsDisplay];
@@ -315,7 +315,7 @@
 	self.locationManager = [[CLLocationManager alloc] init];
 	self.locationManager.delegate = self;
     self.locationManager.distanceFilter = kCLDistanceFilterNone; // whenever we move
-    self.locationManager.desiredAccuracy = kCLLocationAccuracyHundredMeters; // 100 m
+    self.locationManager.desiredAccuracy = kCLLocationAccuracyBest; // 100 m
     [self.locationManager startUpdatingLocation];
 	NSString *lng = [NSString stringWithFormat:@"%f", self.locationManager.location.coordinate.longitude];
 	NSString *lat = [NSString stringWithFormat:@"%f", self.locationManager.location.coordinate.latitude];

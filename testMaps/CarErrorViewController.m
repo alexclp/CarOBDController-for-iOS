@@ -78,8 +78,7 @@
 - (void)scanToolDidInitialize:(FLScanTool*)scanTool
 {
 	[self.scanTool setSensorScanTargets:[NSArray arrayWithObjects:
-										 [NSNumber numberWithInt:0x01], // Engine RPM
-										 [NSNumber numberWithInt:0x0D], // Vehicle Speed
+										 [NSNumber numberWithInt:0x02],
 										 nil]];
 }
 
@@ -96,12 +95,13 @@
 	
 	for (FLScanToolResponse* response in responses) {
 		
-		[response setMode:3];
+		[response setMode:9];
 		sensor	= [FLECUSensor sensorForPID:response.pid];
 		[sensor setCurrentResponse:response];
 		NSLog(@"connected");
+		NSLog(@"responsedata = %@", [response data]);
 		
-		if (response.pid == 0x01) {
+		if (response.pid == 0x02) {
 			NSLog(@"entered if");
 			NSLog(@"datacodes = %@", [response data]);
 			NSString *string = [[NSString alloc] initWithData:[response data] encoding:NSUTF8StringEncoding];
