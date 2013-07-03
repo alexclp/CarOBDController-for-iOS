@@ -41,7 +41,6 @@
 	self.sessionsArray = [[NSArray alloc] initWithArray:[[CarInfoDatabase database] getLastSessions]];
 	self.sessionsArray = [[self.sessionsArray reverseObjectEnumerator] allObjects];
 	self.numberOfSessions = self.sessionsArray.count;
-	NSLog(@"sessions array = %@", self.sessionsArray);
 	for (int i = 0; i < self.sessionsArray.count; i++) {
 		[self.averageSpeeds addObject:[[CarInfoDatabase database] getAverageSpeedFromSession:[self.sessionsArray objectAtIndex:i]]];
 	}

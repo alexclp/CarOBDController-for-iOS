@@ -96,13 +96,10 @@
 {
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
-	NSLog(@"session = %@", self.session);
 	self.carDataArray = [[NSArray alloc] initWithArray:[[CarInfoDatabase database] dataBaseInfoWithSessionID:self.session]];
 //	NSLog(@"cardata = %@", self.carDataArray);
 	
 	NSMutableArray *points = [[NSMutableArray alloc] initWithArray:[self getArrayOfPoints]];
-	
-	NSLog(@"points = %@", points);
 	
 	if (points.count > 0) {
 		//
