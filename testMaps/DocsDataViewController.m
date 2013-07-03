@@ -30,10 +30,25 @@
     return self;
 }
 
--(void)checkForDocumentInDatabase
+- (NSString *)getExpirationDateFromDate:(NSString *)date andDuration:(NSString *)dur
+{
+	NSDateFormatter *dF = [[[NSDateFormatter alloc] init] autorelease];
+	[dF setDateFormat:@"dd/MM/yyyy"];
+	NSDate *initialDate = [dF dateFromString:date];
+	NSCalendar *currentCalendar = [NSCalendar currentCalendar];
+	NSDateComponents *dateComponent = [[[NSDateComponents alloc] init] autorelease];
+	[dateComponent setMonth:dur.integerValue];
+	NSDate *finalDate = [currentCalendar dateByAddingComponents:dateComponent toDate:initialDate options:0];
+	return [dF stringFromDate:finalDate];
+}
+
+- (void)checkForDocumentInDatabase
 {
 	NSString *documentTitle = [self.documentData objectForKey:@"title"];
-	NSDictionary *document = [[NSDictionary alloc] initWithDictionary:[[CarInfoDatabase database] get]]
+	NSDictionary *document = [[NSDictionary alloc] initWithDictionary:[[CarInfoDatabase database] getCarDocument:documentTitle]];
+	if (document) {
+		NSString *expiration = [self getExpirationDateFromDate:[document objectForKey:@"initialDate"] andDuration:[document objectForKey:@"duration"]];
+	}
 }
 
 - (void)selectedInitialDate
