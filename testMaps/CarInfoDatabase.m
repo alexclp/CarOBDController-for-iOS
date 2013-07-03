@@ -205,7 +205,6 @@ static CarInfoDatabase *database;
 - (NSArray *)getLastSessions
 {
 	NSMutableArray *array = [NSMutableArray array];
-	//	select session_id from (select session_id from trafficdata group by session_id   order by session_id desc) limit 5
 	sqlite3_stmt *statement;
 	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
@@ -241,7 +240,6 @@ static CarInfoDatabase *database;
 		if (sqlite3_prepare_v2(database, query_stmt, -1, &statement, NULL) == SQLITE_OK) {
 			while (sqlite3_step(statement) == SQLITE_ROW) {
 				NSString *numberOfAcc = [NSString stringWithUTF8String:(char *) sqlite3_column_text(statement, 0)];
-				NSLog(@"nr of acc = %@", numberOfAcc);
 				[array addObject:numberOfAcc];
 			}
 			sqlite3_finalize(statement);
@@ -276,15 +274,25 @@ static CarInfoDatabase *database;
 
 - (NSDictionary *)selectCarDocument:(NSString *)document
 {
-	BOOL gotResponse = NO;
 	NSMutableDictionary *dictionary = [[NSMutableDictionary alloc] init];
 	sqlite3_stmt *statement;
 	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
-		NSString *query = [NSString stringWithFormat:@"select "];
+		NSString *query = [NSString stringWithFormat:@"select init, interval from car_doc where doc = \"%@\"", document];
+		const char *query_stmt = [query UTF8String];
+		
+		if (sqlite3_prepare_v2(database, query_stmt, -1, &statement, NULL) == SQLITE_OK) {
+			if (sqlite3_step(statement) == SQLITE_ROW) {
+				[dictionary setObject:[NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 0)] forKey:@"initialDate"];
+				[dictionary setObject:[NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 1)] forKey:@"duration"];
+			}
+			sqlite3_finalize(statement);
+		}
+		sqlite3_close(database);
 	}
+	return dictionary.copy;
 }
 
 @end
