@@ -151,7 +151,7 @@
 		self.connected = YES;
 		[self dismissViewControllerAnimated:YES completion:nil];
 		NSString *currentDate = [self getCurrentDate];
-		[[CarInfoDatabase database] createNewSessionWithDate:currentDate];
+		[[CarInfoDatabase database] insertNewSessionWithDate:currentDate];
 		self.sessionID = [[NSString alloc] initWithString:[[CarInfoDatabase database] getSessionID]];
 	}
 	
