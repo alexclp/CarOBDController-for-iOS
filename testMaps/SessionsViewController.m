@@ -22,6 +22,7 @@
 @synthesize averageSpeeds;
 @synthesize distancesArray;
 @synthesize accelerationsArray;
+@synthesize sessionsArray;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -37,15 +38,17 @@
 - (void)getDataFromDatabase
 {
 	self.averageSpeeds = [[NSMutableArray alloc] init];
-	NSArray *sessions = [[NSArray alloc] initWithArray:[[CarInfoDatabase database] getLastSessions]];
-	self.numberOfSessions = sessions.count;
-	for (int i = 0; i < sessions.count; i++) {
-		[self.averageSpeeds addObject:[[CarInfoDatabase database] getAverageSpeedFromSession:[sessions objectAtIndex:i]]];
+	self.sessionsArray = [[NSArray alloc] initWithArray:[[CarInfoDatabase database] getLastSessions]];
+	self.sessionsArray = [[self.sessionsArray reverseObjectEnumerator] allObjects];
+	self.numberOfSessions = self.sessionsArray.count;
+	NSLog(@"sessions array = %@", self.sessionsArray);
+	for (int i = 0; i < self.sessionsArray.count; i++) {
+		[self.averageSpeeds addObject:[[CarInfoDatabase database] getAverageSpeedFromSession:[self.sessionsArray objectAtIndex:self.sessionsArray.count - i - 1]]];
 	}
 	self.distancesArray = [[NSMutableArray alloc] init];
 	NSArray *arrayFromRequest = [NSArray array];
-	for (int i = 0; i < sessions.count; i++) {
-		arrayFromRequest = [[CarInfoDatabase database] dataBaseInfoWithSessionID:[sessions objectAtIndex:i]];
+	for (int i = 0; i < self.sessionsArray.count; i++) {
+		arrayFromRequest = [[CarInfoDatabase database] dataBaseInfoWithSessionID:[self.sessionsArray objectAtIndex:self.sessionsArray.count - i - 1]];
 		[self.distancesArray addObject:[self computeDistancesFromArray:arrayFromRequest]];
 	}
 	
@@ -75,7 +78,8 @@
 {
 	[self.tableView deselectRowAtIndexPath:indexPath animated:YES];
 	MapViewController *mvc = [[MapViewController alloc] init];
-	mvc.session = [[NSString alloc] initWithString:[NSString stringWithFormat:@"%d", indexPath.row+1]];
+	mvc.session = [[NSString alloc] initWithString:[NSString stringWithFormat:@"%@", [self.sessionsArray objectAtIndex:indexPath.row]]];
+	NSLog(@"session = %@", mvc.session);
 	[self.navigationController pushViewController:mvc animated:YES];
 }
 
@@ -94,10 +98,9 @@
 	if (cell == nil) {
 		cell = (SubclassSessionCell *)[SubclassSessionCell cellFromNibNamed:@"SubclassSessionCell"];
 	}
-	
 	cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
-	cell.averageSpeed.text = [NSString stringWithFormat:@"%d km/h", [[self.averageSpeeds objectAtIndex:self.numberOfSessions - indexPath.row - 1] intValue]];
-	cell.distance.text = [NSString stringWithFormat:@"%@ m", [self.distancesArray objectAtIndex:self.numberOfSessions - indexPath.row - 1]];
+	cell.averageSpeed.text = [NSString stringWithFormat:@"%d km/h", [[self.averageSpeeds objectAtIndex:indexPath.row] intValue]];
+	cell.distance.text = [NSString stringWithFormat:@"%d m", [[self.distancesArray objectAtIndex:indexPath.row] intValue]];
 	if (self.numberOfSessions - indexPath.row - 1 < self.accelerationsArray.count) {
 		cell.numberOfAccelerations.text = [NSString stringWithFormat:@"%@ accs", [self.accelerationsArray objectAtIndex:self.numberOfSessions - indexPath.row - 1]];
 	} else {

@@ -15,5 +15,6 @@
 @property (strong, nonatomic) NSMutableArray *averageSpeeds;
 @property (strong, nonatomic) NSMutableArray *distancesArray;
 @property (strong, nonatomic) NSArray *accelerationsArray;
+@property (strong, nonatomic) NSArray *sessionsArray;
 
 @end
