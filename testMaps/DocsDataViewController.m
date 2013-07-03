@@ -33,7 +33,7 @@
 -(void)checkForDocumentInDatabase
 {
 	NSString *documentTitle = [self.documentData objectForKey:@"title"];
-//	NSDictionary *document = [[NSDictionary alloc] initWithDictionary:[[CarInfoDatabase database] ]]
+	NSDictionary *document = [[NSDictionary alloc] initWithDictionary:[[CarInfoDatabase database] get]]
 }
 
 - (void)selectedInitialDate
