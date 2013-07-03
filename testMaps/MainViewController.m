@@ -163,20 +163,20 @@
 		if (response.pid == 0x0C) {
 			// Update RPM Display
 			
-			self.carData[5] = [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]];
+			self.carData[5] = [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:YES], [sensor metricUnitString]];
 			
 			
-			NSLog(@"RPM = %@", [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]]);
-			self.rpmBar.value = [[NSString stringWithFormat:@"%@", [sensor valueForMeasurement1:NO]] floatValue]/1000;
-			self.rpmLabel.text = [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]];
+			NSLog(@"RPM = %@", [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:YES], [sensor metricUnitString]]);
+			self.rpmBar.value = [[NSString stringWithFormat:@"%@", [sensor valueForMeasurement1:YES]] floatValue]/1000;
+			self.rpmLabel.text = [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:YES], [sensor metricUnitString]];
 			[self.view setNeedsDisplay];
 			
 		}
 		else if(response.pid == 0x0D) {
 //			Update Speed display
 			 
-			self.carData[4] = [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]];
-			self.speedLabel.text = [NSString stringWithFormat:@"%@", [sensor valueForMeasurement1:NO]];
+			self.carData[4] = [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:YES], [sensor metricUnitString]];
+			self.speedLabel.text = [NSString stringWithFormat:@"%@", [sensor valueForMeasurement1:YES]];
 			[self.view setNeedsDisplay];
 
 //			NSLog(@"SPEED = %@", [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]]);
