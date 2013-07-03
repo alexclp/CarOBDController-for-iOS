@@ -102,7 +102,7 @@
 	
 	NSMutableArray *points = [[NSMutableArray alloc] initWithArray:[self getArrayOfPoints]];
 	
-//	NSLog(@"points = %@", points);
+	NSLog(@"points = %@", points);
 	
 	if (points.count > 0) {
 		//

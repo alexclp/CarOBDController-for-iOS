@@ -153,7 +153,7 @@ static CarInfoDatabase *database;
 - (NSArray *)dataBaseInfoWithSessionID:(NSString *)sessionID;
 {
 	NSMutableArray *toAdd = [[NSMutableArray alloc] init];
-	NSString *query = [NSString stringWithFormat:@"SELECT carID, date, lng, lat, speed, rpm, consumption FROM TrafficData WHERE session_id=%@", sessionID];
+	NSString *query = [NSString stringWithFormat:@"SELECT carID, date, lng, lat, speed, rpm, consumption FROM TrafficData WHERE session_id=%@ order by date", sessionID];
 	sqlite3_stmt *statement;
 	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbpath = [self.pathToDatabase UTF8String];

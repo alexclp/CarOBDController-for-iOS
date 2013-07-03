@@ -43,12 +43,12 @@
 	self.numberOfSessions = self.sessionsArray.count;
 	NSLog(@"sessions array = %@", self.sessionsArray);
 	for (int i = 0; i < self.sessionsArray.count; i++) {
-		[self.averageSpeeds addObject:[[CarInfoDatabase database] getAverageSpeedFromSession:[self.sessionsArray objectAtIndex:self.sessionsArray.count - i - 1]]];
+		[self.averageSpeeds addObject:[[CarInfoDatabase database] getAverageSpeedFromSession:[self.sessionsArray objectAtIndex:i]]];
 	}
 	self.distancesArray = [[NSMutableArray alloc] init];
 	NSArray *arrayFromRequest = [NSArray array];
 	for (int i = 0; i < self.sessionsArray.count; i++) {
-		arrayFromRequest = [[CarInfoDatabase database] dataBaseInfoWithSessionID:[self.sessionsArray objectAtIndex:self.sessionsArray.count - i - 1]];
+		arrayFromRequest = [[CarInfoDatabase database] dataBaseInfoWithSessionID:[self.sessionsArray objectAtIndex:i]];
 		[self.distancesArray addObject:[self computeDistancesFromArray:arrayFromRequest]];
 	}
 	
