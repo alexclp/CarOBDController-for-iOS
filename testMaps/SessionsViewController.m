@@ -39,6 +39,7 @@
 {
 	self.averageSpeeds = [[NSMutableArray alloc] init];
 	self.sessionsArray = [[NSArray alloc] initWithArray:[[CarInfoDatabase database] getLastSessions]];
+	NSLog(@"sessions = %@", self.sessionsArray);
 	self.sessionsArray = [[self.sessionsArray reverseObjectEnumerator] allObjects];
 	self.numberOfSessions = self.sessionsArray.count;
 	for (int i = 0; i < self.sessionsArray.count; i++) {
