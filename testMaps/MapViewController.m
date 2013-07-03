@@ -96,7 +96,8 @@
 {
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
-	self.carDataArray = [[NSArray alloc] initWithArray:[[CarInfoDatabase database] dataBaseInfoWithSessionID:self.session]];
+
+	self.carDataArray = [[NSArray alloc] initWithArray:[[CarInfoDatabase database] getDataBaseInfoWithSessionID:self.session]];
 //	NSLog(@"cardata = %@", self.carDataArray);
 	
 	NSMutableArray *points = [[NSMutableArray alloc] initWithArray:[self getArrayOfPoints]];

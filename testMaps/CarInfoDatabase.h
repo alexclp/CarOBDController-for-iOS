@@ -18,16 +18,15 @@
 @property (strong, nonatomic) NSString *currentDate;
 
 + (CarInfoDatabase *)database;
-- (NSArray *)dataBaseInfoWithSessionID:(NSString *)sessionID;
+- (NSArray *)getDataBaseInfoWithSessionID:(NSString *)sessionID;
 - (void)insertData:(NSArray *)data withSessionID:(NSString *)ID;
 - (void)updateDataWithData:(NSArray *)data;
 - (void)createNewSessionWithDate:(NSString *)date;
 - (NSString *)getSessionID;
 - (NSString *)getAverageSpeedFromSession:(NSString *)sessionID;
-- (void)insertCarDocument:(NSArray *)data;
 - (NSArray *)getLastSessions;
 - (NSArray *)getNumberOfAccelerationsOfEverySession;
-- (void)addCarDocument:(NSDictionary *)document;
+- (void)insertCarDocument:(NSDictionary *)document;
 - (NSString *)getErrorInfo:(NSString *)error;
 
 @end

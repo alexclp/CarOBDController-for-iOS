@@ -32,7 +32,8 @@
 
 -(void)checkForDocumentInDatabase
 {
-	NSString *document = [self.documentData objectForKey:@"title"];
+	NSString *documentTitle = [self.documentData objectForKey:@"title"];
+//	NSDictionary *document = [[NSDictionary alloc] initWithDictionary:[[CarInfoDatabase database] ]]
 }
 
 - (void)selectedInitialDate
@@ -67,7 +68,7 @@
 - (IBAction)saveData:(UIButton *)button;
 {
 	if ([self.documentData objectForKey:@"duration"] && [self.documentData objectForKey:@"initialDate"]) {
-		[[CarInfoDatabase database] addCarDocument:self.documentData];
+		[[CarInfoDatabase database] insertCarDocument:self.documentData];
 	} else {
 		UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Atentie!" message:@"Nu ati selectat toate datele" delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil];
 		[alertView show];

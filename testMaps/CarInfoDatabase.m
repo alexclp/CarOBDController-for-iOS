@@ -41,13 +41,13 @@ static CarInfoDatabase *database;
 	[super dealloc];
 }
 
-- (void)createNewSessionWithDate:(NSString *)date
+#pragma Insert To Database
+
+- (void)insertNewSessionWithDate:(NSString *)date
 {
 	self.currentDate = [[NSString alloc] initWithString:date];
-	NSLog(@"current date = %@", self.currentDate);
 	sqlite3_stmt *statement;
 	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
-	NSLog(@"path = %@", self.pathToDatabase);
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
@@ -92,27 +92,7 @@ static CarInfoDatabase *database;
 	}
 }
 
-- (void)insertCarDocument:(NSArray *)data
-{
-	sqlite3_stmt *statement;
-	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
-	const char *dbPath = [self.pathToDatabase UTF8String];
-	
-	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
-		NSString *insertSQL = [NSString stringWithFormat:@"INSERT INTO Car_DOC (Car_id, DOC, init, interval) VALUES (\"%@\", \"%@\", \"%@\", \"%@\"", [data objectAtIndex:0], [data objectAtIndex:1], [data objectAtIndex:2], [data objectAtIndex:4]];
-		const char *insert_stmt = [insertSQL UTF8String];
-		sqlite3_prepare_v2(database, insert_stmt, -1, &statement, NULL);
-		if (sqlite3_step(statement) == SQLITE_DONE) {
-			
-		} else {
-			
-		}
-		sqlite3_finalize(statement);
-		sqlite3_close(database);
-	}
-}
-
-- (void)addCarDocument:(NSDictionary *)document
+- (void)insertCarDocument:(NSDictionary *)document
 {
 	sqlite3_stmt *statement;
 	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
@@ -132,6 +112,8 @@ static CarInfoDatabase *database;
 	}
 }
 
+#pragma mark Select From Database
+
 - (NSString *)getAverageSpeedFromSession:(NSString *)sessionID
 {
 	NSString *averageSpeed = [NSString string];
@@ -150,7 +132,7 @@ static CarInfoDatabase *database;
 	return averageSpeed;
 }
 
-- (NSArray *)dataBaseInfoWithSessionID:(NSString *)sessionID;
+- (NSArray *)getDataBaseInfoWithSessionID:(NSString *)sessionID;
 {
 	NSMutableArray *toAdd = [[NSMutableArray alloc] init];
 	NSString *query = [NSString stringWithFormat:@"SELECT carID, date, lng, lat, speed, rpm, consumption FROM TrafficData WHERE session_id=%@ order by date", sessionID];
@@ -272,7 +254,7 @@ static CarInfoDatabase *database;
 	return errorInfo;
 }
 
-- (NSDictionary *)selectCarDocument:(NSString *)document
+- (NSDictionary *)getCarDocument:(NSString *)document
 {
 	NSMutableDictionary *dictionary = [[NSMutableDictionary alloc] init];
 	sqlite3_stmt *statement;

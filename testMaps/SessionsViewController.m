@@ -47,7 +47,7 @@
 	self.distancesArray = [[NSMutableArray alloc] init];
 	NSArray *arrayFromRequest = [NSArray array];
 	for (int i = 0; i < self.sessionsArray.count; i++) {
-		arrayFromRequest = [[CarInfoDatabase database] dataBaseInfoWithSessionID:[self.sessionsArray objectAtIndex:i]];
+		arrayFromRequest = [[CarInfoDatabase database] getDataBaseInfoWithSessionID:[self.sessionsArray objectAtIndex:i]];
 		[self.distancesArray addObject:[self computeDistancesFromArray:arrayFromRequest]];
 	}
 	
