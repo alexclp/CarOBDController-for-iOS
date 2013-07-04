@@ -34,7 +34,20 @@
 
 - (void)scheduleNotification
 {
+	NSDateFormatter *dateFormatter = [[NSDateFormatter alloc] init];
+	[dateFormatter setDateFormat:@"dd/MM/yyyy HH:mm"];
+	NSDate *date = [dateFormatter dateFromString:@"04/07/2013 17:12"];
 	
+	UILocalNotification *localNotification = [[UILocalNotification alloc] init];
+	localNotification.fireDate = date;
+	localNotification.timeZone = [NSTimeZone defaultTimeZone];
+	localNotification.alertBody = [NSString stringWithFormat:@"%@ expired", [self.documentData objectForKey:@"title"]];
+	localNotification.alertAction = @"OK";
+	localNotification.soundName = UILocalNotificationDefaultSoundName;
+	localNotification.applicationIconBadgeNumber = 1;
+	[[UIApplication sharedApplication] scheduleLocalNotification:localNotification];
+	
+	[localNotification release];
 }
 
 - (NSString *)getExpirationDateFromDate:(NSString *)date andDuration:(NSString *)dur
@@ -57,7 +70,9 @@
 		NSString *expiration = [self getExpirationDateFromDate:[document objectForKey:@"initialDate"] andDuration:[document objectForKey:@"duration"]];
 		self.saveButton.enabled = NO;
 		self.durationButton.enabled = NO;
+		self.textField.enabled = NO;
 		self.expirationDate.text = expiration;
+		[self scheduleNotification];
 	}
 }
 
