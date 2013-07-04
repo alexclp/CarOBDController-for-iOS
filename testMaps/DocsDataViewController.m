@@ -35,8 +35,8 @@
 - (void)scheduleNotification
 {
 	NSDateFormatter *dateFormatter = [[NSDateFormatter alloc] init];
-	[dateFormatter setDateFormat:@"dd/MM/yyyy HH:mm"];
-	NSDate *date = [dateFormatter dateFromString:@"04/07/2013 17:12"];
+	[dateFormatter setDateFormat:@"dd/MM/yyyy"];
+	NSDate *date = [dateFormatter dateFromString:self.expirationDate.text];
 	
 	UILocalNotification *localNotification = [[UILocalNotification alloc] init];
 	localNotification.fireDate = date;
