@@ -20,6 +20,8 @@
 @synthesize expirationDate;
 @synthesize datePicker;
 @synthesize textField;
+@synthesize saveButton;
+@synthesize durationButton;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -46,8 +48,12 @@
 {
 	NSString *documentTitle = [self.documentData objectForKey:@"title"];
 	NSDictionary *document = [[NSDictionary alloc] initWithDictionary:[[CarInfoDatabase database] getCarDocument:documentTitle]];
-	if (document) {
+	NSLog(@"document = %@", document);
+	if ([document objectForKey:@"initialDate"]) {
 		NSString *expiration = [self getExpirationDateFromDate:[document objectForKey:@"initialDate"] andDuration:[document objectForKey:@"duration"]];
+		self.saveButton.enabled = NO;
+		self.durationButton.enabled = NO;
+		self.expirationDate.text = expiration;
 	}
 }
 
@@ -98,6 +104,7 @@
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
 	self.title = [self.documentData objectForKey:@"title"];
+	[self checkForDocumentInDatabase];
 	
 	self.datePicker = [[[UIDatePicker alloc] init] autorelease];
 	self.datePicker.datePickerMode = UIDatePickerModeDate;

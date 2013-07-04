@@ -16,6 +16,8 @@
 @property (strong, nonatomic) IBOutlet UILabel *expirationDate;
 @property (strong, nonatomic) IBOutlet UILabel *duration;
 @property (strong, nonatomic) IBOutlet UITextField *textField;
+@property (strong, nonatomic) IBOutlet UIButton *saveButton;
+@property (strong, nonatomic) IBOutlet UIButton *durationButton;
 
 - (IBAction)selectDuration:(UIButton *)button;
 - (IBAction)saveData:(UIButton *)button;
