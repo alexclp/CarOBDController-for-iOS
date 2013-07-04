@@ -48,7 +48,6 @@
 {
 	NSString *documentTitle = [self.documentData objectForKey:@"title"];
 	NSDictionary *document = [[NSDictionary alloc] initWithDictionary:[[CarInfoDatabase database] getCarDocument:documentTitle]];
-	NSLog(@"document = %@", document);
 	if ([document objectForKey:@"initialDate"]) {
 		NSString *expiration = [self getExpirationDateFromDate:[document objectForKey:@"initialDate"] andDuration:[document objectForKey:@"duration"]];
 		self.saveButton.enabled = NO;
