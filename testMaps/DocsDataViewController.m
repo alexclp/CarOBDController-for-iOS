@@ -32,6 +32,11 @@
     return self;
 }
 
+- (void)scheduleNotification
+{
+	
+}
+
 - (NSString *)getExpirationDateFromDate:(NSString *)date andDuration:(NSString *)dur
 {
 	NSDateFormatter *dF = [[[NSDateFormatter alloc] init] autorelease];

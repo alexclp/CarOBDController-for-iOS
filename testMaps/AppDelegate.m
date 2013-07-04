@@ -34,6 +34,8 @@
 	UINavigationController *navcon = [[UINavigationController alloc] initWithRootViewController:rvc];
 	[self.window addSubview:navcon.view];
 	
+	[[UIApplication sharedApplication] setIdleTimerDisabled:YES];
+	
     [self.window makeKeyAndVisible];
     return YES;
 }
