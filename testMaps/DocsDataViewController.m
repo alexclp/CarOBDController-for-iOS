@@ -32,20 +32,32 @@
     return self;
 }
 
-- (void)scheduleNotification
+- (NSDate *)substractWeeks:(NSInteger)weeks fromDate:(NSString *)date
 {
 	NSDateFormatter *dateFormatter = [[NSDateFormatter alloc] init];
 	[dateFormatter setDateFormat:@"dd/MM/yyyy"];
-	NSDate *date = [dateFormatter dateFromString:self.expirationDate.text];
+	NSDate *dateFromString = [dateFormatter dateFromString:date];
 	
+	NSCalendar *currentCalendar = [NSCalendar currentCalendar];
+	NSDateComponents *dateComp = [[NSDateComponents alloc] init];
+	[dateComp setMonth:weeks];
+	NSDate *finalDate = [currentCalendar dateByAddingComponents:dateComp toDate:dateFromString options:0];
+	return finalDate;
+}
+
+- (void)scheduleNotification
+{
 	UILocalNotification *localNotification = [[UILocalNotification alloc] init];
-	localNotification.fireDate = date;
 	localNotification.timeZone = [NSTimeZone defaultTimeZone];
 	localNotification.alertBody = [NSString stringWithFormat:@"%@ expired", [self.documentData objectForKey:@"title"]];
 	localNotification.alertAction = @"OK";
 	localNotification.soundName = UILocalNotificationDefaultSoundName;
 	localNotification.applicationIconBadgeNumber = 1;
-	[[UIApplication sharedApplication] scheduleLocalNotification:localNotification];
+	
+	for (int i = 4; i >=0; i --) {
+		localNotification.fireDate = [self substractWeeks:i fromDate:self.expirationDate.text];
+		[[UIApplication sharedApplication] scheduleLocalNotification:localNotification];
+	}
 	
 	[localNotification release];
 }
