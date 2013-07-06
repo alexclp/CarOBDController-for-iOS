@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		FA4560421788B44D0032C867 /* SettingsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA4560401788B44D0032C867 /* SettingsViewController.m */; };
+		FA4560431788B44D0032C867 /* SettingsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA4560411788B44D0032C867 /* SettingsViewController.xib */; };
 		FA4874A2177A680000F9C023 /* CarDocsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA4874A0177A680000F9C023 /* CarDocsViewController.m */; };
 		FA4874A3177A680000F9C023 /* CarDocsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA4874A1177A680000F9C023 /* CarDocsViewController.xib */; };
 		FA4874A7177BBBD100F9C023 /* DocsDataViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA4874A5177BBBD000F9C023 /* DocsDataViewController.m */; };
@@ -72,6 +74,9 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		FA45603F1788B44D0032C867 /* SettingsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SettingsViewController.h; sourceTree = "<group>"; };
+		FA4560401788B44D0032C867 /* SettingsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SettingsViewController.m; sourceTree = "<group>"; };
+		FA4560411788B44D0032C867 /* SettingsViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = SettingsViewController.xib; sourceTree = "<group>"; };
 		FA48749F177A680000F9C023 /* CarDocsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CarDocsViewController.h; sourceTree = "<group>"; };
 		FA4874A0177A680000F9C023 /* CarDocsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CarDocsViewController.m; sourceTree = "<group>"; };
 		FA4874A1177A680000F9C023 /* CarDocsViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CarDocsViewController.xib; sourceTree = "<group>"; };
@@ -236,6 +241,9 @@
 				FA4874A9177C860500F9C023 /* CarErrorViewController.h */,
 				FA4874AA177C860500F9C023 /* CarErrorViewController.m */,
 				FA4874AB177C860500F9C023 /* CarErrorViewController.xib */,
+				FA45603F1788B44D0032C867 /* SettingsViewController.h */,
+				FA4560401788B44D0032C867 /* SettingsViewController.m */,
+				FA4560411788B44D0032C867 /* SettingsViewController.xib */,
 			);
 			name = "View Controllers";
 			sourceTree = "<group>";
@@ -509,6 +517,7 @@
 				FA4874AD177C860600F9C023 /* CarErrorViewController.xib in Resources */,
 				FA4874AF178178AD00F9C023 /* rrevb.jpg in Resources */,
 				FA4874B1178198FC00F9C023 /* gear.png in Resources */,
+				FA4560431788B44D0032C867 /* SettingsViewController.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -556,6 +565,7 @@
 				FA4874A7177BBBD100F9C023 /* DocsDataViewController.m in Sources */,
 				FA4874AC177C860600F9C023 /* CarErrorViewController.m in Sources */,
 				FA4874B517819C3D00F9C023 /* F3BarGauge.m in Sources */,
+				FA4560421788B44D0032C867 /* SettingsViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
