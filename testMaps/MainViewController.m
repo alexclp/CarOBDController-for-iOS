@@ -311,11 +311,11 @@
 	[self customizeBars];
 //	[self debug];
 	
-	NSTimer *timer = [NSTimer scheduledTimerWithTimeInterval:300.0
+	NSTimer *timer = [[NSTimer scheduledTimerWithTimeInterval:300.0
 									 target:self
 								   selector:@selector(startScan)
 								   userInfo:nil
-									repeats:YES];
+									repeats:YES] autorelease];
 	
 	self.carData = [[NSMutableArray alloc] initWithObjects:@"", @"", @"", @"", @"", @"", @"", @"", @"", @"", nil];
 	self.carData[0] = @"01";
