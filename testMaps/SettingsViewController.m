@@ -23,10 +23,28 @@
     return self;
 }
 
+- (void)getAccess
+{
+	ABAddressBookRef addressBookRef = ABAddressBookCreateWithOptions(NULL, NULL);
+	
+	if (ABAddressBookGetAuthorizationStatus() == kABAuthorizationStatusNotDetermined) {
+		ABAddressBookRequestAccessWithCompletion(addressBookRef, ^(bool granted, CFErrorRef error) {
+//			First time access has been granted
+		});
+	} else if (ABAddressBookGetAuthorizationStatus() == kABAuthorizationStatusAuthorized) {
+//		User has previously granted access
+	} else {
+//		User has previously denied access
+	}
+}
+
 - (void)viewDidLoad
 {
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
+	
+	[self getAccess];
+	
 }
 
 - (void)didReceiveMemoryWarning
