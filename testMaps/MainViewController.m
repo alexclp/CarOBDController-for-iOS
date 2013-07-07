@@ -295,7 +295,7 @@
 - (void)viewDidAppear:(BOOL)animated
 {
 	self.modalVC = [[ModalViewController alloc] init];
-	
+//	[self startScan];
 	if (!self.connected) {
 		[self presentViewController:self.modalVC animated:NO completion:nil];
 		[self startScan];
@@ -315,7 +315,7 @@
 									 target:self
 								   selector:@selector(startScan)
 								   userInfo:nil
-									repeats:NO];
+									repeats:YES];
 	
 	self.carData = [[NSMutableArray alloc] initWithObjects:@"", @"", @"", @"", @"", @"", @"", @"", @"", @"", nil];
 	self.carData[0] = @"01";
