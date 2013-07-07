@@ -166,7 +166,7 @@
 			self.carData[5] = [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:YES], [sensor metricUnitString]];
 			
 			
-//			NSLog(@"RPM = %@", [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:YES], [sensor metricUnitString]]);
+			NSLog(@"RPM = %@", [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:YES], [sensor metricUnitString]]);
 			self.rpmBar.value = [[NSString stringWithFormat:@"%@", [sensor valueForMeasurement1:YES]] floatValue]/1000;
 			self.rpmLabel.text = [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:YES], [sensor metricUnitString]];
 			[self.view setNeedsDisplay];
@@ -179,7 +179,7 @@
 			self.speedLabel.text = [NSString stringWithFormat:@"%@", [sensor valueForMeasurement1:YES]];
 			[self.view setNeedsDisplay];
 
-//			NSLog(@"SPEED = %@", [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]]);
+			NSLog(@"SPEED = %@", [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]]);
 		} else if(response.pid == 0x05) {
 //			engine coolant temp
 			int temp = [[sensor valueForMeasurement1:YES] intValue];
@@ -289,7 +289,7 @@
 - (void)viewWillDisappear:(BOOL)animated
 {
 	[super viewWillDisappear:animated];
-//	[self stopScan];
+	[self stopScan];
 }
 
 - (void)viewDidAppear:(BOOL)animated
@@ -298,6 +298,7 @@
 	
 	if (!self.connected) {
 		[self presentViewController:self.modalVC animated:NO completion:nil];
+		[self startScan];
 	}
 	[super viewDidAppear:animated];
 }
