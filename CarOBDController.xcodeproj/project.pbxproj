@@ -9,6 +9,8 @@
 /* Begin PBXBuildFile section */
 		FA4560421788B44D0032C867 /* SettingsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA4560401788B44D0032C867 /* SettingsViewController.m */; };
 		FA4560431788B44D0032C867 /* SettingsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA4560411788B44D0032C867 /* SettingsViewController.xib */; };
+		FA4560451789026E0032C867 /* AddressBookUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA4560441789026E0032C867 /* AddressBookUI.framework */; };
+		FA456047178902720032C867 /* AddressBook.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA456046178902720032C867 /* AddressBook.framework */; };
 		FA4874A2177A680000F9C023 /* CarDocsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA4874A0177A680000F9C023 /* CarDocsViewController.m */; };
 		FA4874A3177A680000F9C023 /* CarDocsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA4874A1177A680000F9C023 /* CarDocsViewController.xib */; };
 		FA4874A7177BBBD100F9C023 /* DocsDataViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA4874A5177BBBD000F9C023 /* DocsDataViewController.m */; };
@@ -77,6 +79,8 @@
 		FA45603F1788B44D0032C867 /* SettingsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SettingsViewController.h; sourceTree = "<group>"; };
 		FA4560401788B44D0032C867 /* SettingsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SettingsViewController.m; sourceTree = "<group>"; };
 		FA4560411788B44D0032C867 /* SettingsViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = SettingsViewController.xib; sourceTree = "<group>"; };
+		FA4560441789026E0032C867 /* AddressBookUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AddressBookUI.framework; path = System/Library/Frameworks/AddressBookUI.framework; sourceTree = SDKROOT; };
+		FA456046178902720032C867 /* AddressBook.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AddressBook.framework; path = System/Library/Frameworks/AddressBook.framework; sourceTree = SDKROOT; };
 		FA48749F177A680000F9C023 /* CarDocsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CarDocsViewController.h; sourceTree = "<group>"; };
 		FA4874A0177A680000F9C023 /* CarDocsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CarDocsViewController.m; sourceTree = "<group>"; };
 		FA4874A1177A680000F9C023 /* CarDocsViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CarDocsViewController.xib; sourceTree = "<group>"; };
@@ -186,6 +190,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FA456047178902720032C867 /* AddressBook.framework in Frameworks */,
+				FA4560451789026E0032C867 /* AddressBookUI.framework in Frameworks */,
 				FA55B1321775CED10019DF23 /* CFNetwork.framework in Frameworks */,
 				FA55B1301775CECA0019DF23 /* QuartzCore.framework in Frameworks */,
 				FA55B12E1775CEBD0019DF23 /* ExternalAccessory.framework in Frameworks */,
@@ -280,6 +286,8 @@
 		FA55B0A71775B6790019DF23 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				FA456046178902720032C867 /* AddressBook.framework */,
+				FA4560441789026E0032C867 /* AddressBookUI.framework */,
 				FA55B1311775CED00019DF23 /* CFNetwork.framework */,
 				FA55B12F1775CECA0019DF23 /* QuartzCore.framework */,
 				FA55B12D1775CEBD0019DF23 /* ExternalAccessory.framework */,
