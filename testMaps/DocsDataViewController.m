@@ -23,6 +23,7 @@
 @synthesize durationButton;
 @synthesize initialDate;
 @synthesize duration;
+@synthesize editing;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -31,6 +32,24 @@
         // Custom initialization
     }
     return self;
+}
+
+- (NSDate *)getDateFromString:(NSString *)string withFormat:(NSString *)format
+{
+	NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
+	[formatter setDateFormat:format];
+	
+	NSDate *converted = [formatter dateFromString:string];
+	return converted;
+}
+
+- (NSString *)getStringFromDate:(NSDate *)date withFormat:(NSString *)format
+{
+	NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
+	[formatter setDateFormat:format];
+	
+	NSString *converted = [formatter stringFromDate:date];
+	return converted;
 }
 
 - (NSDate *)substractWeeks:(NSInteger)weeks fromDate:(NSString *)date
@@ -55,7 +74,7 @@
 	localNotification.soundName = UILocalNotificationDefaultSoundName;
 	localNotification.applicationIconBadgeNumber = 1;
 	
-	for (int i = 4; i >=0; i --) {
+	for (int i = 4; i >= 0; i --) {
 		localNotification.fireDate = [self substractWeeks:i fromDate:self.expirationDate.text];
 		[[UIApplication sharedApplication] scheduleLocalNotification:localNotification];
 	}
@@ -79,6 +98,8 @@
 {
 	NSString *documentTitle = [self.documentData objectForKey:@"title"];
 	NSDictionary *document = [[NSDictionary alloc] initWithDictionary:[[CarInfoDatabase database] getCarDocument:documentTitle]];
+	self.documentData = [NSMutableDictionary dictionaryWithDictionary:document];
+	[self.documentData setObject:self.title forKey:@"title"];
 	if ([document objectForKey:@"initialDate"]) {
 		NSString *expiration = [self getExpirationDateFromDate:[document objectForKey:@"initialDate"] andDuration:[document objectForKey:@"duration"]];
 		NSString *durationRo = [NSString string];
@@ -104,20 +125,13 @@
 	}
 }
 
-- (void)selectedInitialDate
-{
-	NSDate *date = self.datePicker.date;
-	NSDateFormatter *df = [[NSDateFormatter alloc] init];
-	[df setDateFormat:@"dd/MM/yyyy"];
-	NSString *stringFromDate = [df stringFromDate:date];
-	[self.documentData setObject:stringFromDate forKey:@"initialDate"];
-	self.textField.text = stringFromDate;
-}
+
 
 #pragma mark UIActionSheet protocol
 
 - (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex
 {
+	NSLog(@"settttt");
 	if (buttonIndex == 0) {
 		[self.documentData setObject:@"6" forKey:@"duration"];
 	} else if (buttonIndex == 1) {
@@ -127,22 +141,41 @@
 
 #pragma mark User Interaction
 
+- (void)selectedInitialDate
+{
+	NSDate *date = self.datePicker.date;
+	NSDateFormatter *df = [[NSDateFormatter alloc] init];
+	[df setDateFormat:@"dd/MM/yyyy"];
+	NSString *stringFromDate = [df stringFromDate:date];
+	NSLog(@"string from date = %@", stringFromDate);
+	[self.documentData setObject:stringFromDate forKey:@"initialDate"];
+	self.textField.text = stringFromDate;
+}
+
 - (void)editInfo
 {
+	self.editing = YES;
+	
 	self.saveButton.hidden = NO;
 	self.durationButton.hidden = NO;
 	self.textField.hidden = NO;
+	self.datePicker.hidden = NO;
 	
 	self.duration.hidden = YES;
 	self.initialDate.hidden = YES;
-	self.expirationDate.hidden = YES;
+//	self.expirationDate.hidden = YES;
+	
+	self.textField.text = [self.documentData objectForKey:@"initialDate"];
 	
 	UIBarButtonItem *doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(editDone)];
 	self.navigationItem.rightBarButtonItem = doneButton;
+
+	[self.datePicker setDate:[self getDateFromString:[self.documentData objectForKey:@"initialDate"] withFormat:@"dd/MM/yyyy"]];
 }
 
 - (void)editDone
 {
+	self.datePicker.hidden = YES;
 	[self checkForDocumentInDatabase];
 	UIBarButtonItem *editButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemEdit target:self action:@selector(editInfo)];
 	self.navigationItem.rightBarButtonItem = editButton;
@@ -156,12 +189,18 @@
 
 - (IBAction)saveData:(UIButton *)button;
 {
-	if ([self.documentData objectForKey:@"duration"] && [self.documentData objectForKey:@"initialDate"]) {
-		[[CarInfoDatabase database] insertCarDocument:self.documentData];
+	if (self.editing == YES) {
+		[[CarInfoDatabase database] updateCarDocumentWithData:self.documentData];
 	} else {
-		UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Atentie!" message:@"Nu ati selectat toate datele" delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil];
-		[alertView show];
-		[alertView release];
+		if ([self.documentData objectForKey:@"duration"] && [self.documentData objectForKey:@"initialDate"]) {
+			[[CarInfoDatabase database] insertCarDocument:self.documentData];
+			NSLog(@"saved");
+		} else {
+			UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Atentie!" message:@"Nu ati selectat toate datele" delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil];
+			[alertView show];
+			[alertView release];
+		}
+
 	}
 }
 
@@ -172,6 +211,7 @@
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
 	self.title = [self.documentData objectForKey:@"title"];
+	self.editing = NO;
 	[self checkForDocumentInDatabase];
 	
 	self.datePicker = [[[UIDatePicker alloc] init] autorelease];
@@ -181,6 +221,8 @@
 	
 	UIBarButtonItem *editButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemEdit target:self action:@selector(editInfo)];
 	self.navigationItem.rightBarButtonItem = editButton;
+	
+	
 }
 
 - (void)didReceiveMemoryWarning

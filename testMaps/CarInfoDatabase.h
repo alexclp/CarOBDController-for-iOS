@@ -20,7 +20,6 @@
 + (CarInfoDatabase *)database;
 
 - (void)insertData:(NSArray *)data withSessionID:(NSString *)ID;
-- (void)updateDataWithData:(NSArray *)data;
 - (void)insertNewSessionWithDate:(NSString *)date;
 - (void)insertCarDocument:(NSDictionary *)document;
 - (NSString *)getErrorInfo:(NSString *)error;
@@ -30,5 +29,7 @@
 - (NSArray *)getNumberOfAccelerationsOfEverySession;
 - (NSArray *)getDataBaseInfoWithSessionID:(NSString *)sessionID;
 - (NSDictionary *)getCarDocument:(NSString *)document;
+
+- (void)updateCarDocumentWithData:(NSDictionary *)data;
 
 @end

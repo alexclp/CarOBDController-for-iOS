@@ -41,6 +41,31 @@ static CarInfoDatabase *database;
 	[super dealloc];
 }
 
+#pragma mark Update Database
+
+- (void)updateCarDocumentWithData:(NSDictionary *)data
+{
+	sqlite3_stmt *statement;
+	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
+	const char *dbPath = [self.pathToDatabase UTF8String];
+	
+	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
+		NSString *updateSQL = [NSString stringWithFormat:@"UPDATE Car_DOC set Car_id = \"1\", DOC = \"%@\", Init = \"%@\", Interval = \"%@\" where DOC = \"%@\"", [data objectForKey:@"title"], [data objectForKey:@"initialDate"], [data objectForKey:@"duration"], [data objectForKey:@"title"]];
+		const char *update_stmt = [updateSQL UTF8String];
+		
+		NSLog(@"update sql = %s", update_stmt);
+		
+		sqlite3_prepare_v2(database, update_stmt, -1, &statement, NULL);
+		if (sqlite3_step(statement) == SQLITE_DONE) {
+			NSLog(@"Document updated");
+		} else {
+			NSLog(@"Document update failed");
+		}
+		sqlite3_finalize(statement);
+		sqlite3_close(database);
+	}
+}
+
 #pragma Insert To Database
 
 - (void)insertNewSessionWithDate:(NSString *)date
@@ -100,6 +125,7 @@ static CarInfoDatabase *database;
 
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
 		NSString *insertSQL = [NSString stringWithFormat:@"INSERT INTO Car_DOC (Car_id, DOC, Init, Interval) VALUES (\"01\", \"%@\", \"%@\", \"%@\")", [document objectForKey:@"title"], [document objectForKey:@"initialDate"], [document objectForKey:@"duration"]];
+		NSLog(@"insert = %@", insertSQL);
 		const char *insert_stmt = [insertSQL UTF8String];
 		sqlite3_prepare_v2(database, insert_stmt, -1, &statement, NULL);
 		if (sqlite3_step(statement) == SQLITE_DONE) {

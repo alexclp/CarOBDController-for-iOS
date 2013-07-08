@@ -12,6 +12,7 @@
 
 @property (strong, nonatomic) NSMutableDictionary *documentData;
 @property (strong, nonatomic) UIDatePicker *datePicker;
+@property (assign, nonatomic) BOOL editing;
 
 @property (strong, nonatomic) IBOutlet UILabel *expirationDate;
 @property (strong, nonatomic) IBOutlet UILabel *initialDate;
