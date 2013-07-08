@@ -127,6 +127,27 @@
 
 #pragma mark User Interaction
 
+- (void)editInfo
+{
+	self.saveButton.hidden = NO;
+	self.durationButton.hidden = NO;
+	self.textField.hidden = NO;
+	
+	self.duration.hidden = YES;
+	self.initialDate.hidden = YES;
+	self.expirationDate.hidden = YES;
+	
+	UIBarButtonItem *doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(editDone)];
+	self.navigationItem.rightBarButtonItem = doneButton;
+}
+
+- (void)editDone
+{
+	[self checkForDocumentInDatabase];
+	UIBarButtonItem *editButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemEdit target:self action:@selector(editInfo)];
+	self.navigationItem.rightBarButtonItem = editButton;
+}
+
 - (IBAction)selectDuration:(UIButton *)button
 {
 	UIActionSheet *actionSheet = [[UIActionSheet alloc] initWithTitle:@"Durata" delegate:self cancelButtonTitle:@"Cancel" destructiveButtonTitle:nil otherButtonTitles:@"6 luni", @"1 an", nil];
@@ -157,6 +178,9 @@
 	self.datePicker.datePickerMode = UIDatePickerModeDate;
 	[self.datePicker addTarget:self action:@selector(selectedInitialDate) forControlEvents:UIControlEventValueChanged];
 	self.textField.inputView = datePicker;
+	
+	UIBarButtonItem *editButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemEdit target:self action:@selector(editInfo)];
+	self.navigationItem.rightBarButtonItem = editButton;
 }
 
 - (void)didReceiveMemoryWarning
