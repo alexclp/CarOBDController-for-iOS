@@ -96,13 +96,22 @@
 	if (cell == nil) {
 		cell = (SubclassSessionCell *)[SubclassSessionCell cellFromNibNamed:@"SubclassSessionCell"];
 	}
+	
+	int accelerations;
+	
 	cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
 	cell.averageSpeed.text = [NSString stringWithFormat:@"%d km/h", [[self.averageSpeeds objectAtIndex:indexPath.row] intValue]];
 	cell.distance.text = [NSString stringWithFormat:@"%d m", [[self.distancesArray objectAtIndex:indexPath.row] intValue]];
 	if (self.numberOfSessions - indexPath.row - 1 < self.accelerationsArray.count) {
-		cell.numberOfAccelerations.text = [NSString stringWithFormat:@"%@ accs", [self.accelerationsArray objectAtIndex:self.numberOfSessions - indexPath.row - 1]];
+		cell.numberOfAccelerations.text = [NSString stringWithFormat:@"%@", [self.accelerationsArray objectAtIndex:self.numberOfSessions - indexPath.row - 1]];
+		accelerations = cell.numberOfAccelerations.text.intValue;
 	} else {
-		cell.numberOfAccelerations.text = @"0";
+		accelerations = 0;
+	}
+	if (accelerations) {
+		cell.warningDot.image = [UIImage imageNamed:@"reddot.jpg"];
+	} else {
+		cell.warningDot.image = [UIImage imageNamed:@"greendot.png"];
 	}
 	
 	return cell;
