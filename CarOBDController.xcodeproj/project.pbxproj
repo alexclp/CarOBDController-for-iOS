@@ -65,6 +65,8 @@
 		FA55B1321775CED10019DF23 /* CFNetwork.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA55B1311775CED00019DF23 /* CFNetwork.framework */; };
 		FA55B1371775D4CC0019DF23 /* ModalViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA55B1351775D4CB0019DF23 /* ModalViewController.m */; };
 		FA55B1381775D4CC0019DF23 /* ModalViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA55B1361775D4CB0019DF23 /* ModalViewController.xib */; };
+		FA84DB35178B2BC40064F5E1 /* greendot.png in Resources */ = {isa = PBXBuildFile; fileRef = FA84DB34178B2BC40064F5E1 /* greendot.png */; };
+		FA84DB37178B2BC90064F5E1 /* reddot.jpg in Resources */ = {isa = PBXBuildFile; fileRef = FA84DB36178B2BC90064F5E1 /* reddot.jpg */; };
 		FA96332E1778668A00849035 /* CarData.db in Resources */ = {isa = PBXBuildFile; fileRef = FA96332D1778668A00849035 /* CarData.db */; };
 		FA9633321779B5BE00849035 /* RootViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA9633301779B5BE00849035 /* RootViewController.m */; };
 		FA9633331779B5BE00849035 /* RootViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA9633311779B5BE00849035 /* RootViewController.xib */; };
@@ -90,8 +92,8 @@
 		FA4874A9177C860500F9C023 /* CarErrorViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CarErrorViewController.h; sourceTree = "<group>"; };
 		FA4874AA177C860500F9C023 /* CarErrorViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CarErrorViewController.m; sourceTree = "<group>"; };
 		FA4874AB177C860500F9C023 /* CarErrorViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CarErrorViewController.xib; sourceTree = "<group>"; };
-		FA4874AE178178AD00F9C023 /* rrevb.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = rrevb.jpg; sourceTree = "<group>"; };
-		FA4874B0178198FC00F9C023 /* gear.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = gear.png; sourceTree = "<group>"; };
+		FA4874AE178178AD00F9C023 /* rrevb.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; name = rrevb.jpg; path = ../rrevb.jpg; sourceTree = "<group>"; };
+		FA4874B0178198FC00F9C023 /* gear.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = gear.png; path = ../gear.png; sourceTree = "<group>"; };
 		FA4874B317819C3D00F9C023 /* F3BarGauge.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = F3BarGauge.h; sourceTree = "<group>"; };
 		FA4874B417819C3D00F9C023 /* F3BarGauge.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = F3BarGauge.m; sourceTree = "<group>"; };
 		FA55B0A51775B6790019DF23 /* CarOBDController.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CarOBDController.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -171,6 +173,8 @@
 		FA55B1341775D4CB0019DF23 /* ModalViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ModalViewController.h; sourceTree = "<group>"; };
 		FA55B1351775D4CB0019DF23 /* ModalViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ModalViewController.m; sourceTree = "<group>"; };
 		FA55B1361775D4CB0019DF23 /* ModalViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = ModalViewController.xib; sourceTree = "<group>"; };
+		FA84DB34178B2BC40064F5E1 /* greendot.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = greendot.png; sourceTree = "<group>"; };
+		FA84DB36178B2BC90064F5E1 /* reddot.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = reddot.jpg; sourceTree = "<group>"; };
 		FA96332D1778668A00849035 /* CarData.db */ = {isa = PBXFileReference; lastKnownFileType = file; path = CarData.db; sourceTree = "<group>"; };
 		FA96332F1779B5BE00849035 /* RootViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RootViewController.h; sourceTree = "<group>"; };
 		FA9633301779B5BE00849035 /* RootViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RootViewController.m; sourceTree = "<group>"; };
@@ -267,8 +271,6 @@
 			isa = PBXGroup;
 			children = (
 				FA96332D1778668A00849035 /* CarData.db */,
-				FA4874AE178178AD00F9C023 /* rrevb.jpg */,
-				FA4874B0178198FC00F9C023 /* gear.png */,
 				FA55B0AE1775B6790019DF23 /* CarOBDController */,
 				FA55B0A71775B6790019DF23 /* Frameworks */,
 				FA55B0A61775B6790019DF23 /* Products */,
@@ -437,6 +439,10 @@
 		FA9633391779DE2A00849035 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				FA84DB36178B2BC90064F5E1 /* reddot.jpg */,
+				FA84DB34178B2BC40064F5E1 /* greendot.png */,
+				FA4874AE178178AD00F9C023 /* rrevb.jpg */,
+				FA4874B0178198FC00F9C023 /* gear.png */,
 				FA4874B217819C1E00F9C023 /* BarGauge */,
 				FA9633421779E0CD00849035 /* Session Cell */,
 				FA55B1331775D0830019DF23 /* MeterView */,
@@ -526,6 +532,8 @@
 				FA4874AF178178AD00F9C023 /* rrevb.jpg in Resources */,
 				FA4874B1178198FC00F9C023 /* gear.png in Resources */,
 				FA4560431788B44D0032C867 /* SettingsViewController.xib in Resources */,
+				FA84DB35178B2BC40064F5E1 /* greendot.png in Resources */,
+				FA84DB37178B2BC90064F5E1 /* reddot.jpg in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

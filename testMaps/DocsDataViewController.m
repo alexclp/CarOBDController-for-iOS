@@ -219,8 +219,6 @@
 	
 	UIBarButtonItem *editButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemEdit target:self action:@selector(editInfo)];
 	self.navigationItem.rightBarButtonItem = editButton;
-	
-	
 }
 
 - (void)didReceiveMemoryWarning
