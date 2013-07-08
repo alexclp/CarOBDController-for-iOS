@@ -13,6 +13,7 @@
 @synthesize averageSpeed;
 @synthesize distance;
 @synthesize numberOfAccelerations;
+@synthesize warningDot;
 
 - (id)initWithFrame:(CGRect)frame
 {

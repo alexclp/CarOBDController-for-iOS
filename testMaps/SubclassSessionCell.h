@@ -13,5 +13,6 @@
 @property (strong, nonatomic) IBOutlet UILabel *averageSpeed;
 @property (strong, nonatomic) IBOutlet UILabel *distance;
 @property (strong, nonatomic) IBOutlet UILabel *numberOfAccelerations;
+@property (strong, nonatomic) IBOutlet UIImageView *warningDot;
 
 @end
