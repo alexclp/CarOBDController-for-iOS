@@ -14,6 +14,7 @@
 @property (strong, nonatomic) UIDatePicker *datePicker;
 
 @property (strong, nonatomic) IBOutlet UILabel *expirationDate;
+@property (strong, nonatomic) IBOutlet UILabel *initialDate;
 @property (strong, nonatomic) IBOutlet UILabel *duration;
 @property (strong, nonatomic) IBOutlet UITextField *textField;
 @property (strong, nonatomic) IBOutlet UIButton *saveButton;

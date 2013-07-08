@@ -16,12 +16,13 @@
 @implementation DocsDataViewController
 
 @synthesize documentData;
-@synthesize duration;
 @synthesize expirationDate;
 @synthesize datePicker;
 @synthesize textField;
 @synthesize saveButton;
 @synthesize durationButton;
+@synthesize initialDate;
+@synthesize duration;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -80,10 +81,25 @@
 	NSDictionary *document = [[NSDictionary alloc] initWithDictionary:[[CarInfoDatabase database] getCarDocument:documentTitle]];
 	if ([document objectForKey:@"initialDate"]) {
 		NSString *expiration = [self getExpirationDateFromDate:[document objectForKey:@"initialDate"] andDuration:[document objectForKey:@"duration"]];
-		self.saveButton.enabled = NO;
-		self.durationButton.enabled = NO;
-		self.textField.enabled = NO;
+		NSString *durationRo = [NSString string];
+		if ([[document objectForKey:@"duration"] isEqualToString:@"6"]) {
+			durationRo = @"Trimestrial";
+		} else {
+			durationRo = @"Anual";
+		}
+		
+		self.saveButton.hidden = YES;
+		self.durationButton.hidden = YES;
+		self.textField.hidden = YES;
+		
+		self.duration.hidden = NO;
+		self.initialDate.hidden = NO;
+		self.expirationDate.hidden = NO;
+		
 		self.expirationDate.text = expiration;
+		self.duration.text = durationRo;
+		self.initialDate.text = [document objectForKey:@"initialDate"];
+		
 		[self scheduleNotification];
 	}
 }
