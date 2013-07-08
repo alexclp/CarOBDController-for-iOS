@@ -15,6 +15,7 @@
 @implementation SettingsViewController
 
 @synthesize tableView;
+@synthesize tableTitles;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -24,6 +25,8 @@
     }
     return self;
 }
+
+#pragma mark Other Methods
 
 - (void)getAccess
 {
@@ -40,12 +43,48 @@
 	}
 }
 
+#pragma mark UITableView Delegate
+
+- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
+{
+	[self.tableView deselectRowAtIndexPath:indexPath animated:YES];
+}
+
+#pragma mark UITableView Data Source
+
+- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
+{
+	NSInteger rows = 4;
+	return rows;	
+}
+
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
+{
+	UITableViewCell *cell = nil;
+	static NSString *identifier = @"cell";
+	
+	cell = [self.tableView dequeueReusableCellWithIdentifier:identifier];
+	if (cell == nil) {
+		cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
+	}
+	
+	cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+	cell.selectionStyle = UITableViewCellSelectionStyleGray;
+	cell.textLabel.text = [self.tableTitles objectAtIndex:indexPath.row];
+	
+	
+	return cell;
+}
+
+#pragma mark View Lifecycle
+
 - (void)viewDidLoad
 {
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
 	
 	[self getAccess];
+	self.tableTitles = [[NSArray alloc] initWithObjects:@"Name", @"Contacts", @"Car", @"Fuel type", nil];
 }
 
 - (void)didReceiveMemoryWarning
