@@ -53,8 +53,6 @@ static CarInfoDatabase *database;
 		NSString *updateSQL = [NSString stringWithFormat:@"UPDATE Car_DOC set Car_id = \"1\", DOC = \"%@\", Init = \"%@\", Interval = \"%@\" where DOC = \"%@\"", [data objectForKey:@"title"], [data objectForKey:@"initialDate"], [data objectForKey:@"duration"], [data objectForKey:@"title"]];
 		const char *update_stmt = [updateSQL UTF8String];
 		
-		NSLog(@"update sql = %s", update_stmt);
-		
 		sqlite3_prepare_v2(database, update_stmt, -1, &statement, NULL);
 		if (sqlite3_step(statement) == SQLITE_DONE) {
 			NSLog(@"Document updated");

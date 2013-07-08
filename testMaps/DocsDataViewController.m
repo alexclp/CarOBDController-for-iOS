@@ -131,7 +131,6 @@
 
 - (void)actionSheet:(UIActionSheet *)actionSheet clickedButtonAtIndex:(NSInteger)buttonIndex
 {
-	NSLog(@"settttt");
 	if (buttonIndex == 0) {
 		[self.documentData setObject:@"6" forKey:@"duration"];
 	} else if (buttonIndex == 1) {
@@ -194,7 +193,6 @@
 	} else {
 		if ([self.documentData objectForKey:@"duration"] && [self.documentData objectForKey:@"initialDate"]) {
 			[[CarInfoDatabase database] insertCarDocument:self.documentData];
-			NSLog(@"saved");
 		} else {
 			UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Atentie!" message:@"Nu ati selectat toate datele" delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil];
 			[alertView show];
