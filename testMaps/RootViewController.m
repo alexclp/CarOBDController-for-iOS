@@ -12,6 +12,7 @@
 #import "SessionsViewController.h"
 #import "CarDocsViewController.h"
 #import "CarErrorViewController.h"
+#import "SettingsViewController.h"
 
 @interface RootViewController ()
 
@@ -60,7 +61,8 @@
 
 - (IBAction)pushSettingsViewController:(UIButton *)button
 {
-	
+	SettingsViewController *svc = [[SettingsViewController alloc] init];
+	[self.navigationController pushViewController:svc animated:YES];
 }
 
 #pragma mark View Lifecycle

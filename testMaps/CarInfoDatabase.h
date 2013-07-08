@@ -29,6 +29,7 @@
 - (NSArray *)getNumberOfAccelerationsOfEverySession;
 - (NSArray *)getDataBaseInfoWithSessionID:(NSString *)sessionID;
 - (NSDictionary *)getCarDocument:(NSString *)document;
+- (NSArray *)getCarList;
 
 - (void)updateCarDocumentWithData:(NSDictionary *)data;
 

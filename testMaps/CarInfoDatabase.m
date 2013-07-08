@@ -301,4 +301,27 @@ static CarInfoDatabase *database;
 	return dictionary.copy;
 }
 
+- (NSArray *)getCarList
+{
+	NSMutableArray *arrayToAdd = [[NSMutableArray alloc] init];
+	sqlite3_stmt *statement;
+	
+	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
+	const char *dbPath = [self.pathToDatabase UTF8String];
+	
+	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
+		NSString *query = @"select name from car_type";
+		const char *query_stmt = [query UTF8String];
+		
+		if (sqlite3_prepare_v2(database, query_stmt, -1, &statement, NULL) == SQLITE_OK) {
+			if (sqlite3_step(statement) == SQLITE_ROW) {
+				[arrayToAdd addObject:[NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 0)]];
+			}
+			sqlite3_finalize(statement);
+		}
+		sqlite3_close(database);
+	}
+	return arrayToAdd.copy;
+}
+
 @end
