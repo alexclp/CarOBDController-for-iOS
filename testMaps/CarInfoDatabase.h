@@ -22,7 +22,7 @@
 - (void)insertData:(NSArray *)data withSessionID:(NSString *)ID;
 - (void)insertNewSessionWithDate:(NSString *)date;
 - (void)insertCarDocument:(NSDictionary *)document;
-- (void)insertContacts:(NSDictionary *)contacts;
+- (void)insertContact:(NSDictionary *)contacts;
 - (NSString *)getErrorInfo:(NSString *)error;
 - (NSString *)getSessionID;
 - (NSString *)getAverageSpeedFromSession:(NSString *)sessionID;

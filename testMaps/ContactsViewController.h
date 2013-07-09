@@ -18,5 +18,6 @@
 @property (strong, nonatomic) NSMutableDictionary *allContacts;
 @property (strong, nonatomic) NSArray *contactList;
 @property (strong, nonatomic) NSMutableArray *contactsToAdd;
+@property (strong, nonatomic) NSMutableSet *selectedContacts;
 
 @end

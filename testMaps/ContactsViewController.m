@@ -7,6 +7,7 @@
 //
 
 #import "ContactsViewController.h"
+#import "CarInfoDatabase.h"
 
 @interface ContactsViewController ()
 
@@ -18,6 +19,7 @@
 @synthesize allContacts;
 @synthesize contactList;
 @synthesize contactsToAdd;
+@synthesize selectedContacts;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -96,9 +98,11 @@
     if (cell.accessoryType == UITableViewCellAccessoryCheckmark) {
         cell.accessoryType = UITableViewCellAccessoryNone;
 		[self.contactsToAdd removeObjectAtIndex:indexPath.row];
+		[self.selectedContacts removeObject:[self.contactsToAdd objectAtIndex:indexPath.row]];
     } else {
         cell.accessoryType = UITableViewCellAccessoryCheckmark;
 		[self.contactsToAdd addObject:[self.contactList objectAtIndex:indexPath.row]];
+		[self.selectedContacts addObject:[self.contactsToAdd objectAtIndex:indexPath.row]];
     }
 	[self.tableView deselectRowAtIndexPath:indexPath animated:YES];
 }
@@ -123,6 +127,9 @@
 	
 	cell.selectionStyle = UITableViewCellSelectionStyleGray;
 	cell.textLabel.text = [self.contactList objectAtIndex:indexPath.row];
+	if ([self.selectedContacts containsObject:[self.contactsToAdd objectAtIndex:indexPath.row]]) {
+		cell.accessoryType = UITableViewCellAccessoryCheckmark;
+	}
 	
 	return cell;
 }
@@ -138,7 +145,13 @@
 
 - (void)viewWillDisappear:(BOOL)animated
 {
-	
+	NSMutableDictionary *dictionary = [NSMutableDictionary dictionary];
+	for (NSString *name in self.contactsToAdd) {
+		NSString *phone = [self.allContacts objectForKey:name];
+		[dictionary setObject:name forKey:@"name"];
+		[dictionary setObject:phone forKey:@"phone"];
+		[[CarInfoDatabase database] insertCarDocument:dictionary];
+	}
 }
 
 - (void)didReceiveMemoryWarning
