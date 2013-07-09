@@ -55,7 +55,7 @@
 	
 	cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
 	cell.selectionStyle = UITableViewCellSelectionStyleGray;
-	
+	cell.textLabel.text = [self.carList objectAtIndex:indexPath.row];
 	
 	return cell;
 }
@@ -67,6 +67,7 @@
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
 	self.carList = [[NSArray alloc] initWithArray:[[CarInfoDatabase database] getCarList]];
+//	[self.tableView reloadData];
 	NSLog(@"car list = %@", self.carList);
 }
 
