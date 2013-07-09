@@ -336,7 +336,7 @@ static CarInfoDatabase *database;
 		const char *query_stmt = [query UTF8String];
 		
 		if (sqlite3_prepare_v2(database, query_stmt, -1, &statement, NULL) == SQLITE_OK) {
-			if (sqlite3_step(statement) == SQLITE_ROW) {
+			while (sqlite3_step(statement) == SQLITE_ROW) {
 				[arrayToAdd addObject:[NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 0)]];
 			}
 			sqlite3_finalize(statement);
