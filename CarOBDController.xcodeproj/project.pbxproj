@@ -75,6 +75,8 @@
 		FA96333C1779DF8300849035 /* SessionCustomCell.m in Sources */ = {isa = PBXBuildFile; fileRef = FA96333B1779DF8300849035 /* SessionCustomCell.m */; };
 		FA96333F1779DFB300849035 /* SubclassSessionCell.m in Sources */ = {isa = PBXBuildFile; fileRef = FA96333E1779DFB300849035 /* SubclassSessionCell.m */; };
 		FA9633411779DFC600849035 /* SubclassSessionCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA9633401779DFC600849035 /* SubclassSessionCell.xib */; };
+		FAA50868178C22BD00AB962B /* ContactsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FAA50866178C22BD00AB962B /* ContactsViewController.m */; };
+		FAA50869178C22BD00AB962B /* ContactsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FAA50867178C22BD00AB962B /* ContactsViewController.xib */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -187,6 +189,9 @@
 		FA96333D1779DFB300849035 /* SubclassSessionCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SubclassSessionCell.h; sourceTree = "<group>"; };
 		FA96333E1779DFB300849035 /* SubclassSessionCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SubclassSessionCell.m; sourceTree = "<group>"; };
 		FA9633401779DFC600849035 /* SubclassSessionCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = SubclassSessionCell.xib; sourceTree = "<group>"; };
+		FAA50865178C22BD00AB962B /* ContactsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ContactsViewController.h; sourceTree = "<group>"; };
+		FAA50866178C22BD00AB962B /* ContactsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ContactsViewController.m; sourceTree = "<group>"; };
+		FAA50867178C22BD00AB962B /* ContactsViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = ContactsViewController.xib; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -468,6 +473,9 @@
 		FAA50864178B7A2000AB962B /* Settings View Controllers */ = {
 			isa = PBXGroup;
 			children = (
+				FAA50865178C22BD00AB962B /* ContactsViewController.h */,
+				FAA50866178C22BD00AB962B /* ContactsViewController.m */,
+				FAA50867178C22BD00AB962B /* ContactsViewController.xib */,
 			);
 			name = "Settings View Controllers";
 			sourceTree = "<group>";
@@ -542,6 +550,7 @@
 				FA4560431788B44D0032C867 /* SettingsViewController.xib in Resources */,
 				FA84DB35178B2BC40064F5E1 /* greendot.png in Resources */,
 				FA84DB37178B2BC90064F5E1 /* reddot.jpg in Resources */,
+				FAA50869178C22BD00AB962B /* ContactsViewController.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -590,6 +599,7 @@
 				FA4874AC177C860600F9C023 /* CarErrorViewController.m in Sources */,
 				FA4874B517819C3D00F9C023 /* F3BarGauge.m in Sources */,
 				FA4560421788B44D0032C867 /* SettingsViewController.m in Sources */,
+				FAA50868178C22BD00AB962B /* ContactsViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
