@@ -358,20 +358,27 @@ static CarInfoDatabase *database;
 		NSString *query = @"select name, phone from contacts";
 		const char *query_stmt = [query UTF8String];
 		
-		NSMutableDictionary *dictionary = [NSMutableDictionary dictionary];
+		
 		
 		if (sqlite3_prepare_v2(database, query_stmt, -1, &statement, NULL) == SQLITE_OK) {
 			while (sqlite3_step(statement) == SQLITE_ROW) {
+				NSMutableDictionary *dictionary = [NSMutableDictionary dictionary];
 				NSString *name = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 0)];
 				NSString *phone = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 1)];
+//				NSLog(@"name = %@", name);
+//				NSLog(@"phone = %@", phone);
 				[dictionary setObject:name forKey:@"name"];
 				[dictionary setObject:phone forKey:@"phone"];
+//				NSLog(@"dict = %@", dictionary);
 				[arrayToAdd addObject:dictionary];
+				NSLog(@"array = %@", arrayToAdd);
 			}
+			
 			sqlite3_finalize(statement);
 		}
 		sqlite3_close(database);
 	}
+//	NSLog(@"array = %@", arrayToAdd);
 	return arrayToAdd.copy;
 }
 

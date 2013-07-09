@@ -16,4 +16,6 @@
 
 - (void)reloadAllData;
 
+- (IBAction)reloadData:(UIButton *)sender;
+
 @end

@@ -28,9 +28,9 @@
     return self;
 }
 
-- (void)reloadAllData
+- (IBAction)reloadData:(UIButton *)sender;
 {
-	NSLog(@"got here");
+//	NSLog(@"got here");
 	[self getFavoriteContacts];
 	[self.tableView reloadData];
 }
@@ -40,11 +40,12 @@
 	NSMutableArray *arrayToAdd = [[[NSMutableArray alloc] init] autorelease];
 	NSArray *array = [[NSArray alloc] initWithArray:[[CarInfoDatabase database] getContacts]];
 	for (NSDictionary *dictionary in array) {
-		NSLog(@"dict = %@", dictionary);
+//		NSLog(@"dict = %@", dictionary);
 		[arrayToAdd addObject:[dictionary objectForKey:@"name"]];
 	}
 	self.contactList = [[NSArray alloc] initWithArray:arrayToAdd.copy];
-	NSLog(@"contact list = %@", self.contactList);
+//	NSLog(@"contact list = %@", self.contactList);
+	[self.tableView reloadData];
 }
 
 - (void)pushContactList

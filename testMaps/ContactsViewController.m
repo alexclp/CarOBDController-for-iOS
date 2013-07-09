@@ -34,7 +34,7 @@
 
 - (void)dismiss
 {
-	[self.fvc reloadAllData];
+//	[self.fvc reloadAllData];
 	[self dismissModalViewControllerAnimated:YES];
 }
 
@@ -165,6 +165,7 @@
 		[dictionary setObject:phone forKey:@"phone"];
 		[[CarInfoDatabase database] insertContact:dictionary];
 	}
+//	[self.fvc reloadAllData];
 	[super viewWillDisappear:animated];
 }
 

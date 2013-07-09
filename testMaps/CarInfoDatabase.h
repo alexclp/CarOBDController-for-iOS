@@ -9,6 +9,8 @@
 #import <Foundation/Foundation.h>
 #import "sqlite3.h"
 
+@class FavoriteContactsViewController;
+
 @interface CarInfoDatabase : NSObject
 {
 	sqlite3 *database;
@@ -16,6 +18,7 @@
 
 @property (strong, nonatomic) NSString *pathToDatabase;
 @property (strong, nonatomic) NSString *currentDate;
+
 
 + (CarInfoDatabase *)database;
 
