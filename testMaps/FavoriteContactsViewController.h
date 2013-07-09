@@ -14,4 +14,6 @@
 
 @property (strong, nonatomic) NSArray *contactList;
 
+- (void)reloadAllData;
+
 @end

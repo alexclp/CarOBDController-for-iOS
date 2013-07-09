@@ -11,6 +11,8 @@
 #import <AddressBook/ABAddressBook.h>
 #import <AddressBook/ABPerson.h>
 
+@class FavoriteContactsViewController;
+
 @interface ContactsViewController : UIViewController <UITableViewDataSource, UITableViewDelegate>
 
 @property (strong, nonatomic) IBOutlet UITableView *tableView;
@@ -19,5 +21,6 @@
 @property (strong, nonatomic) NSArray *contactList;
 @property (strong, nonatomic) NSMutableArray *contactsToAdd;
 @property (strong, nonatomic) NSMutableSet *selectedContacts;
+@property (strong, nonatomic) FavoriteContactsViewController *fvc;
 
 @end

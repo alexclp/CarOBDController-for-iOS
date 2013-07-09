@@ -28,20 +28,32 @@
     return self;
 }
 
+- (void)reloadAllData
+{
+	NSLog(@"got here");
+	[self getFavoriteContacts];
+	[self.tableView reloadData];
+}
+
 - (void)getFavoriteContacts
 {
 	NSMutableArray *arrayToAdd = [[[NSMutableArray alloc] init] autorelease];
 	NSArray *array = [[NSArray alloc] initWithArray:[[CarInfoDatabase database] getContacts]];
 	for (NSDictionary *dictionary in array) {
+		NSLog(@"dict = %@", dictionary);
 		[arrayToAdd addObject:[dictionary objectForKey:@"name"]];
 	}
 	self.contactList = [[NSArray alloc] initWithArray:arrayToAdd.copy];
+	NSLog(@"contact list = %@", self.contactList);
 }
 
 - (void)pushContactList
 {
 	ContactsViewController *vc = [[ContactsViewController alloc] init];
-	[self presentModalViewController:vc animated:YES];
+	UINavigationController *navCon = [[UINavigationController alloc] initWithRootViewController:vc];
+	[vc release];
+	[self presentModalViewController:navCon animated:YES];
+	[navCon release];
 }
 
 #pragma mark UITableView Delegate

@@ -8,6 +8,7 @@
 
 #import "ContactsViewController.h"
 #import "CarInfoDatabase.h"
+#import "FavoriteContactsViewController.h"
 
 @interface ContactsViewController ()
 
@@ -20,6 +21,7 @@
 @synthesize contactList;
 @synthesize contactsToAdd;
 @synthesize selectedContacts;
+@synthesize fvc;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -28,6 +30,12 @@
         // Custom initialization
     }
     return self;
+}
+
+- (void)dismiss
+{
+	[self.fvc reloadAllData];
+	[self dismissModalViewControllerAnimated:YES];
 }
 
 - (void)getContacts
@@ -136,16 +144,20 @@
 {
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
+	
+	self.fvc = [[FavoriteContactsViewController alloc] init];
+	
 	[self getAccess];
-	self.contactsToAdd = [[NSMutableArray alloc] init];
+ 	self.contactsToAdd = [[NSMutableArray alloc] init];
 	self.selectedContacts = [[NSMutableSet alloc] init];
 	self.title = @"All contacts";
-	UIBarButtonItem *doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonItemStyleDone target:self action:@selector(dismissModalViewControllerAnimated:)];
+	UIBarButtonItem *doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(dismiss)];
 	self.navigationItem.rightBarButtonItem = doneButton;
 }
 
 - (void)viewWillDisappear:(BOOL)animated
 {
+	NSLog(@"lala");
 	NSMutableDictionary *dictionary = [NSMutableDictionary dictionary];
 	for (NSString *name in self.contactsToAdd) {
 		NSString *phone = [self.allContacts objectForKey:name];
