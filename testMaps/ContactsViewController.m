@@ -139,6 +139,9 @@
 	[self getAccess];
 	self.contactsToAdd = [[NSMutableArray alloc] init];
 	self.selectedContacts = [[NSMutableSet alloc] init];
+	self.title = @"All contacts";
+	UIBarButtonItem *doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonItemStyleDone target:self action:@selector(dismissModalViewControllerAnimated:)];
+	self.navigationItem.rightBarButtonItem = doneButton;
 }
 
 - (void)viewWillDisappear:(BOOL)animated

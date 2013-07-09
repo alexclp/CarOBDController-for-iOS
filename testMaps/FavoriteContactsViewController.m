@@ -7,6 +7,8 @@
 //
 
 #import "FavoriteContactsViewController.h"
+#import "ContactsViewController.h"
+#import "CarInfoDatabase.h"
 
 @interface FavoriteContactsViewController ()
 
@@ -15,6 +17,7 @@
 @implementation FavoriteContactsViewController
 
 @synthesize tableView;
+@synthesize contactList;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -23,6 +26,22 @@
         // Custom initialization
     }
     return self;
+}
+
+- (void)getFavoriteContacts
+{
+	NSMutableArray *arrayToAdd = [[[NSMutableArray alloc] init] autorelease];
+	NSArray *array = [[NSArray alloc] initWithArray:[[CarInfoDatabase database] getContacts]];
+	for (NSDictionary *dictionary in array) {
+		[arrayToAdd addObject:[dictionary objectForKey:@"name"]];
+	}
+	self.contactList = [[NSArray alloc] initWithArray:arrayToAdd.copy];
+}
+
+- (void)pushContactList
+{
+	ContactsViewController *vc = [[ContactsViewController alloc] init];
+	[self presentModalViewController:vc animated:YES];
 }
 
 #pragma mark UITableView Delegate
@@ -36,7 +55,7 @@
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
-	NSInteger rows = 0;
+	NSInteger rows = self.contactList.count;
 	return rows;
 }
 
@@ -50,6 +69,7 @@
 		cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:identifier];
 	}
 	
+	cell.textLabel.text = [self.contactList objectAtIndex:indexPath.row];
 	
 	return cell;
 }
@@ -60,6 +80,9 @@
 {
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
+	self.title = @"Favorites";
+	UIBarButtonItem *plusButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemAdd target:self action:@selector(pushContactList)];
+	self.navigationItem.rightBarButtonItem = plusButton;
 }
 
 - (void)didReceiveMemoryWarning
