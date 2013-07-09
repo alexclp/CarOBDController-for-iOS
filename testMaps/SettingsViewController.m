@@ -31,60 +31,7 @@
 
 #pragma mark Other Methods
 
-- (void)getContacts
-{
-	self.contactsList = [[NSMutableArray alloc] init];
-	ABAddressBookRef addressBook = ABAddressBookCreate();
-	
-	CFArrayRef allPeople = ABAddressBookCopyArrayOfAllPeople(addressBook);
-	CFIndex nPeople = ABAddressBookGetPersonCount(addressBook);
-	
-	for (int i = 0 ;i < nPeople; i++) {
-        NSMutableDictionary *dOfPerson=[NSMutableDictionary dictionary];
-		
-        ABRecordRef ref = CFArrayGetValueAtIndex(allPeople,i);
-		
-        //For username and surname
-        ABMultiValueRef phones =(NSString*)ABRecordCopyValue(ref, kABPersonPhoneProperty);
-        CFStringRef firstName, lastName;
-        firstName = ABRecordCopyValue(ref, kABPersonFirstNameProperty);
-        lastName  = ABRecordCopyValue(ref, kABPersonLastNameProperty);
-        [dOfPerson setObject:[NSString stringWithFormat:@"%@ %@", firstName, lastName] forKey:@"name"];
-		
-        //For Phone number
-        NSString *mobileLabel;
-        for(CFIndex i = 0; i < ABMultiValueGetCount(phones); i++) {
-            mobileLabel = (NSString*)ABMultiValueCopyLabelAtIndex(phones, i);
-            if([mobileLabel isEqualToString:(NSString *)kABPersonPhoneMobileLabel])
-            {
-                [dOfPerson setObject:(NSString*)ABMultiValueCopyValueAtIndex(phones, i) forKey:@"Phone"];
-            }
-            else if ([mobileLabel isEqualToString:(NSString*)kABPersonPhoneIPhoneLabel])
-            {
-                [dOfPerson setObject:(NSString*)ABMultiValueCopyValueAtIndex(phones, i) forKey:@"Phone"];
-                break ;
-            }
-			[self.contactsList addObject:dOfPerson];
-		}
-	}
-	NSLog(@"contact list = %@", self.contactsList);
-}
 
-- (void)getAccess
-{
-	ABAddressBookRef addressBookRef = ABAddressBookCreateWithOptions(NULL, NULL);
-	
-	if (ABAddressBookGetAuthorizationStatus() == kABAuthorizationStatusNotDetermined) {
-		ABAddressBookRequestAccessWithCompletion(addressBookRef, ^(bool granted, CFErrorRef error) {
-//			First time access has been granted
-		});
-	} else if (ABAddressBookGetAuthorizationStatus() == kABAuthorizationStatusAuthorized) {
-//		User has previously granted access
-		[self getContacts];
-	} else {
-//		User has previously denied access
-	}
-}
 
 #pragma mark UIAlertViewDelegate
 

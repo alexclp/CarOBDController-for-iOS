@@ -7,7 +7,16 @@
 //
 
 #import <UIKit/UIKit.h>
+#import <AddressBook/AddressBook.h>
+#import <AddressBook/ABAddressBook.h>
+#import <AddressBook/ABPerson.h>
 
-@interface ContactsViewController : UIViewController
+@interface ContactsViewController : UIViewController <UITableViewDataSource, UITableViewDelegate>
+
+@property (strong, nonatomic) IBOutlet UITableView *tableView;
+
+@property (strong, nonatomic) NSMutableDictionary *allContacts;
+@property (strong, nonatomic) NSArray *contactList;
+@property (strong, nonatomic) NSMutableArray *contactsToAdd;
 
 @end
