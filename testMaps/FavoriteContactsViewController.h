@@ -8,6 +8,8 @@
 
 #import <UIKit/UIKit.h>
 
-@interface FavoriteContactsViewController : UIViewController
+@interface FavoriteContactsViewController : UIViewController <UITableViewDataSource, UITableViewDelegate>
+
+@property (strong, nonatomic) IBOutlet UITableView *tableView;
 
 @end

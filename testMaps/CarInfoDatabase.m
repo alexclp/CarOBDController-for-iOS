@@ -346,4 +346,33 @@ static CarInfoDatabase *database;
 	return arrayToAdd.copy;
 }
 
+- (NSArray *)getContacts
+{
+	NSMutableArray *arrayToAdd = [[NSMutableArray alloc] init];
+	sqlite3_stmt *statement;
+	
+	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
+	const char *dbPath = [self.pathToDatabase UTF8String];
+	
+	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
+		NSString *query = @"select name, phone from contacts";
+		const char *query_stmt = [query UTF8String];
+		
+		NSMutableDictionary *dictionary = [NSMutableDictionary dictionary];
+		
+		if (sqlite3_prepare_v2(database, query_stmt, -1, &statement, NULL) == SQLITE_OK) {
+			while (sqlite3_step(statement) == SQLITE_ROW) {
+				NSString *name = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 0)];
+				NSString *phone = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 1)];
+				[dictionary setObject:name forKey:@"name"];
+				[dictionary setObject:phone forKey:@"phone"];
+				[arrayToAdd addObject:dictionary];
+			}
+			sqlite3_finalize(statement);
+		}
+		sqlite3_close(database);
+	}
+	return arrayToAdd.copy;
+}
+
 @end

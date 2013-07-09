@@ -31,6 +31,7 @@
 - (NSArray *)getDataBaseInfoWithSessionID:(NSString *)sessionID;
 - (NSDictionary *)getCarDocument:(NSString *)document;
 - (NSArray *)getCarList;
+- (NSArray *)getContacts;
 
 - (void)updateCarDocumentWithData:(NSDictionary *)data;
 
