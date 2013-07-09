@@ -97,12 +97,12 @@
 	
     if (cell.accessoryType == UITableViewCellAccessoryCheckmark) {
         cell.accessoryType = UITableViewCellAccessoryNone;
-		[self.contactsToAdd removeObjectAtIndex:indexPath.row];
-		[self.selectedContacts removeObject:[self.contactsToAdd objectAtIndex:indexPath.row]];
+		[self.contactsToAdd removeObject:[self.contactList objectAtIndex:indexPath.row]];
+		[self.selectedContacts removeObject:[self.contactList objectAtIndex:indexPath.row]];
     } else {
         cell.accessoryType = UITableViewCellAccessoryCheckmark;
 		[self.contactsToAdd addObject:[self.contactList objectAtIndex:indexPath.row]];
-		[self.selectedContacts addObject:[self.contactsToAdd objectAtIndex:indexPath.row]];
+		[self.selectedContacts addObject:[self.contactList objectAtIndex:indexPath.row]];
     }
 	[self.tableView deselectRowAtIndexPath:indexPath animated:YES];
 }
@@ -127,10 +127,6 @@
 	
 	cell.selectionStyle = UITableViewCellSelectionStyleGray;
 	cell.textLabel.text = [self.contactList objectAtIndex:indexPath.row];
-	if ([self.selectedContacts containsObject:[self.contactsToAdd objectAtIndex:indexPath.row]]) {
-		cell.accessoryType = UITableViewCellAccessoryCheckmark;
-	}
-	
 	return cell;
 }
 
@@ -141,6 +137,8 @@
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
 	[self getAccess];
+	self.contactsToAdd = [[NSMutableArray alloc] init];
+	self.selectedContacts = [[NSMutableSet alloc] init];
 }
 
 - (void)viewWillDisappear:(BOOL)animated
@@ -150,8 +148,9 @@
 		NSString *phone = [self.allContacts objectForKey:name];
 		[dictionary setObject:name forKey:@"name"];
 		[dictionary setObject:phone forKey:@"phone"];
-		[[CarInfoDatabase database] insertCarDocument:dictionary];
+		[[CarInfoDatabase database] insertContact:dictionary];
 	}
+	[super viewWillDisappear:animated];
 }
 
 - (void)didReceiveMemoryWarning

@@ -75,6 +75,7 @@ static CarInfoDatabase *database;
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
 		NSString *insertSQL = [NSString stringWithFormat:@"INSERT INTO Contacts (name, phone) VALUES (\"%@\", \"%@\")", [contacts objectForKey:@"name"], [contacts objectForKey:@"phone"]];
 		const char *insert_stmt = [insertSQL UTF8String];
+		NSLog(@"insert sql = %@", insertSQL);
 		
 		sqlite3_prepare_v2(database, insert_stmt, -1, &statement, NULL);
 		if (sqlite3_step(statement) == SQLITE_DONE) {
