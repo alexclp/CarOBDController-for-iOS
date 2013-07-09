@@ -72,7 +72,6 @@
 	cell.selectionStyle = UITableViewCellSelectionStyleGray;
 	cell.textLabel.text = [self.tableTitles objectAtIndex:indexPath.row];
 	
-	
 	return cell;
 }
 

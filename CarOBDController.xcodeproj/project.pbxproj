@@ -254,6 +254,7 @@
 				FA45603F1788B44D0032C867 /* SettingsViewController.h */,
 				FA4560401788B44D0032C867 /* SettingsViewController.m */,
 				FA4560411788B44D0032C867 /* SettingsViewController.xib */,
+				FAA50864178B7A2000AB962B /* Settings View Controllers */,
 			);
 			name = "View Controllers";
 			sourceTree = "<group>";
@@ -462,6 +463,13 @@
 				FA9633401779DFC600849035 /* SubclassSessionCell.xib */,
 			);
 			name = "Session Cell";
+			sourceTree = "<group>";
+		};
+		FAA50864178B7A2000AB962B /* Settings View Controllers */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = "Settings View Controllers";
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
