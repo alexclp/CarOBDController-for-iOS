@@ -50,7 +50,8 @@
 	if (indexPath.row == 0) {
 		[self.inputName show];
 	} else if (indexPath.row == 1) {
-		
+		ContactsViewController *vc = [[ContactsViewController alloc] init];
+		[self.navigationController pushViewController:vc animated:YES];
 	} else if (indexPath.row == 2) {
 		
 	} else if (indexPath.row == 3) {
@@ -99,7 +100,6 @@
 	
 	self.inputName = [[UIAlertView alloc] initWithTitle:@"Name" message:nil delegate:self cancelButtonTitle:@"Done" otherButtonTitles:nil];
 	self.inputName.alertViewStyle = UIAlertViewStylePlainTextInput;
-	[self getAccess];
 	self.tableTitles = [[NSArray alloc] initWithObjects:@"Name", @"Contacts", @"Car", @"Fuel type", nil];
 }
 
