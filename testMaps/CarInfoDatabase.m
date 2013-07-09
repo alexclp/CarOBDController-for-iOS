@@ -66,6 +66,27 @@ static CarInfoDatabase *database;
 
 #pragma Insert To Database
 
+- (void)insertContacts:(NSDictionary *)contacts
+{
+	sqlite3_stmt *statement;
+	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
+	const char *dbPath = [self.pathToDatabase UTF8String];
+	
+	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
+		NSString *insertSQL = [NSString stringWithFormat:@"INSERT INTO Contacts (name, phone) VALUES (\"%@\", \"%@\")", [contacts objectForKey:@"name"], [contacts objectForKey:@"phone"]];
+		const char *insert_stmt = [insertSQL UTF8String];
+		
+		sqlite3_prepare_v2(database, insert_stmt, -1, &statement, NULL);
+		if (sqlite3_step(statement) == SQLITE_DONE) {
+			NSLog(@"Contact added");
+		} else {
+			NSLog(@"Contact failed to add");
+		}
+		sqlite3_finalize(statement);
+		sqlite3_close(database);
+	}
+}
+
 - (void)insertNewSessionWithDate:(NSString *)date
 {
 	self.currentDate = [[NSString alloc] initWithString:date];
