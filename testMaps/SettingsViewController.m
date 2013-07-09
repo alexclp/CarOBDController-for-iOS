@@ -9,6 +9,7 @@
 #import "SettingsViewController.h"
 #import "ContactsViewController.h"
 #import "FavoriteContactsViewController.h"
+#import "CarListViewController.h"
 
 @interface SettingsViewController ()
 
@@ -54,7 +55,8 @@
 		FavoriteContactsViewController *vc = [[FavoriteContactsViewController alloc] init];
 		[self.navigationController pushViewController:vc animated:YES];
 	} else if (indexPath.row == 2) {
-		
+		CarListViewController *vc = [[CarListViewController alloc] init];
+		[self.navigationController pushViewController:vc animated:YES];
 	} else if (indexPath.row == 3) {
 		
 	}
