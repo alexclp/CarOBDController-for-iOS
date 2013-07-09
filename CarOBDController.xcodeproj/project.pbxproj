@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		FA42F3BE178C36780077BB30 /* FavoriteContactsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA42F3BC178C36780077BB30 /* FavoriteContactsViewController.m */; };
+		FA42F3BF178C36780077BB30 /* FavoriteContactsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA42F3BD178C36780077BB30 /* FavoriteContactsViewController.xib */; };
 		FA4560421788B44D0032C867 /* SettingsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA4560401788B44D0032C867 /* SettingsViewController.m */; };
 		FA4560431788B44D0032C867 /* SettingsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA4560411788B44D0032C867 /* SettingsViewController.xib */; };
 		FA4560451789026E0032C867 /* AddressBookUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA4560441789026E0032C867 /* AddressBookUI.framework */; };
@@ -80,6 +82,9 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		FA42F3BB178C36780077BB30 /* FavoriteContactsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FavoriteContactsViewController.h; sourceTree = "<group>"; };
+		FA42F3BC178C36780077BB30 /* FavoriteContactsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FavoriteContactsViewController.m; sourceTree = "<group>"; };
+		FA42F3BD178C36780077BB30 /* FavoriteContactsViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = FavoriteContactsViewController.xib; sourceTree = "<group>"; };
 		FA45603F1788B44D0032C867 /* SettingsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SettingsViewController.h; sourceTree = "<group>"; };
 		FA4560401788B44D0032C867 /* SettingsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SettingsViewController.m; sourceTree = "<group>"; };
 		FA4560411788B44D0032C867 /* SettingsViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = SettingsViewController.xib; sourceTree = "<group>"; };
@@ -473,6 +478,9 @@
 		FAA50864178B7A2000AB962B /* Settings View Controllers */ = {
 			isa = PBXGroup;
 			children = (
+				FA42F3BB178C36780077BB30 /* FavoriteContactsViewController.h */,
+				FA42F3BC178C36780077BB30 /* FavoriteContactsViewController.m */,
+				FA42F3BD178C36780077BB30 /* FavoriteContactsViewController.xib */,
 				FAA50865178C22BD00AB962B /* ContactsViewController.h */,
 				FAA50866178C22BD00AB962B /* ContactsViewController.m */,
 				FAA50867178C22BD00AB962B /* ContactsViewController.xib */,
@@ -551,6 +559,7 @@
 				FA84DB35178B2BC40064F5E1 /* greendot.png in Resources */,
 				FA84DB37178B2BC90064F5E1 /* reddot.jpg in Resources */,
 				FAA50869178C22BD00AB962B /* ContactsViewController.xib in Resources */,
+				FA42F3BF178C36780077BB30 /* FavoriteContactsViewController.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -600,6 +609,7 @@
 				FA4874B517819C3D00F9C023 /* F3BarGauge.m in Sources */,
 				FA4560421788B44D0032C867 /* SettingsViewController.m in Sources */,
 				FAA50868178C22BD00AB962B /* ContactsViewController.m in Sources */,
+				FA42F3BE178C36780077BB30 /* FavoriteContactsViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
