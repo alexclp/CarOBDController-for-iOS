@@ -8,6 +8,7 @@
 
 #import "CarInfoDatabase.h"
 #import "TrafficData.h"
+#import "Car.h"
 
 @implementation CarInfoDatabase
 
@@ -358,8 +359,6 @@ static CarInfoDatabase *database;
 		NSString *query = @"select name, phone from contacts";
 		const char *query_stmt = [query UTF8String];
 		
-		
-		
 		if (sqlite3_prepare_v2(database, query_stmt, -1, &statement, NULL) == SQLITE_OK) {
 			while (sqlite3_step(statement) == SQLITE_ROW) {
 				NSMutableDictionary *dictionary = [NSMutableDictionary dictionary];
@@ -375,6 +374,35 @@ static CarInfoDatabase *database;
 		sqlite3_close(database);
 	}
 	return arrayToAdd.copy;
+}
+
+- (Car *)getCurrentCar
+{
+	sqlite3_stmt *statement;
+	Car *selectedCar = nil;
+	
+	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
+	const char *dbPath = [self.pathToDatabase UTF8String];
+	
+	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
+		NSString *query = @"select carID, owner_name, car_type, fuel_type, owner_id from Cars";
+		const char *query_stmt = [query UTF8String];
+		
+		if (sqlite3_prepare_v2(database, query_stmt, -1, &statement, NULL) == SQLITE_OK) {
+			if (sqlite3_step(statement) == SQLITE_ROW) {
+				NSString *carID = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 0)];
+				NSString *ownerName = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 1)];
+				NSString *carType = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 2)];
+				NSString *fuelType = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 3)];
+				NSString *ownerID = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 4)];
+				
+				selectedCar = [Car createCarWithCarName:carType fuelType:fuelType carID:carID ownerID:ownerID andOwnerName:ownerName];
+			}
+			sqlite3_finalize(statement);
+		}
+		sqlite3_close(database);
+	}
+	return selectedCar;
 }
 
 @end

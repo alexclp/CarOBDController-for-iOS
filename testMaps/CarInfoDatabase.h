@@ -9,7 +9,7 @@
 #import <Foundation/Foundation.h>
 #import "sqlite3.h"
 
-@class FavoriteContactsViewController;
+@class Car;
 
 @interface CarInfoDatabase : NSObject
 {
@@ -35,6 +35,7 @@
 - (NSDictionary *)getCarDocument:(NSString *)document;
 - (NSArray *)getCarList;
 - (NSArray *)getContacts;
+- (Car *)getCurrentCar;
 
 - (void)updateCarDocumentWithData:(NSDictionary *)data;
 
