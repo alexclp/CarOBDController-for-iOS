@@ -26,6 +26,8 @@
 - (void)insertNewSessionWithDate:(NSString *)date;
 - (void)insertCarDocument:(NSDictionary *)document;
 - (void)insertContact:(NSDictionary *)contacts;
+- (void)insertCar:(Car *)car;
+
 - (NSString *)getErrorInfo:(NSString *)error;
 - (NSString *)getSessionID;
 - (NSString *)getAverageSpeedFromSession:(NSString *)sessionID;
@@ -36,6 +38,7 @@
 - (NSArray *)getCarList;
 - (NSArray *)getContacts;
 - (Car *)getCurrentCar;
+
 
 - (void)updateCarDocumentWithData:(NSDictionary *)data;
 

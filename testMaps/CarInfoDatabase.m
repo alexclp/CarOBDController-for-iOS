@@ -67,6 +67,28 @@ static CarInfoDatabase *database;
 
 #pragma Insert To Database
 
+- (void)insertCar:(Car *)car
+{
+	sqlite3_stmt *statement;
+	
+	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
+	const char *dbPath = [self.pathToDatabase UTF8String];
+	
+	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
+		NSString *insertSQL = [NSString stringWithFormat:@"INSERT INTO Cars (carID, owner_name, car_type, fuel_type, owner_id) VALUES (\"%@\", \"%@\", \"%@\", \"%@\", \"%@\")", car.carID, car.ownerName, car.carName, car.fuelType, car.ownerID];
+		const char *insert_stmt = [insertSQL UTF8String];
+		
+		sqlite3_prepare_v2(database, insert_stmt, -1, &statement, NULL);
+		if (sqlite3_step(statement) == SQLITE_DONE) {
+			NSLog(@"Car added");
+		} else {
+			NSLog(@"Car failed to add");
+		}
+		sqlite3_finalize(statement);
+		sqlite3_close(database);
+	}
+}
+
 - (void)insertContact:(NSDictionary *)contacts
 {
 	sqlite3_stmt *statement;
@@ -76,7 +98,6 @@ static CarInfoDatabase *database;
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
 		NSString *insertSQL = [NSString stringWithFormat:@"INSERT INTO Contacts (name, phone) VALUES (\"%@\", \"%@\")", [contacts objectForKey:@"name"], [contacts objectForKey:@"phone"]];
 		const char *insert_stmt = [insertSQL UTF8String];
-		NSLog(@"insert sql = %@", insertSQL);
 		
 		sqlite3_prepare_v2(database, insert_stmt, -1, &statement, NULL);
 		if (sqlite3_step(statement) == SQLITE_DONE) {
