@@ -25,18 +25,25 @@
     // Override point for customization after application launch.
     self.window.backgroundColor = [UIColor whiteColor];
 	
-//	MapViewController *svc = [[MapViewController alloc] init];
-//	[self.window addSubview:svc.view];
-//	MainViewController *mvc = [[MainViewController alloc] init];
-//	[self.window addSubview:mvc.view];
-	
-	RootViewController *rvc = [[RootViewController alloc] init];
-	UINavigationController *navcon = [[UINavigationController alloc] initWithRootViewController:rvc];
-	[self.window addSubview:navcon.view];
+	// Disable screen dimming and eventually locking the screen
 	
 	[[UIApplication sharedApplication] setIdleTimerDisabled:YES];
 	
+	// Checking if it's the first launch of app
+	
+	if ([[NSUserDefaults standardUserDefaults] boolForKey:@"HasLaunchedOnce"]) {
+        // app already launched
+		RootViewController *rvc = [[RootViewController alloc] init];
+		UINavigationController *navcon = [[UINavigationController alloc] initWithRootViewController:rvc];
+		[self.window addSubview:navcon.view];
+    } else {
+        [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"HasLaunchedOnce"];
+        [[NSUserDefaults standardUserDefaults] synchronize];
+        // This is the first launch ever
+    }
+	
     [self.window makeKeyAndVisible];
+	
     return YES;
 }
 
