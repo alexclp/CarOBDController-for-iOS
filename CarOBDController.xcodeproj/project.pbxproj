@@ -79,6 +79,8 @@
 		FA96333C1779DF8300849035 /* SessionCustomCell.m in Sources */ = {isa = PBXBuildFile; fileRef = FA96333B1779DF8300849035 /* SessionCustomCell.m */; };
 		FA96333F1779DFB300849035 /* SubclassSessionCell.m in Sources */ = {isa = PBXBuildFile; fileRef = FA96333E1779DFB300849035 /* SubclassSessionCell.m */; };
 		FA9633411779DFC600849035 /* SubclassSessionCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA9633401779DFC600849035 /* SubclassSessionCell.xib */; };
+		FAA0F11D178D6AC800D7B3C6 /* FuelTypesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FAA0F11B178D6AC800D7B3C6 /* FuelTypesViewController.m */; };
+		FAA0F11E178D6AC800D7B3C6 /* FuelTypesViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FAA0F11C178D6AC800D7B3C6 /* FuelTypesViewController.xib */; };
 		FAA50868178C22BD00AB962B /* ContactsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FAA50866178C22BD00AB962B /* ContactsViewController.m */; };
 		FAA50869178C22BD00AB962B /* ContactsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FAA50867178C22BD00AB962B /* ContactsViewController.xib */; };
 /* End PBXBuildFile section */
@@ -199,6 +201,9 @@
 		FA96333D1779DFB300849035 /* SubclassSessionCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SubclassSessionCell.h; sourceTree = "<group>"; };
 		FA96333E1779DFB300849035 /* SubclassSessionCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SubclassSessionCell.m; sourceTree = "<group>"; };
 		FA9633401779DFC600849035 /* SubclassSessionCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = SubclassSessionCell.xib; sourceTree = "<group>"; };
+		FAA0F11A178D6AC800D7B3C6 /* FuelTypesViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FuelTypesViewController.h; sourceTree = "<group>"; };
+		FAA0F11B178D6AC800D7B3C6 /* FuelTypesViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FuelTypesViewController.m; sourceTree = "<group>"; };
+		FAA0F11C178D6AC800D7B3C6 /* FuelTypesViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = FuelTypesViewController.xib; sourceTree = "<group>"; };
 		FAA50865178C22BD00AB962B /* ContactsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ContactsViewController.h; sourceTree = "<group>"; };
 		FAA50866178C22BD00AB962B /* ContactsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ContactsViewController.m; sourceTree = "<group>"; };
 		FAA50867178C22BD00AB962B /* ContactsViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = ContactsViewController.xib; sourceTree = "<group>"; };
@@ -500,6 +505,9 @@
 				FA42F3C1178C51850077BB30 /* CarListViewController.h */,
 				FA42F3C2178C51850077BB30 /* CarListViewController.m */,
 				FA42F3C3178C51850077BB30 /* CarListViewController.xib */,
+				FAA0F11A178D6AC800D7B3C6 /* FuelTypesViewController.h */,
+				FAA0F11B178D6AC800D7B3C6 /* FuelTypesViewController.m */,
+				FAA0F11C178D6AC800D7B3C6 /* FuelTypesViewController.xib */,
 			);
 			name = "Settings View Controllers";
 			sourceTree = "<group>";
@@ -577,6 +585,7 @@
 				FAA50869178C22BD00AB962B /* ContactsViewController.xib in Resources */,
 				FA42F3BF178C36780077BB30 /* FavoriteContactsViewController.xib in Resources */,
 				FA42F3C5178C51850077BB30 /* CarListViewController.xib in Resources */,
+				FAA0F11E178D6AC800D7B3C6 /* FuelTypesViewController.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -628,6 +637,7 @@
 				FAA50868178C22BD00AB962B /* ContactsViewController.m in Sources */,
 				FA42F3BE178C36780077BB30 /* FavoriteContactsViewController.m in Sources */,
 				FA42F3C4178C51850077BB30 /* CarListViewController.m in Sources */,
+				FAA0F11D178D6AC800D7B3C6 /* FuelTypesViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

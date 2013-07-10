@@ -34,7 +34,10 @@
 
 #pragma mark Other Methods
 
-
+- (void)selectedCar:(NSString *)car
+{
+	NSLog(@"car = %@", car);
+}
 
 #pragma mark UIAlertViewDelegate
 
@@ -56,6 +59,7 @@
 		[self.navigationController pushViewController:vc animated:YES];
 	} else if (indexPath.row == 2) {
 		CarListViewController *vc = [[CarListViewController alloc] init];
+		vc.delegate = self;
 		[self.navigationController pushViewController:vc animated:YES];
 	} else if (indexPath.row == 3) {
 		

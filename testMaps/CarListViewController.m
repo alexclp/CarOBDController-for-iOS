@@ -18,6 +18,7 @@
 @synthesize carList;
 @synthesize tableView;
 @synthesize checkedIndexPath;
+@synthesize delegate;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -41,6 +42,7 @@
     UITableViewCell *cell = [self.tableView cellForRowAtIndexPath:indexPath];
     cell.accessoryType = UITableViewCellAccessoryCheckmark;
     self.checkedIndexPath = indexPath;
+	[self.delegate selectedCar:[self.carList objectAtIndex:indexPath.row]];
 }
 
 #pragma mark UITableView Data Source

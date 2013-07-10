@@ -368,7 +368,6 @@ static CarInfoDatabase *database;
 				[dictionary setObject:name forKey:@"name"];
 				[dictionary setObject:phone forKey:@"phone"];
 				[arrayToAdd addObject:dictionary];
-				NSLog(@"array = %@", arrayToAdd);
 			}
 			
 			sqlite3_finalize(statement);
