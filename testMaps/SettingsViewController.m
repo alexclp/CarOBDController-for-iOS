@@ -38,6 +38,11 @@
 	NSLog(@"car = %@", car);
 }
 
+- (void)selectedFuel:(NSString *)fuel
+{
+	NSLog(@"fuel = %@", fuel);
+}
+
 #pragma mark UIAlertViewDelegate
 
 - (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex
