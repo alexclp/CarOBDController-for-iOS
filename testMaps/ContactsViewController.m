@@ -157,7 +157,6 @@
 
 - (void)viewWillDisappear:(BOOL)animated
 {
-	NSLog(@"lala");
 	NSMutableDictionary *dictionary = [NSMutableDictionary dictionary];
 	for (NSString *name in self.contactsToAdd) {
 		NSString *phone = [self.allContacts objectForKey:name];

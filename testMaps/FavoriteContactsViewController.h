@@ -14,8 +14,6 @@
 
 @property (strong, nonatomic) NSArray *contactList;
 
-- (void)reloadAllData;
-
 - (IBAction)reloadData:(UIButton *)sender;
 
 @end

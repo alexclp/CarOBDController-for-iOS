@@ -12,5 +12,7 @@
 
 @property (strong, nonatomic) IBOutlet UITableView *tableView;
 @property (strong, nonatomic) NSArray *carList;
+@property (strong, nonatomic) NSString *selectedCar;
+@property (strong, nonatomic) NSIndexPath *checkedIndexPath;
 
 @end

@@ -17,6 +17,7 @@
 
 @synthesize carList;
 @synthesize tableView;
+@synthesize checkedIndexPath;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -31,8 +32,15 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
-	[self.tableView deselectRowAtIndexPath:indexPath animated:YES];
-	
+	if(self.checkedIndexPath)
+    {
+        UITableViewCell* uncheckCell = [self.tableView
+										cellForRowAtIndexPath:self.checkedIndexPath];
+        uncheckCell.accessoryType = UITableViewCellAccessoryNone;
+    }
+    UITableViewCell *cell = [self.tableView cellForRowAtIndexPath:indexPath];
+    cell.accessoryType = UITableViewCellAccessoryCheckmark;
+    self.checkedIndexPath = indexPath;
 }
 
 #pragma mark UITableView Data Source
@@ -53,7 +61,12 @@
 		cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:identifier];
 	}
 	
-	cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+	if ([self.checkedIndexPath isEqual:indexPath]) {
+		cell.accessoryType = UITableViewCellAccessoryCheckmark;
+	} else {
+		cell.accessoryType = UITableViewCellAccessoryNone;
+	}
+	
 	cell.selectionStyle = UITableViewCellSelectionStyleGray;
 	cell.textLabel.text = [self.carList objectAtIndex:indexPath.row];
 	
@@ -67,8 +80,6 @@
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
 	self.carList = [[NSArray alloc] initWithArray:[[CarInfoDatabase database] getCarList]];
-//	[self.tableView reloadData];
-	NSLog(@"car list = %@", self.carList);
 }
 
 - (void)didReceiveMemoryWarning
