@@ -9,6 +9,7 @@
 #import "SettingsViewController.h"
 #import "ContactsViewController.h"
 #import "FavoriteContactsViewController.h"
+#import "CarInfoDatabase.h"
 
 @interface SettingsViewController ()
 
@@ -32,6 +33,15 @@
 }
 
 #pragma mark Other Methods
+
+- (BOOL)checkForCarInfo
+{	
+	Car *car = [[CarInfoDatabase database] getCurrentCar];
+	if (!car) {
+		return NO;
+	}
+	return YES;
+}
 
 - (void)selectedCar:(NSString *)car
 {
