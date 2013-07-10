@@ -33,6 +33,7 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
+	[self.tableView deselectRowAtIndexPath:indexPath animated:YES];
 	if(self.checkedIndexPath)
     {
         UITableViewCell* uncheckCell = [self.tableView
@@ -69,7 +70,6 @@
 		cell.accessoryType = UITableViewCellAccessoryNone;
 	}
 	
-	cell.selectionStyle = UITableViewCellSelectionStyleGray;
 	cell.textLabel.text = [self.carList objectAtIndex:indexPath.row];
 	
 	return cell;

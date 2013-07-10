@@ -63,7 +63,6 @@
 		cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:identifier];
 	}
 	
-	cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
 	cell.textLabel.text = [self.fuelTypesArray objectAtIndex:indexPath.row];
 	
 	return cell;
