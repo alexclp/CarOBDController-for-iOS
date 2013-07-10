@@ -10,18 +10,20 @@
 
 @implementation Car
 
-@synthesize carCode;
 @synthesize carID;
-@synthesize formula;
-@synthesize description;
+@synthesize ownerID;
+@synthesize ownerName;
+@synthesize carName;
+@synthesize fuelType;
 
-+ (Car *)createCarWithID:(NSString *)ID carCode:(NSString *)code description:(NSString*)desc andFormula:(NSString *)form
++ (Car *)createCarWithCarName:(NSString *)carName fuelType:(NSString *)fuel carID:(NSString *)cid ownerID:(NSString *)oid andOwnerName:(NSString *)owner
 {
 	Car *car = [[Car alloc] init];
-	car.carID = ID;
-	car.carCode = code;
-	car.description = desc;
-	car.formula = form;
+	car.carName = carName;
+	car.fuelType = fuel;
+	car.carID = cid;
+	car.ownerName = owner;
+	car.ownerID = oid;
 	return car;
 }
 

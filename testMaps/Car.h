@@ -10,11 +10,12 @@
 
 @interface Car : NSObject
 
-@property (retain, nonatomic) NSString *carID;
-@property (retain, nonatomic) NSString *carCode;
-@property (retain, nonatomic) NSString *description;
-@property (retain, nonatomic) NSString *formula;
+@property (strong, nonatomic) NSString *carID;
+@property (strong, nonatomic) NSString *ownerName;
+@property (strong, nonatomic) NSString *carName;
+@property (strong, nonatomic) NSString *fuelType;
+@property (strong, nonatomic) NSString *ownerID;
 
-+ (Car *)createCarWithID:(NSString *)ID carCode:(NSString *)code description:(NSString*)desc andFormula:(NSString *)form;
++ (Car *)createCarWithCarName:(NSString *)carName fuelType:(NSString *)fuel carID:(NSString *)cid ownerID:(NSString *)oid andOwnerName:(NSString *)owner;
 
 @end
