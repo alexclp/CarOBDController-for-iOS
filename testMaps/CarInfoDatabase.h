@@ -41,5 +41,6 @@
 
 
 - (void)updateCarDocumentWithData:(NSDictionary *)data;
+- (void)updateCarInfoWithData:(Car *)car;
 
 @end
