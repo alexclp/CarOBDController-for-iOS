@@ -9,7 +9,6 @@
 #import "SettingsViewController.h"
 #import "ContactsViewController.h"
 #import "FavoriteContactsViewController.h"
-#import "CarListViewController.h"
 
 @interface SettingsViewController ()
 
@@ -62,7 +61,9 @@
 		vc.delegate = self;
 		[self.navigationController pushViewController:vc animated:YES];
 	} else if (indexPath.row == 3) {
-		
+		FuelTypesViewController *vc = [[FuelTypesViewController alloc] init];
+		vc.delegate = self;
+		[self.navigationController pushViewController:vc animated:YES];
 	}
 }
 

@@ -8,6 +8,20 @@
 
 #import <UIKit/UIKit.h>
 
-@interface FuelTypesViewController : UIViewController
+@class FuelTypesViewController;
+
+@protocol SelectedFuelType <NSObject>
+
+- (void)selectedFuel:(NSString *)fuel;
+
+@end
+
+@interface FuelTypesViewController : UIViewController <UITableViewDelegate, UITableViewDataSource>
+
+@property (strong, nonatomic) IBOutlet UITableView *tableView;
+
+@property (strong, nonatomic) NSArray *fuelTypesArray;
+@property (strong, nonatomic) id <SelectedFuelType> delegate;
+@property (strong, nonatomic) NSIndexPath *checkedIndexPath;
 
 @end
