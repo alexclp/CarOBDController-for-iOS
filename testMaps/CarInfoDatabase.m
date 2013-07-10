@@ -365,11 +365,8 @@ static CarInfoDatabase *database;
 				NSMutableDictionary *dictionary = [NSMutableDictionary dictionary];
 				NSString *name = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 0)];
 				NSString *phone = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 1)];
-//				NSLog(@"name = %@", name);
-//				NSLog(@"phone = %@", phone);
 				[dictionary setObject:name forKey:@"name"];
 				[dictionary setObject:phone forKey:@"phone"];
-//				NSLog(@"dict = %@", dictionary);
 				[arrayToAdd addObject:dictionary];
 				NSLog(@"array = %@", arrayToAdd);
 			}
@@ -378,7 +375,6 @@ static CarInfoDatabase *database;
 		}
 		sqlite3_close(database);
 	}
-//	NSLog(@"array = %@", arrayToAdd);
 	return arrayToAdd.copy;
 }
 
