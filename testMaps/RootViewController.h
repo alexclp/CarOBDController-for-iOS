@@ -7,8 +7,13 @@
 //
 
 #import <UIKit/UIKit.h>
+#import <CoreLocation/CoreLocation.h>
 
 @interface RootViewController : UIViewController
+
+@property (strong, nonatomic) CLLocationManager *locationManager;
+
+// UIView stuff
 
 @property (strong, nonatomic) IBOutlet UILabel *carName;
 @property (strong, nonatomic) IBOutlet UILabel *carVin;
@@ -20,5 +25,7 @@
 - (IBAction)pushErrorViewController:(UIButton *)sender;
 - (IBAction)pushSettingsViewController:(UIButton *)button;
 - (IBAction)pushFindMyCarViewController:(UIButton *)button;
+
+- (IBAction)parkMycar:(UIButton *)button;
 
 @end
