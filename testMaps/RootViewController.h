@@ -19,5 +19,6 @@
 - (IBAction)pushCarDocsViewController:(UIButton *)button;
 - (IBAction)pushErrorViewController:(UIButton *)sender;
 - (IBAction)pushSettingsViewController:(UIButton *)button;
+- (IBAction)pushFindMyCarViewController:(UIButton *)button;
 
 @end
