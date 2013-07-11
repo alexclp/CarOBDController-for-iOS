@@ -49,7 +49,7 @@
 	
 	self.locationManager = [[CLLocationManager alloc] init];
 	self.locationManager.distanceFilter = kCLDistanceFilterNone; // whenever we move
-    self.locationManager.desiredAccuracy = kCLLocationAccuracyHundredMeters; // 100 m
+    self.locationManager.desiredAccuracy = kCLLocationAccuracyBest; // 100 m
     [self.locationManager startUpdatingLocation];
 }
 
