@@ -12,6 +12,7 @@
 #import "CarInfoDatabase.h"
 #import "Car.h"
 #import "RootViewController.h"
+#import "DocsDataViewController.h"
 
 @interface SettingsViewController ()
 
@@ -103,6 +104,12 @@
 		FuelTypesViewController *vc = [[FuelTypesViewController alloc] init];
 		vc.delegate = self;
 		[self.navigationController pushViewController:vc animated:YES];
+	} else if (indexPath.row > 3) {
+		DocsDataViewController *vc = [[DocsDataViewController alloc] init];
+		vc.documentData = [[NSMutableDictionary alloc] init];
+		[vc.documentData setObject:[self.tableTitles objectAtIndex:indexPath.row] forKey:@"title"];
+		[self.navigationController pushViewController:vc animated:YES];
+		[vc release];
 	}
 }
 
@@ -110,7 +117,7 @@
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
-	NSInteger rows = 4;
+	NSInteger rows = self.tableTitles.count;
 	return rows;	
 }
 
@@ -156,7 +163,7 @@
 		self.navigationItem.rightBarButtonItem = doneButton;
 		self.inputName = [[UIAlertView alloc] initWithTitle:@"Name" message:nil delegate:self cancelButtonTitle:@"Done" otherButtonTitles:nil];
 		self.inputName.alertViewStyle = UIAlertViewStylePlainTextInput;
-		self.tableTitles = [[NSArray alloc] initWithObjects:@"Name", @"Contacts", @"Car", @"Fuel type", nil];
+		self.tableTitles = [[NSArray alloc] initWithObjects:@"Name", @"Contacts", @"Car", @"Fuel type", @"RCA", @"ITP", @"Casco", @"Revizie", nil];
 		[doneButton release];
 	} else {
 		self.inputName = [[UIAlertView alloc] initWithTitle:@"Name" message:nil delegate:self cancelButtonTitle:@"Done" otherButtonTitles:nil];
