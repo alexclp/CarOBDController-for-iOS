@@ -52,6 +52,7 @@
 		RootViewController *vc = [[RootViewController alloc] init];
 		[self.navigationController pushViewController:vc animated:YES];
 		[vc release];
+		self.initialSetup = NO;
 	}
 }
 
