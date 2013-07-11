@@ -172,6 +172,14 @@
 	}
 }
 
+- (void)viewWillDisappear:(BOOL)animated
+{
+	[super viewWillDisappear:animated];
+	if (!initialSetup) {
+		[[CarInfoDatabase database] updateCarInfoWithData:self.carInfo];
+	}
+}
+
 - (void)didReceiveMemoryWarning
 {
     [super didReceiveMemoryWarning];
