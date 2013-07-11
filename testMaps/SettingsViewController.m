@@ -42,12 +42,17 @@
 {
 	self.carInfo.carID = @"1";
 	self.carInfo.ownerID = @"1";
-	[[CarInfoDatabase database] insertCar:self.carInfo];
-	
-	RootViewController *vc = [[RootViewController alloc] init];
-	UINavigationController *navCon = [[UINavigationController alloc] initWithRootViewController:vc];
-	[vc release];
-	[navCon release];
+	if (!self.carInfo.carName && !self.carInfo.ownerName) {
+		UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Atentie!" message:@"Completati va rog numele dumneavoastra si informatiile despre masina" delegate:self cancelButtonTitle:@"OK" otherButtonTitles:nil];
+		[alertView show];
+		[alertView release];
+	} else {
+		[[CarInfoDatabase database] insertCar:self.carInfo];
+		
+		RootViewController *vc = [[RootViewController alloc] init];
+		[self.navigationController pushViewController:vc animated:YES];
+		[vc release];
+	}
 }
 
 - (BOOL)checkForCarInfo
@@ -62,11 +67,13 @@
 - (void)selectedCar:(NSString *)car
 {
 	self.carInfo.carName = car;
+	[self.tableView reloadData];
 }
 
 - (void)selectedFuel:(NSString *)fuel
 {
 	self.carInfo.fuelType = fuel;
+	[self.tableView reloadData];
 }
 
 #pragma mark UIAlertViewDelegate
@@ -124,6 +131,10 @@
 	if (indexPath.row == 0) {
 		cell.detailTextLabel.text = self.name;
 		cell.accessoryType = UITableViewCellAccessoryNone;
+	} else if (indexPath.row == 2) {
+		cell.detailTextLabel.text = self.carInfo.carName;
+	} else if (indexPath.row == 3) {
+		cell.detailTextLabel.text = self.carInfo.fuelType;
 	}
 	
 		
