@@ -7,9 +7,8 @@
 //
 
 #import "AppDelegate.h"
-#import "MapViewController.h"
-#import "MainViewController.h"
 #import "RootViewController.h"
+#import "SettingsViewController.h"
 
 @implementation AppDelegate
 
@@ -40,6 +39,10 @@
         [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"HasLaunchedOnce"];
         [[NSUserDefaults standardUserDefaults] synchronize];
         // This is the first launch ever
+		SettingsViewController *settings = [[SettingsViewController alloc] init];
+		settings.initialSetup = YES;
+		UINavigationController *navCon = [[UINavigationController alloc] initWithRootViewController:settings];
+		[self.window addSubview:navCon.view];
     }
 	
     [self.window makeKeyAndVisible];

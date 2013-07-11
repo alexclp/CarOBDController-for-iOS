@@ -10,6 +10,8 @@
 #import "CarListViewController.h"
 #import "FuelTypesViewController.h"
 
+@class Car;
+
 @interface SettingsViewController : UIViewController <UITableViewDataSource, UITableViewDelegate, UIAlertViewDelegate, SelectedCar, SelectedFuelType>
 
 @property (strong, nonatomic) IBOutlet UITableView *tableView;
@@ -18,5 +20,7 @@
 @property (strong, nonatomic) NSArray *tableTitles;
 @property (strong, nonatomic) NSString *name;
 @property (strong, nonatomic) NSMutableDictionary *contactsList;
+@property (assign, nonatomic) BOOL initialSetup;
+@property (strong, nonatomic) Car *carInfo;
 
 @end

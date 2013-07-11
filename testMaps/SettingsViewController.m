@@ -10,6 +10,8 @@
 #import "ContactsViewController.h"
 #import "FavoriteContactsViewController.h"
 #import "CarInfoDatabase.h"
+#import "Car.h"
+#import "RootViewController.h"
 
 @interface SettingsViewController ()
 
@@ -22,6 +24,8 @@
 @synthesize name;
 @synthesize inputName;
 @synthesize contactsList;
+@synthesize initialSetup;
+@synthesize carInfo;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -34,6 +38,18 @@
 
 #pragma mark Other Methods
 
+- (void)insertDataFirstTime
+{
+	self.carInfo.carID = @"1";
+	self.carInfo.ownerID = @"1";
+	[[CarInfoDatabase database] insertCar:self.carInfo];
+	
+	RootViewController *vc = [[RootViewController alloc] init];
+	UINavigationController *navCon = [[UINavigationController alloc] initWithRootViewController:vc];
+	[vc release];
+	[navCon release];
+}
+
 - (BOOL)checkForCarInfo
 {	
 	Car *car = [[CarInfoDatabase database] getCurrentCar];
@@ -45,19 +61,19 @@
 
 - (void)selectedCar:(NSString *)car
 {
-	NSLog(@"car = %@", car);
+	self.carInfo.carName = car;
 }
 
 - (void)selectedFuel:(NSString *)fuel
 {
-	NSLog(@"fuel = %@", fuel);
+	self.carInfo.fuelType = fuel;
 }
 
 #pragma mark UIAlertViewDelegate
 
 - (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex
 {
-	self.name = [[self.inputName textFieldAtIndex:0] text];
+	self.name = self.carInfo.ownerName = [[self.inputName textFieldAtIndex:0] text];
 	[self.tableView reloadData];
 }
 
@@ -121,9 +137,20 @@
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
 	
-	self.inputName = [[UIAlertView alloc] initWithTitle:@"Name" message:nil delegate:self cancelButtonTitle:@"Done" otherButtonTitles:nil];
-	self.inputName.alertViewStyle = UIAlertViewStylePlainTextInput;
-	self.tableTitles = [[NSArray alloc] initWithObjects:@"Name", @"Contacts", @"Car", @"Fuel type", nil];
+	self.carInfo = [[Car alloc] init];
+	
+	if (initialSetup) {
+		UIBarButtonItem *doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(insertDataFirstTime)];
+		self.navigationItem.rightBarButtonItem = doneButton;
+		self.inputName = [[UIAlertView alloc] initWithTitle:@"Name" message:nil delegate:self cancelButtonTitle:@"Done" otherButtonTitles:nil];
+		self.inputName.alertViewStyle = UIAlertViewStylePlainTextInput;
+		self.tableTitles = [[NSArray alloc] initWithObjects:@"Name", @"Contacts", @"Car", @"Fuel type", nil];
+		[doneButton release];
+	} else {
+		self.inputName = [[UIAlertView alloc] initWithTitle:@"Name" message:nil delegate:self cancelButtonTitle:@"Done" otherButtonTitles:nil];
+		self.inputName.alertViewStyle = UIAlertViewStylePlainTextInput;
+		self.tableTitles = [[NSArray alloc] initWithObjects:@"Name", @"Contacts", @"Car", @"Fuel type", nil];
+	}
 }
 
 - (void)didReceiveMemoryWarning
