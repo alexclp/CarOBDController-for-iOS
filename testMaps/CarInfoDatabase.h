@@ -27,6 +27,7 @@
 - (void)insertCarDocument:(NSDictionary *)document;
 - (void)insertContact:(NSDictionary *)contacts;
 - (void)insertCar:(Car *)car;
+- (void)inserParkingSpotWithData:(NSDictionary *)data;
 
 - (NSString *)getErrorInfo:(NSString *)error;
 - (NSString *)getSessionID;

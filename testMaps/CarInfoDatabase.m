@@ -88,6 +88,27 @@ static CarInfoDatabase *database;
 
 #pragma Insert To Database
 
+- (void)inserParkingSpotWithData:(NSDictionary *)data
+{
+	sqlite3_stmt *statement;
+	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
+	const char *dbPath = [self.pathToDatabase UTF8String];
+	
+	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
+		NSString *insertSQL = [NSString stringWithFormat:@"INSERT INTO CarPark (carID, date, lng, lat) VALUES (\"%@\", \"%@\", \"%@\", \"%@\"", [data objectForKey:@"carID"] , [data objectForKey:@"date"], [data objectForKey:@"lng"], [data objectForKey:@"lat"]];
+		const char *insert_stmt = [insertSQL UTF8String];
+		
+		sqlite3_prepare_v2(database, insert_stmt, -1, &statement, NULL);
+		if (sqlite3_step(statement) == SQLITE_DONE) {
+			NSLog(@"Parking spot added");
+		} else {
+			NSLog(@"Parking spot failed to add");
+		}
+		sqlite3_finalize(statement);
+		sqlite3_close(database);
+	}
+}
+
 - (void)insertCar:(Car *)car
 {
 	sqlite3_stmt *statement;
