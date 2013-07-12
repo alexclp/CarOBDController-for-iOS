@@ -88,7 +88,7 @@ static CarInfoDatabase *database;
 
 #pragma Insert To Database
 
-- (void)inserParkingSpotWithData:(NSDictionary *)data
+- (void)insertParkingSpotWithData:(NSDictionary *)data
 {
 	sqlite3_stmt *statement;
 	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
