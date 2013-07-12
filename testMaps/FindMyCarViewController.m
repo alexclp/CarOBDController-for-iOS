@@ -15,7 +15,6 @@
 @implementation FindMyCarViewController
 
 @synthesize mapView;
-@synthesize locationManager;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -26,20 +25,9 @@
     return self;
 }
 
-- (CLLocation *)deviceLocation
+- (IBAction)getDirections:(UIButton *)button
 {
-	CLLocation *theLocation = [[CLLocation alloc]  initWithLatitude:self.locationManager.location.coordinate.latitude longitude:self.locationManager.location.coordinate.longitude];
-    return theLocation;
-}
-
-- (NSString *)currentDate
-{
-	NSDate *date = [NSDate date];
-	NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
-	[formatter setDateFormat:@"dd/MM/yyyy HH:mm:ss"];
 	
-	NSString *stringFromDate = [formatter stringFromDate:date];
-	return stringFromDate;
 }
 
 - (void)viewDidLoad
@@ -47,10 +35,7 @@
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
 	
-	self.locationManager = [[CLLocationManager alloc] init];
-	self.locationManager.distanceFilter = kCLDistanceFilterNone; // whenever we move
-    self.locationManager.desiredAccuracy = kCLLocationAccuracyBest; // 100 m
-    [self.locationManager startUpdatingLocation];
+	
 }
 
 - (void)didReceiveMemoryWarning
