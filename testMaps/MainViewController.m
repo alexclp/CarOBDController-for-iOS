@@ -81,7 +81,7 @@
 {
 	NSDate *date = [NSDate date];
 	NSDateFormatter *df = [[NSDateFormatter alloc] init];
-	[df setDateFormat:@"dd/MM/yyyy HH:mm:ss"];
+	[df setDateFormat:@"yyyy-MM-dd HH:mm:ss"];
 	NSString *stringFromDate = [df stringFromDate:date];
 	return stringFromDate;
 }
