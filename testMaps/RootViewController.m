@@ -110,6 +110,9 @@
 	[dictionary setObject:@"1" forKey:@"carID"];
 	//	Writting to database next
 	[[CarInfoDatabase database] insertParkingSpotWithData:dictionary];
+	UIAlertView *success = [[UIAlertView alloc] initWithTitle:@"Success!" message:@"Parcare realizata cu success" delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil];
+	[success show];
+	[success release];
 }
 
 #pragma mark View Lifecycle

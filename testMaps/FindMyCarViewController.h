@@ -12,6 +12,8 @@
 
 @interface FindMyCarViewController : UIViewController
 
+@property (strong, nonatomic) NSDictionary *coordinates;
+
 @property (strong, nonatomic) IBOutlet MKMapView *mapView;
 
 - (IBAction)getDirections:(UIButton *)button;
