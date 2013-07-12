@@ -471,4 +471,28 @@ static CarInfoDatabase *database;
 	return selectedCar;
 }
 
+- (NSDictionary *)getParkingSpot
+{
+	NSMutableDictionary *dictionary = [[NSMutableDictionary alloc] init];
+	
+	sqlite3_stmt *statement;
+	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
+	const char *dbPath = [self.pathToDatabase UTF8String];
+	
+	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
+		NSString *query = @"select lat, lng from carpark_v";
+		const char *query_stmt = [query UTF8String];
+		
+		if (sqlite3_prepare_v2(database, query_stmt, -1, &statement, NULL) == SQLITE_OK) {
+			if (sqlite3_step(statement) == SQLITE_ROW) {
+				[dictionary setObject:[NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 0)] forKey:@"latitude"];
+				[dictionary setObject:[NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 1)] forKey:@"longitude"];
+			}
+			sqlite3_finalize(statement);
+		}
+		sqlite3_close(database);
+	}
+	return dictionary.copy;
+}
+
 @end
