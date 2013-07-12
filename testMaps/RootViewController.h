@@ -11,8 +11,6 @@
 
 @interface RootViewController : UIViewController
 
-@property (strong, nonatomic) CLLocationManager *locationManager;
-
 // UIView stuff
 
 @property (strong, nonatomic) IBOutlet UILabel *carName;
@@ -25,7 +23,5 @@
 - (IBAction)pushErrorViewController:(UIButton *)sender;
 - (IBAction)pushSettingsViewController:(UIButton *)button;
 - (IBAction)pushFindMyCarViewController:(UIButton *)button;
-
-- (IBAction)parkMycar:(UIButton *)button;
 
 @end

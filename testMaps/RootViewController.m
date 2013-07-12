@@ -25,7 +25,6 @@
 @synthesize carName;
 @synthesize carVin;
 @synthesize ownerName;
-@synthesize locationManager;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -34,25 +33,6 @@
         // Custom initialization
     }
     return self;
-}
-
-- (NSDictionary *)deviceLocation
-{
-//	CLLocation *theLocation = [[CLLocation alloc]  initWithLatitude:self.locationManager.location.coordinate.latitude longitude:self.locationManager.location.coordinate.longitude];
-	NSMutableDictionary *theLocation = [[[NSMutableDictionary alloc] init] autorelease];
-	[theLocation setObject:[NSString stringWithFormat:@"%f", self.locationManager.location.coordinate.latitude] forKey:@"latitude"];
-	[theLocation setObject:[NSString stringWithFormat:@"%f" ,self.locationManager.location.coordinate.longitude] forKey:@"longitude"];
-    return theLocation.copy;
-}
-
-- (NSString *)currentDate
-{
-	NSDate *date = [NSDate date];
-	NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
-	[formatter setDateFormat:@"yyyy-MM-dd HH:mm:ss"];
-	
-	NSString *stringFromDate = [formatter stringFromDate:date];
-	return stringFromDate;
 }
 
 #pragma mark User Interaction
@@ -99,24 +79,6 @@
 	[fvc release];
 }
 
-- (IBAction)parkMycar:(UIButton *)button
-{
-	NSDictionary *currentLocation = [self deviceLocation];
-	NSLog(@"current = %@", currentLocation);
-	NSString *date = [self currentDate];
-	NSMutableDictionary *dictionary = [[NSMutableDictionary alloc] init];
-	[dictionary setObject:[currentLocation objectForKey:@"latitude"] forKey:@"latitude"];
-	[dictionary setObject:[currentLocation objectForKey:@"longitude"] forKey:@"longitude"];
-	[dictionary setObject:date forKey:@"date"];
-	[dictionary setObject:@"01" forKey:@"carID"];
-	NSLog(@"dictionary = %@", dictionary);
-	//	Writting to database next
-	[[CarInfoDatabase database] insertParkingSpotWithData:dictionary];
-	UIAlertView *success = [[UIAlertView alloc] initWithTitle:@"Success!" message:@"Parcare realizata cu success" delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil];
-	[success show];
-	[success release];
-}
-
 #pragma mark View Lifecycle
 
 - (void)viewDidLoad
@@ -125,10 +87,6 @@
     // Do any additional setup after loading the view from its nib.
 	self.navigationItem.hidesBackButton = YES;
 
-	self.locationManager = [[CLLocationManager alloc] init];
-	self.locationManager.distanceFilter = kCLDistanceFilterNone; // whenever we move
-    self.locationManager.desiredAccuracy = kCLLocationAccuracyBest; // 100 m
-    [self.locationManager startUpdatingLocation];
 	
 	self.title = @"Choose action";
 	NSString *imagePath = [[NSBundle mainBundle] pathForResource:@"rrevb" ofType:@"jpg"];

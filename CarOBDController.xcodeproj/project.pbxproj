@@ -11,6 +11,7 @@
 		FA42F3BF178C36780077BB30 /* FavoriteContactsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA42F3BD178C36780077BB30 /* FavoriteContactsViewController.xib */; };
 		FA42F3C4178C51850077BB30 /* CarListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA42F3C2178C51850077BB30 /* CarListViewController.m */; };
 		FA42F3C5178C51850077BB30 /* CarListViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA42F3C3178C51850077BB30 /* CarListViewController.xib */; };
+		FA44A0FD17902B1D00232CF5 /* location.gpx in Resources */ = {isa = PBXBuildFile; fileRef = FA44A0FC17902B1D00232CF5 /* location.gpx */; };
 		FA4560421788B44D0032C867 /* SettingsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA4560401788B44D0032C867 /* SettingsViewController.m */; };
 		FA4560431788B44D0032C867 /* SettingsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA4560411788B44D0032C867 /* SettingsViewController.xib */; };
 		FA4560451789026E0032C867 /* AddressBookUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA4560441789026E0032C867 /* AddressBookUI.framework */; };
@@ -94,6 +95,7 @@
 		FA42F3C1178C51850077BB30 /* CarListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CarListViewController.h; sourceTree = "<group>"; };
 		FA42F3C2178C51850077BB30 /* CarListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CarListViewController.m; sourceTree = "<group>"; };
 		FA42F3C3178C51850077BB30 /* CarListViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CarListViewController.xib; sourceTree = "<group>"; };
+		FA44A0FC17902B1D00232CF5 /* location.gpx */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = location.gpx; sourceTree = "<group>"; };
 		FA45603F1788B44D0032C867 /* SettingsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SettingsViewController.h; sourceTree = "<group>"; };
 		FA4560401788B44D0032C867 /* SettingsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SettingsViewController.m; sourceTree = "<group>"; };
 		FA4560411788B44D0032C867 /* SettingsViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = SettingsViewController.xib; sourceTree = "<group>"; };
@@ -313,6 +315,7 @@
 			isa = PBXGroup;
 			children = (
 				FA96332D1778668A00849035 /* CarData.db */,
+				FA44A0FC17902B1D00232CF5 /* location.gpx */,
 				FA55B0AE1775B6790019DF23 /* CarOBDController */,
 				FA55B0A71775B6790019DF23 /* Frameworks */,
 				FA55B0A61775B6790019DF23 /* Products */,
@@ -595,6 +598,7 @@
 				FA42F3C5178C51850077BB30 /* CarListViewController.xib in Resources */,
 				FAA0F11E178D6AC800D7B3C6 /* FuelTypesViewController.xib in Resources */,
 				FA793490178EDDE100A46761 /* FindMyCarViewController.xib in Resources */,
+				FA44A0FD17902B1D00232CF5 /* location.gpx in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
