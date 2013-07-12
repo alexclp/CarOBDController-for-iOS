@@ -49,7 +49,7 @@
 {
 	NSDate *date = [NSDate date];
 	NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
-	[formatter setDateFormat:@"dd/MM/yyyy HH:mm:ss"];
+	[formatter setDateFormat:@"yyyy-MM-dd HH:mm:ss"];
 	
 	NSString *stringFromDate = [formatter stringFromDate:date];
 	return stringFromDate;
@@ -102,12 +102,14 @@
 - (IBAction)parkMycar:(UIButton *)button
 {
 	NSDictionary *currentLocation = [self deviceLocation];
+	NSLog(@"current = %@", currentLocation);
 	NSString *date = [self currentDate];
 	NSMutableDictionary *dictionary = [[NSMutableDictionary alloc] init];
 	[dictionary setObject:[currentLocation objectForKey:@"latitude"] forKey:@"latitude"];
 	[dictionary setObject:[currentLocation objectForKey:@"longitude"] forKey:@"longitude"];
 	[dictionary setObject:date forKey:@"date"];
-	[dictionary setObject:@"1" forKey:@"carID"];
+	[dictionary setObject:@"01" forKey:@"carID"];
+	NSLog(@"dictionary = %@", dictionary);
 	//	Writting to database next
 	[[CarInfoDatabase database] insertParkingSpotWithData:dictionary];
 	UIAlertView *success = [[UIAlertView alloc] initWithTitle:@"Success!" message:@"Parcare realizata cu success" delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil];
