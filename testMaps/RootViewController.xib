@@ -263,6 +263,7 @@
 						<reference key="NSNextKeyView" ref="56135581"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
+						<float key="IBUIAlpha">0.80000001192092896</float>
 						<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
 						<int key="IBUIContentHorizontalAlignment">0</int>
 						<int key="IBUIContentVerticalAlignment">0</int>
@@ -286,6 +287,7 @@
 						<reference key="NSNextKeyView" ref="359738499"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
+						<float key="IBUIAlpha">0.80000001192092896</float>
 						<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
 						<int key="IBUIContentHorizontalAlignment">0</int>
 						<int key="IBUIContentVerticalAlignment">0</int>
@@ -1490,6 +1492,7 @@
 					<string key="className">RootViewController</string>
 					<string key="superclassName">UIViewController</string>
 					<dictionary class="NSMutableDictionary" key="actions">
+						<string key="parkMycar:">UIButton</string>
 						<string key="pushCarDocsViewController:">UIButton</string>
 						<string key="pushErrorViewController:">UIButton</string>
 						<string key="pushFindMyCarViewController:">UIButton</string>
@@ -1498,6 +1501,10 @@
 						<string key="pushSettingsViewController:">UIButton</string>
 					</dictionary>
 					<dictionary class="NSMutableDictionary" key="actionInfosByName">
+						<object class="IBActionInfo" key="parkMycar:">
+							<string key="name">parkMycar:</string>
+							<string key="candidateClassName">UIButton</string>
+						</object>
 						<object class="IBActionInfo" key="pushCarDocsViewController:">
 							<string key="name">pushCarDocsViewController:</string>
 							<string key="candidateClassName">UIButton</string>
