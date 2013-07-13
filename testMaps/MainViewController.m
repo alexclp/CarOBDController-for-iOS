@@ -35,6 +35,7 @@
 @synthesize batteryVoltage;
 @synthesize fuelPercentage;
 @synthesize fuelBar;
+@synthesize timer;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -149,7 +150,7 @@
 	
 	if (!self.connected){
 		self.connected = YES;
-//		[self dismissViewControllerAnimated:YES completion:nil];
+		[self dismissViewControllerAnimated:YES completion:nil];
 		NSString *currentDate = [self getCurrentDate];
 		[[CarInfoDatabase database] insertNewSessionWithDate:currentDate];
 		self.sessionID = [[NSString alloc] initWithString:[[CarInfoDatabase database] getSessionID]];
@@ -310,7 +311,7 @@
 	[self customizeBars];
 //	[self debug];
 	
-	NSTimer *timer = [NSTimer scheduledTimerWithTimeInterval:300.0
+	self.timer = [NSTimer scheduledTimerWithTimeInterval:300.0
 									 target:self
 								   selector:@selector(startScan)
 								   userInfo:nil

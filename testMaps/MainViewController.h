@@ -34,6 +34,7 @@
 @property (strong, nonatomic) NSString *sessionID;
 
 @property (assign, nonatomic) BOOL connected;
+@property (strong, nonatomic) NSTimer *timer;
 
 - (void)startScan;
 - (void)stopScan;
