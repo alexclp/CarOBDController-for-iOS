@@ -34,6 +34,7 @@
         // app already launched
 		RootViewController *rvc = [[RootViewController alloc] init];
 		UINavigationController *navcon = [[UINavigationController alloc] initWithRootViewController:rvc];
+		[rvc release];
 		[self.window addSubview:navcon.view];
     } else {
         [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"HasLaunchedOnce"];
@@ -42,6 +43,7 @@
 		SettingsViewController *settings = [[SettingsViewController alloc] init];
 		settings.initialSetup = YES;
 		UINavigationController *navCon = [[UINavigationController alloc] initWithRootViewController:settings];
+		[settings release];
 		[self.window addSubview:navCon.view];
     }
 	
