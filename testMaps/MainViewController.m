@@ -171,8 +171,7 @@
 			self.rpmLabel.text = [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:YES], [sensor metricUnitString]];
 			[self.view setNeedsDisplay];
 			
-		}
-		else if(response.pid == 0x0D) {
+		} else if(response.pid == 0x0D) {
 //			Update Speed display
 			 
 			self.carData[4] = [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:YES], [sensor metricUnitString]];
