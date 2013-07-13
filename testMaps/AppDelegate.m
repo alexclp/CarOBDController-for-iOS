@@ -35,6 +35,7 @@
 		RootViewController *rvc = [[RootViewController alloc] init];
 		UINavigationController *navcon = [[UINavigationController alloc] initWithRootViewController:rvc];
 		[rvc release];
+		self.window.rootViewController = navcon;
 		[self.window addSubview:navcon.view];
     } else {
         [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"HasLaunchedOnce"];

@@ -149,7 +149,7 @@
 	
 	if (!self.connected){
 		self.connected = YES;
-		[self dismissViewControllerAnimated:YES completion:nil];
+//		[self dismissViewControllerAnimated:YES completion:nil];
 		NSString *currentDate = [self getCurrentDate];
 		[[CarInfoDatabase database] insertNewSessionWithDate:currentDate];
 		self.sessionID = [[NSString alloc] initWithString:[[CarInfoDatabase database] getSessionID]];
@@ -295,7 +295,7 @@
 - (void)viewDidAppear:(BOOL)animated
 {
 	self.modalVC = [[ModalViewController alloc] init];
-//	[self startScan];
+	[self startScan];
 	if (!self.connected) {
 		[self presentViewController:self.modalVC animated:NO completion:nil];
 		[self startScan];
@@ -311,11 +311,11 @@
 	[self customizeBars];
 //	[self debug];
 	
-	NSTimer *timer = [[NSTimer scheduledTimerWithTimeInterval:300.0
+	NSTimer *timer = [NSTimer scheduledTimerWithTimeInterval:300.0
 									 target:self
 								   selector:@selector(startScan)
 								   userInfo:nil
-									repeats:YES] autorelease];
+									repeats:YES];
 	
 	self.carData = [[NSMutableArray alloc] initWithObjects:@"", @"", @"", @"", @"", @"", @"", @"", @"", @"", nil];
 	self.carData[0] = @"01";
