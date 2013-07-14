@@ -197,6 +197,7 @@
 //			fuel level
 			self.fuelPercentage.text = [NSString stringWithFormat:@"%@ ", [sensor valueForMeasurement1:YES]];
 			self.fuelBar.value = self.fuelPercentage.text.floatValue/10;
+			NSLog(@"FUEL = %@", [NSString stringWithFormat:@"%@ ", [sensor valueForMeasurement1:YES]]);
 			[self.view setNeedsDisplay];
 
 		}
