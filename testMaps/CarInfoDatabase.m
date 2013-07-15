@@ -127,6 +127,7 @@ static CarInfoDatabase *database;
 		NSLog(@"insert = %@", insertSQL);
 		
 		sqlite3_prepare_v2(database, insert_stmt, -1, &statement, NULL);
+		NSLog(@"result = %d", sqlite3_step(statement));
 		if (sqlite3_step(statement) == SQLITE_DONE) {
 			NSLog(@"Car added");
 		} else {

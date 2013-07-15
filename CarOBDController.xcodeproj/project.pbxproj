@@ -73,6 +73,9 @@
 		FA55B1381775D4CC0019DF23 /* ModalViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA55B1361775D4CB0019DF23 /* ModalViewController.xib */; };
 		FA79348F178EDDE100A46761 /* FindMyCarViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA79348D178EDDE100A46761 /* FindMyCarViewController.m */; };
 		FA793490178EDDE100A46761 /* FindMyCarViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA79348E178EDDE100A46761 /* FindMyCarViewController.xib */; };
+		FA808EE3179413B500DB840A /* JASidePanelController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA808EE0179413B500DB840A /* JASidePanelController.m */; };
+		FA808EE4179413B500DB840A /* UIViewController+JASidePanel.m in Sources */ = {isa = PBXBuildFile; fileRef = FA808EE2179413B500DB840A /* UIViewController+JASidePanel.m */; };
+		FA808EE8179413D700DB840A /* RoundProgressBar.m in Sources */ = {isa = PBXBuildFile; fileRef = FA808EE7179413D700DB840A /* RoundProgressBar.m */; };
 		FA84DB35178B2BC40064F5E1 /* greendot.png in Resources */ = {isa = PBXBuildFile; fileRef = FA84DB34178B2BC40064F5E1 /* greendot.png */; };
 		FA84DB37178B2BC90064F5E1 /* reddot.jpg in Resources */ = {isa = PBXBuildFile; fileRef = FA84DB36178B2BC90064F5E1 /* reddot.jpg */; };
 		FA96332E1778668A00849035 /* CarData.db in Resources */ = {isa = PBXBuildFile; fileRef = FA96332D1778668A00849035 /* CarData.db */; };
@@ -196,6 +199,12 @@
 		FA79348C178EDDE100A46761 /* FindMyCarViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FindMyCarViewController.h; sourceTree = "<group>"; };
 		FA79348D178EDDE100A46761 /* FindMyCarViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FindMyCarViewController.m; sourceTree = "<group>"; };
 		FA79348E178EDDE100A46761 /* FindMyCarViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = FindMyCarViewController.xib; sourceTree = "<group>"; };
+		FA808EDF179413B500DB840A /* JASidePanelController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = JASidePanelController.h; sourceTree = "<group>"; };
+		FA808EE0179413B500DB840A /* JASidePanelController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = JASidePanelController.m; sourceTree = "<group>"; };
+		FA808EE1179413B500DB840A /* UIViewController+JASidePanel.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIViewController+JASidePanel.h"; sourceTree = "<group>"; };
+		FA808EE2179413B500DB840A /* UIViewController+JASidePanel.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIViewController+JASidePanel.m"; sourceTree = "<group>"; };
+		FA808EE6179413D700DB840A /* RoundProgressBar.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RoundProgressBar.h; sourceTree = "<group>"; };
+		FA808EE7179413D700DB840A /* RoundProgressBar.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RoundProgressBar.m; sourceTree = "<group>"; };
 		FA84DB34178B2BC40064F5E1 /* greendot.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = greendot.png; sourceTree = "<group>"; };
 		FA84DB36178B2BC90064F5E1 /* reddot.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = reddot.jpg; sourceTree = "<group>"; };
 		FA96332D1778668A00849035 /* CarData.db */ = {isa = PBXFileReference; lastKnownFileType = file; path = CarData.db; sourceTree = "<group>"; };
@@ -485,6 +494,26 @@
 			name = MeterView;
 			sourceTree = "<group>";
 		};
+		FA808EDE1794139F00DB840A /* JASidePanel */ = {
+			isa = PBXGroup;
+			children = (
+				FA808EDF179413B500DB840A /* JASidePanelController.h */,
+				FA808EE0179413B500DB840A /* JASidePanelController.m */,
+				FA808EE1179413B500DB840A /* UIViewController+JASidePanel.h */,
+				FA808EE2179413B500DB840A /* UIViewController+JASidePanel.m */,
+			);
+			name = JASidePanel;
+			sourceTree = "<group>";
+		};
+		FA808EE5179413C800DB840A /* Round Progress Bar */ = {
+			isa = PBXGroup;
+			children = (
+				FA808EE6179413D700DB840A /* RoundProgressBar.h */,
+				FA808EE7179413D700DB840A /* RoundProgressBar.m */,
+			);
+			name = "Round Progress Bar";
+			sourceTree = "<group>";
+		};
 		FA9633391779DE2A00849035 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
@@ -492,6 +521,8 @@
 				FA84DB34178B2BC40064F5E1 /* greendot.png */,
 				FA4874AE178178AD00F9C023 /* rrevb.jpg */,
 				FA4874B0178198FC00F9C023 /* gear.png */,
+				FA808EE5179413C800DB840A /* Round Progress Bar */,
+				FA808EDE1794139F00DB840A /* JASidePanel */,
 				FA4874B217819C1E00F9C023 /* BarGauge */,
 				FA9633421779E0CD00849035 /* Session Cell */,
 				FA55B1331775D0830019DF23 /* MeterView */,
@@ -656,6 +687,9 @@
 				FA42F3C4178C51850077BB30 /* CarListViewController.m in Sources */,
 				FAA0F11D178D6AC800D7B3C6 /* FuelTypesViewController.m in Sources */,
 				FA79348F178EDDE100A46761 /* FindMyCarViewController.m in Sources */,
+				FA808EE3179413B500DB840A /* JASidePanelController.m in Sources */,
+				FA808EE4179413B500DB840A /* UIViewController+JASidePanel.m in Sources */,
+				FA808EE8179413D700DB840A /* RoundProgressBar.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
