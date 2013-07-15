@@ -7,6 +7,13 @@
 //
 
 #import "LeftViewController.h"
+#import "MainViewController.h"
+#import "RootViewController.h"
+#import "FindMyCarViewController.h"
+#import "SessionsViewController.h"
+#import "CarDocsViewController.h"
+#import "CarErrorViewController.h"
+#import "UIViewController+JASidePanel.h"
 
 @interface LeftViewController ()
 
@@ -30,8 +37,37 @@
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
-	[self.tableView deselectRowAtIndexPath:indexPath animated:YES];
-	
+	if (indexPath.row == 0) {
+		RootViewController *vc = [[RootViewController alloc] init];
+		[self setCenterPanel:vc];
+		[vc release];
+		self.sidePanelController.centerPanel = [[UINavigationController alloc] initWithRootViewController:vc];
+	} else if (indexPath.row == 1) {
+		SessionsViewController *vc = [[SessionsViewController alloc] init];
+		[self setCenterPanel:vc];
+		[vc release];
+		self.sidePanelController.centerPanel = [[UINavigationController alloc] initWithRootViewController:vc];
+	} else if (indexPath.row == 2) {
+		CarDocsViewController *vc = [[CarDocsViewController alloc] init];
+		[self setCenterPanel:vc];
+		[vc release];
+		self.sidePanelController.centerPanel = [[UINavigationController alloc] initWithRootViewController:vc];
+	} else if (indexPath.row == 3) {
+		MainViewController *vc = [[MainViewController alloc] init];
+		[self setCenterPanel:vc];
+		[vc release];
+		self.sidePanelController.centerPanel = [[UINavigationController alloc] initWithRootViewController:vc];
+	} else if (indexPath.row == 4) {
+		CarErrorViewController *vc = [[CarErrorViewController alloc] init];
+		[self setCenterPanel:vc];
+		[vc release];
+		self.sidePanelController.centerPanel = [[UINavigationController alloc] initWithRootViewController:vc];
+	} else if (indexPath.row == 5) {
+		FindMyCarViewController *vc = [[FindMyCarViewController alloc] init];
+		[self setCenterPanel:vc];
+		[vc release];
+		self.sidePanelController.centerPanel = [[UINavigationController alloc] initWithRootViewController:vc];
+	}
 }
 
 #pragma mark UITableView Data Source Methods
@@ -64,7 +100,7 @@
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
 	
-	self.cellTitles = [[NSArray alloc] initWithObjects:@"Dashboard", @"Maps", @"Docs", @"Gauges", "Error codes", @"park", nil];
+	self.cellTitles = [[NSArray alloc] initWithObjects:@"Dashboard", @"Maps", @"Docs", @"Gauges", "Error codes", @"Park", nil];
 }
 
 - (void)didReceiveMemoryWarning
