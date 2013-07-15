@@ -13,6 +13,8 @@
 #import "Car.h"
 #import "RootViewController.h"
 #import "DocsDataViewController.h"
+#import "JASidePanelController.h"
+#import "LeftViewController.h"
 
 @interface SettingsViewController ()
 
@@ -27,6 +29,7 @@
 @synthesize contactsList;
 @synthesize initialSetup;
 @synthesize carInfo;
+@synthesize viewController;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -48,12 +51,16 @@
 		[alertView show];
 		[alertView release];
 	} else {
+		self.initialSetup = NO;
+		
 		[[CarInfoDatabase database] insertCar:self.carInfo];
 		
-		RootViewController *vc = [[RootViewController alloc] init];
-		[self.navigationController pushViewController:vc animated:YES];
-		[vc release];
-		self.initialSetup = NO;
+		self.viewController = [[JASidePanelController alloc] init];
+		self.viewController.leftPanel = [[LeftViewController alloc] init];
+		self.viewController.centerPanel = [[UINavigationController alloc] initWithRootViewController:[[RootViewController alloc] init]];
+		self.viewController.rightPanel = nil;
+		
+		[self.navigationController pushViewController:viewController animated:YES];
 	}
 }
 

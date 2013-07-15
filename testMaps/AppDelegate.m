@@ -9,11 +9,16 @@
 #import "AppDelegate.h"
 #import "RootViewController.h"
 #import "SettingsViewController.h"
+#import "JASidePanelController.h"
+#import "LeftViewController.h"
 
 @implementation AppDelegate
 
+@synthesize viewController;
+
 - (void)dealloc
 {
+	[self.viewController release];
 	[_window release];
     [super dealloc];
 }
@@ -35,8 +40,16 @@
 		RootViewController *rvc = [[RootViewController alloc] init];
 		UINavigationController *navcon = [[UINavigationController alloc] initWithRootViewController:rvc];
 		[rvc release];
-		self.window.rootViewController = navcon;
-		[self.window addSubview:navcon.view];
+//		self.window.rootViewController = navcon;
+//		[self.window addSubview:navcon.view];
+		self.viewController = [[JASidePanelController alloc] init];
+		self.viewController.shouldDelegateAutorotateToVisiblePanel = NO;
+		
+		self.viewController.leftPanel = [[LeftViewController alloc] init];
+		self.viewController.centerPanel = navcon;
+		self.viewController.rightPanel = nil;
+		
+		self.window.rootViewController = self.viewController;
     } else {
         [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"HasLaunchedOnce"];
         [[NSUserDefaults standardUserDefaults] synchronize];
