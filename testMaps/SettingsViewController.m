@@ -13,7 +13,6 @@
 #import "Car.h"
 #import "RootViewController.h"
 #import "DocsDataViewController.h"
-#import "JASidePanelController.h"
 #import "LeftViewController.h"
 
 @interface SettingsViewController ()
@@ -55,12 +54,7 @@
 		
 		[[CarInfoDatabase database] insertCar:self.carInfo];
 		
-		self.viewController = [[JASidePanelController alloc] init];
-		self.viewController.leftPanel = [[LeftViewController alloc] init];
-		self.viewController.centerPanel = [[UINavigationController alloc] initWithRootViewController:[[RootViewController alloc] init]];
-		self.viewController.rightPanel = nil;
 		
-		[self.navigationController pushViewController:viewController animated:YES];
 	}
 }
 

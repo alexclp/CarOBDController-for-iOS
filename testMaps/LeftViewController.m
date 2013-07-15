@@ -13,7 +13,6 @@
 #import "SessionsViewController.h"
 #import "CarDocsViewController.h"
 #import "CarErrorViewController.h"
-#import "UIViewController+JASidePanel.h"
 
 @interface LeftViewController ()
 
@@ -41,32 +40,24 @@
 		RootViewController *vc = [[RootViewController alloc] init];
 //		[self setCenterPanel:vc];
 		[vc release];
-		self.sidePanelController.centerPanel = [[UINavigationController alloc] initWithRootViewController:vc];
 	} else if (indexPath.row == 1) {
 		SessionsViewController *vc = [[SessionsViewController alloc] init];
 //		[self setCenterPanel:vc];
 		[vc release];
-		self.sidePanelController.centerPanel = [[UINavigationController alloc] initWithRootViewController:vc];
 	} else if (indexPath.row == 2) {
 		CarDocsViewController *vc = [[CarDocsViewController alloc] init];
 //		[self setCenterPanel:vc];
 		[vc release];
-		self.sidePanelController.centerPanel = [[UINavigationController alloc] initWithRootViewController:vc];
 	} else if (indexPath.row == 3) {
 		MainViewController *vc = [[MainViewController alloc] init];
 //		[self setCenterPanel:vc];
 		[vc release];
-		self.sidePanelController.centerPanel = [[UINavigationController alloc] initWithRootViewController:vc];
 	} else if (indexPath.row == 4) {
 		CarErrorViewController *vc = [[CarErrorViewController alloc] init];
 //		[self setCenterPanel:vc];
-		[vc release];
-		self.sidePanelController.centerPanel = [[UINavigationController alloc] initWithRootViewController:vc];
 	} else if (indexPath.row == 5) {
 		FindMyCarViewController *vc = [[FindMyCarViewController alloc] init];
 //		[self setCenterPanel:vc];
-		[vc release];
-		self.sidePanelController.centerPanel = [[UINavigationController alloc] initWithRootViewController:vc];
 	}
 }
 
@@ -74,7 +65,7 @@
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
-	NSInteger rows = 6;
+	NSInteger rows = self.cellTitles.count;
 	return rows;
 }
 

@@ -8,9 +8,7 @@
 
 #import <UIKit/UIKit.h>
 
-#import "JASidePanelController.h"
-
-@interface LeftViewController : JASidePanelController  <UITableViewDataSource, UITableViewDelegate>
+@interface LeftViewController : UIViewController  <UITableViewDataSource, UITableViewDelegate>
 
 @property (strong, nonatomic) IBOutlet UITableView *tableView;
 
