@@ -73,8 +73,8 @@
 		FA55B1381775D4CC0019DF23 /* ModalViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA55B1361775D4CB0019DF23 /* ModalViewController.xib */; };
 		FA79348F178EDDE100A46761 /* FindMyCarViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA79348D178EDDE100A46761 /* FindMyCarViewController.m */; };
 		FA793490178EDDE100A46761 /* FindMyCarViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA79348E178EDDE100A46761 /* FindMyCarViewController.xib */; };
-		FA808EE3179413B500DB840A /* JASidePanelController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA808EE0179413B500DB840A /* JASidePanelController.m */; };
-		FA808EE4179413B500DB840A /* UIViewController+JASidePanel.m in Sources */ = {isa = PBXBuildFile; fileRef = FA808EE2179413B500DB840A /* UIViewController+JASidePanel.m */; };
+		FA808EE3179413B500DB840A /* JASidePanelController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA808EE0179413B500DB840A /* JASidePanelController.m */; settings = {COMPILER_FLAGS = "-fobjc-arc"; }; };
+		FA808EE4179413B500DB840A /* UIViewController+JASidePanel.m in Sources */ = {isa = PBXBuildFile; fileRef = FA808EE2179413B500DB840A /* UIViewController+JASidePanel.m */; settings = {COMPILER_FLAGS = "-fobjc-arc"; }; };
 		FA808EE8179413D700DB840A /* RoundProgressBar.m in Sources */ = {isa = PBXBuildFile; fileRef = FA808EE7179413D700DB840A /* RoundProgressBar.m */; };
 		FA808EEC179414E000DB840A /* LeftViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA808EEA179414E000DB840A /* LeftViewController.m */; };
 		FA808EED179414E000DB840A /* LeftViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA808EEB179414E000DB840A /* LeftViewController.xib */; };
