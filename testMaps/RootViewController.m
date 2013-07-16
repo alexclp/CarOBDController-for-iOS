@@ -15,6 +15,7 @@
 #import "SettingsViewController.h"
 #import "FindMyCarViewController.h"
 #import "CarInfoDatabase.h"
+#import "RoundProgressBar.h"
 
 @interface RootViewController ()
 
@@ -25,6 +26,7 @@
 @synthesize carName;
 @synthesize carVin;
 @synthesize ownerName;
+@synthesize skillProgress;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -89,8 +91,15 @@
 
 	
 	self.title = @"Choose action";
-	NSString *imagePath = [[NSBundle mainBundle] pathForResource:@"rrevb" ofType:@"jpg"];
+	
+	NSString *imagePath = [[NSBundle mainBundle] pathForResource:@"Evoque-Background@2x" ofType:@"png"];
 	self.view.backgroundColor = [UIColor colorWithPatternImage:[UIImage imageWithContentsOfFile:imagePath]];
+	
+	/*
+	self.skillProgress.maxValue = 100;
+	self.skillProgress.BarColor = [UIColor blueColor];
+	self.skillProgress.value = 31;
+	*/
 }
 
 - (void)didReceiveMemoryWarning
