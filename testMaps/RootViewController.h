@@ -9,7 +9,7 @@
 #import <UIKit/UIKit.h>
 #import <CoreLocation/CoreLocation.h>
 
-@class RoundProgressBar;
+@class STKSpinnerView;
 
 @interface RootViewController : UIViewController
 
@@ -19,7 +19,7 @@
 @property (strong, nonatomic) IBOutlet UILabel *carVin;
 @property (strong, nonatomic) IBOutlet UILabel *ownerName;
 
-@property (strong, nonatomic) IBOutlet RoundProgressBar *skillProgress;
+@property (strong, nonatomic) IBOutlet STKSpinnerView *skillLevel;
 
 - (IBAction)pushMapsViewController:(UIButton *)button;
 - (IBAction)pushGaugesViewController:(UIButton *)button;

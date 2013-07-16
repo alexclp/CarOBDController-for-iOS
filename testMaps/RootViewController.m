@@ -15,7 +15,7 @@
 #import "SettingsViewController.h"
 #import "FindMyCarViewController.h"
 #import "CarInfoDatabase.h"
-#import "RoundProgressBar.h"
+#import "STKSpinnerView.h"
 
 @interface RootViewController ()
 
@@ -26,7 +26,7 @@
 @synthesize carName;
 @synthesize carVin;
 @synthesize ownerName;
-@synthesize skillProgress;
+@synthesize skillLevel;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -89,17 +89,12 @@
     // Do any additional setup after loading the view from its nib.
 	self.navigationItem.hidesBackButton = YES;
 
-	
 	self.title = @"Choose action";
 	
 	NSString *imagePath = [[NSBundle mainBundle] pathForResource:@"Evoque-Background@2x" ofType:@"png"];
 	self.view.backgroundColor = [UIColor colorWithPatternImage:[UIImage imageWithContentsOfFile:imagePath]];
 	
-	/*
-	self.skillProgress.maxValue = 100;
-	self.skillProgress.BarColor = [UIColor blueColor];
-	self.skillProgress.value = 31;
-	*/
+	self.skillLevel.progress = 0.5;
 }
 
 - (void)didReceiveMemoryWarning
