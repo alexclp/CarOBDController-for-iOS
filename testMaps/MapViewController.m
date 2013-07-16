@@ -22,6 +22,8 @@
 @synthesize routeView;
 @synthesize carDataArray;
 @synthesize session;
+@synthesize geoCoder;
+@synthesize placeMark;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -96,11 +98,47 @@
 {
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
-
+	
+	self.geoCoder = [[CLGeocoder alloc] init];
+	self.placeMark = [[CLPlacemark alloc] init];
+	
 	self.carDataArray = [[NSArray alloc] initWithArray:[[CarInfoDatabase database] getDataBaseInfoWithSessionID:self.session]];
 //	NSLog(@"cardata = %@", self.carDataArray);
 	
 	NSMutableArray *points = [[NSMutableArray alloc] initWithArray:[self getArrayOfPoints]];
+	CLLocation *firstPoint = [points objectAtIndex:0];
+	CLLocation *lastPoint = [points objectAtIndex:points.count - 1];
+	
+	[self.geoCoder reverseGeocodeLocation:firstPoint completionHandler:^(NSArray *placemarks, NSError *error) {
+        NSLog(@"Found placemarks: %@, error: %@", placemarks, error);
+        if (error == nil && [placemarks count] > 0) {
+            self.placeMark = [placemarks lastObject];
+            NSString *string = [NSString stringWithFormat:@"%@ %@\n%@ %@\n%@\n%@",
+                                 placeMark.subThoroughfare, placeMark.thoroughfare,
+                                 placeMark.postalCode, placeMark.locality,
+                                 placeMark.administrativeArea,
+                                 placeMark.country];
+			NSLog(@"string = %@", string);
+        } else {
+            NSLog(@"%@", error.debugDescription);
+        }
+    } ];
+
+	[self.geoCoder reverseGeocodeLocation:lastPoint completionHandler:^(NSArray *placemarks, NSError *error) {
+        NSLog(@"Found placemarks: %@, error: %@", placemarks, error);
+        if (error == nil && [placemarks count] > 0) {
+            self.placeMark = [placemarks lastObject];
+            NSString *string = [NSString stringWithFormat:@"%@ %@\n%@ %@\n%@\n%@",
+								placeMark.subThoroughfare, placeMark.thoroughfare,
+								placeMark.postalCode, placeMark.locality,
+								placeMark.administrativeArea,
+								placeMark.country];
+			NSLog(@"string = %@", string);
+        } else {
+            NSLog(@"%@", error.debugDescription);
+        }
+    } ];
+
 	
 	if (points.count > 0) {
 		//

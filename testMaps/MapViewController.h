@@ -18,5 +18,7 @@
 @property (strong, nonatomic) CSMapRouteLayerView *routeView;
 @property (strong, nonatomic) NSArray *carDataArray;
 @property (strong, nonatomic) NSString *session;
+@property (strong, nonatomic) CLGeocoder *geoCoder;
+@property (strong, nonatomic) CLPlacemark *placeMark;
 
 @end

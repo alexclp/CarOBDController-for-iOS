@@ -13,7 +13,6 @@
 
 @implementation AppDelegate
 
-@synthesize viewController;
 
 - (void)dealloc
 {
@@ -35,11 +34,9 @@
 	
 	if ([[NSUserDefaults standardUserDefaults] boolForKey:@"HasLaunchedOnce"]) {
         // app already launched
-		RootViewController *rvc = [[RootViewController alloc] init];
-		UINavigationController *navcon = [[UINavigationController alloc] initWithRootViewController:rvc];
-		[rvc release];
-//		self.window.rootViewController = navcon;
-//		[self.window addSubview:navcon.view];
+		UINavigationController *frontViewController = [[UINavigationController alloc] initWithRootViewController:[[RootViewController alloc] init]];
+		self.window.rootViewController = frontViewController;
+		[self.window addSubview:frontViewController.view];
 	} else {
         [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"HasLaunchedOnce"];
         [[NSUserDefaults standardUserDefaults] synchronize];

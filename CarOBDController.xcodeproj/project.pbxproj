@@ -90,9 +90,9 @@
 		FAA0F11E178D6AC800D7B3C6 /* FuelTypesViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FAA0F11C178D6AC800D7B3C6 /* FuelTypesViewController.xib */; };
 		FAA50868178C22BD00AB962B /* ContactsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FAA50866178C22BD00AB962B /* ContactsViewController.m */; };
 		FAA50869178C22BD00AB962B /* ContactsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FAA50867178C22BD00AB962B /* ContactsViewController.xib */; };
-		FAE083A817942B0200B321FB /* PKRevealController.m in Sources */ = {isa = PBXBuildFile; fileRef = FAE083A317942B0200B321FB /* PKRevealController.m */; };
-		FAE083A917942B0200B321FB /* PKRevealControllerContainerView.m in Sources */ = {isa = PBXBuildFile; fileRef = FAE083A517942B0200B321FB /* PKRevealControllerContainerView.m */; };
-		FAE083AA17942B0200B321FB /* UIViewController+PKRevealController.m in Sources */ = {isa = PBXBuildFile; fileRef = FAE083A717942B0200B321FB /* UIViewController+PKRevealController.m */; };
+		FAE083A817942B0200B321FB /* PKRevealController.m in Sources */ = {isa = PBXBuildFile; fileRef = FAE083A317942B0200B321FB /* PKRevealController.m */; settings = {COMPILER_FLAGS = "-fobjc-arc"; }; };
+		FAE083A917942B0200B321FB /* PKRevealControllerContainerView.m in Sources */ = {isa = PBXBuildFile; fileRef = FAE083A517942B0200B321FB /* PKRevealControllerContainerView.m */; settings = {COMPILER_FLAGS = "-fobjc-arc"; }; };
+		FAE083AA17942B0200B321FB /* UIViewController+PKRevealController.m in Sources */ = {isa = PBXBuildFile; fileRef = FAE083A717942B0200B321FB /* UIViewController+PKRevealController.m */; settings = {COMPILER_FLAGS = "-fobjc-arc"; }; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */

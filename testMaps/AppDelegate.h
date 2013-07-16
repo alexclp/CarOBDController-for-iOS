@@ -8,7 +8,7 @@
 
 #import <UIKit/UIKit.h>
 
-@class JASidePanelController;
+@class PKRevealController;
 
 @interface AppDelegate : UIResponder <UIApplicationDelegate>
 

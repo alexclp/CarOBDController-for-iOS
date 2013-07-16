@@ -55,9 +55,11 @@
 	} else if (indexPath.row == 4) {
 		CarErrorViewController *vc = [[CarErrorViewController alloc] init];
 //		[self setCenterPanel:vc];
+		[vc release];
 	} else if (indexPath.row == 5) {
 		FindMyCarViewController *vc = [[FindMyCarViewController alloc] init];
 //		[self setCenterPanel:vc];
+		[vc release];
 	}
 }
 
