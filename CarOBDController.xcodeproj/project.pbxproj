@@ -123,6 +123,7 @@
 		FAE083E5179566E000B321FB /* Upper-Left@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FAE083C7179566E000B321FB /* Upper-Left@2x.png */; };
 		FAE083E6179566E000B321FB /* Upper-Right.png in Resources */ = {isa = PBXBuildFile; fileRef = FAE083C8179566E000B321FB /* Upper-Right.png */; };
 		FAE083E7179566E000B321FB /* Upper-Right@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FAE083C9179566E000B321FB /* Upper-Right@2x.png */; };
+		FAE083EB179579CE00B321FB /* STKSpinnerView.m in Sources */ = {isa = PBXBuildFile; fileRef = FAE083EA179579CE00B321FB /* STKSpinnerView.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -293,6 +294,8 @@
 		FAE083C7179566E000B321FB /* Upper-Left@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Upper-Left@2x.png"; sourceTree = "<group>"; };
 		FAE083C8179566E000B321FB /* Upper-Right.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Upper-Right.png"; sourceTree = "<group>"; };
 		FAE083C9179566E000B321FB /* Upper-Right@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Upper-Right@2x.png"; sourceTree = "<group>"; };
+		FAE083E9179579CE00B321FB /* STKSpinnerView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = STKSpinnerView.h; sourceTree = "<group>"; };
+		FAE083EA179579CE00B321FB /* STKSpinnerView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = STKSpinnerView.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -595,6 +598,7 @@
 				FA84DB34178B2BC40064F5E1 /* greendot.png */,
 				FA4874AE178178AD00F9C023 /* rrevb.jpg */,
 				FA4874B0178198FC00F9C023 /* gear.png */,
+				FAE083E8179579BE00B321FB /* STKSpinner */,
 				FA808EEE17942A9E00DB840A /* PKRevealController */,
 				FA808EE5179413C800DB840A /* Round Progress Bar */,
 				FA4874B217819C1E00F9C023 /* BarGauge */,
@@ -667,6 +671,15 @@
 				FAE083C9179566E000B321FB /* Upper-Right@2x.png */,
 			);
 			name = Images;
+			sourceTree = "<group>";
+		};
+		FAE083E8179579BE00B321FB /* STKSpinner */ = {
+			isa = PBXGroup;
+			children = (
+				FAE083E9179579CE00B321FB /* STKSpinnerView.h */,
+				FAE083EA179579CE00B321FB /* STKSpinnerView.m */,
+			);
+			name = STKSpinner;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -834,6 +847,7 @@
 				FAE083A817942B0200B321FB /* PKRevealController.m in Sources */,
 				FAE083A917942B0200B321FB /* PKRevealControllerContainerView.m in Sources */,
 				FAE083AA17942B0200B321FB /* UIViewController+PKRevealController.m in Sources */,
+				FAE083EB179579CE00B321FB /* STKSpinnerView.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
