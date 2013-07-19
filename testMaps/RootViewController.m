@@ -19,6 +19,9 @@
 
 @interface RootViewController ()
 
+@property (strong, nonatomic) CLPlacemark *placemark;
+@property (strong, nonatomic) CLGeocoder *geocoder;
+
 @end
 
 @implementation RootViewController
@@ -27,6 +30,7 @@
 @synthesize carVin;
 @synthesize ownerName;
 @synthesize skillLevel;
+@synthesize placemark;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -53,10 +57,10 @@
 		CLLocation *location = [[CLLocation alloc] initWithLatitude:lng.doubleValue longitude:lat.doubleValue];
 		[locations addObject:location];
 	}
-	NSString *distance = [self computeDistancesFromArray:locations];
+	NSString *distance = [self computeDistancesFromArray:locations andTimeline:1];
 	self.firstSessionConsumption.text = [NSString stringWithFormat:@"%dL/100", consumptionSum/current.count];
 	self.firstSessionSpeed.text = [NSString stringWithFormat:@"%dKM/H", speedSum/current.count];
-	self.firstSessionLength.text = distance;
+	self.firstSessionLength.text = [NSString stringWithFormat:@"%@M", distance];
 	
 	current = [array objectAtIndex:1];
 	locations = [[NSMutableArray alloc] init];
@@ -72,23 +76,98 @@
 		CLLocation *location = [[CLLocation alloc] initWithLatitude:lng.doubleValue longitude:lat.doubleValue];
 		[locations addObject:location];
 	}
-	distance = [self computeDistancesFromArray:locations];
+	distance = [self computeDistancesFromArray:locations andTimeline:2];
 	self.secondSessionConsumption.text = [NSString stringWithFormat:@"%dL/100", consumptionSum/current.count];
 	self.secondSessionSpeed.text = [NSString stringWithFormat:@"%dKM/H", speedSum/current.count];
-	self.secondSessionLength.text = distance;
-
+	self.secondSessionLength.text = [NSString stringWithFormat:@"%@M", distance];
 }
 
-- (NSString *)computeDistancesFromArray:(NSArray *)array
+- (NSString *)computeDistancesFromArray:(NSArray *)array andTimeline:(NSInteger)index
 {
 	CLLocation *firstLocation = [array objectAtIndex:0];
-	NSLog(@"class = %@", [[array objectAtIndex:1] class]);
 	int distance = 0;
 	for (int i = 1; i < array.count; i++) {
 		CLLocation *secondLocation = [array objectAtIndex:i];
 		distance += [secondLocation distanceFromLocation:firstLocation];
 		firstLocation = secondLocation;
 	}
+	firstLocation = [array objectAtIndex:0];
+	CLLocation *lastLocation = [array objectAtIndex:array.count - 1];
+	NSLog(@"last location = %@", lastLocation);
+	/*
+	 NSLog(@"Resolving the Address");
+	 [geocoder reverseGeocodeLocation:currentLocation completionHandler:^(NSArray *placemarks, NSError *error) {
+	 NSLog(@"Found placemarks: %@, error: %@", placemarks, error);
+	 if (error == nil && [placemarks count] > 0) {
+	 placemark = [placemarks lastObject];
+	 addressLabel.text = [NSString stringWithFormat:@"%@ %@\n%@ %@\n%@\n%@",
+	 placemark.subThoroughfare, placemark.thoroughfare,
+	 placemark.postalCode, placemark.locality,
+	 placemark.administrativeArea,
+	 placemark.country];
+	 } else {
+	 NSLog(@"%@", error.debugDescription);
+	 }
+	 } ];
+	 */
+	
+	
+	self.geocoder = [[CLGeocoder alloc] init];
+	self.placemark = [[CLPlacemark alloc] init];
+	
+	switch (index) {
+		case 1: {
+			[self.geocoder reverseGeocodeLocation:firstLocation completionHandler:^(NSArray *placemarks, NSError *error) {
+				if (error == nil && [placemarks count] > 0) {
+					self.placemark = [placemarks lastObject];
+					self.firstSessionAddress.text = [NSString stringWithFormat:@"%@, %@, %@ - ", self.placemark.locality, self.placemark.administrativeArea, self.placemark.country];
+				} else {
+					NSLog(@"%@", error.debugDescription);
+				}
+			}];
+		
+			self.geocoder = [[CLGeocoder alloc] init];
+			self.placemark = [[CLPlacemark alloc] init];
+			
+			[self.geocoder reverseGeocodeLocation:lastLocation completionHandler:^(NSArray *placemarks, NSError *error) {
+				if (error == nil && [placemarks count] > 0) {
+					self.placemark = [placemarks lastObject];
+					self.firstSessionAddress.text = [self.firstSessionAddress.text stringByAppendingString:[NSString stringWithFormat:@"%@, %@, %@", self.placemark.locality, self.placemark.administrativeArea, self.placemark.country]];
+				} else {
+					NSLog(@"%@", error.debugDescription);
+				}
+			}];
+			break;
+		}
+		case 2: {
+			[self.geocoder reverseGeocodeLocation:firstLocation completionHandler:^(NSArray *placemarks, NSError *error) {
+				if (error == nil && [placemarks count] > 0) {
+					self.placemark = [placemarks lastObject];
+					self.secondSessionAddress.text = [NSString stringWithFormat:@"%@, %@, %@ - ", self.placemark.locality, self.placemark.administrativeArea, self.placemark.country];
+				} else {
+					NSLog(@"%@", error.debugDescription);
+				}
+			}];
+			
+			self.geocoder = [[CLGeocoder alloc] init];
+			self.placemark = [[CLPlacemark alloc] init];
+			
+			[self.geocoder reverseGeocodeLocation:lastLocation completionHandler:^(NSArray *placemarks, NSError *error) {
+				if (error == nil && [placemarks count] > 0) {
+					self.placemark = [placemarks lastObject];
+					self.secondSessionAddress.text = [self.secondSessionAddress.text stringByAppendingString:[NSString stringWithFormat:@"%@, %@, %@", self.placemark.locality, self.placemark.administrativeArea, self.placemark.country]];
+				} else {
+					NSLog(@"%@", error.debugDescription);
+				}
+			}];
+			break;
+
+		}
+			
+		default:
+			break;
+	}
+	
 	return [NSString stringWithFormat:@"%d", distance];
 }
 

@@ -540,8 +540,8 @@ static CarInfoDatabase *database;
 			if (sqlite3_prepare_v2(database, query_stmt, -1, &statement, NULL) == SQLITE_OK) {
 				while (sqlite3_step(statement) == SQLITE_ROW) {
 					NSString *speed = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 0)];
-					NSString *lat = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 1)];
-					NSString *lng = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 2)];
+					NSString *lng = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 1)];
+					NSString *lat = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 2)];
 					NSString *consumption = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 3)];
 					
 					NSMutableDictionary *dictionary = [[NSMutableDictionary alloc] initWithCapacity:4];
