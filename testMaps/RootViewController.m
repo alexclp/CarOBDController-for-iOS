@@ -94,7 +94,7 @@
 	NSString *imagePath = [[NSBundle mainBundle] pathForResource:@"Evoque-Background@2x" ofType:@"png"];
 	self.view.backgroundColor = [UIColor colorWithPatternImage:[UIImage imageWithContentsOfFile:imagePath]];
 	
-	self.skillLevel.progress = 0.5;
+	self.skillLevel.progress = 0.79;
 }
 
 - (void)didReceiveMemoryWarning
