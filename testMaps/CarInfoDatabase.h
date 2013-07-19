@@ -33,6 +33,7 @@
 - (NSString *)getSessionID;
 - (NSString *)getAverageSpeedFromSession:(NSString *)sessionID;
 - (NSArray *)getLastSessions;
+- (NSArray *)getLastTwoSessions;
 - (NSArray *)getNumberOfAccelerationsOfEverySession;
 - (NSArray *)getDataBaseInfoWithSessionID:(NSString *)sessionID;
 - (NSDictionary *)getCarDocument:(NSString *)document;
