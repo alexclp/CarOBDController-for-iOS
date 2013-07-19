@@ -523,4 +523,42 @@ static CarInfoDatabase *database;
 	return array.copy;
 }
 
+- (NSArray *)getTimelineDataFromSessions:(NSArray *)sessions
+{
+	NSMutableArray *mainArray = [[NSMutableArray alloc] init];
+	
+	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
+	const char *dbPath = [self.pathToDatabase UTF8String];
+	
+	for (NSString *session in sessions) {
+		sqlite3_stmt *statement;
+		NSMutableArray *arrayToAdd = [[NSMutableArray alloc] init];
+		if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
+			NSString *query = [NSString stringWithFormat:@"select speed, lat, lng, consumption from trafficdata where session_id = %@ order by date", session];
+			const char *query_stmt = [query UTF8String];
+			
+			if (sqlite3_prepare_v2(database, query_stmt, -1, &statement, NULL) == SQLITE_OK) {
+				while (sqlite3_step(statement) == SQLITE_ROW) {
+					NSString *speed = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 0)];
+					NSString *lat = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 1)];
+					NSString *lng = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 2)];
+					NSString *consumption = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 3)];
+					
+					NSMutableDictionary *dictionary = [[NSMutableDictionary alloc] initWithCapacity:4];
+					[dictionary setObject:speed forKey:@"speed"];
+					[dictionary setObject:lat forKey:@"latitude"];
+					[dictionary setObject:lng forKey:@"longitude"];
+					[dictionary setObject:consumption forKey:@"consumption"];
+					
+					[arrayToAdd addObject:dictionary];
+				}
+				sqlite3_finalize(statement);
+			}
+			sqlite3_close(database);
+		}
+		[mainArray addObject:arrayToAdd];
+	}
+	return mainArray.copy;
+}
+
 @end

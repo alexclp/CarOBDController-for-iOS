@@ -41,6 +41,7 @@
 - (NSArray *)getContacts;
 - (Car *)getCurrentCar;
 - (NSDictionary *)getParkingSpot;
+- (NSArray *)getTimelineDataFromSessions:(NSArray *)sessions;
 
 
 - (void)updateCarDocumentWithData:(NSDictionary *)data;
