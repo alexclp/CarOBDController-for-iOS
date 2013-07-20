@@ -93,24 +93,6 @@
 	}
 	firstLocation = [array objectAtIndex:0];
 	CLLocation *lastLocation = [array objectAtIndex:array.count - 1];
-	NSLog(@"last location = %@", lastLocation);
-	/*
-	 NSLog(@"Resolving the Address");
-	 [geocoder reverseGeocodeLocation:currentLocation completionHandler:^(NSArray *placemarks, NSError *error) {
-	 NSLog(@"Found placemarks: %@, error: %@", placemarks, error);
-	 if (error == nil && [placemarks count] > 0) {
-	 placemark = [placemarks lastObject];
-	 addressLabel.text = [NSString stringWithFormat:@"%@ %@\n%@ %@\n%@\n%@",
-	 placemark.subThoroughfare, placemark.thoroughfare,
-	 placemark.postalCode, placemark.locality,
-	 placemark.administrativeArea,
-	 placemark.country];
-	 } else {
-	 NSLog(@"%@", error.debugDescription);
-	 }
-	 } ];
-	 */
-	
 	
 	self.geocoder = [[CLGeocoder alloc] init];
 	self.placemark = [[CLPlacemark alloc] init];
@@ -173,34 +155,6 @@
 
 #pragma mark User Interaction
 
-- (IBAction)pushMapsViewController:(UIButton *)button
-{
-	SessionsViewController *svc = [[SessionsViewController alloc] init];
-	[self.navigationController pushViewController:svc animated:YES];
-	[svc release];
-}
-
-- (IBAction)pushGaugesViewController:(UIButton *)button
-{
-	MainViewController *mvc = [[MainViewController alloc] init];
-	[self.navigationController pushViewController:mvc animated:YES];
-	[mvc release];
-}
-
-- (IBAction)pushCarDocsViewController:(UIButton *)button
-{
-	CarDocsViewController *cvc = [[CarDocsViewController alloc] init];
-	[self.navigationController pushViewController:cvc animated:YES];
-	[cvc release];
-}
-
-- (IBAction)pushErrorViewController:(UIButton *)sender
-{
-	CarErrorViewController *err = [[CarErrorViewController alloc] init];
-	[self.navigationController pushViewController:err animated:YES];
-	[err release];
-}
-
 - (IBAction)pushSettingsViewController:(UIButton *)button
 {
 	SettingsViewController *svc = [[SettingsViewController alloc] init];
@@ -208,11 +162,20 @@
 	[svc release];
 }
 
-- (IBAction)pushFindMyCarViewController:(UIButton *)button
+- (IBAction)pushFirstSessionMaps:(UIButton *)buttton
 {
-	FindMyCarViewController *fvc = [[FindMyCarViewController alloc] init];
-	[self.navigationController pushViewController:fvc animated:YES];
-	[fvc release];
+    MapViewController *vc = [[MapViewController alloc] init];
+    vc.session = [[[CarInfoDatabase database] getLastTwoSessions] objectAtIndex:0];
+    [self.navigationController pushViewController:vc animated:YES];
+    [vc release];
+}
+
+- (IBAction)pushSecondSessionMaps:(UIButton *)button
+{
+    MapViewController *vc = [[MapViewController alloc] init];
+    vc.session = [[[CarInfoDatabase database] getLastTwoSessions] objectAtIndex:1];
+    [self.navigationController pushViewController:vc animated:YES];
+    [vc release];
 }
 
 #pragma mark View Lifecycle

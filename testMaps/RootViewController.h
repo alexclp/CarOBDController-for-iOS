@@ -31,12 +31,8 @@
 
 @property (strong, nonatomic) IBOutlet STKSpinnerView *skillLevel;
 
-
-- (IBAction)pushMapsViewController:(UIButton *)button;
-- (IBAction)pushGaugesViewController:(UIButton *)button;
-- (IBAction)pushCarDocsViewController:(UIButton *)button;
-- (IBAction)pushErrorViewController:(UIButton *)sender;
+- (IBAction)pushFirstSessionMaps:(UIButton *)buttton;
+- (IBAction)pushSecondSessionMaps:(UIButton *)button;
 - (IBAction)pushSettingsViewController:(UIButton *)button;
-- (IBAction)pushFindMyCarViewController:(UIButton *)button;
 
 @end
