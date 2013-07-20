@@ -183,6 +183,7 @@
 - (void)setUpTimeline
 {
 	NSArray *sessionsData = [[CarInfoDatabase database] getTimelineDataFromSessions:[[CarInfoDatabase database] getLastTwoSessions]];
+    NSLog(@"session data = %@", sessionsData);
 	
 	[self computeDataFrom:sessionsData];
 }
