@@ -196,7 +196,6 @@
 	[self setUpTimeline];
 	
 	self.title = @"Choose action";
-	
 	NSString *imagePath = [[NSBundle mainBundle] pathForResource:@"Evoque-Background@2x" ofType:@"png"];
 	self.view.backgroundColor = [UIColor colorWithPatternImage:[UIImage imageWithContentsOfFile:imagePath]];
 	
