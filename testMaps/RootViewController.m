@@ -102,7 +102,7 @@
 			[self.geocoder reverseGeocodeLocation:firstLocation completionHandler:^(NSArray *placemarks, NSError *error) {
 				if (error == nil && [placemarks count] > 0) {
 					self.placemark = [placemarks lastObject];
-					self.firstSessionAddress.text = [NSString stringWithFormat:@"%@, %@, %@ - ", self.placemark.locality, self.placemark.administrativeArea, self.placemark.country];
+					self.firstSessionAddress.text = [NSString stringWithFormat:@"%@, %@, %@ - ", self.placemark.thoroughfare, self.placemark.locality, self.placemark.administrativeArea];
 				} else {
 					NSLog(@"%@", error.debugDescription);
 				}
@@ -114,7 +114,7 @@
 			[self.geocoder reverseGeocodeLocation:lastLocation completionHandler:^(NSArray *placemarks, NSError *error) {
 				if (error == nil && [placemarks count] > 0) {
 					self.placemark = [placemarks lastObject];
-					self.firstSessionAddress.text = [self.firstSessionAddress.text stringByAppendingString:[NSString stringWithFormat:@"%@, %@, %@", self.placemark.locality, self.placemark.administrativeArea, self.placemark.country]];
+					self.firstSessionAddress.text = [self.firstSessionAddress.text stringByAppendingString:[NSString stringWithFormat:@"%@, %@, %@", self.placemark.locality, self.placemark.thoroughfare, self.placemark.administrativeArea]];
 				} else {
 					NSLog(@"%@", error.debugDescription);
 				}
@@ -125,7 +125,7 @@
 			[self.geocoder reverseGeocodeLocation:firstLocation completionHandler:^(NSArray *placemarks, NSError *error) {
 				if (error == nil && [placemarks count] > 0) {
 					self.placemark = [placemarks lastObject];
-					self.secondSessionAddress.text = [NSString stringWithFormat:@"%@, %@, %@ - ", self.placemark.locality, self.placemark.administrativeArea, self.placemark.country];
+					self.secondSessionAddress.text = [NSString stringWithFormat:@"%@, %@, %@ - ", self.placemark.locality, self.placemark.thoroughfare, self.placemark.administrativeArea];
 				} else {
 					NSLog(@"%@", error.debugDescription);
 				}
@@ -137,7 +137,7 @@
 			[self.geocoder reverseGeocodeLocation:lastLocation completionHandler:^(NSArray *placemarks, NSError *error) {
 				if (error == nil && [placemarks count] > 0) {
 					self.placemark = [placemarks lastObject];
-					self.secondSessionAddress.text = [self.secondSessionAddress.text stringByAppendingString:[NSString stringWithFormat:@"%@, %@, %@", self.placemark.locality, self.placemark.administrativeArea, self.placemark.country]];
+					self.secondSessionAddress.text = [self.secondSessionAddress.text stringByAppendingString:[NSString stringWithFormat:@"%@, %@, %@", self.placemark.locality, self.placemark.thoroughfare, self.placemark.administrativeArea]];
 				} else {
 					NSLog(@"%@", error.debugDescription);
 				}
@@ -183,7 +183,6 @@
 - (void)setUpTimeline
 {
 	NSArray *sessionsData = [[CarInfoDatabase database] getTimelineDataFromSessions:[[CarInfoDatabase database] getLastTwoSessions]];
-    NSLog(@"session data = %@", sessionsData);
 	
 	[self computeDataFrom:sessionsData];
 }
