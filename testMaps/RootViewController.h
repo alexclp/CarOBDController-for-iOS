@@ -34,5 +34,6 @@
 - (IBAction)pushFirstSessionMaps:(UIButton *)buttton;
 - (IBAction)pushSecondSessionMaps:(UIButton *)button;
 - (IBAction)pushSettingsViewController:(UIButton *)button;
+- (IBAction)pushParkingViewController:(UIButton *)button;
 
 @end

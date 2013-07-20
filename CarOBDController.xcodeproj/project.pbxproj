@@ -75,8 +75,6 @@
 		FA79348F178EDDE100A46761 /* FindMyCarViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA79348D178EDDE100A46761 /* FindMyCarViewController.m */; };
 		FA793490178EDDE100A46761 /* FindMyCarViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA79348E178EDDE100A46761 /* FindMyCarViewController.xib */; };
 		FA808EE8179413D700DB840A /* RoundProgressBar.m in Sources */ = {isa = PBXBuildFile; fileRef = FA808EE7179413D700DB840A /* RoundProgressBar.m */; };
-		FA808EEC179414E000DB840A /* LeftViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA808EEA179414E000DB840A /* LeftViewController.m */; };
-		FA808EED179414E000DB840A /* LeftViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA808EEB179414E000DB840A /* LeftViewController.xib */; };
 		FA84DB35178B2BC40064F5E1 /* greendot.png in Resources */ = {isa = PBXBuildFile; fileRef = FA84DB34178B2BC40064F5E1 /* greendot.png */; };
 		FA84DB37178B2BC90064F5E1 /* reddot.jpg in Resources */ = {isa = PBXBuildFile; fileRef = FA84DB36178B2BC90064F5E1 /* reddot.jpg */; };
 		FA96332E1778668A00849035 /* CarData.db in Resources */ = {isa = PBXBuildFile; fileRef = FA96332D1778668A00849035 /* CarData.db */; };
@@ -237,9 +235,6 @@
 		FA79348E178EDDE100A46761 /* FindMyCarViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = FindMyCarViewController.xib; sourceTree = "<group>"; };
 		FA808EE6179413D700DB840A /* RoundProgressBar.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RoundProgressBar.h; sourceTree = "<group>"; };
 		FA808EE7179413D700DB840A /* RoundProgressBar.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RoundProgressBar.m; sourceTree = "<group>"; };
-		FA808EE9179414E000DB840A /* LeftViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LeftViewController.h; sourceTree = "<group>"; };
-		FA808EEA179414E000DB840A /* LeftViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LeftViewController.m; sourceTree = "<group>"; };
-		FA808EEB179414E000DB840A /* LeftViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = LeftViewController.xib; sourceTree = "<group>"; };
 		FA84DB34178B2BC40064F5E1 /* greendot.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = greendot.png; sourceTree = "<group>"; };
 		FA84DB36178B2BC90064F5E1 /* reddot.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = reddot.jpg; sourceTree = "<group>"; };
 		FA96332D1778668A00849035 /* CarData.db */ = {isa = PBXFileReference; lastKnownFileType = file; path = CarData.db; sourceTree = "<group>"; };
@@ -352,9 +347,6 @@
 		FA48749E177A51E500F9C023 /* View Controllers */ = {
 			isa = PBXGroup;
 			children = (
-				FA808EE9179414E000DB840A /* LeftViewController.h */,
-				FA808EEA179414E000DB840A /* LeftViewController.m */,
-				FA808EEB179414E000DB840A /* LeftViewController.xib */,
 				FA96332F1779B5BE00849035 /* RootViewController.h */,
 				FA9633301779B5BE00849035 /* RootViewController.m */,
 				FA9633311779B5BE00849035 /* RootViewController.xib */,
@@ -761,7 +753,6 @@
 				FAA0F11E178D6AC800D7B3C6 /* FuelTypesViewController.xib in Resources */,
 				FA793490178EDDE100A46761 /* FindMyCarViewController.xib in Resources */,
 				FA44A0FD17902B1D00232CF5 /* location.gpx in Resources */,
-				FA808EED179414E000DB840A /* LeftViewController.xib in Resources */,
 				FAE083CA179566E000B321FB /* base-green.png in Resources */,
 				FAE083CB179566E000B321FB /* base-green@2x.png in Resources */,
 				FAE083CC179566E000B321FB /* base.png in Resources */,
@@ -847,7 +838,6 @@
 				FAA0F11D178D6AC800D7B3C6 /* FuelTypesViewController.m in Sources */,
 				FA79348F178EDDE100A46761 /* FindMyCarViewController.m in Sources */,
 				FA808EE8179413D700DB840A /* RoundProgressBar.m in Sources */,
-				FA808EEC179414E000DB840A /* LeftViewController.m in Sources */,
 				FAE083A817942B0200B321FB /* PKRevealController.m in Sources */,
 				FAE083A917942B0200B321FB /* PKRevealControllerContainerView.m in Sources */,
 				FAE083AA17942B0200B321FB /* UIViewController+PKRevealController.m in Sources */,

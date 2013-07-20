@@ -178,6 +178,20 @@
     [vc release];
 }
 
+- (IBAction)pushParkingViewController:(UIButton *)button
+{
+	FindMyCarViewController *vc = [[FindMyCarViewController alloc] init];
+	[self.navigationController pushViewController:vc animated:YES];
+	[vc release];
+}
+
+- (void)testingMode
+{
+	MainViewController *vc = [[MainViewController alloc] init];
+	[self.navigationController pushViewController:vc animated:YES];
+	[vc release];
+}
+
 #pragma mark View Lifecycle
 
 - (void)setUpTimeline
@@ -200,6 +214,10 @@
 	self.view.backgroundColor = [UIColor colorWithPatternImage:[UIImage imageWithContentsOfFile:imagePath]];
 	
 	self.skillLevel.progress = 0.79;
+	
+	UIBarButtonItem *testingButton = [[UIBarButtonItem alloc] initWithTitle:@"Testing" style:UIBarButtonItemStyleBordered target:self action:@selector(testingMode)];
+	self.navigationItem.rightBarButtonItem = testingButton;
+	[testingButton release];
 }
 
 - (void)didReceiveMemoryWarning

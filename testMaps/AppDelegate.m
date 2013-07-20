@@ -9,7 +9,6 @@
 #import "AppDelegate.h"
 #import "RootViewController.h"
 #import "SettingsViewController.h"
-#import "LeftViewController.h"
 
 @implementation AppDelegate
 
