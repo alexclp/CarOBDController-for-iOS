@@ -239,6 +239,20 @@
 	[vc release];
 }
 
+- (IBAction)pushDocsViewController:(UIButton *)button
+{
+	CarDocsViewController *vc = [[CarDocsViewController alloc] init];
+	[self.navigationController pushViewController:vc animated:YES];
+	[vc release];
+}
+
+- (IBAction)pushErrorViewController:(UIButton *)button
+{
+	CarErrorViewController *vc = [[CarErrorViewController alloc] init];
+	[self.navigationController pushViewController:vc animated:YES];
+	[vc release];
+}
+
 - (void)testingMode
 {
 	MainViewController *vc = [[MainViewController alloc] init];
