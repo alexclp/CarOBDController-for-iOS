@@ -89,6 +89,7 @@
 - (void)setColor:(UIColor *)color
 {
     _color = color;
+	NSLog(@"color = %@", color);
     [[self spinLayer] setStrokeColor:[_color CGColor]];
 }
 

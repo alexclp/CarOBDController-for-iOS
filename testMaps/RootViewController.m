@@ -29,8 +29,6 @@
 
 @implementation RootViewController
 
-@synthesize carName;
-@synthesize carVin;
 @synthesize ownerName;
 @synthesize skillLevel;
 @synthesize placemark;
@@ -58,6 +56,8 @@
 @synthesize dotRow2;
 @synthesize dotRow3;
 @synthesize dotRow4;
+@synthesize scoreLabel;
+@synthesize skillLabel;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -314,8 +314,20 @@
 	self.title = @"Choose action";
 	NSString *imagePath = [[NSBundle mainBundle] pathForResource:@"Evoque-Background@2x" ofType:@"png"];
 	self.view.backgroundColor = [UIColor colorWithPatternImage:[UIImage imageWithContentsOfFile:imagePath]];
+		
+	NSString *score = [[CarInfoDatabase database] getCurrentScore];
+	self.skillLevel.progress = score.doubleValue / 100;
+	self.skillLevel.color = [UIColor colorWithRed:20/255.0 green:185/255.0 blue:214/255.0 alpha:1.0];
+	self.scoreLabel.text = [NSString stringWithFormat:@"%@", score];
+	self.scoreLabel.text = [self.scoreLabel.text stringByAppendingString:@"%"];
 	
-	self.skillLevel.progress = 0.79;
+	if (score.intValue <= 50) {
+		self.skillLabel.text = @"Beginner";
+	} else if (score.intValue <= 70) {
+		self.skillLabel.text = @"Intermidiate";
+	} else {
+		self.skillLabel.text = @"Advanced";
+	}
 	
 	UIBarButtonItem *testingButton = [[UIBarButtonItem alloc] initWithTitle:@"Testing" style:UIBarButtonItemStyleBordered target:self action:@selector(testingMode)];
 	self.navigationItem.rightBarButtonItem = testingButton;

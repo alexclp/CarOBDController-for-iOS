@@ -43,6 +43,7 @@
 - (Car *)getCurrentCar;
 - (NSDictionary *)getParkingSpot;
 - (NSArray *)getTimelineDataFromSessions:(NSArray *)sessions;
+- (NSString *)getCurrentScore;
 
 
 - (void)updateCarDocumentWithData:(NSDictionary *)data;

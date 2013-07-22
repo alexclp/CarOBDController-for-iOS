@@ -590,4 +590,38 @@ static CarInfoDatabase *database;
 	return array.copy;
 }
 
+- (NSString *)getCurrentScore
+{
+	NSString *rpmo = [[NSString alloc] init];
+	NSString *rpmt = [[NSString alloc] init];
+	sqlite3_stmt *statement1;
+	
+	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
+	const char *dbPath = [self.pathToDatabase UTF8String];
+	
+	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
+		const char *firstQueryStmt = [@"select rpm_t from rpm_t_v" UTF8String];
+		const char *secondQueryStmt = [@"select rpm_o from rpm_o_v" UTF8String];
+		
+		if (sqlite3_prepare_v2(database, firstQueryStmt, -1, &statement1, NULL) == SQLITE_OK) {
+			if (sqlite3_step(statement1) == SQLITE_ROW) {
+				rpmt = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement1, 0)];
+			}
+			sqlite3_finalize(statement1);
+		}
+		sqlite3_stmt *statement2;
+		if (sqlite3_prepare_v2(database, secondQueryStmt, -1, &statement2, NULL) == SQLITE_OK) {
+			if (sqlite3_step(statement2) == SQLITE_ROW) {
+				rpmo = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement2, 0)];
+			}
+			sqlite3_finalize(statement2);
+		}
+		sqlite3_close(database);
+	}
+	NSLog(@"rpmo = %@", rpmo);
+	NSLog(@"rpmt = %@", rpmt);
+	double score = rpmo.doubleValue/rpmt.doubleValue*100;
+	return [NSString stringWithFormat:@"%d", 100 - (int)score];
+}
+
 @end

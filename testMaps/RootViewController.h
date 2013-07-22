@@ -15,8 +15,6 @@
 
 // UIView stuff
 
-@property (strong, nonatomic) IBOutlet UILabel *carName;
-@property (strong, nonatomic) IBOutlet UILabel *carVin;
 @property (strong, nonatomic) IBOutlet UILabel *ownerName;
 
 @property (strong, nonatomic) IBOutlet UILabel *fFirstAddressLabel;
@@ -40,6 +38,9 @@
 @property (strong, nonatomic) IBOutlet UILabel *urgentDays2;
 @property (strong, nonatomic) IBOutlet UILabel *regularDays1;
 @property (strong, nonatomic) IBOutlet UILabel *regularDays2;
+
+@property (strong, nonatomic) IBOutlet UILabel *scoreLabel;
+@property (strong, nonatomic) IBOutlet UILabel *skillLabel;
 
 @property (strong, nonatomic) IBOutlet UIImageView *dotRow1;
 @property (strong, nonatomic) IBOutlet UIImageView *dotRow2;
