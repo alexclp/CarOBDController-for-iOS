@@ -50,6 +50,14 @@
 @synthesize urgentToDo2;
 @synthesize urgentToDo1;
 @synthesize sortedDocs;
+@synthesize urgentDays1;
+@synthesize urgentDays2;
+@synthesize regularDays1;
+@synthesize regularDays2;
+@synthesize dotRow1;
+@synthesize dotRow2;
+@synthesize dotRow3;
+@synthesize dotRow4;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -272,10 +280,25 @@
 - (void)setUpToDos
 {
 	NSArray *arrayOfLabels = [NSArray arrayWithObjects:self.urgentToDo1, self.urgentToDo2, self.regularToDo1, self.regularToDo2, nil];
+	NSArray *arrayOfDays = [NSArray arrayWithObjects:self.urgentDays1, self.urgentDays2, self.regularDays1, self.regularDays2, nil];
+	NSArray *arrayOfDots = [NSArray arrayWithObjects:self.dotRow1, self.dotRow2, self.dotRow3, self.dotRow4, nil];
+	NSDateFormatter *dF = [[NSDateFormatter alloc] init];
+	[dF setDateFormat:@"dd/MM/yyyy"];
 	for (int i = 0; i < self.sortedDocs.count; i++) {
 		UILabel *label = [arrayOfLabels objectAtIndex:i];
+		UILabel *days = [arrayOfDays objectAtIndex:i];
+		UIImageView *dotImage = [arrayOfDots objectAtIndex:i];
 		CarDocument *doc = [self.dateDocs objectForKey:[self.sortedDocs objectAtIndex:i]];
 		label.text = doc.name;
+		
+		NSDate *date = [dF dateFromString:doc.expirationDate];
+		NSTimeInterval interval = [date timeIntervalSinceNow];
+		days.text = [NSString stringWithFormat:@"%d", (int)interval/86400];
+		if (days.text.intValue > 10) {
+			dotImage.image = [UIImage imageNamed:@"base_green@2x.png"];
+		} else {
+			dotImage.image = [UIImage imageNamed:@"base@2x.png"];
+		}
 	}
 }
 

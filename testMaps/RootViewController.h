@@ -36,6 +36,16 @@
 @property (strong, nonatomic) IBOutlet UILabel *regularToDo1;
 @property (strong, nonatomic) IBOutlet UILabel *regularToDo2;
 
+@property (strong, nonatomic) IBOutlet UILabel *urgentDays1;
+@property (strong, nonatomic) IBOutlet UILabel *urgentDays2;
+@property (strong, nonatomic) IBOutlet UILabel *regularDays1;
+@property (strong, nonatomic) IBOutlet UILabel *regularDays2;
+
+@property (strong, nonatomic) IBOutlet UIImageView *dotRow1;
+@property (strong, nonatomic) IBOutlet UIImageView *dotRow2;
+@property (strong, nonatomic) IBOutlet UIImageView *dotRow3;
+@property (strong, nonatomic) IBOutlet UIImageView *dotRow4;
+
 @property (strong, nonatomic) IBOutlet STKSpinnerView *skillLevel;
 
 - (IBAction)pushFirstSessionMaps:(UIButton *)buttton;
