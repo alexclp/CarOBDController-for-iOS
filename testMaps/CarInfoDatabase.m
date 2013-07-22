@@ -9,6 +9,7 @@
 #import "CarInfoDatabase.h"
 #import "TrafficData.h"
 #import "Car.h"
+#import "CarDocument.h"
 
 @implementation CarInfoDatabase
 
@@ -559,6 +560,34 @@ static CarInfoDatabase *database;
 		[mainArray addObject:arrayToAdd];
 	}
 	return mainArray.copy;
+}
+
+- (NSArray *)getAllCarDocuments
+{
+	NSMutableArray *array = [[NSMutableArray alloc] init];
+	sqlite3_stmt *statement;
+	
+	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
+	const char *dbPath = [self.pathToDatabase UTF8String];
+	
+	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
+		NSString *query = @"SELECT doc, init, interval from Car_Doc";
+		const char *query_stmt = [query UTF8String];
+		
+		if (sqlite3_prepare_v2(database, query_stmt, -1, &statement, NULL) == SQLITE_OK) {
+			while (sqlite3_step(statement) == SQLITE_ROW) {
+				NSString *name = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 0)];
+				NSString *init = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 1)];
+				NSString *interval = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 2)];
+				
+				CarDocument *document = [CarDocument carDocumentNamed:name withInitialDate:init andDuration:interval];
+				[array addObject:document];
+			}
+			sqlite3_finalize(statement);
+		}
+		sqlite3_close(database);
+	}
+	return array;
 }
 
 @end
