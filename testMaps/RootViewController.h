@@ -31,6 +31,11 @@
 @property (strong, nonatomic) IBOutlet UILabel *sSpeed;
 @property (strong, nonatomic) IBOutlet UILabel *sConsumption;
 
+@property (strong, nonatomic) IBOutlet UILabel *urgentToDo1;
+@property (strong, nonatomic) IBOutlet UILabel *urgentToDo2;
+@property (strong, nonatomic) IBOutlet UILabel *regularToDo1;
+@property (strong, nonatomic) IBOutlet UILabel *regularToDo2;
+
 @property (strong, nonatomic) IBOutlet STKSpinnerView *skillLevel;
 
 - (IBAction)pushFirstSessionMaps:(UIButton *)buttton;
