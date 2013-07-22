@@ -16,11 +16,14 @@
 #import "FindMyCarViewController.h"
 #import "CarInfoDatabase.h"
 #import "STKSpinnerView.h"
+#import "CarDocument.h"
 
 @interface RootViewController ()
 
 @property (strong, nonatomic) CLPlacemark *placemark;
 @property (strong, nonatomic) CLGeocoder *geocoder;
+@property (strong, nonatomic) NSDictionary *dateDocs;
+@property (strong, nonatomic) NSArray *sortedDocs;
 
 @end
 
@@ -41,6 +44,12 @@
 @synthesize sLength;
 @synthesize sSecondAddressLabel;
 @synthesize sSpeed;
+@synthesize dateDocs;
+@synthesize regularToDo2;
+@synthesize regularToDo1;
+@synthesize urgentToDo2;
+@synthesize urgentToDo1;
+@synthesize sortedDocs;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -51,6 +60,40 @@
     return self;
 }
 
+- (void)getCarDocs
+{
+	NSArray *docs = [[CarInfoDatabase database] getAllCarDocuments];
+	NSMutableArray *dates = [[NSMutableArray alloc] init];
+	NSMutableDictionary *dictionary = [[NSMutableDictionary alloc] init];
+	
+	NSDateFormatter *dF = [[NSDateFormatter alloc] init];
+	[dF setDateFormat:@"dd/MM/yyyy"];
+
+	for (CarDocument *doc in docs) {
+		NSDate *date = [dF dateFromString:doc.initialDate];
+		NSCalendar *currentCalendar = [NSCalendar currentCalendar];
+		NSDateComponents *dateComponent = [[[NSDateComponents alloc] init] autorelease];
+		[dateComponent setMonth:doc.duration.integerValue];
+		NSDate *finalDate = [currentCalendar dateByAddingComponents:dateComponent toDate:date options:0];
+		doc.expirationDate = [dF stringFromDate:finalDate];
+	}
+	
+	for (CarDocument *doc in docs) {
+		NSDate *date = [dF dateFromString:doc.expirationDate];
+		[dates addObject:date];
+		[dictionary setObject:doc forKey:date];
+	}
+	[dF release];
+	
+	NSSortDescriptor *descriptor = [[NSSortDescriptor alloc] initWithKey:@"self" ascending:NO];
+	NSArray *descriptors = [NSArray arrayWithObject: descriptor];
+	[descriptor release];
+	
+	self.sortedDocs = [dates sortedArrayUsingDescriptors:descriptors];
+	self.dateDocs = [[NSDictionary alloc] initWithDictionary:dictionary.copy];
+	[dictionary release];
+	[dates release];
+}
 
 - (void)computeDataFrom:(NSArray *)array
 {
@@ -212,6 +255,16 @@
 	[self computeDataFrom:sessionsData];
 }
 
+- (void)setUpToDos
+{
+	NSArray *arrayOfLabels = [NSArray arrayWithObjects:self.urgentToDo1, self.urgentToDo2, self.regularToDo1, self.regularToDo2, nil];
+	for (int i = 0; i < self.sortedDocs.count; i++) {
+		UILabel *label = [arrayOfLabels objectAtIndex:i];
+		CarDocument *doc = [self.dateDocs objectForKey:[self.sortedDocs objectAtIndex:i]];
+		label.text = doc.name;
+	}
+}
+
 - (void)viewDidLoad
 {
     [super viewDidLoad];
@@ -219,7 +272,8 @@
 	self.navigationItem.hidesBackButton = YES;
 
 	[self setUpTimeline];
-	
+	[self getCarDocs];
+	[self setUpToDos];
 	self.title = @"Choose action";
 	NSString *imagePath = [[NSBundle mainBundle] pathForResource:@"Evoque-Background@2x" ofType:@"png"];
 	self.view.backgroundColor = [UIColor colorWithPatternImage:[UIImage imageWithContentsOfFile:imagePath]];

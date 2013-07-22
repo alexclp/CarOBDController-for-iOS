@@ -587,7 +587,7 @@ static CarInfoDatabase *database;
 		}
 		sqlite3_close(database);
 	}
-	return array;
+	return array.copy;
 }
 
 @end
