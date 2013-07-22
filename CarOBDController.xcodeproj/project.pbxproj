@@ -7,7 +7,35 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		FA1CEE75179B20D30058FC74 /* plus.png in Resources */ = {isa = PBXBuildFile; fileRef = FA1CEE74179B20D30058FC74 /* plus.png */; };
+		FA07A85A179CB43000E81A39 /* Base-UL.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A83D179CB43000E81A39 /* Base-UL.png */; };
+		FA07A85B179CB43000E81A39 /* Base-UL@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A83E179CB43000E81A39 /* Base-UL@2x.png */; };
+		FA07A85C179CB43000E81A39 /* Base-UR.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A83F179CB43000E81A39 /* Base-UR.png */; };
+		FA07A85D179CB43000E81A39 /* Base-UR@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A840179CB43000E81A39 /* Base-UR@2x.png */; };
+		FA07A85E179CB43000E81A39 /* base.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A841179CB43000E81A39 /* base.png */; };
+		FA07A85F179CB43000E81A39 /* base@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A842179CB43000E81A39 /* base@2x.png */; };
+		FA07A860179CB43000E81A39 /* BG-To-Do-Green.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A843179CB43000E81A39 /* BG-To-Do-Green.png */; };
+		FA07A861179CB43000E81A39 /* BG-To-Do-Green@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A844179CB43000E81A39 /* BG-To-Do-Green@2x.png */; };
+		FA07A862179CB43000E81A39 /* BG-To-Do.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A845179CB43000E81A39 /* BG-To-Do.png */; };
+		FA07A863179CB43000E81A39 /* BG-To-Do@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A846179CB43000E81A39 /* BG-To-Do@2x.png */; };
+		FA07A864179CB43000E81A39 /* config.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A847179CB43000E81A39 /* config.png */; };
+		FA07A865179CB43000E81A39 /* config@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A848179CB43000E81A39 /* config@2x.png */; };
+		FA07A866179CB43000E81A39 /* Error-Code.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A849179CB43000E81A39 /* Error-Code.png */; };
+		FA07A867179CB43000E81A39 /* Error-Code@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A84A179CB43000E81A39 /* Error-Code@2x.png */; };
+		FA07A868179CB43000E81A39 /* Evoque-Background.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A84B179CB43000E81A39 /* Evoque-Background.png */; };
+		FA07A869179CB43000E81A39 /* Evoque-Background@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A84C179CB43000E81A39 /* Evoque-Background@2x.png */; };
+		FA07A86A179CB43000E81A39 /* Find-My-Car.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A84D179CB43000E81A39 /* Find-My-Car.png */; };
+		FA07A86B179CB43000E81A39 /* Find-My-Car@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A84E179CB43000E81A39 /* Find-My-Car@2x.png */; };
+		FA07A86C179CB43000E81A39 /* Header-BG.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A84F179CB43000E81A39 /* Header-BG.png */; };
+		FA07A86D179CB43000E81A39 /* Header-BG@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A850179CB43000E81A39 /* Header-BG@2x.png */; };
+		FA07A86E179CB43000E81A39 /* iPhone5-Portrait-v2.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A851179CB43000E81A39 /* iPhone5-Portrait-v2.png */; };
+		FA07A86F179CB43000E81A39 /* iPhone5-Portrait-v4.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A852179CB43000E81A39 /* iPhone5-Portrait-v4.png */; };
+		FA07A870179CB43000E81A39 /* iPhone5-Portrait-v5.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A853179CB43000E81A39 /* iPhone5-Portrait-v5.png */; };
+		FA07A871179CB43000E81A39 /* line.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A854179CB43000E81A39 /* line.png */; };
+		FA07A872179CB43000E81A39 /* line@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A855179CB43000E81A39 /* line@2x.png */; };
+		FA07A873179CB43000E81A39 /* Time-Tracker-&-Parking.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A856179CB43000E81A39 /* Time-Tracker-&-Parking.png */; };
+		FA07A874179CB43000E81A39 /* Time-Tracker-&-Parking@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A857179CB43000E81A39 /* Time-Tracker-&-Parking@2x.png */; };
+		FA07A875179CB43000E81A39 /* Timeline.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A858179CB43000E81A39 /* Timeline.png */; };
+		FA07A876179CB43000E81A39 /* Timeline@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A859179CB43000E81A39 /* Timeline@2x.png */; };
 		FA42F3BE178C36780077BB30 /* FavoriteContactsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA42F3BC178C36780077BB30 /* FavoriteContactsViewController.m */; };
 		FA42F3BF178C36780077BB30 /* FavoriteContactsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA42F3BD178C36780077BB30 /* FavoriteContactsViewController.xib */; };
 		FA42F3C4178C51850077BB30 /* CarListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA42F3C2178C51850077BB30 /* CarListViewController.m */; };
@@ -23,8 +51,6 @@
 		FA4874A8177BBBD100F9C023 /* DocsDataViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA4874A6177BBBD000F9C023 /* DocsDataViewController.xib */; };
 		FA4874AC177C860600F9C023 /* CarErrorViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA4874AA177C860500F9C023 /* CarErrorViewController.m */; };
 		FA4874AD177C860600F9C023 /* CarErrorViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA4874AB177C860500F9C023 /* CarErrorViewController.xib */; };
-		FA4874AF178178AD00F9C023 /* rrevb.jpg in Resources */ = {isa = PBXBuildFile; fileRef = FA4874AE178178AD00F9C023 /* rrevb.jpg */; };
-		FA4874B1178198FC00F9C023 /* gear.png in Resources */ = {isa = PBXBuildFile; fileRef = FA4874B0178198FC00F9C023 /* gear.png */; };
 		FA4874B517819C3D00F9C023 /* F3BarGauge.m in Sources */ = {isa = PBXBuildFile; fileRef = FA4874B417819C3D00F9C023 /* F3BarGauge.m */; };
 		FA49233A1791693D00285B2B /* Reveal.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA4923391791693D00285B2B /* Reveal.framework */; };
 		FA55B0A91775B6790019DF23 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA55B0A81775B6790019DF23 /* UIKit.framework */; };
@@ -75,8 +101,6 @@
 		FA79348F178EDDE100A46761 /* FindMyCarViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA79348D178EDDE100A46761 /* FindMyCarViewController.m */; };
 		FA793490178EDDE100A46761 /* FindMyCarViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA79348E178EDDE100A46761 /* FindMyCarViewController.xib */; };
 		FA808EE8179413D700DB840A /* RoundProgressBar.m in Sources */ = {isa = PBXBuildFile; fileRef = FA808EE7179413D700DB840A /* RoundProgressBar.m */; };
-		FA84DB35178B2BC40064F5E1 /* greendot.png in Resources */ = {isa = PBXBuildFile; fileRef = FA84DB34178B2BC40064F5E1 /* greendot.png */; };
-		FA84DB37178B2BC90064F5E1 /* reddot.jpg in Resources */ = {isa = PBXBuildFile; fileRef = FA84DB36178B2BC90064F5E1 /* reddot.jpg */; };
 		FA96332E1778668A00849035 /* CarData.db in Resources */ = {isa = PBXBuildFile; fileRef = FA96332D1778668A00849035 /* CarData.db */; };
 		FA9633321779B5BE00849035 /* RootViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA9633301779B5BE00849035 /* RootViewController.m */; };
 		FA9633331779B5BE00849035 /* RootViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA9633311779B5BE00849035 /* RootViewController.xib */; };
@@ -92,41 +116,39 @@
 		FAE083A817942B0200B321FB /* PKRevealController.m in Sources */ = {isa = PBXBuildFile; fileRef = FAE083A317942B0200B321FB /* PKRevealController.m */; settings = {COMPILER_FLAGS = "-fobjc-arc"; }; };
 		FAE083A917942B0200B321FB /* PKRevealControllerContainerView.m in Sources */ = {isa = PBXBuildFile; fileRef = FAE083A517942B0200B321FB /* PKRevealControllerContainerView.m */; settings = {COMPILER_FLAGS = "-fobjc-arc"; }; };
 		FAE083AA17942B0200B321FB /* UIViewController+PKRevealController.m in Sources */ = {isa = PBXBuildFile; fileRef = FAE083A717942B0200B321FB /* UIViewController+PKRevealController.m */; settings = {COMPILER_FLAGS = "-fobjc-arc"; }; };
-		FAE083CA179566E000B321FB /* base-green.png in Resources */ = {isa = PBXBuildFile; fileRef = FAE083AC179566E000B321FB /* base-green.png */; };
-		FAE083CB179566E000B321FB /* base-green@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FAE083AD179566E000B321FB /* base-green@2x.png */; };
-		FAE083CC179566E000B321FB /* base.png in Resources */ = {isa = PBXBuildFile; fileRef = FAE083AE179566E000B321FB /* base.png */; };
-		FAE083CD179566E000B321FB /* base@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FAE083AF179566E000B321FB /* base@2x.png */; };
-		FAE083CE179566E000B321FB /* BG-To-Do-Green.png in Resources */ = {isa = PBXBuildFile; fileRef = FAE083B0179566E000B321FB /* BG-To-Do-Green.png */; };
-		FAE083CF179566E000B321FB /* BG-To-Do-Green@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FAE083B1179566E000B321FB /* BG-To-Do-Green@2x.png */; };
-		FAE083D0179566E000B321FB /* BG-To-Do-Red.png in Resources */ = {isa = PBXBuildFile; fileRef = FAE083B2179566E000B321FB /* BG-To-Do-Red.png */; };
-		FAE083D1179566E000B321FB /* BG-To-Do-Red@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FAE083B3179566E000B321FB /* BG-To-Do-Red@2x.png */; };
-		FAE083D2179566E000B321FB /* BG-To-Do.png in Resources */ = {isa = PBXBuildFile; fileRef = FAE083B4179566E000B321FB /* BG-To-Do.png */; };
-		FAE083D3179566E000B321FB /* BG-To-Do@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FAE083B5179566E000B321FB /* BG-To-Do@2x.png */; };
-		FAE083D4179566E000B321FB /* Error-Code.png in Resources */ = {isa = PBXBuildFile; fileRef = FAE083B6179566E000B321FB /* Error-Code.png */; };
-		FAE083D5179566E000B321FB /* Error-Code@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FAE083B7179566E000B321FB /* Error-Code@2x.png */; };
-		FAE083D6179566E000B321FB /* Evoque-Background.png in Resources */ = {isa = PBXBuildFile; fileRef = FAE083B8179566E000B321FB /* Evoque-Background.png */; };
-		FAE083D7179566E000B321FB /* Evoque-Background@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FAE083B9179566E000B321FB /* Evoque-Background@2x.png */; };
-		FAE083D8179566E000B321FB /* line.png in Resources */ = {isa = PBXBuildFile; fileRef = FAE083BA179566E000B321FB /* line.png */; };
-		FAE083D9179566E000B321FB /* line@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FAE083BB179566E000B321FB /* line@2x.png */; };
-		FAE083DA179566E000B321FB /* Progress-Pie.png in Resources */ = {isa = PBXBuildFile; fileRef = FAE083BC179566E000B321FB /* Progress-Pie.png */; };
-		FAE083DB179566E000B321FB /* Progress-Pie@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FAE083BD179566E000B321FB /* Progress-Pie@2x.png */; };
-		FAE083DC179566E000B321FB /* Settings.png in Resources */ = {isa = PBXBuildFile; fileRef = FAE083BE179566E000B321FB /* Settings.png */; };
-		FAE083DD179566E000B321FB /* Settings@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FAE083BF179566E000B321FB /* Settings@2x.png */; };
-		FAE083DE179566E000B321FB /* Time-Tracker-&-Parking.png in Resources */ = {isa = PBXBuildFile; fileRef = FAE083C0179566E000B321FB /* Time-Tracker-&-Parking.png */; };
-		FAE083DF179566E000B321FB /* Time-Tracker-&-Parking@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FAE083C1179566E000B321FB /* Time-Tracker-&-Parking@2x.png */; };
-		FAE083E0179566E000B321FB /* Timeline-2.png in Resources */ = {isa = PBXBuildFile; fileRef = FAE083C2179566E000B321FB /* Timeline-2.png */; };
-		FAE083E1179566E000B321FB /* Timeline-2@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FAE083C3179566E000B321FB /* Timeline-2@2x.png */; };
-		FAE083E2179566E000B321FB /* Timeline-OLD.png in Resources */ = {isa = PBXBuildFile; fileRef = FAE083C4179566E000B321FB /* Timeline-OLD.png */; };
-		FAE083E3179566E000B321FB /* Timeline-OLD@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FAE083C5179566E000B321FB /* Timeline-OLD@2x.png */; };
-		FAE083E4179566E000B321FB /* Upper-Left.png in Resources */ = {isa = PBXBuildFile; fileRef = FAE083C6179566E000B321FB /* Upper-Left.png */; };
-		FAE083E5179566E000B321FB /* Upper-Left@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FAE083C7179566E000B321FB /* Upper-Left@2x.png */; };
-		FAE083E6179566E000B321FB /* Upper-Right.png in Resources */ = {isa = PBXBuildFile; fileRef = FAE083C8179566E000B321FB /* Upper-Right.png */; };
-		FAE083E7179566E000B321FB /* Upper-Right@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FAE083C9179566E000B321FB /* Upper-Right@2x.png */; };
 		FAE083EB179579CE00B321FB /* STKSpinnerView.m in Sources */ = {isa = PBXBuildFile; fileRef = FAE083EA179579CE00B321FB /* STKSpinnerView.m */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
-		FA1CEE74179B20D30058FC74 /* plus.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = plus.png; sourceTree = "<group>"; };
+		FA07A83D179CB43000E81A39 /* Base-UL.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Base-UL.png"; sourceTree = "<group>"; };
+		FA07A83E179CB43000E81A39 /* Base-UL@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Base-UL@2x.png"; sourceTree = "<group>"; };
+		FA07A83F179CB43000E81A39 /* Base-UR.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Base-UR.png"; sourceTree = "<group>"; };
+		FA07A840179CB43000E81A39 /* Base-UR@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Base-UR@2x.png"; sourceTree = "<group>"; };
+		FA07A841179CB43000E81A39 /* base.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = base.png; sourceTree = "<group>"; };
+		FA07A842179CB43000E81A39 /* base@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "base@2x.png"; sourceTree = "<group>"; };
+		FA07A843179CB43000E81A39 /* BG-To-Do-Green.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "BG-To-Do-Green.png"; sourceTree = "<group>"; };
+		FA07A844179CB43000E81A39 /* BG-To-Do-Green@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "BG-To-Do-Green@2x.png"; sourceTree = "<group>"; };
+		FA07A845179CB43000E81A39 /* BG-To-Do.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "BG-To-Do.png"; sourceTree = "<group>"; };
+		FA07A846179CB43000E81A39 /* BG-To-Do@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "BG-To-Do@2x.png"; sourceTree = "<group>"; };
+		FA07A847179CB43000E81A39 /* config.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = config.png; sourceTree = "<group>"; };
+		FA07A848179CB43000E81A39 /* config@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "config@2x.png"; sourceTree = "<group>"; };
+		FA07A849179CB43000E81A39 /* Error-Code.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Error-Code.png"; sourceTree = "<group>"; };
+		FA07A84A179CB43000E81A39 /* Error-Code@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Error-Code@2x.png"; sourceTree = "<group>"; };
+		FA07A84B179CB43000E81A39 /* Evoque-Background.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Evoque-Background.png"; sourceTree = "<group>"; };
+		FA07A84C179CB43000E81A39 /* Evoque-Background@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Evoque-Background@2x.png"; sourceTree = "<group>"; };
+		FA07A84D179CB43000E81A39 /* Find-My-Car.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Find-My-Car.png"; sourceTree = "<group>"; };
+		FA07A84E179CB43000E81A39 /* Find-My-Car@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Find-My-Car@2x.png"; sourceTree = "<group>"; };
+		FA07A84F179CB43000E81A39 /* Header-BG.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Header-BG.png"; sourceTree = "<group>"; };
+		FA07A850179CB43000E81A39 /* Header-BG@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Header-BG@2x.png"; sourceTree = "<group>"; };
+		FA07A851179CB43000E81A39 /* iPhone5-Portrait-v2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "iPhone5-Portrait-v2.png"; sourceTree = "<group>"; };
+		FA07A852179CB43000E81A39 /* iPhone5-Portrait-v4.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "iPhone5-Portrait-v4.png"; sourceTree = "<group>"; };
+		FA07A853179CB43000E81A39 /* iPhone5-Portrait-v5.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "iPhone5-Portrait-v5.png"; sourceTree = "<group>"; };
+		FA07A854179CB43000E81A39 /* line.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = line.png; sourceTree = "<group>"; };
+		FA07A855179CB43000E81A39 /* line@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "line@2x.png"; sourceTree = "<group>"; };
+		FA07A856179CB43000E81A39 /* Time-Tracker-&-Parking.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Time-Tracker-&-Parking.png"; sourceTree = "<group>"; };
+		FA07A857179CB43000E81A39 /* Time-Tracker-&-Parking@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Time-Tracker-&-Parking@2x.png"; sourceTree = "<group>"; };
+		FA07A858179CB43000E81A39 /* Timeline.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Timeline.png; sourceTree = "<group>"; };
+		FA07A859179CB43000E81A39 /* Timeline@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Timeline@2x.png"; sourceTree = "<group>"; };
 		FA42F3BB178C36780077BB30 /* FavoriteContactsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FavoriteContactsViewController.h; sourceTree = "<group>"; };
 		FA42F3BC178C36780077BB30 /* FavoriteContactsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FavoriteContactsViewController.m; sourceTree = "<group>"; };
 		FA42F3BD178C36780077BB30 /* FavoriteContactsViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = FavoriteContactsViewController.xib; sourceTree = "<group>"; };
@@ -148,8 +170,6 @@
 		FA4874A9177C860500F9C023 /* CarErrorViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CarErrorViewController.h; sourceTree = "<group>"; };
 		FA4874AA177C860500F9C023 /* CarErrorViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CarErrorViewController.m; sourceTree = "<group>"; };
 		FA4874AB177C860500F9C023 /* CarErrorViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CarErrorViewController.xib; sourceTree = "<group>"; };
-		FA4874AE178178AD00F9C023 /* rrevb.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; name = rrevb.jpg; path = ../rrevb.jpg; sourceTree = "<group>"; };
-		FA4874B0178198FC00F9C023 /* gear.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = gear.png; path = ../gear.png; sourceTree = "<group>"; };
 		FA4874B317819C3D00F9C023 /* F3BarGauge.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = F3BarGauge.h; sourceTree = "<group>"; };
 		FA4874B417819C3D00F9C023 /* F3BarGauge.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = F3BarGauge.m; sourceTree = "<group>"; };
 		FA4923391791693D00285B2B /* Reveal.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = Reveal.framework; sourceTree = "<group>"; };
@@ -235,8 +255,6 @@
 		FA79348E178EDDE100A46761 /* FindMyCarViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = FindMyCarViewController.xib; sourceTree = "<group>"; };
 		FA808EE6179413D700DB840A /* RoundProgressBar.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RoundProgressBar.h; sourceTree = "<group>"; };
 		FA808EE7179413D700DB840A /* RoundProgressBar.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RoundProgressBar.m; sourceTree = "<group>"; };
-		FA84DB34178B2BC40064F5E1 /* greendot.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = greendot.png; sourceTree = "<group>"; };
-		FA84DB36178B2BC90064F5E1 /* reddot.jpg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = reddot.jpg; sourceTree = "<group>"; };
 		FA96332D1778668A00849035 /* CarData.db */ = {isa = PBXFileReference; lastKnownFileType = file; path = CarData.db; sourceTree = "<group>"; };
 		FA96332F1779B5BE00849035 /* RootViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RootViewController.h; sourceTree = "<group>"; };
 		FA9633301779B5BE00849035 /* RootViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RootViewController.m; sourceTree = "<group>"; };
@@ -261,36 +279,6 @@
 		FAE083A517942B0200B321FB /* PKRevealControllerContainerView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = PKRevealControllerContainerView.m; sourceTree = "<group>"; };
 		FAE083A617942B0200B321FB /* UIViewController+PKRevealController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "UIViewController+PKRevealController.h"; sourceTree = "<group>"; };
 		FAE083A717942B0200B321FB /* UIViewController+PKRevealController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = "UIViewController+PKRevealController.m"; sourceTree = "<group>"; };
-		FAE083AC179566E000B321FB /* base-green.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "base-green.png"; sourceTree = "<group>"; };
-		FAE083AD179566E000B321FB /* base-green@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "base-green@2x.png"; sourceTree = "<group>"; };
-		FAE083AE179566E000B321FB /* base.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = base.png; sourceTree = "<group>"; };
-		FAE083AF179566E000B321FB /* base@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "base@2x.png"; sourceTree = "<group>"; };
-		FAE083B0179566E000B321FB /* BG-To-Do-Green.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "BG-To-Do-Green.png"; sourceTree = "<group>"; };
-		FAE083B1179566E000B321FB /* BG-To-Do-Green@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "BG-To-Do-Green@2x.png"; sourceTree = "<group>"; };
-		FAE083B2179566E000B321FB /* BG-To-Do-Red.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "BG-To-Do-Red.png"; sourceTree = "<group>"; };
-		FAE083B3179566E000B321FB /* BG-To-Do-Red@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "BG-To-Do-Red@2x.png"; sourceTree = "<group>"; };
-		FAE083B4179566E000B321FB /* BG-To-Do.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "BG-To-Do.png"; sourceTree = "<group>"; };
-		FAE083B5179566E000B321FB /* BG-To-Do@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "BG-To-Do@2x.png"; sourceTree = "<group>"; };
-		FAE083B6179566E000B321FB /* Error-Code.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Error-Code.png"; sourceTree = "<group>"; };
-		FAE083B7179566E000B321FB /* Error-Code@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Error-Code@2x.png"; sourceTree = "<group>"; };
-		FAE083B8179566E000B321FB /* Evoque-Background.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Evoque-Background.png"; sourceTree = "<group>"; };
-		FAE083B9179566E000B321FB /* Evoque-Background@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Evoque-Background@2x.png"; sourceTree = "<group>"; };
-		FAE083BA179566E000B321FB /* line.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = line.png; sourceTree = "<group>"; };
-		FAE083BB179566E000B321FB /* line@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "line@2x.png"; sourceTree = "<group>"; };
-		FAE083BC179566E000B321FB /* Progress-Pie.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Progress-Pie.png"; sourceTree = "<group>"; };
-		FAE083BD179566E000B321FB /* Progress-Pie@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Progress-Pie@2x.png"; sourceTree = "<group>"; };
-		FAE083BE179566E000B321FB /* Settings.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Settings.png; sourceTree = "<group>"; };
-		FAE083BF179566E000B321FB /* Settings@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Settings@2x.png"; sourceTree = "<group>"; };
-		FAE083C0179566E000B321FB /* Time-Tracker-&-Parking.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Time-Tracker-&-Parking.png"; sourceTree = "<group>"; };
-		FAE083C1179566E000B321FB /* Time-Tracker-&-Parking@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Time-Tracker-&-Parking@2x.png"; sourceTree = "<group>"; };
-		FAE083C2179566E000B321FB /* Timeline-2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Timeline-2.png"; sourceTree = "<group>"; };
-		FAE083C3179566E000B321FB /* Timeline-2@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Timeline-2@2x.png"; sourceTree = "<group>"; };
-		FAE083C4179566E000B321FB /* Timeline-OLD.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Timeline-OLD.png"; sourceTree = "<group>"; };
-		FAE083C5179566E000B321FB /* Timeline-OLD@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Timeline-OLD@2x.png"; sourceTree = "<group>"; };
-		FAE083C6179566E000B321FB /* Upper-Left.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Upper-Left.png"; sourceTree = "<group>"; };
-		FAE083C7179566E000B321FB /* Upper-Left@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Upper-Left@2x.png"; sourceTree = "<group>"; };
-		FAE083C8179566E000B321FB /* Upper-Right.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Upper-Right.png"; sourceTree = "<group>"; };
-		FAE083C9179566E000B321FB /* Upper-Right@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Upper-Right@2x.png"; sourceTree = "<group>"; };
 		FAE083E9179579CE00B321FB /* STKSpinnerView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = STKSpinnerView.h; sourceTree = "<group>"; };
 		FAE083EA179579CE00B321FB /* STKSpinnerView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = STKSpinnerView.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -318,6 +306,42 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		FA07A83C179CB12600E81A39 /* Images v2 */ = {
+			isa = PBXGroup;
+			children = (
+				FA07A83D179CB43000E81A39 /* Base-UL.png */,
+				FA07A83E179CB43000E81A39 /* Base-UL@2x.png */,
+				FA07A83F179CB43000E81A39 /* Base-UR.png */,
+				FA07A840179CB43000E81A39 /* Base-UR@2x.png */,
+				FA07A841179CB43000E81A39 /* base.png */,
+				FA07A842179CB43000E81A39 /* base@2x.png */,
+				FA07A843179CB43000E81A39 /* BG-To-Do-Green.png */,
+				FA07A844179CB43000E81A39 /* BG-To-Do-Green@2x.png */,
+				FA07A845179CB43000E81A39 /* BG-To-Do.png */,
+				FA07A846179CB43000E81A39 /* BG-To-Do@2x.png */,
+				FA07A847179CB43000E81A39 /* config.png */,
+				FA07A848179CB43000E81A39 /* config@2x.png */,
+				FA07A849179CB43000E81A39 /* Error-Code.png */,
+				FA07A84A179CB43000E81A39 /* Error-Code@2x.png */,
+				FA07A84B179CB43000E81A39 /* Evoque-Background.png */,
+				FA07A84C179CB43000E81A39 /* Evoque-Background@2x.png */,
+				FA07A84D179CB43000E81A39 /* Find-My-Car.png */,
+				FA07A84E179CB43000E81A39 /* Find-My-Car@2x.png */,
+				FA07A84F179CB43000E81A39 /* Header-BG.png */,
+				FA07A850179CB43000E81A39 /* Header-BG@2x.png */,
+				FA07A851179CB43000E81A39 /* iPhone5-Portrait-v2.png */,
+				FA07A852179CB43000E81A39 /* iPhone5-Portrait-v4.png */,
+				FA07A853179CB43000E81A39 /* iPhone5-Portrait-v5.png */,
+				FA07A854179CB43000E81A39 /* line.png */,
+				FA07A855179CB43000E81A39 /* line@2x.png */,
+				FA07A856179CB43000E81A39 /* Time-Tracker-&-Parking.png */,
+				FA07A857179CB43000E81A39 /* Time-Tracker-&-Parking@2x.png */,
+				FA07A858179CB43000E81A39 /* Timeline.png */,
+				FA07A859179CB43000E81A39 /* Timeline@2x.png */,
+			);
+			name = "Images v2";
+			sourceTree = "<group>";
+		};
 		FA42F3C0178C516A0077BB30 /* Contacts */ = {
 			isa = PBXGroup;
 			children = (
@@ -587,11 +611,7 @@
 		FA9633391779DE2A00849035 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				FAE083AB179566CE00B321FB /* Images */,
-				FA84DB36178B2BC90064F5E1 /* reddot.jpg */,
-				FA84DB34178B2BC40064F5E1 /* greendot.png */,
-				FA4874AE178178AD00F9C023 /* rrevb.jpg */,
-				FA4874B0178198FC00F9C023 /* gear.png */,
+				FA07A83C179CB12600E81A39 /* Images v2 */,
 				FAE083E8179579BE00B321FB /* STKSpinner */,
 				FA808EEE17942A9E00DB840A /* PKRevealController */,
 				FA808EE5179413C800DB840A /* Round Progress Bar */,
@@ -628,44 +648,6 @@
 				FAA0F11C178D6AC800D7B3C6 /* FuelTypesViewController.xib */,
 			);
 			name = "Settings View Controllers";
-			sourceTree = "<group>";
-		};
-		FAE083AB179566CE00B321FB /* Images */ = {
-			isa = PBXGroup;
-			children = (
-				FA1CEE74179B20D30058FC74 /* plus.png */,
-				FAE083AC179566E000B321FB /* base-green.png */,
-				FAE083AD179566E000B321FB /* base-green@2x.png */,
-				FAE083AE179566E000B321FB /* base.png */,
-				FAE083AF179566E000B321FB /* base@2x.png */,
-				FAE083B0179566E000B321FB /* BG-To-Do-Green.png */,
-				FAE083B1179566E000B321FB /* BG-To-Do-Green@2x.png */,
-				FAE083B2179566E000B321FB /* BG-To-Do-Red.png */,
-				FAE083B3179566E000B321FB /* BG-To-Do-Red@2x.png */,
-				FAE083B4179566E000B321FB /* BG-To-Do.png */,
-				FAE083B5179566E000B321FB /* BG-To-Do@2x.png */,
-				FAE083B6179566E000B321FB /* Error-Code.png */,
-				FAE083B7179566E000B321FB /* Error-Code@2x.png */,
-				FAE083B8179566E000B321FB /* Evoque-Background.png */,
-				FAE083B9179566E000B321FB /* Evoque-Background@2x.png */,
-				FAE083BA179566E000B321FB /* line.png */,
-				FAE083BB179566E000B321FB /* line@2x.png */,
-				FAE083BC179566E000B321FB /* Progress-Pie.png */,
-				FAE083BD179566E000B321FB /* Progress-Pie@2x.png */,
-				FAE083BE179566E000B321FB /* Settings.png */,
-				FAE083BF179566E000B321FB /* Settings@2x.png */,
-				FAE083C0179566E000B321FB /* Time-Tracker-&-Parking.png */,
-				FAE083C1179566E000B321FB /* Time-Tracker-&-Parking@2x.png */,
-				FAE083C2179566E000B321FB /* Timeline-2.png */,
-				FAE083C3179566E000B321FB /* Timeline-2@2x.png */,
-				FAE083C4179566E000B321FB /* Timeline-OLD.png */,
-				FAE083C5179566E000B321FB /* Timeline-OLD@2x.png */,
-				FAE083C6179566E000B321FB /* Upper-Left.png */,
-				FAE083C7179566E000B321FB /* Upper-Left@2x.png */,
-				FAE083C8179566E000B321FB /* Upper-Right.png */,
-				FAE083C9179566E000B321FB /* Upper-Right@2x.png */,
-			);
-			name = Images;
 			sourceTree = "<group>";
 		};
 		FAE083E8179579BE00B321FB /* STKSpinner */ = {
@@ -742,48 +724,42 @@
 				FA4874A3177A680000F9C023 /* CarDocsViewController.xib in Resources */,
 				FA4874A8177BBBD100F9C023 /* DocsDataViewController.xib in Resources */,
 				FA4874AD177C860600F9C023 /* CarErrorViewController.xib in Resources */,
-				FA4874AF178178AD00F9C023 /* rrevb.jpg in Resources */,
-				FA4874B1178198FC00F9C023 /* gear.png in Resources */,
 				FA4560431788B44D0032C867 /* SettingsViewController.xib in Resources */,
-				FA84DB35178B2BC40064F5E1 /* greendot.png in Resources */,
-				FA84DB37178B2BC90064F5E1 /* reddot.jpg in Resources */,
 				FAA50869178C22BD00AB962B /* ContactsViewController.xib in Resources */,
 				FA42F3BF178C36780077BB30 /* FavoriteContactsViewController.xib in Resources */,
 				FA42F3C5178C51850077BB30 /* CarListViewController.xib in Resources */,
 				FAA0F11E178D6AC800D7B3C6 /* FuelTypesViewController.xib in Resources */,
 				FA793490178EDDE100A46761 /* FindMyCarViewController.xib in Resources */,
 				FA44A0FD17902B1D00232CF5 /* location.gpx in Resources */,
-				FAE083CA179566E000B321FB /* base-green.png in Resources */,
-				FAE083CB179566E000B321FB /* base-green@2x.png in Resources */,
-				FAE083CC179566E000B321FB /* base.png in Resources */,
-				FAE083CD179566E000B321FB /* base@2x.png in Resources */,
-				FAE083CE179566E000B321FB /* BG-To-Do-Green.png in Resources */,
-				FAE083CF179566E000B321FB /* BG-To-Do-Green@2x.png in Resources */,
-				FAE083D0179566E000B321FB /* BG-To-Do-Red.png in Resources */,
-				FAE083D1179566E000B321FB /* BG-To-Do-Red@2x.png in Resources */,
-				FAE083D2179566E000B321FB /* BG-To-Do.png in Resources */,
-				FAE083D3179566E000B321FB /* BG-To-Do@2x.png in Resources */,
-				FAE083D4179566E000B321FB /* Error-Code.png in Resources */,
-				FAE083D5179566E000B321FB /* Error-Code@2x.png in Resources */,
-				FAE083D6179566E000B321FB /* Evoque-Background.png in Resources */,
-				FAE083D7179566E000B321FB /* Evoque-Background@2x.png in Resources */,
-				FAE083D8179566E000B321FB /* line.png in Resources */,
-				FAE083D9179566E000B321FB /* line@2x.png in Resources */,
-				FAE083DA179566E000B321FB /* Progress-Pie.png in Resources */,
-				FAE083DB179566E000B321FB /* Progress-Pie@2x.png in Resources */,
-				FAE083DC179566E000B321FB /* Settings.png in Resources */,
-				FAE083DD179566E000B321FB /* Settings@2x.png in Resources */,
-				FAE083DE179566E000B321FB /* Time-Tracker-&-Parking.png in Resources */,
-				FAE083DF179566E000B321FB /* Time-Tracker-&-Parking@2x.png in Resources */,
-				FAE083E0179566E000B321FB /* Timeline-2.png in Resources */,
-				FAE083E1179566E000B321FB /* Timeline-2@2x.png in Resources */,
-				FAE083E2179566E000B321FB /* Timeline-OLD.png in Resources */,
-				FAE083E3179566E000B321FB /* Timeline-OLD@2x.png in Resources */,
-				FAE083E4179566E000B321FB /* Upper-Left.png in Resources */,
-				FAE083E5179566E000B321FB /* Upper-Left@2x.png in Resources */,
-				FAE083E6179566E000B321FB /* Upper-Right.png in Resources */,
-				FAE083E7179566E000B321FB /* Upper-Right@2x.png in Resources */,
-				FA1CEE75179B20D30058FC74 /* plus.png in Resources */,
+				FA07A85A179CB43000E81A39 /* Base-UL.png in Resources */,
+				FA07A85B179CB43000E81A39 /* Base-UL@2x.png in Resources */,
+				FA07A85C179CB43000E81A39 /* Base-UR.png in Resources */,
+				FA07A85D179CB43000E81A39 /* Base-UR@2x.png in Resources */,
+				FA07A85E179CB43000E81A39 /* base.png in Resources */,
+				FA07A85F179CB43000E81A39 /* base@2x.png in Resources */,
+				FA07A860179CB43000E81A39 /* BG-To-Do-Green.png in Resources */,
+				FA07A861179CB43000E81A39 /* BG-To-Do-Green@2x.png in Resources */,
+				FA07A862179CB43000E81A39 /* BG-To-Do.png in Resources */,
+				FA07A863179CB43000E81A39 /* BG-To-Do@2x.png in Resources */,
+				FA07A864179CB43000E81A39 /* config.png in Resources */,
+				FA07A865179CB43000E81A39 /* config@2x.png in Resources */,
+				FA07A866179CB43000E81A39 /* Error-Code.png in Resources */,
+				FA07A867179CB43000E81A39 /* Error-Code@2x.png in Resources */,
+				FA07A868179CB43000E81A39 /* Evoque-Background.png in Resources */,
+				FA07A869179CB43000E81A39 /* Evoque-Background@2x.png in Resources */,
+				FA07A86A179CB43000E81A39 /* Find-My-Car.png in Resources */,
+				FA07A86B179CB43000E81A39 /* Find-My-Car@2x.png in Resources */,
+				FA07A86C179CB43000E81A39 /* Header-BG.png in Resources */,
+				FA07A86D179CB43000E81A39 /* Header-BG@2x.png in Resources */,
+				FA07A86E179CB43000E81A39 /* iPhone5-Portrait-v2.png in Resources */,
+				FA07A86F179CB43000E81A39 /* iPhone5-Portrait-v4.png in Resources */,
+				FA07A870179CB43000E81A39 /* iPhone5-Portrait-v5.png in Resources */,
+				FA07A871179CB43000E81A39 /* line.png in Resources */,
+				FA07A872179CB43000E81A39 /* line@2x.png in Resources */,
+				FA07A873179CB43000E81A39 /* Time-Tracker-&-Parking.png in Resources */,
+				FA07A874179CB43000E81A39 /* Time-Tracker-&-Parking@2x.png in Resources */,
+				FA07A875179CB43000E81A39 /* Timeline.png in Resources */,
+				FA07A876179CB43000E81A39 /* Timeline@2x.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

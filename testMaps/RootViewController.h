@@ -19,15 +19,17 @@
 @property (strong, nonatomic) IBOutlet UILabel *carVin;
 @property (strong, nonatomic) IBOutlet UILabel *ownerName;
 
-@property (strong, nonatomic) IBOutlet UILabel *firstSessionAddress;
-@property (strong, nonatomic) IBOutlet UILabel *firstSessionLength;
-@property (strong, nonatomic) IBOutlet UILabel *firstSessionSpeed;
-@property (strong, nonatomic) IBOutlet UILabel *firstSessionConsumption;
+@property (strong, nonatomic) IBOutlet UILabel *fFirstAddressLabel;
+@property (strong, nonatomic) IBOutlet UILabel *fSecondAddressLabel;
+@property (strong, nonatomic) IBOutlet UILabel *fLength;
+@property (strong, nonatomic) IBOutlet UILabel *fSpeed;
+@property (strong, nonatomic) IBOutlet UILabel *fConsumption;
 
-@property (strong, nonatomic) IBOutlet UILabel *secondSessionAddress;
-@property (strong, nonatomic) IBOutlet UILabel *secondSessionLength;
-@property (strong, nonatomic) IBOutlet UILabel *secondSessionSpeed;
-@property (strong, nonatomic) IBOutlet UILabel *secondSessionConsumption;
+@property (strong, nonatomic) IBOutlet UILabel *sFirstAddressLabel;
+@property (strong, nonatomic) IBOutlet UILabel *sSecondAddressLabel;
+@property (strong, nonatomic) IBOutlet UILabel *sLength;
+@property (strong, nonatomic) IBOutlet UILabel *sSpeed;
+@property (strong, nonatomic) IBOutlet UILabel *sConsumption;
 
 @property (strong, nonatomic) IBOutlet STKSpinnerView *skillLevel;
 

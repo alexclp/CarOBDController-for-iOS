@@ -31,6 +31,16 @@
 @synthesize ownerName;
 @synthesize skillLevel;
 @synthesize placemark;
+@synthesize fConsumption;
+@synthesize fFirstAddressLabel;
+@synthesize fLength;
+@synthesize fSecondAddressLabel;
+@synthesize fSpeed;
+@synthesize sConsumption;
+@synthesize sFirstAddressLabel;
+@synthesize sLength;
+@synthesize sSecondAddressLabel;
+@synthesize sSpeed;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -40,6 +50,7 @@
     }
     return self;
 }
+
 
 - (void)computeDataFrom:(NSArray *)array
 {
@@ -58,9 +69,9 @@
 		[locations addObject:location];
 	}
 	NSString *distance = [self computeDistancesFromArray:locations andTimeline:1];
-	self.firstSessionConsumption.text = [NSString stringWithFormat:@"%dL/100", consumptionSum/current.count];
-	self.firstSessionSpeed.text = [NSString stringWithFormat:@"%dKM/H", speedSum/current.count];
-	self.firstSessionLength.text = [NSString stringWithFormat:@"%@M", distance];
+	self.fConsumption.text = [NSString stringWithFormat:@"%d", consumptionSum/current.count];
+	self.fSpeed.text = [NSString stringWithFormat:@"%d", speedSum/current.count];
+	self.fLength.text = [NSString stringWithFormat:@"%.2f", distance.doubleValue/1000];
 	
 	current = [array objectAtIndex:1];
 	locations = [[NSMutableArray alloc] init];
@@ -77,9 +88,9 @@
 		[locations addObject:location];
 	}
 	distance = [self computeDistancesFromArray:locations andTimeline:2];
-	self.secondSessionConsumption.text = [NSString stringWithFormat:@"%dL/100", consumptionSum/current.count];
-	self.secondSessionSpeed.text = [NSString stringWithFormat:@"%dKM/H", speedSum/current.count];
-	self.secondSessionLength.text = [NSString stringWithFormat:@"%@M", distance];
+	self.sConsumption.text = [NSString stringWithFormat:@"%d", consumptionSum/current.count];
+	self.sSpeed.text = [NSString stringWithFormat:@"%d", speedSum/current.count];
+	self.sLength.text = [NSString stringWithFormat:@"%.2f", distance.doubleValue/1000];
 }
 
 - (NSString *)computeDistancesFromArray:(NSArray *)array andTimeline:(NSInteger)index
@@ -102,7 +113,7 @@
 			[self.geocoder reverseGeocodeLocation:firstLocation completionHandler:^(NSArray *placemarks, NSError *error) {
 				if (error == nil && [placemarks count] > 0) {
 					self.placemark = [placemarks lastObject];
-					self.firstSessionAddress.text = [NSString stringWithFormat:@"%@, %@, %@ - ", self.placemark.thoroughfare, self.placemark.locality, self.placemark.administrativeArea];
+					self.fFirstAddressLabel.text = [NSString stringWithFormat:@"%@, %@", self.placemark.thoroughfare, self.placemark.locality];
 				} else {
 					NSLog(@"%@", error.debugDescription);
 				}
@@ -114,7 +125,7 @@
 			[self.geocoder reverseGeocodeLocation:lastLocation completionHandler:^(NSArray *placemarks, NSError *error) {
 				if (error == nil && [placemarks count] > 0) {
 					self.placemark = [placemarks lastObject];
-					self.firstSessionAddress.text = [self.firstSessionAddress.text stringByAppendingString:[NSString stringWithFormat:@"%@, %@, %@", self.placemark.locality, self.placemark.thoroughfare, self.placemark.administrativeArea]];
+					self.fSecondAddressLabel.text = [NSString stringWithFormat:@"%@, %@", self.placemark.thoroughfare, self.placemark.locality];
 				} else {
 					NSLog(@"%@", error.debugDescription);
 				}
@@ -125,7 +136,7 @@
 			[self.geocoder reverseGeocodeLocation:firstLocation completionHandler:^(NSArray *placemarks, NSError *error) {
 				if (error == nil && [placemarks count] > 0) {
 					self.placemark = [placemarks lastObject];
-					self.secondSessionAddress.text = [NSString stringWithFormat:@"%@, %@, %@ - ", self.placemark.locality, self.placemark.thoroughfare, self.placemark.administrativeArea];
+					self.sFirstAddressLabel.text = [NSString stringWithFormat:@"%@, %@", self.placemark.thoroughfare, self.placemark.locality];
 				} else {
 					NSLog(@"%@", error.debugDescription);
 				}
@@ -137,7 +148,7 @@
 			[self.geocoder reverseGeocodeLocation:lastLocation completionHandler:^(NSArray *placemarks, NSError *error) {
 				if (error == nil && [placemarks count] > 0) {
 					self.placemark = [placemarks lastObject];
-					self.secondSessionAddress.text = [self.secondSessionAddress.text stringByAppendingString:[NSString stringWithFormat:@"%@, %@, %@", self.placemark.locality, self.placemark.thoroughfare, self.placemark.administrativeArea]];
+					self.sSecondAddressLabel.text = [NSString stringWithFormat:@"%@, %@", self.placemark.thoroughfare, self.placemark.locality];
 				} else {
 					NSLog(@"%@", error.debugDescription);
 				}
