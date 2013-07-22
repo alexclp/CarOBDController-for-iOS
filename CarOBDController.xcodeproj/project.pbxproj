@@ -112,6 +112,7 @@
 		FAA0F11D178D6AC800D7B3C6 /* FuelTypesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FAA0F11B178D6AC800D7B3C6 /* FuelTypesViewController.m */; };
 		FAA0F11E178D6AC800D7B3C6 /* FuelTypesViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FAA0F11C178D6AC800D7B3C6 /* FuelTypesViewController.xib */; };
 		FAA5077D179D5F760019330F /* To-Do-Background in Resources */ = {isa = PBXBuildFile; fileRef = FAA5077C179D5F760019330F /* To-Do-Background */; };
+		FAA50780179D67800019330F /* CarDocument.m in Sources */ = {isa = PBXBuildFile; fileRef = FAA5077F179D67800019330F /* CarDocument.m */; };
 		FAA50868178C22BD00AB962B /* ContactsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FAA50866178C22BD00AB962B /* ContactsViewController.m */; };
 		FAA50869178C22BD00AB962B /* ContactsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FAA50867178C22BD00AB962B /* ContactsViewController.xib */; };
 		FAE083A817942B0200B321FB /* PKRevealController.m in Sources */ = {isa = PBXBuildFile; fileRef = FAE083A317942B0200B321FB /* PKRevealController.m */; settings = {COMPILER_FLAGS = "-fobjc-arc"; }; };
@@ -272,6 +273,8 @@
 		FAA0F11B178D6AC800D7B3C6 /* FuelTypesViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FuelTypesViewController.m; sourceTree = "<group>"; };
 		FAA0F11C178D6AC800D7B3C6 /* FuelTypesViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = FuelTypesViewController.xib; sourceTree = "<group>"; };
 		FAA5077C179D5F760019330F /* To-Do-Background */ = {isa = PBXFileReference; lastKnownFileType = file; path = "To-Do-Background"; sourceTree = SOURCE_ROOT; };
+		FAA5077E179D67800019330F /* CarDocument.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CarDocument.h; sourceTree = "<group>"; };
+		FAA5077F179D67800019330F /* CarDocument.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CarDocument.m; sourceTree = "<group>"; };
 		FAA50865178C22BD00AB962B /* ContactsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ContactsViewController.h; sourceTree = "<group>"; };
 		FAA50866178C22BD00AB962B /* ContactsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ContactsViewController.m; sourceTree = "<group>"; };
 		FAA50867178C22BD00AB962B /* ContactsViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = ContactsViewController.xib; sourceTree = "<group>"; };
@@ -367,6 +370,8 @@
 				FA55B1231775CE550019DF23 /* Car.m */,
 				FA55B0D81775BD3B0019DF23 /* TrafficData.h */,
 				FA55B0D91775BD3C0019DF23 /* TrafficData.m */,
+				FAA5077E179D67800019330F /* CarDocument.h */,
+				FAA5077F179D67800019330F /* CarDocument.m */,
 			);
 			name = Model;
 			sourceTree = "<group>";
@@ -822,6 +827,7 @@
 				FAE083A917942B0200B321FB /* PKRevealControllerContainerView.m in Sources */,
 				FAE083AA17942B0200B321FB /* UIViewController+PKRevealController.m in Sources */,
 				FAE083EB179579CE00B321FB /* STKSpinnerView.m in Sources */,
+				FAA50780179D67800019330F /* CarDocument.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
