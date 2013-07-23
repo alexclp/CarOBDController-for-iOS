@@ -17,6 +17,7 @@
 #import "STKSpinnerView.h"
 #import "CarDocument.h"
 #import "FindMyCarViewController.h"
+#import "Car.h"
 
 @interface RootViewController ()
 
@@ -353,6 +354,9 @@
 	} else {
 		self.skillLabel.text = @"Advanced";
 	}
+	
+	Car *currentCar = [[CarInfoDatabase database] getCurrentCar];
+	self.ownerName.text = currentCar.ownerName;
 	
 	UIBarButtonItem *testingButton = [[UIBarButtonItem alloc] initWithTitle:@"Testing" style:UIBarButtonItemStyleBordered target:self action:@selector(testingMode)];
 	self.navigationItem.rightBarButtonItem = testingButton;
