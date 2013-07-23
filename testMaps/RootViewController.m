@@ -358,12 +358,24 @@
 	}
 }
 
+- (void)viewWillAppear:(BOOL)animated
+{
+	[self.navigationController setNavigationBarHidden:YES];
+	[super viewWillAppear:animated];
+}
+
+- (void)viewDidDisappear:(BOOL)animated
+{
+	[self.navigationController setNavigationBarHidden:NO];
+	[super viewDidDisappear:animated];
+}
+
 - (void)viewDidLoad
 {
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
 	self.navigationItem.hidesBackButton = YES;
-
+	
 	[self setUpTimeline];
 	[self getCarDocs];
 	[self setUpToDos];
