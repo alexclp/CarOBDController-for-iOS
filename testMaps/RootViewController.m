@@ -277,7 +277,7 @@
 {
 	NSDictionary *dictionary = [[CarInfoDatabase database] getParkingSpot];
 	NSLog(@"dict = %@", dictionary);
-	if ([self.parkingLabel.text isEqualToString:@"Parking"] || [self.parkingLabel.text isEqualToString:[NSString stringWithFormat:@"%@, %@", self.placemark.thoroughfare, self.placemark.locality]] || [self.parkingLabel.text isEqualToString:[NSString stringWithFormat:@"lat:%@, long:%@", [dictionary objectForKey:@"latitude"], [dictionary objectForKey:@"longitude"]]]) {
+	if ([self.parkingLabel.text isEqualToString:@"Parking"] || [self.parkingLabel.text isEqualToString:[NSString stringWithFormat:@"%@ %@", self.placemark.subThoroughfare, self.placemark.thoroughfare]] || [self.parkingLabel.text isEqualToString:[NSString stringWithFormat:@"lat:%@, long:%@", [dictionary objectForKey:@"latitude"], [dictionary objectForKey:@"longitude"]]]) {
 		NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
 		[formatter setDateFormat:@"yyyy-MM-dd HH:mm:ss"];
 		NSDate *dateFromString = [formatter dateFromString:[dictionary objectForKey:@"date"]];
@@ -287,10 +287,10 @@
 		self.parkingLabel.text = [self stringFromTimeInterval:interval];
 	} else if (self.placemark) {
 		if (self.placemark.thoroughfare && self.placemark.locality) {
-			self.parkingLabel.font = [UIFont fontWithName:@"HelveticaNeue" size:10.0];
-			self.parkingLabel.text = [NSString stringWithFormat:@"%@, %@", self.placemark.thoroughfare, self.placemark.locality];
+			self.parkingLabel.font = [UIFont fontWithName:@"HelveticaNeue" size:14.0];
+			self.parkingLabel.text = [NSString stringWithFormat:@"%@ %@", self.placemark.subThoroughfare, self.placemark.thoroughfare];
 		} else {
-			self.parkingLabel.font = [UIFont fontWithName:@"HelveticaNeue" size:10.0];
+			self.parkingLabel.font = [UIFont fontWithName:@"HelveticaNeue" size:14.0];
 			self.parkingLabel.text = [NSString stringWithFormat: @"lat:%@, long:%@", [dictionary objectForKey:@"latitude"], [dictionary objectForKey:@"longitude"]];
 		}
 	} else {
@@ -316,8 +316,6 @@
 	[self.geocoder reverseGeocodeLocation:location completionHandler:^(NSArray *placemarks, NSError *error) {
 		if (error == nil && [placemarks count] > 0) {
 			self.placemark = [placemarks lastObject];
-//			self.sFirstAddressLabel.text = [NSString stringWithFormat:@"%@, %@", self.placemark.thoroughfare, self.placemark.locality];
-			NSLog(@"address = %@", [NSString stringWithFormat:@"%@, %@", self.placemark.thoroughfare, self.placemark.locality]);
 		} else {
 			NSLog(@"%@", error.debugDescription);
 		}
