@@ -8,10 +8,11 @@
 
 #import <UIKit/UIKit.h>
 #import <CoreLocation/CoreLocation.h>
+#import "FindMyCarViewController.h"
 
 @class STKSpinnerView;
 
-@interface RootViewController : UIViewController 
+@interface RootViewController : UIViewController <CarParkedResponse>
 
 // UIView stuff
 
@@ -50,6 +51,8 @@
 @property (strong, nonatomic) IBOutlet UILabel *parkingLabel;
 
 @property (strong, nonatomic) IBOutlet STKSpinnerView *skillLevel;
+
+@property (strong, nonatomic) CLPlacemark *parkingPlacemark;
 
 - (IBAction)pushFirstSessionMaps:(UIButton *)buttton;
 - (IBAction)pushSecondSessionMaps:(UIButton *)button;

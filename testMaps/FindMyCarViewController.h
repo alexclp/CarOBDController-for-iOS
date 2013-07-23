@@ -12,12 +12,20 @@
 
 @class FindMyCarViewController;
 
+@protocol CarParkedResponse <NSObject>
+
+- (void)carWasParked;
+
+@end
+
 @interface FindMyCarViewController : UIViewController
 
 @property (strong, nonatomic) NSDictionary *coordinates;
 @property (strong, nonatomic) CLLocationManager *locationManager;
 
 @property (strong, nonatomic) IBOutlet MKMapView *mapView;
+
+@property (strong, nonatomic) id <CarParkedResponse> delegate;
 
 - (IBAction)getDirections:(UIButton *)button;
 - (IBAction)parkCar:(UIButton *)button;

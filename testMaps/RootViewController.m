@@ -16,7 +16,6 @@
 #import "CarInfoDatabase.h"
 #import "STKSpinnerView.h"
 #import "CarDocument.h"
-#import "FindMyCarViewController.h"
 #import "Car.h"
 
 @interface RootViewController ()
@@ -60,6 +59,7 @@
 @synthesize scoreLabel;
 @synthesize skillLabel;
 @synthesize parkingLabel;
+@synthesize parkingPlacemark;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -254,6 +254,7 @@
 - (IBAction)pushParkingViewController:(UIButton *)button
 {
 	FindMyCarViewController *vc = [[FindMyCarViewController alloc] init];
+	vc.delegate = self;
 	[self.navigationController pushViewController:vc animated:YES];
 	[vc release];
 }
@@ -274,14 +275,24 @@
 
 - (IBAction)showTimeElapsedFromParking:(UIButton *)button
 {
-	if ([self.parkingLabel.text isEqualToString:@"Parking"]) {
-		NSDictionary *dictionary = [[CarInfoDatabase database] getParkingSpot];
+	NSDictionary *dictionary = [[CarInfoDatabase database] getParkingSpot];
+	NSLog(@"dict = %@", dictionary);
+	if ([self.parkingLabel.text isEqualToString:@"Parking"] || [self.parkingLabel.text isEqualToString:[NSString stringWithFormat:@"%@, %@", self.placemark.thoroughfare, self.placemark.locality]] || [self.parkingLabel.text isEqualToString:[NSString stringWithFormat:@"lat:%@, long:%@", [dictionary objectForKey:@"latitude"], [dictionary objectForKey:@"longitude"]]]) {
 		NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
 		[formatter setDateFormat:@"yyyy-MM-dd HH:mm:ss"];
 		NSDate *dateFromString = [formatter dateFromString:[dictionary objectForKey:@"date"]];
 		NSTimeInterval interval = [dateFromString timeIntervalSinceNow];
 		interval *= -1;
+		self.parkingLabel.font = [UIFont fontWithName:@"HelveticaNeue" size:17.0];
 		self.parkingLabel.text = [self stringFromTimeInterval:interval];
+	} else if (self.placemark) {
+		if (self.placemark.thoroughfare && self.placemark.locality) {
+			self.parkingLabel.font = [UIFont fontWithName:@"HelveticaNeue" size:10.0];
+			self.parkingLabel.text = [NSString stringWithFormat:@"%@, %@", self.placemark.thoroughfare, self.placemark.locality];
+		} else {
+			self.parkingLabel.font = [UIFont fontWithName:@"HelveticaNeue" size:10.0];
+			self.parkingLabel.text = [NSString stringWithFormat: @"lat:%@, long:%@", [dictionary objectForKey:@"latitude"], [dictionary objectForKey:@"longitude"]];
+		}
 	} else {
 		self.parkingLabel.text = @"Parking";
 	}
@@ -292,6 +303,25 @@
 	MainViewController *vc = [[MainViewController alloc] init];
 	[self.navigationController pushViewController:vc animated:YES];
 	[vc release];
+}
+
+- (void)carWasParked
+{
+	self.parkingPlacemark = [[CLPlacemark alloc] init];
+	self.geocoder = [[CLGeocoder alloc] init];
+	NSDictionary *dictionary = [[CarInfoDatabase database] getParkingSpot];
+	
+	CLLocation *location = [[CLLocation alloc] initWithLatitude:[[dictionary objectForKey:@"latitude"] doubleValue] longitude:[[dictionary objectForKey:@"longitude"] doubleValue]];
+	
+	[self.geocoder reverseGeocodeLocation:location completionHandler:^(NSArray *placemarks, NSError *error) {
+		if (error == nil && [placemarks count] > 0) {
+			self.placemark = [placemarks lastObject];
+//			self.sFirstAddressLabel.text = [NSString stringWithFormat:@"%@, %@", self.placemark.thoroughfare, self.placemark.locality];
+			NSLog(@"address = %@", [NSString stringWithFormat:@"%@, %@", self.placemark.thoroughfare, self.placemark.locality]);
+		} else {
+			NSLog(@"%@", error.debugDescription);
+		}
+	}];
 }
 
 #pragma mark View Lifecycle

@@ -20,6 +20,7 @@
 @synthesize mapView;
 @synthesize coordinates;
 @synthesize locationManager;
+@synthesize delegate;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -76,14 +77,12 @@
 - (IBAction)parkCar:(UIButton *)button
 {
 	NSDictionary *currentLocation = [self deviceLocation];
-	NSLog(@"current = %@", currentLocation);
 	NSString *date = [self currentDate];
 	NSMutableDictionary *dictionary = [[NSMutableDictionary alloc] init];
 	[dictionary setObject:[currentLocation objectForKey:@"latitude"] forKey:@"latitude"];
 	[dictionary setObject:[currentLocation objectForKey:@"longitude"] forKey:@"longitude"];
 	[dictionary setObject:date forKey:@"date"];
 	[dictionary setObject:@"01" forKey:@"carID"];
-	NSLog(@"dictionary = %@", dictionary);
 	//	Writting to database next
 	[[CarInfoDatabase database] insertParkingSpotWithData:dictionary];
 	UIAlertView *success = [[UIAlertView alloc] initWithTitle:@"Success!" message:@"Parcare realizata cu success" delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil];
@@ -91,12 +90,12 @@
 	[success release];
 	
 	[self showAnnotationOnScreen];
+	[self.delegate carWasParked];
 }
 
 - (void)showAnnotationOnScreen
 {
 	self.coordinates = [[NSDictionary alloc] initWithDictionary:[[CarInfoDatabase database] getParkingSpot]];
-	NSLog(@"get coord = %@", self.coordinates);
 	
 	CLLocationCoordinate2D zoomLocation;
 	zoomLocation.latitude = [[self.coordinates objectForKey:@"latitude"] doubleValue];
