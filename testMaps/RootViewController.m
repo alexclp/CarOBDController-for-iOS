@@ -356,18 +356,6 @@
 	}
 }
 
-- (void)viewWillAppear:(BOOL)animated
-{
-	[self.navigationController setNavigationBarHidden:YES];
-	[super viewWillAppear:animated];
-}
-
-- (void)viewDidDisappear:(BOOL)animated
-{
-	[self.navigationController setNavigationBarHidden:NO];
-	[super viewDidDisappear:animated];
-}
-
 - (void)viewDidLoad
 {
     [super viewDidLoad];
