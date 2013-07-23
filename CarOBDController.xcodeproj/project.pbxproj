@@ -53,7 +53,6 @@
 		FA4874AC177C860600F9C023 /* CarErrorViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA4874AA177C860500F9C023 /* CarErrorViewController.m */; };
 		FA4874AD177C860600F9C023 /* CarErrorViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA4874AB177C860500F9C023 /* CarErrorViewController.xib */; };
 		FA4874B517819C3D00F9C023 /* F3BarGauge.m in Sources */ = {isa = PBXBuildFile; fileRef = FA4874B417819C3D00F9C023 /* F3BarGauge.m */; };
-		FA49233A1791693D00285B2B /* Reveal.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA4923391791693D00285B2B /* Reveal.framework */; };
 		FA55B0A91775B6790019DF23 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA55B0A81775B6790019DF23 /* UIKit.framework */; };
 		FA55B0AB1775B6790019DF23 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA55B0AA1775B6790019DF23 /* Foundation.framework */; };
 		FA55B0AD1775B6790019DF23 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA55B0AC1775B6790019DF23 /* CoreGraphics.framework */; };
@@ -306,7 +305,6 @@
 				FA55B0A91775B6790019DF23 /* UIKit.framework in Frameworks */,
 				FA55B0AB1775B6790019DF23 /* Foundation.framework in Frameworks */,
 				FA55B0AD1775B6790019DF23 /* CoreGraphics.framework in Frameworks */,
-				FA49233A1791693D00285B2B /* Reveal.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
