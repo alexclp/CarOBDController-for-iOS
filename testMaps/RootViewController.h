@@ -11,7 +11,7 @@
 
 @class STKSpinnerView;
 
-@interface RootViewController : UIViewController
+@interface RootViewController : UIViewController 
 
 // UIView stuff
 
@@ -47,6 +47,8 @@
 @property (strong, nonatomic) IBOutlet UIImageView *dotRow3;
 @property (strong, nonatomic) IBOutlet UIImageView *dotRow4;
 
+@property (strong, nonatomic) IBOutlet UILabel *parkingLabel;
+
 @property (strong, nonatomic) IBOutlet STKSpinnerView *skillLevel;
 
 - (IBAction)pushFirstSessionMaps:(UIButton *)buttton;
@@ -55,5 +57,6 @@
 - (IBAction)pushParkingViewController:(UIButton *)button;
 - (IBAction)pushDocsViewController:(UIButton *)button;
 - (IBAction)pushErrorViewController:(UIButton *)button;
+- (IBAction)showTimeElapsedFromParking:(UIButton *)button;
 
 @end

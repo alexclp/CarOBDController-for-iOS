@@ -13,10 +13,10 @@
 #import "CarDocsViewController.h"
 #import "CarErrorViewController.h"
 #import "SettingsViewController.h"
-#import "FindMyCarViewController.h"
 #import "CarInfoDatabase.h"
 #import "STKSpinnerView.h"
 #import "CarDocument.h"
+#import "FindMyCarViewController.h"
 
 @interface RootViewController ()
 
@@ -58,6 +58,7 @@
 @synthesize dotRow4;
 @synthesize scoreLabel;
 @synthesize skillLabel;
+@synthesize parkingLabel;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -66,6 +67,15 @@
         // Custom initialization
     }
     return self;
+}
+
+- (NSString *)stringFromTimeInterval:(NSTimeInterval)interval
+{
+    NSInteger ti = (NSInteger)interval;
+    NSInteger seconds = ti % 60;
+    NSInteger minutes = (ti / 60) % 60;
+    NSInteger hours = (ti / 3600);
+    return [NSString stringWithFormat:@"%02ih %02im %02is", hours, minutes, seconds];
 }
 
 - (void)getCarDocs
@@ -259,6 +269,22 @@
 	CarErrorViewController *vc = [[CarErrorViewController alloc] init];
 	[self.navigationController pushViewController:vc animated:YES];
 	[vc release];
+}
+
+- (IBAction)showTimeElapsedFromParking:(UIButton *)button
+{
+	if ([self.parkingLabel.text isEqualToString:@"Parking"]) {
+		NSDictionary *dictionary = [[CarInfoDatabase database] getParkingSpot];
+		NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
+		[formatter setDateFormat:@"yyyy-MM-dd HH:mm:ss"];
+		NSDate *dateFromString = [formatter dateFromString:[dictionary objectForKey:@"date"]];
+		NSLog(@"date = %@", dateFromString);
+		NSTimeInterval interval = [dateFromString timeIntervalSinceNow];
+		interval *= -1;
+		self.parkingLabel.text = [self stringFromTimeInterval:interval];
+	} else {
+		self.parkingLabel.text = @"Parking";
+	}
 }
 
 - (void)testingMode

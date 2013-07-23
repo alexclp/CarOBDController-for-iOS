@@ -10,10 +10,12 @@
 #import <MapKit/MapKit.h>
 #import <CoreLocation/CoreLocation.h>
 
+@class FindMyCarViewController;
+
 @interface FindMyCarViewController : UIViewController
 
 @property (strong, nonatomic) NSDictionary *coordinates;
-@property (strong, nonatomic) CLLocationManager *locationManager;;
+@property (strong, nonatomic) CLLocationManager *locationManager;
 
 @property (strong, nonatomic) IBOutlet MKMapView *mapView;
 
