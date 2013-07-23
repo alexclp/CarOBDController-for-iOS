@@ -103,7 +103,7 @@
 	}
 	[dF release];
 	
-	NSSortDescriptor *descriptor = [[NSSortDescriptor alloc] initWithKey:@"self" ascending:NO];
+	NSSortDescriptor *descriptor = [[NSSortDescriptor alloc] initWithKey:@"self" ascending:YES];
 	NSArray *descriptors = [NSArray arrayWithObject: descriptor];
 	[descriptor release];
 	
@@ -278,7 +278,6 @@
 		NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
 		[formatter setDateFormat:@"yyyy-MM-dd HH:mm:ss"];
 		NSDate *dateFromString = [formatter dateFromString:[dictionary objectForKey:@"date"]];
-		NSLog(@"date = %@", dateFromString);
 		NSTimeInterval interval = [dateFromString timeIntervalSinceNow];
 		interval *= -1;
 		self.parkingLabel.text = [self stringFromTimeInterval:interval];
