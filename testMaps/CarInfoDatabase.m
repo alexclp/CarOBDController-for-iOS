@@ -619,8 +619,6 @@ static CarInfoDatabase *database;
 		}
 		sqlite3_close(database);
 	}
-	NSLog(@"rpmo = %@", rpmo);
-	NSLog(@"rpmt = %@", rpmt);
 	double score = rpmo.doubleValue/rpmt.doubleValue*100;
 	return [NSString stringWithFormat:@"%d", 100 - (int)score];
 }

@@ -8,6 +8,7 @@
 
 #import "CarDocsViewController.h"
 #import "DocsDataViewController.h"
+#import "FlatButton.h"
 
 @interface CarDocsViewController ()
 
@@ -16,6 +17,10 @@
 @implementation CarDocsViewController
 
 @synthesize tableView;
+@synthesize rcaButton;
+@synthesize cascoButton;
+@synthesize itpButton;
+@synthesize vignetteButton;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -82,12 +87,71 @@
 	return cell;
 }
 
+#pragma mark User Interaction
+
+- (IBAction)selectedITP:(UIButton *)button
+{
+	UIColor *selected = [UIColor colorWithRed:30/255.0 green:144/255.0 blue:255/255.0 alpha:1.0];
+	if ([self.itpButton.titleLabel.textColor isEqual:selected]) {
+		[self.itpButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+	} else {
+		[self.itpButton setTitleColor:selected forState:UIControlStateNormal];
+		[self.cascoButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+		[self.rcaButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+		[self.vignetteButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+	}
+}
+
+- (IBAction)selectedRCA:(UIButton *)button
+{
+	UIColor *selected = [UIColor colorWithRed:30/255.0 green:144/255.0 blue:255/255.0 alpha:1.0];
+	if ([self.rcaButton.titleLabel.textColor isEqual:selected]) {
+		[self.itpButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+	} else {
+		[self.rcaButton setTitleColor:selected forState:UIControlStateNormal];
+		[self.itpButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+		[self.cascoButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+		[self.vignetteButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+	}
+}
+
+- (IBAction)selectedCasco:(UIButton *)button
+{
+	UIColor *selected = [UIColor colorWithRed:30/255.0 green:144/255.0 blue:255/255.0 alpha:1.0];
+	if ([self.cascoButton.titleLabel.textColor isEqual:selected]) {
+		[self.itpButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+	} else {
+		[self.cascoButton setTitleColor:selected forState:UIControlStateNormal];
+		[self.itpButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+		[self.rcaButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+		[self.vignetteButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+	}
+}
+
+- (IBAction)selectedVignette:(UIButton *)button
+{
+	UIColor *selected = [UIColor colorWithRed:30/255.0 green:144/255.0 blue:255/255.0 alpha:1.0];
+	if ([self.vignetteButton.titleLabel.textColor isEqual:selected]) {
+		[self.itpButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+	} else {
+		[self.vignetteButton setTitleColor:selected forState:UIControlStateNormal];
+		[self.cascoButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+		[self.rcaButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+		[self.itpButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
+		
+	}
+}
+
 #pragma mark View Lifecycle
 
 - (void)viewDidLoad
 {
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
+	
+	NSString *imagePath = [[NSBundle mainBundle] pathForResource:@"Evoque-Background@2x" ofType:@"png"];
+	self.view.backgroundColor = [UIColor colorWithPatternImage:[UIImage imageWithContentsOfFile:imagePath]];
+
 }
 
 - (void)didReceiveMemoryWarning
