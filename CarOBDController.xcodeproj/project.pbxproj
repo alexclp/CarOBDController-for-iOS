@@ -36,7 +36,6 @@
 		FA07A874179CB43000E81A39 /* Time-Tracker-&-Parking@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A857179CB43000E81A39 /* Time-Tracker-&-Parking@2x.png */; };
 		FA07A875179CB43000E81A39 /* Timeline.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A858179CB43000E81A39 /* Timeline.png */; };
 		FA07A876179CB43000E81A39 /* Timeline@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A859179CB43000E81A39 /* Timeline@2x.png */; };
-		FA09EA7A17A012530042878C /* FlatButton.m in Sources */ = {isa = PBXBuildFile; fileRef = FA09EA7917A012530042878C /* FlatButton.m */; };
 		FA09EA9117A1D99F0042878C /* Action-Tab.png in Resources */ = {isa = PBXBuildFile; fileRef = FA09EA8A17A1D99F0042878C /* Action-Tab.png */; };
 		FA09EA9217A1D99F0042878C /* Action-Tab@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA09EA8B17A1D99F0042878C /* Action-Tab@2x.png */; };
 		FA09EA9317A1D99F0042878C /* BG-To-Do-Green-Big.png in Resources */ = {isa = PBXBuildFile; fileRef = FA09EA8C17A1D99F0042878C /* BG-To-Do-Green-Big.png */; };
@@ -44,6 +43,8 @@
 		FA09EA9517A1D99F0042878C /* base-Green.png in Resources */ = {isa = PBXBuildFile; fileRef = FA09EA8E17A1D99F0042878C /* base-Green.png */; };
 		FA09EA9617A1D99F0042878C /* base-Green@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA09EA8F17A1D99F0042878C /* base-Green@2x.png */; };
 		FA09EA9717A1D99F0042878C /* BG-To-Do-Big.png in Resources */ = {isa = PBXBuildFile; fileRef = FA09EA9017A1D99F0042878C /* BG-To-Do-Big.png */; };
+		FA09EA9A17A1DE800042878C /* Back.png in Resources */ = {isa = PBXBuildFile; fileRef = FA09EA9817A1DE800042878C /* Back.png */; };
+		FA09EA9B17A1DE800042878C /* Back@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA09EA9917A1DE800042878C /* Back@2x.png */; };
 		FA2C7223179DC62F00C30F6C /* base_green@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA2C7222179DC62E00C30F6C /* base_green@2x.png */; };
 		FA42F3BE178C36780077BB30 /* FavoriteContactsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA42F3BC178C36780077BB30 /* FavoriteContactsViewController.m */; };
 		FA42F3BF178C36780077BB30 /* FavoriteContactsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA42F3BD178C36780077BB30 /* FavoriteContactsViewController.xib */; };
@@ -159,8 +160,6 @@
 		FA07A857179CB43000E81A39 /* Time-Tracker-&-Parking@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Time-Tracker-&-Parking@2x.png"; sourceTree = "<group>"; };
 		FA07A858179CB43000E81A39 /* Timeline.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Timeline.png; sourceTree = "<group>"; };
 		FA07A859179CB43000E81A39 /* Timeline@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Timeline@2x.png"; sourceTree = "<group>"; };
-		FA09EA7817A012530042878C /* FlatButton.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FlatButton.h; sourceTree = "<group>"; };
-		FA09EA7917A012530042878C /* FlatButton.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FlatButton.m; sourceTree = "<group>"; };
 		FA09EA8A17A1D99F0042878C /* Action-Tab.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Action-Tab.png"; sourceTree = "<group>"; };
 		FA09EA8B17A1D99F0042878C /* Action-Tab@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Action-Tab@2x.png"; sourceTree = "<group>"; };
 		FA09EA8C17A1D99F0042878C /* BG-To-Do-Green-Big.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "BG-To-Do-Green-Big.png"; sourceTree = "<group>"; };
@@ -168,6 +167,8 @@
 		FA09EA8E17A1D99F0042878C /* base-Green.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "base-Green.png"; sourceTree = "<group>"; };
 		FA09EA8F17A1D99F0042878C /* base-Green@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "base-Green@2x.png"; sourceTree = "<group>"; };
 		FA09EA9017A1D99F0042878C /* BG-To-Do-Big.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "BG-To-Do-Big.png"; sourceTree = "<group>"; };
+		FA09EA9817A1DE800042878C /* Back.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Back.png; sourceTree = "<group>"; };
+		FA09EA9917A1DE800042878C /* Back@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Back@2x.png"; sourceTree = "<group>"; };
 		FA2C7222179DC62E00C30F6C /* base_green@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "base_green@2x.png"; sourceTree = "<group>"; };
 		FA42F3BB178C36780077BB30 /* FavoriteContactsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FavoriteContactsViewController.h; sourceTree = "<group>"; };
 		FA42F3BC178C36780077BB30 /* FavoriteContactsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FavoriteContactsViewController.m; sourceTree = "<group>"; };
@@ -377,6 +378,8 @@
 				FA09EA8E17A1D99F0042878C /* base-Green.png */,
 				FA09EA8F17A1D99F0042878C /* base-Green@2x.png */,
 				FA09EA9017A1D99F0042878C /* BG-To-Do-Big.png */,
+				FA09EA9817A1DE800042878C /* Back.png */,
+				FA09EA9917A1DE800042878C /* Back@2x.png */,
 			);
 			name = "Docs Design";
 			sourceTree = "<group>";
@@ -652,8 +655,6 @@
 		FA9633391779DE2A00849035 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				FA09EA7817A012530042878C /* FlatButton.h */,
-				FA09EA7917A012530042878C /* FlatButton.m */,
 				FA07A83C179CB12600E81A39 /* Images v2 */,
 				FAE083E8179579BE00B321FB /* STKSpinner */,
 				FA808EEE17942A9E00DB840A /* PKRevealController */,
@@ -812,6 +813,8 @@
 				FA09EA9517A1D99F0042878C /* base-Green.png in Resources */,
 				FA09EA9617A1D99F0042878C /* base-Green@2x.png in Resources */,
 				FA09EA9717A1D99F0042878C /* BG-To-Do-Big.png in Resources */,
+				FA09EA9A17A1DE800042878C /* Back.png in Resources */,
+				FA09EA9B17A1DE800042878C /* Back@2x.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -871,7 +874,6 @@
 				FAE083AA17942B0200B321FB /* UIViewController+PKRevealController.m in Sources */,
 				FAE083EB179579CE00B321FB /* STKSpinnerView.m in Sources */,
 				FAA50780179D67800019330F /* CarDocument.m in Sources */,
-				FA09EA7A17A012530042878C /* FlatButton.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

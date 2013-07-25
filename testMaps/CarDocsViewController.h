@@ -10,5 +10,6 @@
 
 @interface CarDocsViewController : UIViewController 
 
+- (IBAction)backButtonPressed:(UIButton *)button;
 
 @end
