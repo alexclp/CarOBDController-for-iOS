@@ -37,13 +37,13 @@
 		FA07A875179CB43000E81A39 /* Timeline.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A858179CB43000E81A39 /* Timeline.png */; };
 		FA07A876179CB43000E81A39 /* Timeline@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A859179CB43000E81A39 /* Timeline@2x.png */; };
 		FA09EA7A17A012530042878C /* FlatButton.m in Sources */ = {isa = PBXBuildFile; fileRef = FA09EA7917A012530042878C /* FlatButton.m */; };
-		FA09EA8317A085A30042878C /* back.png in Resources */ = {isa = PBXBuildFile; fileRef = FA09EA7C17A085A30042878C /* back.png */; };
-		FA09EA8417A085A30042878C /* butonjos.png in Resources */ = {isa = PBXBuildFile; fileRef = FA09EA7D17A085A30042878C /* butonjos.png */; };
-		FA09EA8517A085A30042878C /* chenar1.png in Resources */ = {isa = PBXBuildFile; fileRef = FA09EA7E17A085A30042878C /* chenar1.png */; };
-		FA09EA8617A085A30042878C /* chenar2.png in Resources */ = {isa = PBXBuildFile; fileRef = FA09EA7F17A085A30042878C /* chenar2.png */; };
-		FA09EA8717A085A30042878C /* separator1.png in Resources */ = {isa = PBXBuildFile; fileRef = FA09EA8017A085A30042878C /* separator1.png */; };
-		FA09EA8817A085A30042878C /* separator2.png in Resources */ = {isa = PBXBuildFile; fileRef = FA09EA8117A085A30042878C /* separator2.png */; };
-		FA09EA8917A085A30042878C /* top.png in Resources */ = {isa = PBXBuildFile; fileRef = FA09EA8217A085A30042878C /* top.png */; };
+		FA09EA9117A1D99F0042878C /* Action-Tab.png in Resources */ = {isa = PBXBuildFile; fileRef = FA09EA8A17A1D99F0042878C /* Action-Tab.png */; };
+		FA09EA9217A1D99F0042878C /* Action-Tab@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA09EA8B17A1D99F0042878C /* Action-Tab@2x.png */; };
+		FA09EA9317A1D99F0042878C /* BG-To-Do-Green-Big.png in Resources */ = {isa = PBXBuildFile; fileRef = FA09EA8C17A1D99F0042878C /* BG-To-Do-Green-Big.png */; };
+		FA09EA9417A1D99F0042878C /* BG-To-Do-Green-Big@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA09EA8D17A1D99F0042878C /* BG-To-Do-Green-Big@2x.png */; };
+		FA09EA9517A1D99F0042878C /* base-Green.png in Resources */ = {isa = PBXBuildFile; fileRef = FA09EA8E17A1D99F0042878C /* base-Green.png */; };
+		FA09EA9617A1D99F0042878C /* base-Green@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA09EA8F17A1D99F0042878C /* base-Green@2x.png */; };
+		FA09EA9717A1D99F0042878C /* BG-To-Do-Big.png in Resources */ = {isa = PBXBuildFile; fileRef = FA09EA9017A1D99F0042878C /* BG-To-Do-Big.png */; };
 		FA2C7223179DC62F00C30F6C /* base_green@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA2C7222179DC62E00C30F6C /* base_green@2x.png */; };
 		FA42F3BE178C36780077BB30 /* FavoriteContactsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA42F3BC178C36780077BB30 /* FavoriteContactsViewController.m */; };
 		FA42F3BF178C36780077BB30 /* FavoriteContactsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA42F3BD178C36780077BB30 /* FavoriteContactsViewController.xib */; };
@@ -161,13 +161,13 @@
 		FA07A859179CB43000E81A39 /* Timeline@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Timeline@2x.png"; sourceTree = "<group>"; };
 		FA09EA7817A012530042878C /* FlatButton.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FlatButton.h; sourceTree = "<group>"; };
 		FA09EA7917A012530042878C /* FlatButton.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FlatButton.m; sourceTree = "<group>"; };
-		FA09EA7C17A085A30042878C /* back.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = back.png; sourceTree = "<group>"; };
-		FA09EA7D17A085A30042878C /* butonjos.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = butonjos.png; sourceTree = "<group>"; };
-		FA09EA7E17A085A30042878C /* chenar1.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = chenar1.png; sourceTree = "<group>"; };
-		FA09EA7F17A085A30042878C /* chenar2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = chenar2.png; sourceTree = "<group>"; };
-		FA09EA8017A085A30042878C /* separator1.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = separator1.png; sourceTree = "<group>"; };
-		FA09EA8117A085A30042878C /* separator2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = separator2.png; sourceTree = "<group>"; };
-		FA09EA8217A085A30042878C /* top.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = top.png; sourceTree = "<group>"; };
+		FA09EA8A17A1D99F0042878C /* Action-Tab.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Action-Tab.png"; sourceTree = "<group>"; };
+		FA09EA8B17A1D99F0042878C /* Action-Tab@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Action-Tab@2x.png"; sourceTree = "<group>"; };
+		FA09EA8C17A1D99F0042878C /* BG-To-Do-Green-Big.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "BG-To-Do-Green-Big.png"; sourceTree = "<group>"; };
+		FA09EA8D17A1D99F0042878C /* BG-To-Do-Green-Big@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "BG-To-Do-Green-Big@2x.png"; sourceTree = "<group>"; };
+		FA09EA8E17A1D99F0042878C /* base-Green.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "base-Green.png"; sourceTree = "<group>"; };
+		FA09EA8F17A1D99F0042878C /* base-Green@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "base-Green@2x.png"; sourceTree = "<group>"; };
+		FA09EA9017A1D99F0042878C /* BG-To-Do-Big.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "BG-To-Do-Big.png"; sourceTree = "<group>"; };
 		FA2C7222179DC62E00C30F6C /* base_green@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "base_green@2x.png"; sourceTree = "<group>"; };
 		FA42F3BB178C36780077BB30 /* FavoriteContactsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FavoriteContactsViewController.h; sourceTree = "<group>"; };
 		FA42F3BC178C36780077BB30 /* FavoriteContactsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FavoriteContactsViewController.m; sourceTree = "<group>"; };
@@ -370,13 +370,13 @@
 		FA09EA7B17A0858D0042878C /* Docs Design */ = {
 			isa = PBXGroup;
 			children = (
-				FA09EA7C17A085A30042878C /* back.png */,
-				FA09EA7D17A085A30042878C /* butonjos.png */,
-				FA09EA7E17A085A30042878C /* chenar1.png */,
-				FA09EA7F17A085A30042878C /* chenar2.png */,
-				FA09EA8017A085A30042878C /* separator1.png */,
-				FA09EA8117A085A30042878C /* separator2.png */,
-				FA09EA8217A085A30042878C /* top.png */,
+				FA09EA8A17A1D99F0042878C /* Action-Tab.png */,
+				FA09EA8B17A1D99F0042878C /* Action-Tab@2x.png */,
+				FA09EA8C17A1D99F0042878C /* BG-To-Do-Green-Big.png */,
+				FA09EA8D17A1D99F0042878C /* BG-To-Do-Green-Big@2x.png */,
+				FA09EA8E17A1D99F0042878C /* base-Green.png */,
+				FA09EA8F17A1D99F0042878C /* base-Green@2x.png */,
+				FA09EA9017A1D99F0042878C /* BG-To-Do-Big.png */,
 			);
 			name = "Docs Design";
 			sourceTree = "<group>";
@@ -805,13 +805,13 @@
 				FA07A876179CB43000E81A39 /* Timeline@2x.png in Resources */,
 				FAA5077D179D5F760019330F /* To-Do-Background in Resources */,
 				FA2C7223179DC62F00C30F6C /* base_green@2x.png in Resources */,
-				FA09EA8317A085A30042878C /* back.png in Resources */,
-				FA09EA8417A085A30042878C /* butonjos.png in Resources */,
-				FA09EA8517A085A30042878C /* chenar1.png in Resources */,
-				FA09EA8617A085A30042878C /* chenar2.png in Resources */,
-				FA09EA8717A085A30042878C /* separator1.png in Resources */,
-				FA09EA8817A085A30042878C /* separator2.png in Resources */,
-				FA09EA8917A085A30042878C /* top.png in Resources */,
+				FA09EA9117A1D99F0042878C /* Action-Tab.png in Resources */,
+				FA09EA9217A1D99F0042878C /* Action-Tab@2x.png in Resources */,
+				FA09EA9317A1D99F0042878C /* BG-To-Do-Green-Big.png in Resources */,
+				FA09EA9417A1D99F0042878C /* BG-To-Do-Green-Big@2x.png in Resources */,
+				FA09EA9517A1D99F0042878C /* base-Green.png in Resources */,
+				FA09EA9617A1D99F0042878C /* base-Green@2x.png in Resources */,
+				FA09EA9717A1D99F0042878C /* BG-To-Do-Big.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

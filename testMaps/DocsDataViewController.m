@@ -146,7 +146,6 @@
 	NSDateFormatter *df = [[NSDateFormatter alloc] init];
 	[df setDateFormat:@"dd/MM/yyyy"];
 	NSString *stringFromDate = [df stringFromDate:date];
-	NSLog(@"string from date = %@", stringFromDate);
 	[self.documentData setObject:stringFromDate forKey:@"initialDate"];
 	self.textField.text = stringFromDate;
 }
@@ -198,7 +197,6 @@
 			[alertView show];
 			[alertView release];
 		}
-
 	}
 }
 
@@ -215,7 +213,7 @@
 	self.datePicker = [[[UIDatePicker alloc] init] autorelease];
 	self.datePicker.datePickerMode = UIDatePickerModeDate;
 	[self.datePicker addTarget:self action:@selector(selectedInitialDate) forControlEvents:UIControlEventValueChanged];
-	self.textField.inputView = datePicker;
+	self.textField.inputView = self.datePicker;
 	
 	UIBarButtonItem *editButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemEdit target:self action:@selector(editInfo)];
 	self.navigationItem.rightBarButtonItem = editButton;
