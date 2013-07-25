@@ -16,22 +16,6 @@
 
 @implementation CarDocsViewController
 
-@synthesize tableView;
-@synthesize rcaButton;
-@synthesize cascoButton;
-@synthesize itpButton;
-@synthesize vignetteButton;
-@synthesize editing;
-@synthesize initialDatePicker;
-@synthesize expirationTextField;
-@synthesize initialDateLabel;
-@synthesize expirationDateLabel;
-@synthesize contractorName;
-@synthesize contractorTextField;
-@synthesize contractorTitle;
-@synthesize expirationDatePicker;
-@synthesize documentData;
-@synthesize selectedDocument;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
