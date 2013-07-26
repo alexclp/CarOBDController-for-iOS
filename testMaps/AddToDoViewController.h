@@ -9,6 +9,7 @@
 #import <UIKit/UIKit.h>
 
 @class AddToDoViewController;
+@class UIPlaceHolderTextView;
 
 @protocol ToDoDelegate <NSObject>
 
@@ -25,5 +26,6 @@
 
 @property (strong, nonatomic) IBOutlet UITextField *name;
 @property (strong, nonatomic) IBOutlet UITextField *expirationDate;
+@property (strong, nonatomic) IBOutlet UIPlaceHolderTextView *description;
 
 @end

@@ -8,6 +8,7 @@
 
 #import "AddToDoViewController.h"
 #import "CarInfoDatabase.h"
+#import "UIPlaceHolderTextView.h"
 
 @interface AddToDoViewController ()
 
@@ -20,6 +21,7 @@
 @synthesize expirationDate;
 @synthesize datePicker;
 @synthesize formData;
+@synthesize description;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -55,6 +57,8 @@
 {
 	[self.formData setObject:self.name.text forKey:@"name"];
 	[self.formData setObject:self.expirationDate.text forKey:@"expirationDate"];
+	[self.formData setObject:self.description.text forKey:@"description"];
+	[self.formData setObject:[self getStringFromDate:[NSDate date] withFormat:@"dd/MM/yyyy"] forKey:@"initialDate"];
 	
 	if (!self.name.text || !self.expirationDate.text) {
 		UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Atentie!" message:@"Completati toate campurile!" delegate:self cancelButtonTitle:@"OK" otherButtonTitles:nil];
@@ -91,6 +95,8 @@
 	[self.datePicker addTarget:self action:@selector(selectedExpirationDate) forControlEvents:UIControlEventValueChanged];
 	self.datePicker.datePickerMode = UIDatePickerModeDate;
 	self.expirationDate.inputView = datePicker;
+	
+	self.description.placeholder = @"Description";
 }
 
 - (void)didReceiveMemoryWarning

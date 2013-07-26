@@ -47,6 +47,7 @@
 		FA09EA9B17A1DE800042878C /* Back@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA09EA9917A1DE800042878C /* Back@2x.png */; };
 		FA0C0B8417A2976B002295F8 /* AddToDoViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA0C0B8217A2976B002295F8 /* AddToDoViewController.m */; };
 		FA0C0B8517A2976B002295F8 /* AddToDoViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA0C0B8317A2976B002295F8 /* AddToDoViewController.xib */; };
+		FA0C0B8817A2D663002295F8 /* UIPlaceHolderTextView.m in Sources */ = {isa = PBXBuildFile; fileRef = FA0C0B8717A2D663002295F8 /* UIPlaceHolderTextView.m */; };
 		FA2C7223179DC62F00C30F6C /* base_green@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA2C7222179DC62E00C30F6C /* base_green@2x.png */; };
 		FA42F3BE178C36780077BB30 /* FavoriteContactsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA42F3BC178C36780077BB30 /* FavoriteContactsViewController.m */; };
 		FA42F3BF178C36780077BB30 /* FavoriteContactsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA42F3BD178C36780077BB30 /* FavoriteContactsViewController.xib */; };
@@ -172,6 +173,8 @@
 		FA0C0B8117A2976B002295F8 /* AddToDoViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AddToDoViewController.h; sourceTree = "<group>"; };
 		FA0C0B8217A2976B002295F8 /* AddToDoViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AddToDoViewController.m; sourceTree = "<group>"; };
 		FA0C0B8317A2976B002295F8 /* AddToDoViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = AddToDoViewController.xib; sourceTree = "<group>"; };
+		FA0C0B8617A2D663002295F8 /* UIPlaceHolderTextView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = UIPlaceHolderTextView.h; sourceTree = "<group>"; };
+		FA0C0B8717A2D663002295F8 /* UIPlaceHolderTextView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = UIPlaceHolderTextView.m; sourceTree = "<group>"; };
 		FA2C7222179DC62E00C30F6C /* base_green@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "base_green@2x.png"; sourceTree = "<group>"; };
 		FA42F3BB178C36780077BB30 /* FavoriteContactsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FavoriteContactsViewController.h; sourceTree = "<group>"; };
 		FA42F3BC178C36780077BB30 /* FavoriteContactsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FavoriteContactsViewController.m; sourceTree = "<group>"; };
@@ -655,6 +658,8 @@
 		FA9633391779DE2A00849035 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				FA0C0B8617A2D663002295F8 /* UIPlaceHolderTextView.h */,
+				FA0C0B8717A2D663002295F8 /* UIPlaceHolderTextView.m */,
 				FA07A83C179CB12600E81A39 /* Images v2 */,
 				FAE083E8179579BE00B321FB /* STKSpinner */,
 				FA808EEE17942A9E00DB840A /* PKRevealController */,
@@ -874,6 +879,7 @@
 				FAE083EB179579CE00B321FB /* STKSpinnerView.m in Sources */,
 				FAA50780179D67800019330F /* CarDocument.m in Sources */,
 				FA0C0B8417A2976B002295F8 /* AddToDoViewController.m in Sources */,
+				FA0C0B8817A2D663002295F8 /* UIPlaceHolderTextView.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
