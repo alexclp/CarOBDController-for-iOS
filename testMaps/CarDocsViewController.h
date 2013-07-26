@@ -11,5 +11,7 @@
 @interface CarDocsViewController : UIViewController 
 
 - (IBAction)backButtonPressed:(UIButton *)button;
+- (IBAction)addDoc:(UIButton *)button;
+- (IBAction)deleteDoc:(UIButton *)button;
 
 @end

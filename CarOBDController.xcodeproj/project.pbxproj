@@ -45,6 +45,8 @@
 		FA09EA9717A1D99F0042878C /* BG-To-Do-Big.png in Resources */ = {isa = PBXBuildFile; fileRef = FA09EA9017A1D99F0042878C /* BG-To-Do-Big.png */; };
 		FA09EA9A17A1DE800042878C /* Back.png in Resources */ = {isa = PBXBuildFile; fileRef = FA09EA9817A1DE800042878C /* Back.png */; };
 		FA09EA9B17A1DE800042878C /* Back@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA09EA9917A1DE800042878C /* Back@2x.png */; };
+		FA0C0B8417A2976B002295F8 /* AddToDoViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA0C0B8217A2976B002295F8 /* AddToDoViewController.m */; };
+		FA0C0B8517A2976B002295F8 /* AddToDoViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA0C0B8317A2976B002295F8 /* AddToDoViewController.xib */; };
 		FA2C7223179DC62F00C30F6C /* base_green@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA2C7222179DC62E00C30F6C /* base_green@2x.png */; };
 		FA42F3BE178C36780077BB30 /* FavoriteContactsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA42F3BC178C36780077BB30 /* FavoriteContactsViewController.m */; };
 		FA42F3BF178C36780077BB30 /* FavoriteContactsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA42F3BD178C36780077BB30 /* FavoriteContactsViewController.xib */; };
@@ -57,8 +59,6 @@
 		FA456047178902720032C867 /* AddressBook.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA456046178902720032C867 /* AddressBook.framework */; };
 		FA4874A2177A680000F9C023 /* CarDocsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA4874A0177A680000F9C023 /* CarDocsViewController.m */; };
 		FA4874A3177A680000F9C023 /* CarDocsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA4874A1177A680000F9C023 /* CarDocsViewController.xib */; };
-		FA4874A7177BBBD100F9C023 /* DocsDataViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA4874A5177BBBD000F9C023 /* DocsDataViewController.m */; };
-		FA4874A8177BBBD100F9C023 /* DocsDataViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA4874A6177BBBD000F9C023 /* DocsDataViewController.xib */; };
 		FA4874AC177C860600F9C023 /* CarErrorViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA4874AA177C860500F9C023 /* CarErrorViewController.m */; };
 		FA4874AD177C860600F9C023 /* CarErrorViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA4874AB177C860500F9C023 /* CarErrorViewController.xib */; };
 		FA4874B517819C3D00F9C023 /* F3BarGauge.m in Sources */ = {isa = PBXBuildFile; fileRef = FA4874B417819C3D00F9C023 /* F3BarGauge.m */; };
@@ -169,6 +169,9 @@
 		FA09EA9017A1D99F0042878C /* BG-To-Do-Big.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "BG-To-Do-Big.png"; sourceTree = "<group>"; };
 		FA09EA9817A1DE800042878C /* Back.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Back.png; sourceTree = "<group>"; };
 		FA09EA9917A1DE800042878C /* Back@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Back@2x.png"; sourceTree = "<group>"; };
+		FA0C0B8117A2976B002295F8 /* AddToDoViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = AddToDoViewController.h; sourceTree = "<group>"; };
+		FA0C0B8217A2976B002295F8 /* AddToDoViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = AddToDoViewController.m; sourceTree = "<group>"; };
+		FA0C0B8317A2976B002295F8 /* AddToDoViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = AddToDoViewController.xib; sourceTree = "<group>"; };
 		FA2C7222179DC62E00C30F6C /* base_green@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "base_green@2x.png"; sourceTree = "<group>"; };
 		FA42F3BB178C36780077BB30 /* FavoriteContactsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FavoriteContactsViewController.h; sourceTree = "<group>"; };
 		FA42F3BC178C36780077BB30 /* FavoriteContactsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FavoriteContactsViewController.m; sourceTree = "<group>"; };
@@ -185,9 +188,6 @@
 		FA48749F177A680000F9C023 /* CarDocsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CarDocsViewController.h; sourceTree = "<group>"; };
 		FA4874A0177A680000F9C023 /* CarDocsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CarDocsViewController.m; sourceTree = "<group>"; };
 		FA4874A1177A680000F9C023 /* CarDocsViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CarDocsViewController.xib; sourceTree = "<group>"; };
-		FA4874A4177BBBD000F9C023 /* DocsDataViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DocsDataViewController.h; sourceTree = "<group>"; };
-		FA4874A5177BBBD000F9C023 /* DocsDataViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DocsDataViewController.m; sourceTree = "<group>"; };
-		FA4874A6177BBBD000F9C023 /* DocsDataViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = DocsDataViewController.xib; sourceTree = "<group>"; };
 		FA4874A9177C860500F9C023 /* CarErrorViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CarErrorViewController.h; sourceTree = "<group>"; };
 		FA4874AA177C860500F9C023 /* CarErrorViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CarErrorViewController.m; sourceTree = "<group>"; };
 		FA4874AB177C860500F9C023 /* CarErrorViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CarErrorViewController.xib; sourceTree = "<group>"; };
@@ -436,9 +436,9 @@
 				FA48749F177A680000F9C023 /* CarDocsViewController.h */,
 				FA4874A0177A680000F9C023 /* CarDocsViewController.m */,
 				FA4874A1177A680000F9C023 /* CarDocsViewController.xib */,
-				FA4874A4177BBBD000F9C023 /* DocsDataViewController.h */,
-				FA4874A5177BBBD000F9C023 /* DocsDataViewController.m */,
-				FA4874A6177BBBD000F9C023 /* DocsDataViewController.xib */,
+				FA0C0B8117A2976B002295F8 /* AddToDoViewController.h */,
+				FA0C0B8217A2976B002295F8 /* AddToDoViewController.m */,
+				FA0C0B8317A2976B002295F8 /* AddToDoViewController.xib */,
 				FA4874A9177C860500F9C023 /* CarErrorViewController.h */,
 				FA4874AA177C860500F9C023 /* CarErrorViewController.m */,
 				FA4874AB177C860500F9C023 /* CarErrorViewController.xib */,
@@ -766,7 +766,6 @@
 				FA9633381779DA6E00849035 /* SessionsViewController.xib in Resources */,
 				FA9633411779DFC600849035 /* SubclassSessionCell.xib in Resources */,
 				FA4874A3177A680000F9C023 /* CarDocsViewController.xib in Resources */,
-				FA4874A8177BBBD100F9C023 /* DocsDataViewController.xib in Resources */,
 				FA4874AD177C860600F9C023 /* CarErrorViewController.xib in Resources */,
 				FA4560431788B44D0032C867 /* SettingsViewController.xib in Resources */,
 				FAA50869178C22BD00AB962B /* ContactsViewController.xib in Resources */,
@@ -815,6 +814,7 @@
 				FA09EA9717A1D99F0042878C /* BG-To-Do-Big.png in Resources */,
 				FA09EA9A17A1DE800042878C /* Back.png in Resources */,
 				FA09EA9B17A1DE800042878C /* Back@2x.png in Resources */,
+				FA0C0B8517A2976B002295F8 /* AddToDoViewController.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -859,7 +859,6 @@
 				FA96333C1779DF8300849035 /* SessionCustomCell.m in Sources */,
 				FA96333F1779DFB300849035 /* SubclassSessionCell.m in Sources */,
 				FA4874A2177A680000F9C023 /* CarDocsViewController.m in Sources */,
-				FA4874A7177BBBD100F9C023 /* DocsDataViewController.m in Sources */,
 				FA4874AC177C860600F9C023 /* CarErrorViewController.m in Sources */,
 				FA4874B517819C3D00F9C023 /* F3BarGauge.m in Sources */,
 				FA4560421788B44D0032C867 /* SettingsViewController.m in Sources */,
@@ -874,6 +873,7 @@
 				FAE083AA17942B0200B321FB /* UIViewController+PKRevealController.m in Sources */,
 				FAE083EB179579CE00B321FB /* STKSpinnerView.m in Sources */,
 				FAA50780179D67800019330F /* CarDocument.m in Sources */,
+				FA0C0B8417A2976B002295F8 /* AddToDoViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

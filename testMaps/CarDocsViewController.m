@@ -7,7 +7,6 @@
 //
 
 #import "CarDocsViewController.h"
-#import "DocsDataViewController.h"
 #import "CarInfoDatabase.h"
 
 @interface CarDocsViewController ()
@@ -32,6 +31,16 @@
 	[self.navigationController popViewControllerAnimated:YES];
 }
 
+- (IBAction)addDoc:(UIButton *)button
+{
+	
+}
+
+- (IBAction)deleteDoc:(UIButton *)button
+{
+	
+}
+
 #pragma mark View Lifecycle
 
 - (void)viewWillAppear:(BOOL)animated
@@ -52,8 +61,6 @@
 {
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
-	
-	self.editing = NO;
 	
 	NSString *imagePath = [[NSBundle mainBundle] pathForResource:@"Evoque-Background@2x" ofType:@"png"];
 	self.view.backgroundColor = [UIColor colorWithPatternImage:[UIImage imageWithContentsOfFile:imagePath]];
