@@ -28,6 +28,7 @@
 - (void)insertContact:(NSDictionary *)contacts;
 - (void)insertCar:(Car *)car;
 - (void)insertParkingSpotWithData:(NSDictionary *)data;
+- (void)insertToDo:(NSDictionary *)toDo;
 
 - (NSString *)getErrorInfo:(NSString *)error;
 - (NSString *)getSessionID;
@@ -44,7 +45,7 @@
 - (NSDictionary *)getParkingSpot;
 - (NSArray *)getTimelineDataFromSessions:(NSArray *)sessions;
 - (NSString *)getCurrentScore;
-
+- (NSArray *)getAllToDos;
 
 - (void)updateCarDocumentWithData:(NSDictionary *)data;
 - (void)updateCarInfoWithData:(Car *)car;

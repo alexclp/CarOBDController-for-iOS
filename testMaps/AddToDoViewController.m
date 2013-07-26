@@ -66,6 +66,8 @@
 		[alertView release];
 	}
 	
+	[[CarInfoDatabase database] insertToDo:self.formData];
+	
 	[self.formData release];
 	[self dismissModalViewControllerAnimated:YES];
 }
