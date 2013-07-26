@@ -8,6 +8,22 @@
 
 #import <UIKit/UIKit.h>
 
+@class AddToDoViewController;
+
+@protocol ToDoDelegate <NSObject>
+
+- (void)userDidFinishedAddingDocument;
+- (void)userDidPressCancelButton;
+
+@end
+
 @interface AddToDoViewController : UIViewController
+
+@property (strong, nonatomic) id <ToDoDelegate> delegate;
+@property (strong, nonatomic) UIDatePicker *datePicker;
+@property (strong, nonatomic) NSMutableDictionary *formData;
+
+@property (strong, nonatomic) IBOutlet UITextField *name;
+@property (strong, nonatomic) IBOutlet UITextField *expirationDate;
 
 @end

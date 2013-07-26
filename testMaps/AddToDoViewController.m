@@ -7,12 +7,19 @@
 //
 
 #import "AddToDoViewController.h"
+#import "CarInfoDatabase.h"
 
 @interface AddToDoViewController ()
 
 @end
 
 @implementation AddToDoViewController
+
+@synthesize delegate;
+@synthesize name;
+@synthesize expirationDate;
+@synthesize datePicker;
+@synthesize formData;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -23,10 +30,67 @@
     return self;
 }
 
+- (NSString *)getStringFromDate:(NSDate *)date withFormat:(NSString *)format
+{
+	NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
+	[formatter setDateFormat:format];
+	
+	return [formatter stringFromDate:date];
+}
+
+- (NSDate *)getDateFromString:(NSString *)string withFormat:(NSString *)format
+{
+	NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
+	[formatter setDateFormat:format];
+	
+	return [formatter dateFromString:format];
+}
+
+- (void)selectedExpirationDate
+{
+	self.expirationDate.text = [self getStringFromDate:self.datePicker.date withFormat:@"dd/MM/yyyy"];
+}
+
+- (void)formDone
+{
+	[self.formData setObject:self.name.text forKey:@"name"];
+	[self.formData setObject:self.expirationDate.text forKey:@"expirationDate"];
+	
+	if (!self.name.text || !self.expirationDate.text) {
+		UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Atentie!" message:@"Completati toate campurile!" delegate:self cancelButtonTitle:@"OK" otherButtonTitles:nil];
+		[alertView show];
+		[alertView release];
+	}
+	
+	[self.formData release];
+	[self dismissModalViewControllerAnimated:YES];
+}
+
+- (void)formCancelled
+{
+	[self.formData release];
+	
+	[self dismissModalViewControllerAnimated:YES];
+}
+
 - (void)viewDidLoad
 {
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
+	UIBarButtonItem *doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(formDone)];
+	self.navigationItem.rightBarButtonItem = doneButton;
+	[doneButton release];
+	
+	UIBarButtonItem *cancelButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemCancel target:self action:@selector(formCancelled)];
+	self.navigationItem.leftBarButtonItem = cancelButton;
+	[cancelButton release];
+	
+	self.formData = [[NSMutableDictionary alloc] init];
+	
+	self.datePicker = [[UIDatePicker alloc] init];
+	[self.datePicker addTarget:self action:@selector(selectedExpirationDate) forControlEvents:UIControlEventValueChanged];
+	self.datePicker.datePickerMode = UIDatePickerModeDate;
+	self.expirationDate.inputView = datePicker;
 }
 
 - (void)didReceiveMemoryWarning

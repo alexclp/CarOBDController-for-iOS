@@ -7,8 +7,9 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "AddToDoViewController.h"
 
-@interface CarDocsViewController : UIViewController 
+@interface CarDocsViewController : UIViewController <ToDoDelegate>
 
 - (IBAction)backButtonPressed:(UIButton *)button;
 - (IBAction)addDoc:(UIButton *)button;
