@@ -238,7 +238,6 @@ static CarInfoDatabase *database;
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
 		NSString *insertSQL = [NSString stringWithFormat:@"INSERT INTO Car_DOC (Car_id, Description, Initial_Date, Expiration_Date, Name) VALUES (\"01\", \"%@\", \"%@\", \"%@\", \"%@\")", [toDo objectForKey:@"description"], [toDo objectForKey:@"initialDate"], [toDo objectForKey:@"expirationDate"], [toDo objectForKey:@"name"]];
-		NSLog(@"insert = %@", insertSQL);
 		const char *insert_stmt = [insertSQL UTF8String];
 		sqlite3_prepare_v2(database, insert_stmt, -1, &statement, NULL);
 		if (sqlite3_step(statement) == SQLITE_DONE) {
