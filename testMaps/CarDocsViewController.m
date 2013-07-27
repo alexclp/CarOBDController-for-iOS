@@ -13,12 +13,16 @@
 @interface CarDocsViewController ()
 
 @property (strong, nonatomic) NSArray *toDoRaw;
+@property (strong, nonatomic) NSMutableDictionary *toDosByDates;
+@property (strong, nonatomic) NSMutableArray *dates;
 
 @end
 
 @implementation CarDocsViewController
 
 @synthesize toDoRaw;
+@synthesize toDosByDates;
+@synthesize dates;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -29,11 +33,46 @@
     return self;
 }
 
+- (NSString *)getNumberOfDaysFromDate:(NSString *)date
+{
+	NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
+	[formatter setDateFormat:@"dd/MM/yyyy"];
+	
+	NSDate *finalDate = [formatter dateFromString:date];
+	NSTimeInterval interval = [finalDate timeIntervalSinceNow];
+	
+	return [NSString stringWithFormat:@"%d", (int)interval/86400];
+}
+
 #pragma mark To Do Delegate
 
 - (void)userDidFinishedAddingDocument
 {
 	self.toDoRaw = [[NSArray alloc] initWithArray:[[CarInfoDatabase database] getAllToDos]];
+//	self.sortedToDos = [[NSMutableArray alloc] init];
+//	
+//	for (NSDictionary *toDo in self.toDoRaw) {
+//		NSMutableDictionary *dict = [[NSMutableDictionary alloc] init];
+//		[dict setObject:[toDo objectForKey:@"name"] forKey:@"name"];
+//		[dict setObject:[self getNumberOfDaysFromDate:[toDo objectForKey:@"expirationDate"]] forKey:@"days"];
+//
+//	}
+	
+	self.dates = [[NSMutableArray alloc] init];
+	self.toDosByDates = [[NSMutableDictionary alloc] init];
+	
+	for (NSDictionary *toDo in self.toDoRaw) {
+		NSString *days = [self getNumberOfDaysFromDate:[toDo objectForKey:@"expirationDate"]];
+		[self.dates addObject:days];
+		[self.toDosByDates setObject:[toDo objectForKey:@"name"] forKey:days];
+	}
+	
+	NSSortDescriptor *descriptor = [[NSSortDescriptor alloc] initWithKey:@"self" ascending:YES];
+	NSArray *descriptors = [NSArray arrayWithObject: descriptor];
+	[descriptor release];
+	
+	self.dates = (NSMutableArray *)[self.dates sortedArrayUsingDescriptors:descriptors];
+	
 	[self.tableView reloadData];
 }
 
@@ -91,9 +130,13 @@
 		cell = (SubclassToDoCell *)[SubclassToDoCell cellFromNibNamed:@"SubclassToDoCell"];
 	}
 	
-	NSDictionary *current = [self.toDoRaw objectAtIndex:indexPath.row];
-	
-	cell.toDoName.text = [current objectForKey:@"name"];
+	cell.days.text = [self.dates objectAtIndex:indexPath.row];
+	cell.toDoName.text = [self.toDosByDates objectForKey:[self.dates objectAtIndex:indexPath.row]];
+	if (cell.days.text.intValue < 10) {
+		cell.dot.image = [UIImage imageNamed:@"base@2x.png"];
+	} else {
+		cell.dot.image = [UIImage imageNamed:@"base_green@2x.png"];
+	}
 	
 	return cell;
 }
