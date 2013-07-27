@@ -237,7 +237,7 @@ static CarInfoDatabase *database;
 	NSLog(@"db path = %@", self.pathToDatabase);
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
-		NSString *insertSQL = [NSString stringWithFormat:@"INSERT INTO Car_DOC (Car_id, Description, Initial_Date, Expiration_Date, Name) VALUES (\"01\", \"%@\", \"%@\", \"%@\", \"%@\")", [toDo objectForKey:@"Description"], [toDo objectForKey:@"initialDate"], [toDo objectForKey:@"expirationDate"], [toDo objectForKey:@"name"]];
+		NSString *insertSQL = [NSString stringWithFormat:@"INSERT INTO Car_DOC (Car_id, Description, Initial_Date, Expiration_Date, Name) VALUES (\"01\", \"%@\", \"%@\", \"%@\", \"%@\")", [toDo objectForKey:@"description"], [toDo objectForKey:@"initialDate"], [toDo objectForKey:@"expirationDate"], [toDo objectForKey:@"name"]];
 		NSLog(@"insert = %@", insertSQL);
 		const char *insert_stmt = [insertSQL UTF8String];
 		sqlite3_prepare_v2(database, insert_stmt, -1, &statement, NULL);
@@ -660,10 +660,10 @@ static CarInfoDatabase *database;
 			while(sqlite3_step(statement) == SQLITE_ROW) {
 				
 				NSMutableDictionary *todo = [[NSMutableDictionary alloc] init];
-				NSString *name = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 0)];
-				NSString *description = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 1)];
-				NSString *initialDate = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 2)];
-				NSString *expirationDate = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 3)];
+				NSString *name = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 1)];
+				NSString *description = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 2)];
+				NSString *initialDate = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 3)];
+				NSString *expirationDate = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 4)];
 				
 				[todo setObject:name forKey:@"name"];
 				[todo setObject:description forKey:@"description"];
