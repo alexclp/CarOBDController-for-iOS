@@ -234,6 +234,7 @@ static CarInfoDatabase *database;
 	sqlite3_stmt *statement;
 	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
+	NSLog(@"db path = %@", self.pathToDatabase);
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
 		NSString *insertSQL = [NSString stringWithFormat:@"INSERT INTO Car_DOC (Car_id, Description, Initial_Date, Expiration_Date, Name) VALUES (\"01\", \"%@\", \"%@\", \"%@\", \"%@\")", [toDo objectForKey:@"Description"], [toDo objectForKey:@"initialDate"], [toDo objectForKey:@"expirationDate"], [toDo objectForKey:@"name"]];
@@ -652,10 +653,12 @@ static CarInfoDatabase *database;
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
-		const char *query = [@"select car_id, name, description, initialdate, expirationdate from car_doc" UTF8String];
+		const char *query = [@"select car_id, name, description, initial_date, expiration_date from car_doc" UTF8String];
 		
 		if (sqlite3_prepare_v2(database, query, -1, &statement, NULL) == SQLITE_OK) {
+			
 			while(sqlite3_step(statement) == SQLITE_ROW) {
+				
 				NSMutableDictionary *todo = [[NSMutableDictionary alloc] init];
 				NSString *name = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 0)];
 				NSString *description = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 1)];
@@ -668,7 +671,9 @@ static CarInfoDatabase *database;
 				[todo setObject:expirationDate forKey:@"expirationDate"];
 				
 				[arrayToAdd addObject:todo];
+				
 			}
+			
 			sqlite3_finalize(statement);
 		}
 		sqlite3_close(database);

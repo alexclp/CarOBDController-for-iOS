@@ -9,6 +9,7 @@
 #import "AddToDoViewController.h"
 #import "CarInfoDatabase.h"
 #import "UIPlaceHolderTextView.h"
+#import "CarDocsViewController.h"
 
 @interface AddToDoViewController ()
 
@@ -69,6 +70,9 @@
 	[[CarInfoDatabase database] insertToDo:self.formData];
 	
 	[self.formData release];
+	
+	[self.delegate userDidFinishedAddingDocument];
+	
 	[self dismissModalViewControllerAnimated:YES];
 }
 

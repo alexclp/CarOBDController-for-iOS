@@ -11,9 +11,13 @@
 
 @interface CarDocsViewController ()
 
+@property (strong, nonatomic) NSArray *toDoRaw;
+
 @end
 
 @implementation CarDocsViewController
+
+@synthesize toDoRaw;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -24,11 +28,12 @@
     return self;
 }
 
+
 #pragma mark To Do Delegate
 
 - (void)userDidFinishedAddingDocument
 {
-	
+	self.toDoRaw = [[NSArray alloc] initWithArray:[[CarInfoDatabase database] getAllToDos]];
 }
 
 - (void)userDidPressCancelButton
