@@ -8,6 +8,7 @@
 
 #import "CarDocsViewController.h"
 #import "CarInfoDatabase.h"
+#import "SubclassToDoCell.h"
 
 @interface CarDocsViewController ()
 
@@ -84,8 +85,44 @@
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {
-	UITableViewCell *cell = nil;
-
+	/*
+	
+	 static NSString *CellIdentifier = @"SessionCell";
+	 SubclassSessionCell *cell = [self.tableView dequeueReusableCellWithIdentifier:CellIdentifier];
+	 if (cell == nil) {
+	 cell = (SubclassSessionCell *)[SubclassSessionCell cellFromNibNamed:@"SubclassSessionCell"];
+	 }
+	 
+	 int accelerations;
+	 
+	 cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
+	 cell.averageSpeed.text = [NSString stringWithFormat:@"%d km/h", [[self.averageSpeeds objectAtIndex:indexPath.row] intValue]];
+	 cell.distance.text = [NSString stringWithFormat:@"%d m", [[self.distancesArray objectAtIndex:indexPath.row] intValue]];
+	 if (self.numberOfSessions - indexPath.row - 1 < self.accelerationsArray.count) {
+	 cell.numberOfAccelerations.text = [NSString stringWithFormat:@"%@", [self.accelerationsArray objectAtIndex:self.numberOfSessions - indexPath.row - 1]];
+	 accelerations = cell.numberOfAccelerations.text.intValue;
+	 } else {
+	 accelerations = 0;
+	 }
+	 if (accelerations) {
+	 cell.warningDot.image = [UIImage imageNamed:@"reddot.jpg"];
+	 } else {
+	 cell.warningDot.image = [UIImage imageNamed:@"greendot.png"];
+	 }
+	 
+	 return cell;
+	 
+	*/
+	
+	static NSString *cellIdentifier = @"ToDoCell";
+	SubclassToDoCell *cell = [self.tableView dequeueReusableCellWithIdentifier:cellIdentifier];
+	if (cell == nil) {
+		cell = (SubclassToDoCell *)[SubclassToDoCell cellFromNibNamed:@"SubclassToDoCell"];
+	}
+	
+	cell.toDoName.text = @"testing";
+	cell.days.text = @"10";
+	cell.dot.image = [UIImage imageNamed:@"base_green@2x.png"];
 	
 	return cell;
 }
