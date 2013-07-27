@@ -9,7 +9,9 @@
 #import <UIKit/UIKit.h>
 #import "AddToDoViewController.h"
 
-@interface CarDocsViewController : UIViewController <ToDoDelegate>
+@interface CarDocsViewController : UIViewController <ToDoDelegate, UITableViewDataSource, UITableViewDelegate>
+
+@property (strong, nonatomic) IBOutlet UITableView *tableView;
 
 - (IBAction)backButtonPressed:(UIButton *)button;
 - (IBAction)addDoc:(UIButton *)button;
