@@ -94,13 +94,10 @@ static CarInfoDatabase *database;
 	sqlite3_stmt *statement;
 	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
-	
-	NSLog(@"path = %@", self.pathToDatabase);
-	
+
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
 		NSString *insertSQL = [NSString stringWithFormat:@"INSERT INTO CarPark (carID, date, lng, lat) VALUES (\"%@\", \"%@\", \"%@\", \"%@\")", [data objectForKey:@"carID"] , [data objectForKey:@"date"], [data objectForKey:@"longitude"], [data objectForKey:@"latitude"]];
 		const char *insert_stmt = [insertSQL UTF8String];
-		NSLog(@"insert = %@", insertSQL);
 		
 		sqlite3_prepare_v2(database, insert_stmt, -1, &statement, NULL);
 		if (sqlite3_step(statement) == SQLITE_DONE) {
@@ -120,15 +117,12 @@ static CarInfoDatabase *database;
 	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
-	NSLog(@"path = %@", self.pathToDatabase);
-	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
 		NSString *insertSQL = [NSString stringWithFormat:@"INSERT INTO Cars (carID, owner_name, car_type, fuel_type, owner_id) VALUES (\"%@\", \"%@\", \"%@\", \"%@\", \"%@\")", car.carID, car.ownerName, car.carName, car.fuelType, car.ownerID];
 		const char *insert_stmt = [insertSQL UTF8String];
-		NSLog(@"insert = %@", insertSQL);
 		
 		sqlite3_prepare_v2(database, insert_stmt, -1, &statement, NULL);
-		NSLog(@"result = %d", sqlite3_step(statement));
+
 		if (sqlite3_step(statement) == SQLITE_DONE) {
 			NSLog(@"Car added");
 		} else {
@@ -234,7 +228,6 @@ static CarInfoDatabase *database;
 	sqlite3_stmt *statement;
 	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
-	NSLog(@"db path = %@", self.pathToDatabase);
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
 		NSString *insertSQL = [NSString stringWithFormat:@"INSERT INTO Car_DOC (Car_id, Description, Initial_Date, Expiration_Date, Name) VALUES (\"01\", \"%@\", \"%@\", \"%@\", \"%@\")", [toDo objectForKey:@"description"], [toDo objectForKey:@"initialDate"], [toDo objectForKey:@"expirationDate"], [toDo objectForKey:@"name"]];
