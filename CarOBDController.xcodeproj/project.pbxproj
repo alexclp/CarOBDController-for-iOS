@@ -53,9 +53,9 @@
 		FA0C0B9117A3EF38002295F8 /* SubclassToDoCell.m in Sources */ = {isa = PBXBuildFile; fileRef = FA0C0B9017A3EF38002295F8 /* SubclassToDoCell.m */; };
 		FA0C0B9317A3EFA9002295F8 /* SubclassToDoCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA0C0B9217A3EFA9002295F8 /* SubclassToDoCell.xib */; };
 		FA2C7223179DC62F00C30F6C /* base_green@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA2C7222179DC62E00C30F6C /* base_green@2x.png */; };
-		FA36A2E317A66AA500471018 /* HHDirectionPanGestureRecognizer.m in Sources */ = {isa = PBXBuildFile; fileRef = FA36A2DE17A66AA500471018 /* HHDirectionPanGestureRecognizer.m */; };
-		FA36A2E417A66AA500471018 /* HHInnerShadowView.m in Sources */ = {isa = PBXBuildFile; fileRef = FA36A2E017A66AA500471018 /* HHInnerShadowView.m */; };
-		FA36A2E517A66AA500471018 /* HHPanningTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = FA36A2E217A66AA500471018 /* HHPanningTableViewCell.m */; };
+		FA36A2E317A66AA500471018 /* HHDirectionPanGestureRecognizer.m in Sources */ = {isa = PBXBuildFile; fileRef = FA36A2DE17A66AA500471018 /* HHDirectionPanGestureRecognizer.m */; settings = {COMPILER_FLAGS = "-fobjc-arc"; }; };
+		FA36A2E417A66AA500471018 /* HHInnerShadowView.m in Sources */ = {isa = PBXBuildFile; fileRef = FA36A2E017A66AA500471018 /* HHInnerShadowView.m */; settings = {COMPILER_FLAGS = "-fobjc-arc"; }; };
+		FA36A2E517A66AA500471018 /* HHPanningTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = FA36A2E217A66AA500471018 /* HHPanningTableViewCell.m */; settings = {COMPILER_FLAGS = "-fobjc-arc"; }; };
 		FA42F3BE178C36780077BB30 /* FavoriteContactsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA42F3BC178C36780077BB30 /* FavoriteContactsViewController.m */; };
 		FA42F3BF178C36780077BB30 /* FavoriteContactsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA42F3BD178C36780077BB30 /* FavoriteContactsViewController.xib */; };
 		FA42F3C4178C51850077BB30 /* CarListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA42F3C2178C51850077BB30 /* CarListViewController.m */; };

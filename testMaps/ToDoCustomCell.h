@@ -7,8 +7,9 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "HHPanningTableViewCell.h"
 
-@interface ToDoCustomCell : UITableViewCell
+@interface ToDoCustomCell : HHPanningTableViewCell
 
 + (UITableViewCell *)cellFromNibNamed:(NSString *)nibName;
 
