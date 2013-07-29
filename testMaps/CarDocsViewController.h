@@ -8,8 +8,9 @@
 
 #import <UIKit/UIKit.h>
 #import "AddToDoViewController.h"
+#import "HHPanningTableViewCell.h"
 
-@interface CarDocsViewController : UIViewController <ToDoDelegate, UITableViewDataSource, UITableViewDelegate>
+@interface CarDocsViewController : UIViewController <ToDoDelegate, UITableViewDataSource, UITableViewDelegate, HHPanningTableViewCellDelegate>
 
 @property (strong, nonatomic) IBOutlet UITableView *tableView;
 

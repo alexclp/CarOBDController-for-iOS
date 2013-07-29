@@ -11,6 +11,10 @@
 
 @interface ToDoCustomCell : HHPanningTableViewCell
 
+@property (strong, nonatomic) IBOutlet UILabel *toDoName;
+@property (strong, nonatomic) IBOutlet UIImageView *dot;
+@property (strong, nonatomic) IBOutlet UILabel *days;
+
 + (UITableViewCell *)cellFromNibNamed:(NSString *)nibName;
 
 @end

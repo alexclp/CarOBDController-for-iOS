@@ -75,6 +75,10 @@ static HHPanningTableViewCellDirection HHOppositeDirection(HHPanningTableViewCel
 
 @implementation HHPanningTableViewCell
 
+@synthesize toDoName;
+@synthesize days;
+@synthesize dot;
+
 #pragma mark -
 #pragma mark Initialization
 
@@ -95,6 +99,20 @@ static HHPanningTableViewCellDirection HHOppositeDirection(HHPanningTableViewCel
 
 	if (self != nil) {
 		[self panningTableViewCellInit];
+		
+		self.toDoName = [[UILabel alloc] init];
+		self.toDoName.font = [UIFont fontWithName:@"Helvetica-Neue" size:17.0];
+		self.toDoName.textAlignment = UITextAlignmentLeft;
+		
+		self.days = [[UILabel alloc] init];
+		self.days.font = [UIFont fontWithName:@"Helvetica-Neue" size:10.0];
+		
+		self.dot = [[UIImageView alloc] init];
+		
+		[self.contentView addSubview:self.toDoName];
+		[self.contentView addSubview:self.days];
+		[self.contentView addSubview:self.dot];
+
 	}
 
     return self;
@@ -541,7 +559,8 @@ static HHPanningTableViewCellDirection HHOppositeDirection(HHPanningTableViewCel
 - (void)layoutSubviews
 {
 	[super layoutSubviews];
-
+	
+	
     if (self.isPanning) {
         return;
     }
@@ -579,6 +598,18 @@ static HHPanningTableViewCellDirection HHOppositeDirection(HHPanningTableViewCel
 			[self insertSubview:shadowView aboveSubview:drawerView];
 		}
 		else {
+			
+			CGRect frame;
+			
+			frame = CGRectMake(20, 11, 115, 21);
+			self.toDoName.frame = frame;
+			
+			frame = CGRectMake(284 , 12, 19, 20);
+			self.days.frame = frame;
+			
+			frame = CGRectMake(280, 12, 24, 20);
+			self.dot.frame = frame;
+
 			[containerView setFrame:containerFrame];
 			[containerView addSubview:backgroundView];
 			[containerView addSubview:accessoryView];

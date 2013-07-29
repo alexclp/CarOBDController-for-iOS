@@ -52,6 +52,11 @@ typedef enum {
 @property (nonatomic, assign)				CGFloat								maximumPan;
 @property (nonatomic, weak)                 id<HHPanningTableViewCellDelegate>  delegate;
 
+@property (strong, nonatomic) IBOutlet UILabel *toDoName;
+@property (strong, nonatomic) IBOutlet UIImageView *dot;
+@property (strong, nonatomic) IBOutlet UILabel *days;
+
+
 - (BOOL)isDrawerRevealed;
 - (void)setDrawerRevealed:(BOOL)revealed animated:(BOOL)animated;
 

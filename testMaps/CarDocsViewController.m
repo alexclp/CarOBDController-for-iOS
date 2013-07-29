@@ -9,6 +9,8 @@
 #import "CarDocsViewController.h"
 #import "CarInfoDatabase.h"
 #import "SubclassToDoCell.h"
+#import "HHPanningTableViewCell.h"
+#import "ToDoCustomCell.h"
 
 @interface CarDocsViewController ()
 
@@ -49,6 +51,7 @@
 - (void)userDidFinishedAddingDocument
 {
 	self.toDoRaw = [[NSArray alloc] initWithArray:[[CarInfoDatabase database] getAllToDos]];
+	
 //	self.sortedToDos = [[NSMutableArray alloc] init];
 //	
 //	for (NSDictionary *toDo in self.toDoRaw) {
@@ -114,21 +117,47 @@
 	
 }
 
+- (NSIndexPath *)tableView:(UITableView *)tableView willSelectRowAtIndexPath:(NSIndexPath *)indexPath
+{
+	UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
+	
+	if ([cell isKindOfClass:[SubclassToDoCell class]]) {
+		SubclassToDoCell *panningTableViewCell = (SubclassToDoCell*)cell;
+		
+		if ([panningTableViewCell isDrawerRevealed]) {
+			return nil;
+		}
+	}
+	
+	return indexPath;
+}
+
 #pragma mark UITableView Data Source
 
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
 	NSInteger rows = self.toDoRaw.count;
+	NSLog(@"rows = %d", rows);
 	return rows;
 }
 
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
 {
 	static NSString *cellIdentifier = @"ToDoCell";
-	SubclassToDoCell *cell = [self.tableView dequeueReusableCellWithIdentifier:cellIdentifier];
+//	ToDoCustomCell *cell = [self.tableView dequeueReusableCellWithIdentifier:cellIdentifier];
+	HHPanningTableViewCell *cell = [self.tableView dequeueReusableCellWithIdentifier:cellIdentifier];
 	if (cell == nil) {
-		cell = (SubclassToDoCell *)[SubclassToDoCell cellFromNibNamed:@"SubclassToDoCell"];
+//		cell = (SubclassToDoCell *)[SubclassToDoCell cellFromNibNamed:@"SubclassToDoCell"];
+		cell = [[HHPanningTableViewCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:cellIdentifier];
+//		cell = [[ToDoCustomCell alloc] initWithStyle:UITableViewCellStyleDefault reuseIdentifier:cellIdentifier];
+		UIView *drawerView = [[UIView alloc] initWithFrame:cell.frame];
+		drawerView.backgroundColor = [UIColor greenColor];
+		
+		cell.drawerView = drawerView;
 	}
+	cell.delegate = self;
+	
+	cell.directionMask = HHPanningTableViewCellDirectionLeft + HHPanningTableViewCellDirectionRight;
 	
 	cell.days.text = [self.dates objectAtIndex:indexPath.row];
 	cell.toDoName.text = [self.toDosByDates objectForKey:[self.dates objectAtIndex:indexPath.row]];
@@ -137,6 +166,8 @@
 	} else {
 		cell.dot.image = [UIImage imageNamed:@"base_green@2x.png"];
 	}
+
+//	cell.textLabel.text = [self.toDosByDates objectForKey:[self.dates objectAtIndex:indexPath.row]];
 	
 	return cell;
 }
@@ -146,6 +177,8 @@
 - (void)viewWillAppear:(BOOL)animated
 {
 	[self.navigationController setNavigationBarHidden:YES animated:YES];
+	
+	[self userDidFinishedAddingDocument];
 	
 	[super viewWillAppear:animated];
 }
@@ -162,6 +195,8 @@
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
 	
+	[self.tableView registerNib:[UINib nibWithNibName:@"SubclassToDoCell"
+											   bundle:nil] forCellReuseIdentifier:@"ToDoCell"];
 	NSString *imagePath = [[NSBundle mainBundle] pathForResource:@"Evoque-Background@2x" ofType:@"png"];
 	self.view.backgroundColor = [UIColor colorWithPatternImage:[UIImage imageWithContentsOfFile:imagePath]];
 
