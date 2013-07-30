@@ -27,9 +27,6 @@
 		FA07A86B179CB43000E81A39 /* Find-My-Car@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A84E179CB43000E81A39 /* Find-My-Car@2x.png */; };
 		FA07A86C179CB43000E81A39 /* Header-BG.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A84F179CB43000E81A39 /* Header-BG.png */; };
 		FA07A86D179CB43000E81A39 /* Header-BG@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A850179CB43000E81A39 /* Header-BG@2x.png */; };
-		FA07A86E179CB43000E81A39 /* iPhone5-Portrait-v2.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A851179CB43000E81A39 /* iPhone5-Portrait-v2.png */; };
-		FA07A86F179CB43000E81A39 /* iPhone5-Portrait-v4.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A852179CB43000E81A39 /* iPhone5-Portrait-v4.png */; };
-		FA07A870179CB43000E81A39 /* iPhone5-Portrait-v5.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A853179CB43000E81A39 /* iPhone5-Portrait-v5.png */; };
 		FA07A871179CB43000E81A39 /* line.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A854179CB43000E81A39 /* line.png */; };
 		FA07A872179CB43000E81A39 /* line@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A855179CB43000E81A39 /* line@2x.png */; };
 		FA07A873179CB43000E81A39 /* Time-Tracker-&-Parking.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A856179CB43000E81A39 /* Time-Tracker-&-Parking.png */; };
@@ -167,9 +164,6 @@
 		FA07A84E179CB43000E81A39 /* Find-My-Car@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Find-My-Car@2x.png"; sourceTree = "<group>"; };
 		FA07A84F179CB43000E81A39 /* Header-BG.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Header-BG.png"; sourceTree = "<group>"; };
 		FA07A850179CB43000E81A39 /* Header-BG@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Header-BG@2x.png"; sourceTree = "<group>"; };
-		FA07A851179CB43000E81A39 /* iPhone5-Portrait-v2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "iPhone5-Portrait-v2.png"; sourceTree = "<group>"; };
-		FA07A852179CB43000E81A39 /* iPhone5-Portrait-v4.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "iPhone5-Portrait-v4.png"; sourceTree = "<group>"; };
-		FA07A853179CB43000E81A39 /* iPhone5-Portrait-v5.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "iPhone5-Portrait-v5.png"; sourceTree = "<group>"; };
 		FA07A854179CB43000E81A39 /* line.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = line.png; sourceTree = "<group>"; };
 		FA07A855179CB43000E81A39 /* line@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "line@2x.png"; sourceTree = "<group>"; };
 		FA07A856179CB43000E81A39 /* Time-Tracker-&-Parking.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Time-Tracker-&-Parking.png"; sourceTree = "<group>"; };
@@ -402,9 +396,6 @@
 				FA07A84E179CB43000E81A39 /* Find-My-Car@2x.png */,
 				FA07A84F179CB43000E81A39 /* Header-BG.png */,
 				FA07A850179CB43000E81A39 /* Header-BG@2x.png */,
-				FA07A851179CB43000E81A39 /* iPhone5-Portrait-v2.png */,
-				FA07A852179CB43000E81A39 /* iPhone5-Portrait-v4.png */,
-				FA07A853179CB43000E81A39 /* iPhone5-Portrait-v5.png */,
 				FA07A854179CB43000E81A39 /* line.png */,
 				FA07A855179CB43000E81A39 /* line@2x.png */,
 				FA07A856179CB43000E81A39 /* Time-Tracker-&-Parking.png */,
@@ -870,9 +861,6 @@
 				FA07A86B179CB43000E81A39 /* Find-My-Car@2x.png in Resources */,
 				FA07A86C179CB43000E81A39 /* Header-BG.png in Resources */,
 				FA07A86D179CB43000E81A39 /* Header-BG@2x.png in Resources */,
-				FA07A86E179CB43000E81A39 /* iPhone5-Portrait-v2.png in Resources */,
-				FA07A86F179CB43000E81A39 /* iPhone5-Portrait-v4.png in Resources */,
-				FA07A870179CB43000E81A39 /* iPhone5-Portrait-v5.png in Resources */,
 				FA07A871179CB43000E81A39 /* line.png in Resources */,
 				FA07A872179CB43000E81A39 /* line@2x.png in Resources */,
 				FA07A873179CB43000E81A39 /* Time-Tracker-&-Parking.png in Resources */,
