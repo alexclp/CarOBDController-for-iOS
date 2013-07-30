@@ -26,7 +26,6 @@
 @synthesize contactsList;
 @synthesize initialSetup;
 @synthesize carInfo;
-@synthesize viewController;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -142,6 +141,15 @@
 	return cell;
 }
 
+#pragma mark User Interaction
+
+- (IBAction)doneButtonPressed:(UIButton *)button
+{
+//	Save data, then pop view controller
+	
+	[self.navigationController popViewControllerAnimated:YES];
+}
+
 #pragma mark View Lifecycle
 
 - (void)viewDidLoad
@@ -163,14 +171,25 @@
 		self.inputName.alertViewStyle = UIAlertViewStylePlainTextInput;
 		self.tableTitles = [[NSArray alloc] initWithObjects:@"Name", @"Contacts", @"Car", @"Fuel type", nil];
 	}
+	
+	NSString *imagePath = [[NSBundle mainBundle] pathForResource:@"Evoque-Background-Blur@2x" ofType:@"png"];
+	self.view.backgroundColor = [UIColor colorWithPatternImage:[UIImage imageWithContentsOfFile:imagePath]];
 }
 
 - (void)viewWillDisappear:(BOOL)animated
 {
 	[super viewWillDisappear:animated];
+	[self.navigationController setNavigationBarHidden:NO];
 	if (!initialSetup) {
 		[[CarInfoDatabase database] updateCarInfoWithData:self.carInfo];
 	}
+}
+
+- (void)viewWillAppear:(BOOL)animated
+{
+	[self.navigationController setNavigationBarHidden:YES];
+	
+	[super viewWillAppear:animated];
 }
 
 - (void)didReceiveMemoryWarning

@@ -24,6 +24,7 @@
 @property (strong, nonatomic) NSMutableDictionary *contactsList;
 @property (assign, nonatomic) BOOL initialSetup;
 @property (strong, nonatomic) Car *carInfo;
-@property (strong, nonatomic) JASidePanelController *viewController;
+
+- (IBAction)doneButtonPressed:(UIButton *)button;
 
 @end
