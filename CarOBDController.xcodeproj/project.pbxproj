@@ -61,6 +61,14 @@
 		FA36A2F317A7E00400471018 /* Error@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA36A2EB17A7E00400471018 /* Error@2x.png */; };
 		FA36A2F417A7E00400471018 /* Evoque-Background-Blur.png in Resources */ = {isa = PBXBuildFile; fileRef = FA36A2EC17A7E00400471018 /* Evoque-Background-Blur.png */; };
 		FA36A2F517A7E00400471018 /* Evoque-Background-Blur@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA36A2ED17A7E00400471018 /* Evoque-Background-Blur@2x.png */; };
+		FA36A2FE17A7ED0D00471018 /* Car-Make.png in Resources */ = {isa = PBXBuildFile; fileRef = FA36A2F617A7ED0D00471018 /* Car-Make.png */; };
+		FA36A2FF17A7ED0D00471018 /* Car-Make@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA36A2F717A7ED0D00471018 /* Car-Make@2x.png */; };
+		FA36A30017A7ED0D00471018 /* Driver.png in Resources */ = {isa = PBXBuildFile; fileRef = FA36A2F817A7ED0D00471018 /* Driver.png */; };
+		FA36A30117A7ED0D00471018 /* Driver@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA36A2F917A7ED0D00471018 /* Driver@2x.png */; };
+		FA36A30217A7ED0D00471018 /* Save-Button.png in Resources */ = {isa = PBXBuildFile; fileRef = FA36A2FA17A7ED0D00471018 /* Save-Button.png */; };
+		FA36A30317A7ED0D00471018 /* Save-Button@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA36A2FB17A7ED0D00471018 /* Save-Button@2x.png */; };
+		FA36A30417A7ED0D00471018 /* Year.png in Resources */ = {isa = PBXBuildFile; fileRef = FA36A2FC17A7ED0D00471018 /* Year.png */; };
+		FA36A30517A7ED0D00471018 /* Year@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA36A2FD17A7ED0D00471018 /* Year@2x.png */; };
 		FA42F3BE178C36780077BB30 /* FavoriteContactsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA42F3BC178C36780077BB30 /* FavoriteContactsViewController.m */; };
 		FA42F3BF178C36780077BB30 /* FavoriteContactsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA42F3BD178C36780077BB30 /* FavoriteContactsViewController.xib */; };
 		FA42F3C4178C51850077BB30 /* CarListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA42F3C2178C51850077BB30 /* CarListViewController.m */; };
@@ -205,6 +213,14 @@
 		FA36A2EB17A7E00400471018 /* Error@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Error@2x.png"; sourceTree = "<group>"; };
 		FA36A2EC17A7E00400471018 /* Evoque-Background-Blur.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Evoque-Background-Blur.png"; sourceTree = "<group>"; };
 		FA36A2ED17A7E00400471018 /* Evoque-Background-Blur@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Evoque-Background-Blur@2x.png"; sourceTree = "<group>"; };
+		FA36A2F617A7ED0D00471018 /* Car-Make.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Car-Make.png"; sourceTree = "<group>"; };
+		FA36A2F717A7ED0D00471018 /* Car-Make@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Car-Make@2x.png"; sourceTree = "<group>"; };
+		FA36A2F817A7ED0D00471018 /* Driver.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Driver.png; sourceTree = "<group>"; };
+		FA36A2F917A7ED0D00471018 /* Driver@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Driver@2x.png"; sourceTree = "<group>"; };
+		FA36A2FA17A7ED0D00471018 /* Save-Button.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Save-Button.png"; sourceTree = "<group>"; };
+		FA36A2FB17A7ED0D00471018 /* Save-Button@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Save-Button@2x.png"; sourceTree = "<group>"; };
+		FA36A2FC17A7ED0D00471018 /* Year.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Year.png; sourceTree = "<group>"; };
+		FA36A2FD17A7ED0D00471018 /* Year@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Year@2x.png"; sourceTree = "<group>"; };
 		FA42F3BB178C36780077BB30 /* FavoriteContactsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FavoriteContactsViewController.h; sourceTree = "<group>"; };
 		FA42F3BC178C36780077BB30 /* FavoriteContactsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FavoriteContactsViewController.m; sourceTree = "<group>"; };
 		FA42F3BD178C36780077BB30 /* FavoriteContactsViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = FavoriteContactsViewController.xib; sourceTree = "<group>"; };
@@ -365,6 +381,14 @@
 			isa = PBXGroup;
 			children = (
 				FA09EA7B17A0858D0042878C /* Docs Design */,
+				FA36A2F617A7ED0D00471018 /* Car-Make.png */,
+				FA36A2F717A7ED0D00471018 /* Car-Make@2x.png */,
+				FA36A2F817A7ED0D00471018 /* Driver.png */,
+				FA36A2F917A7ED0D00471018 /* Driver@2x.png */,
+				FA36A2FA17A7ED0D00471018 /* Save-Button.png */,
+				FA36A2FB17A7ED0D00471018 /* Save-Button@2x.png */,
+				FA36A2FC17A7ED0D00471018 /* Year.png */,
+				FA36A2FD17A7ED0D00471018 /* Year@2x.png */,
 				FA36A2E617A7E00400471018 /* Call-Mechanic.png */,
 				FA36A2E717A7E00400471018 /* Call-Mechanic@2x.png */,
 				FA36A2E817A7E00400471018 /* Error-Description.png */,
@@ -889,6 +913,14 @@
 				FA36A2F317A7E00400471018 /* Error@2x.png in Resources */,
 				FA36A2F417A7E00400471018 /* Evoque-Background-Blur.png in Resources */,
 				FA36A2F517A7E00400471018 /* Evoque-Background-Blur@2x.png in Resources */,
+				FA36A2FE17A7ED0D00471018 /* Car-Make.png in Resources */,
+				FA36A2FF17A7ED0D00471018 /* Car-Make@2x.png in Resources */,
+				FA36A30017A7ED0D00471018 /* Driver.png in Resources */,
+				FA36A30117A7ED0D00471018 /* Driver@2x.png in Resources */,
+				FA36A30217A7ED0D00471018 /* Save-Button.png in Resources */,
+				FA36A30317A7ED0D00471018 /* Save-Button@2x.png in Resources */,
+				FA36A30417A7ED0D00471018 /* Year.png in Resources */,
+				FA36A30517A7ED0D00471018 /* Year@2x.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
