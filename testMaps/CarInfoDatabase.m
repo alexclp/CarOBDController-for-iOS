@@ -371,7 +371,7 @@ static CarInfoDatabase *database;
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
-		NSString *query = [NSString stringWithFormat:@"select error_description from error_code_v where error_code=\"%@\"", error];
+		NSString *query = [NSString stringWithFormat:@"select error_description from error_code where error_code=\"%@\"", error];
 		const char *query_stmt = [query UTF8String];
 		
 		if (sqlite3_prepare_v2(database, query_stmt, -1, &statement, NULL) == SQLITE_OK) {

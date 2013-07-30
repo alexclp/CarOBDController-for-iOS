@@ -13,10 +13,10 @@
 
 @property (strong, nonatomic) FLScanTool *scanTool;
 
-@property (strong, nonatomic) IBOutlet UILabel *errorCodeLabel;
-@property (strong, nonatomic) IBOutlet UITextView *errorDescriptionText;
+@property (strong, nonatomic) IBOutlet UILabel *errorCode;
+@property (strong, nonatomic) IBOutlet UILabel *errorDescrption;
 
-- (IBAction)turnOffEngineLight:(UIButton *)button;
-- (IBAction)sendError:(UIButton *)button;
+- (IBAction)callMechanic:(UIButton *)button;
+- (IBAction)backButtonPressed:(UIButton *)button;
 
 @end

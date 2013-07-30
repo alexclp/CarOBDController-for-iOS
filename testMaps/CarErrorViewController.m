@@ -18,9 +18,8 @@
 
 @implementation CarErrorViewController
 
-@synthesize errorCodeLabel;
-@synthesize errorDescriptionText;
-@synthesize scanTool;
+@synthesize errorCode;
+@synthesize errorDescrption;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -29,11 +28,6 @@
         // Custom initialization
     }
     return self;
-}
-
-- (void)getErrorInfo
-{
-	
 }
 
 #pragma mark FLScanTool Delegate
@@ -160,14 +154,25 @@
 
 #pragma mark User Interaction
 
-- (IBAction)turnOffEngineLight:(UIButton *)button
+- (IBAction)callMechanic:(UIButton *)button
 {
+	NSString *phoneNumber = @"+40731209813";
+    NSString *number = [NSString stringWithFormat:@"%@",phoneNumber];
+    NSURL *callUrl=[NSURL URLWithString:[NSString stringWithFormat:@"tel:%@",number]];
 	
+	//check  Call Function available only in iphone
+	if([[UIApplication sharedApplication] canOpenURL:callUrl]) {
+        [[UIApplication sharedApplication] openURL:callUrl];
+    } else {
+        UIAlertView *alert=[[UIAlertView alloc]initWithTitle:@"ALERT" message:@"This function is only available on the iPhone"  delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil];
+		[alert show];
+		[alert release];
+	}
 }
 
-- (IBAction)sendError:(UIButton *)button
+- (IBAction)backButtonPressed:(UIButton *)button
 {
-	
+	[self.navigationController popViewControllerAnimated:YES];
 }
 
 #pragma mark View Lifecycle
@@ -177,23 +182,28 @@
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
 	self.title = @"Error";
-	[self getErrorInfo];
 	NSString *error = @"P0001";
-	self.errorCodeLabel.text = error;
 	NSLog(@"description = %@", [[CarInfoDatabase database] getErrorInfo:error]);
-	[self.scanTool getTroubleCodes];
-	self.errorDescriptionText.text = [[CarInfoDatabase database] getErrorInfo:error];
+//	[self.scanTool getTroubleCodes];
+	
+	self.errorCode.text = error;
+	self.errorDescrption.text = [[CarInfoDatabase database] getErrorInfo:self.errorCode.text];
+	
+	NSString *imagePath = [[NSBundle mainBundle] pathForResource:@"Evoque-Background-Blur@2x" ofType:@"png"];
+	self.view.backgroundColor = [UIColor colorWithPatternImage:[UIImage imageWithContentsOfFile:imagePath]];
 }
 
 - (void)viewDidAppear:(BOOL)animated
 {
 	[self startScan];
+	[self.navigationController setNavigationBarHidden:YES];
 	[super viewDidAppear:animated];
 }
 
 - (void)viewDidDisappear:(BOOL)animated
 {
 	[self stopScan];
+	[self.navigationController setNavigationBarHidden:NO];
 	[super viewDidDisappear:animated];
 }
 

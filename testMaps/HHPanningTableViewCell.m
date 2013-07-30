@@ -88,6 +88,19 @@ static HHPanningTableViewCellDirection HHOppositeDirection(HHPanningTableViewCel
 
 	if (self != nil) {
 		[self panningTableViewCellInit];
+		self.toDoName = [[UILabel alloc] init];
+		self.toDoName.font = [UIFont fontWithName:@"Helvetica-Neue" size:17.0];
+		self.toDoName.textAlignment = UITextAlignmentLeft;
+		
+		self.days = [[UILabel alloc] init];
+		self.days.font = [UIFont fontWithName:@"Helvetica-Neue" size:10.0];
+		self.days.textAlignment = UITextAlignmentCenter;
+		
+		self.dot = [[UIImageView alloc] init];
+		
+		[self.contentView addSubview:self.toDoName];
+		[self.contentView addSubview:self.days];
+		[self.contentView addSubview:self.dot];
 	}
 
     return self;
@@ -99,20 +112,6 @@ static HHPanningTableViewCellDirection HHOppositeDirection(HHPanningTableViewCel
 
 	if (self != nil) {
 		[self panningTableViewCellInit];
-		
-		self.toDoName = [[UILabel alloc] init];
-		self.toDoName.font = [UIFont fontWithName:@"Helvetica-Neue" size:17.0];
-		self.toDoName.textAlignment = UITextAlignmentLeft;
-		
-		self.days = [[UILabel alloc] init];
-		self.days.font = [UIFont fontWithName:@"Helvetica-Neue" size:10.0];
-		
-		self.dot = [[UIImageView alloc] init];
-		
-		[self.contentView addSubview:self.toDoName];
-		[self.contentView addSubview:self.days];
-		[self.contentView addSubview:self.dot];
-
 	}
 
     return self;
