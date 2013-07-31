@@ -21,11 +21,6 @@
 
 @implementation SettingsViewController
 
-@synthesize tableView;
-@synthesize tableTitles;
-@synthesize name;
-@synthesize inputName;
-@synthesize contactsList;
 @synthesize initialSetup;
 @synthesize carInfo;
 @synthesize makeName;
@@ -51,120 +46,12 @@
 
 #pragma mark Other Methods
 
-- (void)insertDataFirstTime
-{
-	self.carInfo.carID = @"1";
-	self.carInfo.ownerID = @"1";
-	if (!self.carInfo.carName && !self.carInfo.ownerName) {
-		UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Atentie!" message:@"Completati va rog numele dumneavoastra si informatiile despre masina" delegate:self cancelButtonTitle:@"OK" otherButtonTitles:nil];
-		[alertView show];
-		[alertView release];
-	} else {
-		self.initialSetup = NO;
-		
-		[[CarInfoDatabase database] insertCar:self.carInfo];
-		
-		
-	}
-}
-
-- (BOOL)checkForCarInfo
-{	
-	Car *car = [[CarInfoDatabase database] getCurrentCar];
-	if (!car) {
-		return NO;
-	}
-	return YES;
-}
-
-- (void)selectedCar:(NSString *)car
-{
-	self.carInfo.carName = car;
-	[self.tableView reloadData];
-}
-
-- (void)selectedFuel:(NSString *)fuel
-{
-	self.carInfo.fuelType = fuel;
-	[self.tableView reloadData];
-}
-
-#pragma mark UIAlertViewDelegate
-
-- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex
-{
-	self.name = self.carInfo.ownerName = [[self.inputName textFieldAtIndex:0] text];
-	[self.tableView reloadData];
-}
-
-#pragma mark UITableView Delegate
-
-- (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
-{
-	[self.tableView deselectRowAtIndexPath:indexPath animated:YES];
-	if (indexPath.row == 0) {
-		[self.inputName show];
-	} else if (indexPath.row == 1) {
-		FavoriteContactsViewController *vc = [[FavoriteContactsViewController alloc] init];
-		[self.navigationController pushViewController:vc animated:YES];
-	} else if (indexPath.row == 2) {
-		CarListViewController *vc = [[CarListViewController alloc] init];
-		vc.delegate = self;
-		[self.navigationController pushViewController:vc animated:YES];
-	} else if (indexPath.row == 3) {
-		FuelTypesViewController *vc = [[FuelTypesViewController alloc] init];
-		vc.delegate = self;
-		[self.navigationController pushViewController:vc animated:YES];
-	} 
-}
-
-#pragma mark UITableView Data Source
-
-- (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
-{
-	NSInteger rows = self.tableTitles.count;
-	return rows;	
-}
-
-- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)indexPath
-{
-	UITableViewCell *cell = nil;
-	static NSString *identifier = @"cell";
-	
-	cell = [self.tableView dequeueReusableCellWithIdentifier:identifier];
-	if (cell == nil) {
-		cell = [[UITableViewCell alloc] initWithStyle:UITableViewCellStyleValue1 reuseIdentifier:identifier];
-	}
-	
-	cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
-	cell.selectionStyle = UITableViewCellSelectionStyleGray;
-	cell.textLabel.text = [self.tableTitles objectAtIndex:indexPath.row];
-
-	
-	if (indexPath.row == 0) {
-		cell.detailTextLabel.text = self.name;
-		cell.accessoryType = UITableViewCellAccessoryNone;
-	} else if (indexPath.row == 2) {
-		cell.detailTextLabel.text = self.carInfo.carName;
-	} else if (indexPath.row == 3) {
-		cell.detailTextLabel.text = self.carInfo.fuelType;
-	}
-	
-		
-	return cell;
-}
 
 #pragma mark BSKeyboardControls
 
 - (void)keyboardControlsDonePressed:(BSKeyboardControls *)keyboardControls
 {
     [self.keyboardControls.activeField resignFirstResponder];
-}
-
-- (void)keyboardControls:(BSKeyboardControls *)keyboardControls selectedField:(UIView *)field inDirection:(BSKeyboardControlsDirection)direction
-{
-    UIView *view = self.keyboardControls.activeField.superview.superview;
-//    [self.tableView scrollRectToVisible:view.frame animated:YES];
 }
 
 - (void)textFieldDidBeginEditing:(UITextField *)textField

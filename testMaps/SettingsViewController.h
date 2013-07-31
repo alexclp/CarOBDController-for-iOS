@@ -15,14 +15,8 @@
 @class Car;
 @class JASidePanelController;
 
-@interface SettingsViewController : UIViewController <UITableViewDataSource, UITableViewDelegate, UIAlertViewDelegate, SelectedCar, SelectedFuelType, BSKeyboardControlsDelegate, UITextFieldDelegate, UITextViewDelegate>
+@interface SettingsViewController : UIViewController <BSKeyboardControlsDelegate, UITextFieldDelegate, UITextViewDelegate>
 
-@property (strong, nonatomic) IBOutlet UITableView *tableView;
-@property (strong, nonatomic) UIAlertView *inputName;
-
-@property (strong, nonatomic) NSArray *tableTitles;
-@property (strong, nonatomic) NSString *name;
-@property (strong, nonatomic) NSMutableDictionary *contactsList;
 @property (assign, nonatomic) BOOL initialSetup;
 @property (strong, nonatomic) Car *carInfo;
 
