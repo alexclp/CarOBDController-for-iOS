@@ -131,6 +131,9 @@
 		FA79348F178EDDE100A46761 /* FindMyCarViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA79348D178EDDE100A46761 /* FindMyCarViewController.m */; };
 		FA793490178EDDE100A46761 /* FindMyCarViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA79348E178EDDE100A46761 /* FindMyCarViewController.xib */; };
 		FA808EE8179413D700DB840A /* RoundProgressBar.m in Sources */ = {isa = PBXBuildFile; fileRef = FA808EE7179413D700DB840A /* RoundProgressBar.m */; };
+		FA849DA117A8859F0027BAE8 /* BSKeyboardControls.m in Sources */ = {isa = PBXBuildFile; fileRef = FA849DA017A8859F0027BAE8 /* BSKeyboardControls.m */; settings = {COMPILER_FLAGS = "-fobjc-arc"; }; };
+		FA849DA717A9389F0027BAE8 /* IQKeyBoardManager.m in Sources */ = {isa = PBXBuildFile; fileRef = FA849DA417A9389F0027BAE8 /* IQKeyBoardManager.m */; };
+		FA849DA817A9389F0027BAE8 /* IQSegmentedNextPrevious.m in Sources */ = {isa = PBXBuildFile; fileRef = FA849DA617A9389F0027BAE8 /* IQSegmentedNextPrevious.m */; };
 		FA96332E1778668A00849035 /* CarData.db in Resources */ = {isa = PBXBuildFile; fileRef = FA96332D1778668A00849035 /* CarData.db */; };
 		FA9633321779B5BE00849035 /* RootViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA9633301779B5BE00849035 /* RootViewController.m */; };
 		FA9633331779B5BE00849035 /* RootViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA9633311779B5BE00849035 /* RootViewController.xib */; };
@@ -324,6 +327,12 @@
 		FA79348E178EDDE100A46761 /* FindMyCarViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = FindMyCarViewController.xib; sourceTree = "<group>"; };
 		FA808EE6179413D700DB840A /* RoundProgressBar.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RoundProgressBar.h; sourceTree = "<group>"; };
 		FA808EE7179413D700DB840A /* RoundProgressBar.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RoundProgressBar.m; sourceTree = "<group>"; };
+		FA849D9F17A8859F0027BAE8 /* BSKeyboardControls.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSKeyboardControls.h; sourceTree = "<group>"; };
+		FA849DA017A8859F0027BAE8 /* BSKeyboardControls.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSKeyboardControls.m; sourceTree = "<group>"; };
+		FA849DA317A9389F0027BAE8 /* IQKeyBoardManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = IQKeyBoardManager.h; sourceTree = "<group>"; };
+		FA849DA417A9389F0027BAE8 /* IQKeyBoardManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = IQKeyBoardManager.m; sourceTree = "<group>"; };
+		FA849DA517A9389F0027BAE8 /* IQSegmentedNextPrevious.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = IQSegmentedNextPrevious.h; sourceTree = "<group>"; };
+		FA849DA617A9389F0027BAE8 /* IQSegmentedNextPrevious.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = IQSegmentedNextPrevious.m; sourceTree = "<group>"; };
 		FA96332D1778668A00849035 /* CarData.db */ = {isa = PBXFileReference; lastKnownFileType = file; path = CarData.db; sourceTree = "<group>"; };
 		FA96332F1779B5BE00849035 /* RootViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RootViewController.h; sourceTree = "<group>"; };
 		FA9633301779B5BE00849035 /* RootViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RootViewController.m; sourceTree = "<group>"; };
@@ -739,9 +748,31 @@
 			name = PKRevealController;
 			sourceTree = "<group>";
 		};
+		FA849D9E17A8855D0027BAE8 /* BSKeyboardControls */ = {
+			isa = PBXGroup;
+			children = (
+				FA849D9F17A8859F0027BAE8 /* BSKeyboardControls.h */,
+				FA849DA017A8859F0027BAE8 /* BSKeyboardControls.m */,
+			);
+			name = BSKeyboardControls;
+			sourceTree = "<group>";
+		};
+		FA849DA217A9388C0027BAE8 /* KeyboardManager */ = {
+			isa = PBXGroup;
+			children = (
+				FA849DA317A9389F0027BAE8 /* IQKeyBoardManager.h */,
+				FA849DA417A9389F0027BAE8 /* IQKeyBoardManager.m */,
+				FA849DA517A9389F0027BAE8 /* IQSegmentedNextPrevious.h */,
+				FA849DA617A9389F0027BAE8 /* IQSegmentedNextPrevious.m */,
+			);
+			name = KeyboardManager;
+			sourceTree = "<group>";
+		};
 		FA9633391779DE2A00849035 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				FA849DA217A9388C0027BAE8 /* KeyboardManager */,
+				FA849D9E17A8855D0027BAE8 /* BSKeyboardControls */,
 				FA36A2DC17A66A8300471018 /* HHPanningTableViewCell */,
 				FA0C0B8617A2D663002295F8 /* UIPlaceHolderTextView.h */,
 				FA0C0B8717A2D663002295F8 /* UIPlaceHolderTextView.m */,
@@ -986,6 +1017,9 @@
 				FA36A2E317A66AA500471018 /* HHDirectionPanGestureRecognizer.m in Sources */,
 				FA36A2E417A66AA500471018 /* HHInnerShadowView.m in Sources */,
 				FA36A2E517A66AA500471018 /* HHPanningTableViewCell.m in Sources */,
+				FA849DA117A8859F0027BAE8 /* BSKeyboardControls.m in Sources */,
+				FA849DA717A9389F0027BAE8 /* IQKeyBoardManager.m in Sources */,
+				FA849DA817A9389F0027BAE8 /* IQSegmentedNextPrevious.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -9,6 +9,7 @@
 #import "AppDelegate.h"
 #import "RootViewController.h"
 #import "SettingsViewController.h"
+#import "IQKeyBoardManager.h"
 
 @implementation AppDelegate
 
@@ -28,6 +29,8 @@
 	// Disable screen dimming and eventually locking the screen
 	
 	[[UIApplication sharedApplication] setIdleTimerDisabled:YES];
+	
+	[IQKeyBoardManager installKeyboardManager];
 	
 	// Checking if it's the first launch of app
 	

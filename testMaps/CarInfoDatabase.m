@@ -230,7 +230,7 @@ static CarInfoDatabase *database;
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
-		NSString *insertSQL = [NSString stringWithFormat:@"INSERT INTO Car_DOC (Car_id, Description, Initial_Date, Expiration_Date, Name) VALUES (\"01\", \"%@\", \"%@\", \"%@\", \"%@\")", [toDo objectForKey:@"description"], [toDo objectForKey:@"initialDate"], [toDo objectForKey:@"expirationDate"], [toDo objectForKey:@"name"]];
+		NSString *insertSQL = [NSString stringWithFormat:@"INSERT INTO Car_DOC (Carid, Description, Initial_Date, Expiration_Date, Name) VALUES (\"01\", \"%@\", \"%@\", \"%@\", \"%@\")", [toDo objectForKey:@"description"], [toDo objectForKey:@"initialDate"], [toDo objectForKey:@"expirationDate"], [toDo objectForKey:@"name"]];
 		const char *insert_stmt = [insertSQL UTF8String];
 		sqlite3_prepare_v2(database, insert_stmt, -1, &statement, NULL);
 		if (sqlite3_step(statement) == SQLITE_DONE) {
@@ -645,7 +645,7 @@ static CarInfoDatabase *database;
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
-		const char *query = [@"select car_id, name, description, initial_date, expiration_date from car_doc" UTF8String];
+		const char *query = [@"select carid, name, description, initial_date, expiration_date from car_doc" UTF8String];
 		
 		if (sqlite3_prepare_v2(database, query, -1, &statement, NULL) == SQLITE_OK) {
 			

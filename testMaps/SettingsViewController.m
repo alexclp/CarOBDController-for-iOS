@@ -13,6 +13,8 @@
 #import "Car.h"
 #import "RootViewController.h"
 
+#define kOFFSET_FOR_KEYBOARD 80.0
+
 @interface SettingsViewController ()
 
 @end
@@ -26,6 +28,17 @@
 @synthesize contactsList;
 @synthesize initialSetup;
 @synthesize carInfo;
+@synthesize makeName;
+@synthesize modelName;
+@synthesize fuelType;
+@synthesize vinCode;
+@synthesize chasisCode;
+@synthesize carYear;
+@synthesize ownerName;
+@synthesize mechanicNumber;
+@synthesize textFields;
+@synthesize keyboardToolbar;
+@synthesize keyboardControls;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -141,6 +154,25 @@
 	return cell;
 }
 
+#pragma mark BSKeyboardControls
+
+- (void)keyboardControlsDonePressed:(BSKeyboardControls *)keyboardControls
+{
+    [self.keyboardControls.activeField resignFirstResponder];
+}
+
+- (void)keyboardControls:(BSKeyboardControls *)keyboardControls selectedField:(UIView *)field inDirection:(BSKeyboardControlsDirection)direction
+{
+    UIView *view = self.keyboardControls.activeField.superview.superview;
+//    [self.tableView scrollRectToVisible:view.frame animated:YES];
+}
+
+- (void)textFieldDidBeginEditing:(UITextField *)textField
+{
+    [self.keyboardControls setActiveField:textField];
+}
+
+
 #pragma mark User Interaction
 
 - (IBAction)doneButtonPressed:(UIButton *)button
@@ -157,23 +189,25 @@
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
 	
-	self.carInfo = [[Car alloc] init];
-	
-	if (initialSetup) {
-		UIBarButtonItem *doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(insertDataFirstTime)];
-		self.navigationItem.rightBarButtonItem = doneButton;
-		self.inputName = [[UIAlertView alloc] initWithTitle:@"Name" message:nil delegate:self cancelButtonTitle:@"Done" otherButtonTitles:nil];
-		self.inputName.alertViewStyle = UIAlertViewStylePlainTextInput;
-		self.tableTitles = [[NSArray alloc] initWithObjects:@"Name", @"Contacts", @"Car", @"Fuel type", @"RCA", @"ITP", @"Casco", @"Revizie", nil];
-		[doneButton release];
-	} else {
-		self.inputName = [[UIAlertView alloc] initWithTitle:@"Name" message:nil delegate:self cancelButtonTitle:@"Done" otherButtonTitles:nil];
-		self.inputName.alertViewStyle = UIAlertViewStylePlainTextInput;
-		self.tableTitles = [[NSArray alloc] initWithObjects:@"Name", @"Contacts", @"Car", @"Fuel type", nil];
-	}
-	
 	NSString *imagePath = [[NSBundle mainBundle] pathForResource:@"Evoque-Background-Blur@2x" ofType:@"png"];
 	self.view.backgroundColor = [UIColor colorWithPatternImage:[UIImage imageWithContentsOfFile:imagePath]];
+
+	UIColor *whiteColor = [UIColor whiteColor];
+	self.makeName.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Make name" attributes:@{NSForegroundColorAttributeName: whiteColor}];
+	self.modelName.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Model name" attributes:@{NSForegroundColorAttributeName: whiteColor}];
+	self.fuelType.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Fuel type" attributes:@{NSForegroundColorAttributeName: whiteColor}];
+	self.vinCode.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Vin code" attributes:@{NSForegroundColorAttributeName: whiteColor}];
+	self.chasisCode.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Chasis code" attributes:@{NSForegroundColorAttributeName: whiteColor}];
+	self.carYear.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Car year" attributes:@{NSForegroundColorAttributeName: whiteColor}];
+	self.ownerName.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Owner name" attributes:@{NSForegroundColorAttributeName: whiteColor}];
+	self.mechanicNumber.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Mechanic phone no" attributes:@{NSForegroundColorAttributeName: whiteColor}];
+	
+	
+	self.textFields = [[NSArray alloc] initWithObjects:self.makeName, self.modelName, self.fuelType, self.vinCode, self.chasisCode, self.carYear, self.ownerName, self.mechanicNumber, nil];
+	
+	[self setKeyboardControls:[[BSKeyboardControls alloc] initWithFields:self.textFields]];
+	[self.keyboardControls setDelegate:self];
+
 }
 
 - (void)viewWillDisappear:(BOOL)animated
@@ -190,6 +224,7 @@
 	[self.navigationController setNavigationBarHidden:YES];
 	
 	[super viewWillAppear:animated];
+	
 }
 
 - (void)didReceiveMemoryWarning
