@@ -34,6 +34,10 @@
 @property (strong, nonatomic) IBOutlet UITextField *ownerName;
 @property (strong, nonatomic) IBOutlet UITextField *mechanicNumber;
 
+@property (strong, nonatomic) IBOutlet UIPickerView *carMakesPickerView;
+@property (strong, nonatomic) IBOutlet UIPickerView *carModelPickerView;
+@property (strong, nonatomic) IBOutlet UIPickerView *fuelTypesPickerView;
+
 - (IBAction)doneButtonPressed:(UIButton *)button;
 
 @end

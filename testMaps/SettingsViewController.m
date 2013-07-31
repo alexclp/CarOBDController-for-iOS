@@ -34,6 +34,9 @@
 @synthesize textFields;
 @synthesize keyboardToolbar;
 @synthesize keyboardControls;
+@synthesize carMakesPickerView;
+@synthesize carModelPickerView;
+@synthesize fuelTypesPickerView;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
