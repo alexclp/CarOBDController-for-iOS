@@ -19,6 +19,7 @@
 
 @property (assign, nonatomic) BOOL initialSetup;
 @property (strong, nonatomic) Car *carInfo;
+@property (assign, nonatomic) BOOL first;
 
 @property (strong, nonatomic) BSKeyboardControls *keyboardControls;
 @property (strong, nonatomic) NSArray *textFields;

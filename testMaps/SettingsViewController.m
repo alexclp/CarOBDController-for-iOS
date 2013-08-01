@@ -40,6 +40,7 @@
 @synthesize carMakesArray;
 @synthesize carModelsArray;
 @synthesize fuelTypesArray;
+@synthesize first;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -55,6 +56,14 @@
 - (void)checkForLastSettings
 {
 	self.carInfo = [[CarInfoDatabase database] getCurrentCar];
+	if (self.carInfo) {
+		self.first = NO;
+	} else {
+		self.first = YES;
+	}
+	
+	self.carModelsArray = [[CarInfoDatabase database] getCarModelsForMake:self.carInfo.makeName];
+	
 	self.makeName.text = self.carInfo.makeName;
 	self.modelName.text = self.carInfo.modelName;
 	self.fuelType.text = self.carInfo.fuelType;
@@ -161,7 +170,11 @@
 - (IBAction)doneButtonPressed:(UIButton *)button
 {
 //	Save data, then pop view controller
-	[[CarInfoDatabase database] insertCar:self.carInfo];
+	if (first) {
+		[[CarInfoDatabase database] insertCar:self.carInfo];
+	} else {
+		[[CarInfoDatabase database] updateCarInfoWithData:self.carInfo];
+	}
 	
 	[self.navigationController popViewControllerAnimated:YES];
 }
