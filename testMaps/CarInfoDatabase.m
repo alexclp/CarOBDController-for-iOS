@@ -462,24 +462,34 @@ static CarInfoDatabase *database;
 - (Car *)getCurrentCar
 {
 	sqlite3_stmt *statement;
-	Car *selectedCar = nil;
+	Car *selectedCar = [[Car alloc] init];
 	
 	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
-		NSString *query = @"select carID, owner_name, car_type, fuel_type, owner_id from Cars";
+		NSString *query = @"select owner_name, car_maker, fuel_type, car_model, vin, chassis_no, year, mechanic_tel from cars";
 		const char *query_stmt = [query UTF8String];
 		
 		if (sqlite3_prepare_v2(database, query_stmt, -1, &statement, NULL) == SQLITE_OK) {
 			if (sqlite3_step(statement) == SQLITE_ROW) {
-				NSString *carID = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 0)];
-				NSString *ownerName = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 1)];
-				NSString *carType = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 2)];
-				NSString *fuelType = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 3)];
-				NSString *ownerID = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 4)];
+				NSString *owner = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 0)];
+				NSString *maker = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 1)];
+				NSString *fuel = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 2)];
+				NSString *model = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 3)];
+				NSString *vin = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 4)];
+				NSString *chassis = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 5)];
+				NSString *year = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 6)];
+				NSString *mechanic = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 7)];
 				
-				selectedCar = [Car createCarWithCarName:carType fuelType:fuelType carID:carID ownerID:ownerID andOwnerName:ownerName];
+				selectedCar.makeName = maker;
+				selectedCar.ownerName = owner;
+				selectedCar.fuelType = fuel;
+				selectedCar.modelName = model;
+				selectedCar.vinCode = vin;
+				selectedCar.chasisCode = chassis;
+				selectedCar.carYear = year;
+				selectedCar.mechanicNumber = mechanic;
 			}
 			sqlite3_finalize(statement);
 		}
