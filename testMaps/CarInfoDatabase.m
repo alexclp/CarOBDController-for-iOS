@@ -65,7 +65,7 @@ static CarInfoDatabase *database;
 		sqlite3_close(database);
 	}
 }
-/*
+
 - (void)updateCarInfoWithData:(Car *)car
 {
 	sqlite3_stmt *statement;
@@ -73,7 +73,7 @@ static CarInfoDatabase *database;
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
-		NSString *updateSQL = [NSString stringWithFormat:@"UPDATE Cars set carID = \"%@\", owner_name = \"%@\", car_type = \"%@\", fuel_type = \"%@\" where owner_id = \"%@\"", car.carID, car.ownerName, car.carName, car.fuelType, car.ownerID];
+		NSString *updateSQL = [NSString stringWithFormat:@"update Cars set owner_name = \"%@\", car_maker = \"%@\", fuel_type = \"%@\", car_model = \"%@\", vin = \"%@\", chassis_no = \"%@\", year = \"%@\", mechanic_tel = \"%@\", car_model_id = \"%@\", car_fuel_id = \"%@\", carID = \"%@\" where owner_id = \"01\"", car.ownerName, car.makeName, car.fuelType, car.modelName, car.vinCode, car.chasisCode, car.carYear, car.mechanicNumber, car.carModelID, car.fuelID, car.carMakeID];
 		const char *update_stmt = [updateSQL UTF8String];
 		
 		sqlite3_prepare_v2(database, update_stmt, -1, &statement, NULL);
@@ -86,7 +86,7 @@ static CarInfoDatabase *database;
 		sqlite3_close(database);
 	}
 }
-*/
+
 #pragma Insert To Database
 
 - (void)insertParkingSpotWithData:(NSDictionary *)data
