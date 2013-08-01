@@ -149,6 +149,7 @@
 - (IBAction)doneButtonPressed:(UIButton *)button
 {
 //	Save data, then pop view controller
+	[[CarInfoDatabase database] insertCar:self.carInfo];
 	
 	[self.navigationController popViewControllerAnimated:YES];
 }
@@ -212,7 +213,7 @@
 	[super viewWillDisappear:animated];
 	[self.navigationController setNavigationBarHidden:NO];
 	if (!initialSetup) {
-		[[CarInfoDatabase database] updateCarInfoWithData:self.carInfo];
+//		[[CarInfoDatabase database] updateCarInfoWithData:self.carInfo];
 	}
 }
 
