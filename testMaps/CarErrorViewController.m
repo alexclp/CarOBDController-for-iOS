@@ -20,6 +20,7 @@
 
 @synthesize errorCode;
 @synthesize errorDescrption;
+@synthesize keyboardControls;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -28,6 +29,23 @@
         // Custom initialization
     }
     return self;
+}
+
+#pragma mark UITextField and BSKeyboard methods
+
+- (void)keyboardControlsDonePressed:(BSKeyboardControls *)keyboardControls
+{
+    [self.keyboardControls.activeField resignFirstResponder];
+}
+
+- (void)textFieldDidBeginEditing:(UITextField *)textField
+{
+    [self.keyboardControls setActiveField:textField];
+}
+
+- (void)textFieldDidEndEditing:(UITextField *)textField
+{
+	self.errorDescrption.text = [[CarInfoDatabase database] getErrorInfo:self.errorCode.text];
 }
 
 #pragma mark FLScanTool Delegate
@@ -191,6 +209,11 @@
 	
 	NSString *imagePath = [[NSBundle mainBundle] pathForResource:@"Evoque-Background-Blur@2x" ofType:@"png"];
 	self.view.backgroundColor = [UIColor colorWithPatternImage:[UIImage imageWithContentsOfFile:imagePath]];
+	
+	NSArray *textFields = [NSArray arrayWithObject:self.errorCode];
+	
+	[self setKeyboardControls:[[BSKeyboardControls alloc] initWithFields:textFields]];
+	[self.keyboardControls setDelegate:self];
 }
 
 - (void)viewDidAppear:(BOOL)animated
