@@ -52,6 +52,18 @@
 
 #pragma mark Other Methods
 
+- (void)checkForLastSettings
+{
+	self.carInfo = [[CarInfoDatabase database] getCurrentCar];
+	self.makeName.text = self.carInfo.makeName;
+	self.modelName.text = self.carInfo.modelName;
+	self.fuelType.text = self.carInfo.fuelType;
+	self.vinCode.text = self.carInfo.vinCode;
+	self.chasisCode.text = self.carInfo.chasisCode;
+	self.ownerName.text = self.carInfo.ownerName;
+	self.mechanicNumber.text = self.carInfo.mechanicNumber;
+}
+
 #pragma mark UITextField delegate
 
 - (void)textFieldDidEndEditing:(UITextField *)textField
@@ -206,6 +218,8 @@
 	self.fuelTypesArray = [[CarInfoDatabase database] getAllFuelTypes];
 	
 	self.carInfo = [[Car alloc] init];
+	[self checkForLastSettings];
+	
 }
 
 - (void)viewWillDisappear:(BOOL)animated
