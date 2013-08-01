@@ -71,6 +71,7 @@
 	self.chasisCode.text = self.carInfo.chasisCode;
 	self.ownerName.text = self.carInfo.ownerName;
 	self.mechanicNumber.text = self.carInfo.mechanicNumber;
+	self.carYear.text = self.carInfo.carYear;
 }
 
 #pragma mark UITextField delegate
