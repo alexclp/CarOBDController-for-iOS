@@ -65,7 +65,7 @@ static CarInfoDatabase *database;
 		sqlite3_close(database);
 	}
 }
-
+/*
 - (void)updateCarInfoWithData:(Car *)car
 {
 	sqlite3_stmt *statement;
@@ -86,7 +86,7 @@ static CarInfoDatabase *database;
 		sqlite3_close(database);
 	}
 }
-
+*/
 #pragma Insert To Database
 
 - (void)insertParkingSpotWithData:(NSDictionary *)data
@@ -109,7 +109,7 @@ static CarInfoDatabase *database;
 		sqlite3_close(database);
 	}
 }
-
+/*
 - (void)insertCar:(Car *)car
 {
 	sqlite3_stmt *statement;
@@ -132,7 +132,7 @@ static CarInfoDatabase *database;
 		sqlite3_close(database);
 	}
 }
-
+*/
 - (void)insertContact:(NSDictionary *)contacts
 {
 	sqlite3_stmt *statement;
@@ -671,6 +671,52 @@ static CarInfoDatabase *database;
 		sqlite3_close(database);
 	}
 	return arrayToAdd.copy;
+}
+
+- (NSArray *)getCarMakes
+{
+	sqlite3_stmt *statement;
+	NSMutableSet *toAdd = [[NSMutableSet alloc] init];
+	
+	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
+	const char *dbPath = [self.pathToDatabase UTF8String];
+	
+	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
+		const char *query = [@"select car_maker from car_model_v" UTF8String];
+		
+		if (sqlite3_prepare_v2(database, query, -1, &statement, NULL) == SQLITE_OK) {
+			while(sqlite3_step(statement) == SQLITE_ROW) {
+				NSString *make = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 0)];
+				[toAdd addObject:make];
+			}
+			sqlite3_finalize(statement);
+		}
+		sqlite3_close(database);
+	}
+	return [toAdd allObjects];
+}
+
+- (NSArray *)getCarModelsForMake:(NSString *)make
+{
+	sqlite3_stmt *statement;
+	NSMutableArray *toAdd = [[NSMutableArray alloc] init];
+	
+	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
+	const char *dbPath = [self.pathToDatabase UTF8String];
+	
+	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
+		const char *query = [[NSString stringWithFormat:@"select car_model from car_model_v where car_maker = \"%@\"", make] UTF8String];
+		
+		if (sqlite3_prepare_v2(database, query, -1, &statement, NULL) == SQLITE_OK) {
+			while (sqlite3_step(statement) == SQLITE_ROW) {
+				NSString *model = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 0)];
+				[toAdd addObject:model];
+			}
+			sqlite3_finalize(statement);
+		}
+		sqlite3_close(database);
+	}
+	return toAdd.copy;
 }
 
 @end

@@ -46,6 +46,8 @@
 - (NSArray *)getTimelineDataFromSessions:(NSArray *)sessions;
 - (NSString *)getCurrentScore;
 - (NSArray *)getAllToDos;
+- (NSArray *)getCarMakes;
+- (NSArray *)getCarModelsForMake:(NSString *)make;
 
 - (void)updateCarDocumentWithData:(NSDictionary *)data;
 - (void)updateCarInfoWithData:(Car *)car;
