@@ -18,5 +18,8 @@
 @synthesize carYear;
 @synthesize ownerName;
 @synthesize mechanicNumber;
+@synthesize carModelID;
+@synthesize carMakeID;
+@synthesize fuelID;
 
 @end

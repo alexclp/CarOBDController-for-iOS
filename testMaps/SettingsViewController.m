@@ -52,6 +52,22 @@
 
 #pragma mark Other Methods
 
+#pragma mark UITextField delegate
+
+- (void)textFieldDidEndEditing:(UITextField *)textField
+{
+	if ([textField isEqual:self.vinCode]) {
+		self.carInfo.vinCode = self.vinCode.text;
+	} else if ([textField isEqual:self.chasisCode]) {
+		self.carInfo.chasisCode = self.chasisCode.text;
+	} else if ([textField isEqual:self.carYear]) {
+		self.carInfo.carYear = self.carYear.text;
+	} else if ([textField isEqual:self.ownerName]) {
+		self.carInfo.ownerName = self.ownerName.text;
+	} else if ([textField isEqual:self.mechanicNumber]) {
+		self.carInfo.mechanicNumber = self.mechanicNumber.text;
+	}
+}
 
 #pragma mark UIPickerView methods
 
@@ -62,12 +78,23 @@
 		[self.carModelPickerView reloadAllComponents];
 		self.makeName.text = [self.carMakesArray objectAtIndex:row];
 		self.carInfo.makeName = [self.carMakesArray objectAtIndex:row];
+		if (row >= 10) {
+			self.carInfo.carMakeID = [NSString stringWithFormat:@"%d", row];
+		} else {
+			self.carInfo.carMakeID = [NSString stringWithFormat:@"0%d", row];
+		}
 	} else if ([pickerView isEqual:self.carModelPickerView]) {
 		self.modelName.text = [self.carModelsArray objectAtIndex:row];
 		self.carInfo.modelName = [self.carModelsArray objectAtIndex:row];
+		if (row >= 10) {
+			self.carInfo.carModelID = [NSString stringWithFormat:@"%d", row];
+		} else {
+			self.carInfo.carModelID = [NSString stringWithFormat:@"0%d", row];
+		}
 	} else if ([pickerView isEqual:self.fuelTypesPickerView]) {
 		self.fuelType.text = [self.fuelTypesArray objectAtIndex:row];
 		self.carInfo.fuelType = [self.fuelTypesArray objectAtIndex:row];
+		self.carInfo.fuelID = [NSString stringWithFormat:@"0%d", row];
 	}
 }
 

@@ -18,5 +18,8 @@
 @property (strong, nonatomic) NSString *carYear;
 @property (strong, nonatomic) NSString *ownerName;
 @property (strong, nonatomic) NSString *mechanicNumber;
+@property (strong, nonatomic) NSString *fuelID;
+@property (strong, nonatomic) NSString *carMakeID;
+@property (strong, nonatomic) NSString *carModelID;
 
 @end
