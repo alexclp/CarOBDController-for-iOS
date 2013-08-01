@@ -48,6 +48,7 @@
 - (NSArray *)getAllToDos;
 - (NSArray *)getCarMakes;
 - (NSArray *)getCarModelsForMake:(NSString *)make;
+- (NSArray *)getAllFuelTypes;
 
 - (void)updateCarDocumentWithData:(NSDictionary *)data;
 - (void)updateCarInfoWithData:(Car *)car;

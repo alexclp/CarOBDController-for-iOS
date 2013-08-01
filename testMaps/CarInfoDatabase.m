@@ -719,4 +719,28 @@ static CarInfoDatabase *database;
 	return toAdd.copy;
 }
 
+- (NSArray *)getAllFuelTypes
+{
+	sqlite3_stmt *statement;
+	NSMutableArray *toAdd = [[NSMutableArray alloc] init];
+	
+	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
+	const char *dbPath = [self.pathToDatabase UTF8String];
+	
+	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
+		const char *query = [@"select fuel_type from car_fuel" UTF8String];
+		
+		if (sqlite3_prepare_v2(database, query, -1, &statement, NULL) == SQLITE_OK) {
+			while (sqlite3_step(statement) == SQLITE_ROW) {
+				NSString *model = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 0)];
+				[toAdd addObject:model];
+			}
+			sqlite3_finalize(statement);
+		}
+		sqlite3_close(database);
+	}
+	return toAdd.copy;
+
+}
+
 @end

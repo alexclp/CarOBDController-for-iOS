@@ -37,6 +37,9 @@
 @synthesize carMakesPickerView;
 @synthesize carModelPickerView;
 @synthesize fuelTypesPickerView;
+@synthesize carMakesArray;
+@synthesize carModelsArray;
+@synthesize fuelTypesArray;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -49,6 +52,57 @@
 
 #pragma mark Other Methods
 
+
+#pragma mark UIPickerView methods
+
+- (void)pickerView:(UIPickerView *)pickerView didSelectRow:(NSInteger)row inComponent:(NSInteger)component
+{
+	if ([pickerView isEqual:self.carMakesPickerView]) {
+		self.carModelsArray = [[CarInfoDatabase database] getCarModelsForMake:[self.carMakesArray objectAtIndex:row]];
+		[self.carModelPickerView reloadAllComponents];
+		self.makeName.text = [self.carMakesArray objectAtIndex:row];
+		self.carInfo.makeName = [self.carMakesArray objectAtIndex:row];
+	} else if ([pickerView isEqual:self.carModelPickerView]) {
+		self.modelName.text = [self.carModelsArray objectAtIndex:row];
+		self.carInfo.modelName = [self.carModelsArray objectAtIndex:row];
+	} else if ([pickerView isEqual:self.fuelTypesPickerView]) {
+		self.fuelType.text = [self.fuelTypesArray objectAtIndex:row];
+		self.carInfo.fuelType = [self.fuelTypesArray objectAtIndex:row];
+	}
+}
+
+- (NSString *)pickerView:(UIPickerView *)pickerView titleForRow:(NSInteger)row forComponent:(NSInteger)component
+{
+    if (pickerView.tag == 1) {
+		return [self.carMakesArray objectAtIndex:row];
+	} else if (pickerView.tag == 2) {
+		return [self.carModelsArray objectAtIndex:row];
+	} else if (pickerView.tag == 3) {
+		return [self.fuelTypesArray objectAtIndex:row];
+	}
+}
+
+- (NSInteger)pickerView:(UIPickerView *)pickerView numberOfRowsInComponent:(NSInteger)component
+{
+    if (pickerView.tag == 1) {
+		return self.carMakesArray.count;
+	} else if (pickerView.tag == 2) {
+		return self.carModelsArray.count;
+	} else if (pickerView.tag == 3) {
+		return self.fuelTypesArray.count;
+	}
+}
+
+- (NSInteger)numberOfComponentsInPickerView:(UIPickerView *)pickerView
+{
+	if (pickerView.tag == 1) {
+		return 1;
+	} else if (pickerView.tag == 2) {
+		return 1;
+	} else if (pickerView.tag == 3) {
+		return 1;
+	}
+}
 
 #pragma mark BSKeyboardControls
 
@@ -97,7 +151,33 @@
 	
 	[self setKeyboardControls:[[BSKeyboardControls alloc] initWithFields:self.textFields]];
 	[self.keyboardControls setDelegate:self];
-
+	
+	self.carMakesPickerView = [[UIPickerView alloc] initWithFrame:CGRectMake(0, 43, 320, 480)];
+	self.carMakesPickerView.delegate = self;
+	self.carMakesPickerView.dataSource = self;
+	[self.carMakesPickerView setShowsSelectionIndicator:YES];
+	self.carMakesPickerView.tag = 1;
+	self.makeName.inputView = self.carMakesPickerView;
+	
+	self.carModelPickerView = [[UIPickerView alloc] initWithFrame:CGRectMake(0, 43, 320, 480)];
+	self.carModelPickerView.delegate = self;
+	self.carModelPickerView.dataSource = self;
+	self.carModelPickerView.tag = 2;
+	[self.carModelPickerView setShowsSelectionIndicator:YES];
+	self.modelName.inputView = self.carModelPickerView;
+	
+	self.fuelTypesPickerView = [[UIPickerView alloc] initWithFrame:CGRectMake(0, 43, 320, 480)];
+	self.fuelTypesPickerView.delegate = self;
+	self.fuelTypesPickerView.dataSource = self;
+	self.fuelTypesPickerView.tag = 3;
+	[self.fuelTypesPickerView setShowsSelectionIndicator:YES];
+	self.fuelType.inputView = self.fuelTypesPickerView;
+	
+	self.carMakesArray = [[CarInfoDatabase database] getCarMakes];
+	
+	self.fuelTypesArray = [[CarInfoDatabase database] getAllFuelTypes];
+	
+	self.carInfo = [[Car alloc] init];
 }
 
 - (void)viewWillDisappear:(BOOL)animated
