@@ -109,7 +109,7 @@ static CarInfoDatabase *database;
 		sqlite3_close(database);
 	}
 }
-/*
+
 - (void)insertCar:(Car *)car
 {
 	sqlite3_stmt *statement;
@@ -118,8 +118,10 @@ static CarInfoDatabase *database;
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
-		NSString *insertSQL = [NSString stringWithFormat:@"INSERT INTO Cars (carID, owner_name, car_type, fuel_type, owner_id) VALUES (\"%@\", \"%@\", \"%@\", \"%@\", \"%@\")", car.carID, car.ownerName, car.carName, car.fuelType, car.ownerID];
-		const char *insert_stmt = [insertSQL UTF8String];
+//		NSString *insertSQL = [NSString stringWithFormat:@"INSERT INTO Cars (carID, owner_name, car_type, fuel_type, owner_id) VALUES (\"%@\", \"%@\", \"%@\", \"%@\", \"%@\")", car.carID, car.ownerName, car.carName, car.fuelType, car.ownerID];
+//		const char *insert_stmt = [insertSQL UTF8String];
+		
+		const char *insert_stmt = [[NSString stringWithFormat:@"insert into cars (carid, owner_name, car_maker, fuel_type, owner_id, car_model, vin, chassis_no, year, mechanic_tel, car_model_id, car_fuel_id) values (\"%@\", \"%@\", \"%@\", \"%@\", \"%@\", \"%@\", \"%@\", \"%@\", \"%@\", \"%@\", \"%@\", \"%@\"", car.carMakeID, car.ownerName, car.makeName, car.fuelType, @"01", car.modelName, car.vinCode, car.chasisCode, car.carYear, car.mechanicNumber, car.carModelID, car.fuelID] UTF8String];
 		
 		sqlite3_prepare_v2(database, insert_stmt, -1, &statement, NULL);
 
@@ -132,7 +134,7 @@ static CarInfoDatabase *database;
 		sqlite3_close(database);
 	}
 }
-*/
+
 - (void)insertContact:(NSDictionary *)contacts
 {
 	sqlite3_stmt *statement;
