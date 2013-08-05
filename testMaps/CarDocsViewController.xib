@@ -92,6 +92,7 @@
 						<string key="NSFrame">{{174, 470}, {138, 34}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
 						<reference key="NSWindow"/>
+						<reference key="NSNextKeyView"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
 						<float key="IBUIAlpha">0.10000000149011612</float>
@@ -167,7 +168,7 @@
 						<int key="IBUISeparatorStyle">1</int>
 						<int key="IBUISectionIndexMinimumDisplayRowCount">0</int>
 						<bool key="IBUIShowsSelectionImmediatelyOnTouchBegin">YES</bool>
-						<float key="IBUIRowHeight">44</float>
+						<float key="IBUIRowHeight">50</float>
 						<float key="IBUISectionHeaderHeight">22</float>
 						<float key="IBUISectionFooterHeight">22</float>
 					</object>
@@ -468,7 +469,7 @@
 								<float key="scoringTypeFloat">29</float>
 								<int key="contentType">3</int>
 							</object>
-							<object class="IBNSLayoutConstraint" id="940667486">
+							<object class="IBNSLayoutConstraint" id="524456078">
 								<reference key="firstItem" ref="350341873"/>
 								<int key="firstAttribute">4</int>
 								<int key="relation">0</int>
@@ -516,7 +517,7 @@
 								<float key="scoringTypeFloat">29</float>
 								<int key="contentType">3</int>
 							</object>
-							<object class="IBNSLayoutConstraint" id="536311864">
+							<object class="IBNSLayoutConstraint" id="145965968">
 								<reference key="firstItem" ref="777188132"/>
 								<int key="firstAttribute">3</int>
 								<int key="relation">0</int>
@@ -843,12 +844,12 @@
 					</object>
 					<object class="IBObjectRecord">
 						<int key="objectID">886</int>
-						<reference key="object" ref="536311864"/>
+						<reference key="object" ref="145965968"/>
 						<reference key="parent" ref="191373211"/>
 					</object>
 					<object class="IBObjectRecord">
 						<int key="objectID">887</int>
-						<reference key="object" ref="940667486"/>
+						<reference key="object" ref="524456078"/>
 						<reference key="parent" ref="191373211"/>
 					</object>
 				</array>
@@ -861,10 +862,10 @@
 				<string key="1.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<array class="NSMutableArray" key="1.IBViewMetadataConstraints">
 					<reference ref="545532805"/>
-					<reference ref="536311864"/>
+					<reference ref="145965968"/>
 					<reference ref="105728936"/>
 					<reference ref="1041831319"/>
-					<reference ref="940667486"/>
+					<reference ref="524456078"/>
 					<reference ref="64703392"/>
 					<reference ref="275893790"/>
 					<reference ref="360106210"/>

@@ -49,18 +49,21 @@
 - (void) setupSideSwipeView
 {
 	// Add the background pattern
-	self.sideSwipeView.backgroundColor = [UIColor colorWithPatternImage: [UIImage imageNamed:@"dotted-pattern.png"]];
+//	self.sideSwipeView.backgroundColor = [UIColor colorWithPatternImage: [UIImage imageNamed:@"dotted-pattern.png"]];
 	
 	// Overlay a shadow image that adds a subtle darker drop shadow around the edges
-	UIImage* shadow = [[UIImage imageNamed:@"inner-shadow.png"] stretchableImageWithLeftCapWidth:0 topCapHeight:0];
-	UIImageView* shadowImageView = [[[UIImageView alloc] initWithFrame:sideSwipeView.frame] autorelease];
-	shadowImageView.alpha = 0.6;
-	shadowImageView.image = shadow;
-	shadowImageView.autoresizingMask = UIViewAutoresizingFlexibleRightMargin | UIViewAutoresizingFlexibleLeftMargin | UIViewAutoresizingFlexibleBottomMargin | UIViewAutoresizingFlexibleTopMargin | UIViewAutoresizingFlexibleHeight | UIViewAutoresizingFlexibleWidth;
+//	UIImage* shadow = [[UIImage imageNamed:@"inner-shadow.png"] stretchableImageWithLeftCapWidth:0 topCapHeight:0];
+//	UIImageView* shadowImageView = [[[UIImageView alloc] initWithFrame:sideSwipeView.frame] autorelease];
+//	shadowImageView.alpha = 0.6;
+//	shadowImageView.image = shadow;
+//	shadowImageView.autoresizingMask = UIViewAutoresizingFlexibleRightMargin | UIViewAutoresizingFlexibleLeftMargin | UIViewAutoresizingFlexibleBottomMargin | UIViewAutoresizingFlexibleTopMargin | UIViewAutoresizingFlexibleHeight | UIViewAutoresizingFlexibleWidth;
 //	[self.sideSwipeView addSubview:shadowImageView];
+	
+	self.sideSwipeView.backgroundColor = [UIColor colorWithPatternImage:[UIImage imageNamed:@"Action-To-Do.png"]];
 	
 	// Iterate through the button data and create a button for each entry
 	CGFloat leftEdge = BUTTON_LEFT_MARGIN;
+	/*
 	for (NSDictionary* buttonInfo in buttonData)
 	{
 		// Create the button
@@ -91,6 +94,17 @@
 		
 		// Move the left edge in prepartion for the next button
 		leftEdge = leftEdge + buttonImage.size.width + BUTTON_SPACING;
+	}
+	*/
+	for (int i = 0; i < 3; i++) {
+		UIButton *button = [UIButton buttonWithType:UIButtonTypeCustom];
+		button.autoresizingMask = UIViewAutoresizingFlexibleRightMargin | UIViewAutoresizingFlexibleLeftMargin | UIViewAutoresizingFlexibleBottomMargin | UIViewAutoresizingFlexibleTopMargin;
+		button.frame = CGRectMake(leftEdge, sideSwipeView.center.y - 31/2.0, 94, 31);
+		
+		[button addTarget:self action:@selector(touchUpInsideAction:) forControlEvents:UIControlEventTouchUpInside];
+		[self.buttons addObject:button];
+		[self.sideSwipeView addSubview:button];
+		leftEdge = leftEdge + 94 + BUTTON_SPACING;
 	}
 }
 
@@ -317,7 +331,7 @@
                    nil] retain];
 	buttons = [[NSMutableArray alloc] initWithCapacity:buttonData.count];
 	
-	self.sideSwipeView = [[UIView alloc] initWithFrame:CGRectMake(self.tableView.frame.origin.x/100, self.tableView.frame.origin.y/100, self.tableView.frame.size.width, 44)];
+	self.sideSwipeView = [[UIView alloc] initWithFrame:CGRectMake(self.tableView.frame.origin.x/100, self.tableView.frame.origin.y/100, self.tableView.frame.size.width, 50)];
 	[self setupSideSwipeView];
 }
 
