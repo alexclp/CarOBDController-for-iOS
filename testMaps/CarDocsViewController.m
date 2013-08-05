@@ -57,7 +57,7 @@
 	shadowImageView.alpha = 0.6;
 	shadowImageView.image = shadow;
 	shadowImageView.autoresizingMask = UIViewAutoresizingFlexibleRightMargin | UIViewAutoresizingFlexibleLeftMargin | UIViewAutoresizingFlexibleBottomMargin | UIViewAutoresizingFlexibleTopMargin | UIViewAutoresizingFlexibleHeight | UIViewAutoresizingFlexibleWidth;
-	[self.sideSwipeView addSubview:shadowImageView];
+//	[self.sideSwipeView addSubview:shadowImageView];
 	
 	// Iterate through the button data and create a button for each entry
 	CGFloat leftEdge = BUTTON_LEFT_MARGIN;
