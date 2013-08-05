@@ -317,7 +317,7 @@
                    nil] retain];
 	buttons = [[NSMutableArray alloc] initWithCapacity:buttonData.count];
 	
-	self.sideSwipeView = [[[UIView alloc] initWithFrame:CGRectMake(self.tableView.frame.origin.x, self.tableView.frame.origin.y, self.tableView.frame.size.width, self.tableView.rowHeight)] autorelease];
+	self.sideSwipeView = [[UIView alloc] initWithFrame:CGRectMake(self.tableView.frame.origin.x/100, self.tableView.frame.origin.y/100, self.tableView.frame.size.width, 44)];
 	[self setupSideSwipeView];
 }
 
