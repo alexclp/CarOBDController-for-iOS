@@ -13,13 +13,14 @@
 @synthesize toDoName;
 @synthesize days;
 @synthesize dot;
+@synthesize supressDeleteButton;
 
 - (id)initWithStyle:(UITableViewCellStyle)style reuseIdentifier:(NSString *)reuseIdentifier
 {
     self = [super initWithStyle:style reuseIdentifier:reuseIdentifier];
     if (self) {
         // Initialization code
-		
+		/*
 		self.toDoName = [[UILabel alloc] init];
 		self.toDoName.font = [UIFont fontWithName:@"Helvetica-Neue" size:17.0];
 		self.toDoName.textAlignment = UITextAlignmentLeft;
@@ -32,10 +33,12 @@
 		[self.contentView addSubview:self.toDoName];
 		[self.contentView addSubview:self.days];
 		[self.contentView addSubview:self.dot];
-    }
+		*/
+		
+	}
     return self;
 }
-
+/*
 - (void)layoutSubviews
 {
 	[super layoutSubviews];
@@ -52,7 +55,20 @@
 	frame = CGRectMake(280, 12, 24, 20);
 	self.dot.frame = frame;
 }
+*/
 
+- (UITableView *)getTableView:(UIView *)theView
+{
+	if (!theView.superview) {
+		return nil;
+	}
+	
+	if ([theView.superview isKindOfClass:[UITableView class]]) {
+		return (UITableView *)theView.superview;
+	}
+	
+	return [self getTableView:theView.superview];
+}
 
 + (UITableViewCell *)cellFromNibNamed:(NSString *)nibName
 {
@@ -76,6 +92,16 @@
     [super setSelected:selected animated:animated];
 
     // Configure the view for the selected state
+}
+
+- (void)setEditing:(BOOL)editing animated:(BOOL)animated
+{
+	if (self.supressDeleteButton) {
+		UITableView *tableView = [self getTableView:self];
+		tableView.editing = NO;
+	} else {
+		[super setEditing:editing animated:animated];
+	}
 }
 
 @end

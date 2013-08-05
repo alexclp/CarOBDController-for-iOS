@@ -15,6 +15,8 @@
 @property (strong, nonatomic) IBOutlet UIImageView *dot;
 @property (strong, nonatomic) IBOutlet UILabel *days;
 
+@property (assign, nonatomic) BOOL supressDeleteButton;
+
 + (UITableViewCell *)cellFromNibNamed:(NSString *)nibName;
 
 @end
