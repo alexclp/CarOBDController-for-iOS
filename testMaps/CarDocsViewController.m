@@ -195,16 +195,16 @@
 #pragma mark User Interaction
 
 - (IBAction) touchUpInsideAction:(UIButton*)button
-{
-	NSIndexPath* indexPath = [tableView indexPathForCell:sideSwipeCell];
-	
-	NSUInteger index = [buttons indexOfObject:button];
-	NSDictionary* buttonInfo = [buttonData objectAtIndex:index];
-	[[[[UIAlertView alloc] initWithTitle:[NSString stringWithFormat: @"%@ on cell %d", [buttonInfo objectForKey:@"title"], indexPath.row]
-								 message:nil
-								delegate:nil
-					   cancelButtonTitle:nil
-					   otherButtonTitles:@"OK", nil] autorelease] show];
+{	
+	NSUInteger index = [self.buttons indexOfObject:button];
+
+	if (index == 0) {
+		NSLog(@"edit button");
+	} else if (index == 1) {
+		NSLog(@"snooze button");
+	} else {
+		NSLog(@"delete button");
+	}
 	
 	[self removeSideSwipeView:YES];
 }
