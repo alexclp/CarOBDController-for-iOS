@@ -78,6 +78,8 @@
 		FA4560431788B44D0032C867 /* SettingsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA4560411788B44D0032C867 /* SettingsViewController.xib */; };
 		FA4560451789026E0032C867 /* AddressBookUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA4560441789026E0032C867 /* AddressBookUI.framework */; };
 		FA456047178902720032C867 /* AddressBook.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA456046178902720032C867 /* AddressBook.framework */; };
+		FA45ED9717AFD94F003E62BB /* SideSwipeTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = FA45ED9417AFD94F003E62BB /* SideSwipeTableViewCell.m */; };
+		FA45ED9817AFD94F003E62BB /* SideSwipeTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA45ED9617AFD94F003E62BB /* SideSwipeTableViewController.m */; };
 		FA4874A2177A680000F9C023 /* CarDocsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA4874A0177A680000F9C023 /* CarDocsViewController.m */; };
 		FA4874A3177A680000F9C023 /* CarDocsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA4874A1177A680000F9C023 /* CarDocsViewController.xib */; };
 		FA4874AC177C860600F9C023 /* CarErrorViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA4874AA177C860500F9C023 /* CarErrorViewController.m */; };
@@ -236,6 +238,10 @@
 		FA4560411788B44D0032C867 /* SettingsViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = SettingsViewController.xib; sourceTree = "<group>"; };
 		FA4560441789026E0032C867 /* AddressBookUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AddressBookUI.framework; path = System/Library/Frameworks/AddressBookUI.framework; sourceTree = SDKROOT; };
 		FA456046178902720032C867 /* AddressBook.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AddressBook.framework; path = System/Library/Frameworks/AddressBook.framework; sourceTree = SDKROOT; };
+		FA45ED9317AFD94F003E62BB /* SideSwipeTableViewCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SideSwipeTableViewCell.h; sourceTree = "<group>"; };
+		FA45ED9417AFD94F003E62BB /* SideSwipeTableViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SideSwipeTableViewCell.m; sourceTree = "<group>"; };
+		FA45ED9517AFD94F003E62BB /* SideSwipeTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SideSwipeTableViewController.h; sourceTree = "<group>"; };
+		FA45ED9617AFD94F003E62BB /* SideSwipeTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SideSwipeTableViewController.m; sourceTree = "<group>"; };
 		FA48749F177A680000F9C023 /* CarDocsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CarDocsViewController.h; sourceTree = "<group>"; };
 		FA4874A0177A680000F9C023 /* CarDocsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CarDocsViewController.m; sourceTree = "<group>"; };
 		FA4874A1177A680000F9C023 /* CarDocsViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CarDocsViewController.xib; sourceTree = "<group>"; };
@@ -491,6 +497,17 @@
 				FAA50867178C22BD00AB962B /* ContactsViewController.xib */,
 			);
 			name = Contacts;
+			sourceTree = "<group>";
+		};
+		FA45ED9217AFD915003E62BB /* iDev Recipes (Swiping) */ = {
+			isa = PBXGroup;
+			children = (
+				FA45ED9317AFD94F003E62BB /* SideSwipeTableViewCell.h */,
+				FA45ED9417AFD94F003E62BB /* SideSwipeTableViewCell.m */,
+				FA45ED9517AFD94F003E62BB /* SideSwipeTableViewController.h */,
+				FA45ED9617AFD94F003E62BB /* SideSwipeTableViewController.m */,
+			);
+			name = "iDev Recipes (Swiping)";
 			sourceTree = "<group>";
 		};
 		FA48749D177A51DC00F9C023 /* Model */ = {
@@ -771,6 +788,7 @@
 		FA9633391779DE2A00849035 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				FA45ED9217AFD915003E62BB /* iDev Recipes (Swiping) */,
 				FA849DA217A9388C0027BAE8 /* KeyboardManager */,
 				FA849D9E17A8855D0027BAE8 /* BSKeyboardControls */,
 				FA36A2DC17A66A8300471018 /* HHPanningTableViewCell */,
@@ -1020,6 +1038,8 @@
 				FA849DA117A8859F0027BAE8 /* BSKeyboardControls.m in Sources */,
 				FA849DA717A9389F0027BAE8 /* IQKeyBoardManager.m in Sources */,
 				FA849DA817A9389F0027BAE8 /* IQSegmentedNextPrevious.m in Sources */,
+				FA45ED9717AFD94F003E62BB /* SideSwipeTableViewCell.m in Sources */,
+				FA45ED9817AFD94F003E62BB /* SideSwipeTableViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
