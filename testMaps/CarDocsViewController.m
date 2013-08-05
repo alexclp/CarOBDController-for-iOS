@@ -124,12 +124,15 @@
 {
 	AddToDoViewController *vc = [[AddToDoViewController alloc] init];
 	vc.delegate = self;
-	UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:vc];
+//	UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:vc];
 	
 	// You can even set the style of stuff before you show it
 	
 	// And now you want to present the view in a modal fashion
-	[self presentModalViewController:navigationController animated:YES];
+//	[self presentModalViewController:navigationController animated:YES];
+	
+	[self presentModalViewController:vc animated:YES];
+	[vc release];
 }
 
 - (IBAction)deleteDoc:(UIButton *)button
@@ -147,7 +150,7 @@
 
 - (NSIndexPath *)tableView:(UITableView *)tableView willSelectRowAtIndexPath:(NSIndexPath *)indexPath
 {
-	UITableViewCell *cell = [tableView cellForRowAtIndexPath:indexPath];
+	UITableViewCell *cell = [self.tableView cellForRowAtIndexPath:indexPath];
 	
 	if ([cell isKindOfClass:[SubclassToDoCell class]]) {
 		SubclassToDoCell *panningTableViewCell = (SubclassToDoCell*)cell;

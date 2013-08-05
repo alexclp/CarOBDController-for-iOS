@@ -7,6 +7,7 @@
 //
 
 #import <UIKit/UIKit.h>
+#import "BSKeyboardControls.h"
 
 @class AddToDoViewController;
 @class UIPlaceHolderTextView;
@@ -18,14 +19,17 @@
 
 @end
 
-@interface AddToDoViewController : UIViewController
+@interface AddToDoViewController : UIViewController <BSKeyboardControlsDelegate, UITextFieldDelegate, UITextViewDelegate>
 
 @property (strong, nonatomic) id <ToDoDelegate> delegate;
 @property (strong, nonatomic) UIDatePicker *datePicker;
 @property (strong, nonatomic) NSMutableDictionary *formData;
+@property (strong, nonatomic) BSKeyboardControls *keyboardControls;
 
 @property (strong, nonatomic) IBOutlet UITextField *name;
 @property (strong, nonatomic) IBOutlet UITextField *expirationDate;
 @property (strong, nonatomic) IBOutlet UIPlaceHolderTextView *description;
+
+- (IBAction)formDone:(UIButton *)button;
 
 @end

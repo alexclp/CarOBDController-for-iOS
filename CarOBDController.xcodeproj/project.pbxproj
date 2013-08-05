@@ -97,6 +97,12 @@
 		FA45EDB717AFDF46003E62BB /* star-hollow@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA45EDA817AFDF46003E62BB /* star-hollow@2x.png */; };
 		FA45EDBA17B01D24003E62BB /* Action-To-Do.png in Resources */ = {isa = PBXBuildFile; fileRef = FA45EDB817B01D24003E62BB /* Action-To-Do.png */; };
 		FA45EDBB17B01D24003E62BB /* Action-To-Do@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA45EDB917B01D24003E62BB /* Action-To-Do@2x.png */; };
+		FA45EDBE17B05185003E62BB /* Due-Date.png in Resources */ = {isa = PBXBuildFile; fileRef = FA45EDBC17B05185003E62BB /* Due-Date.png */; };
+		FA45EDBF17B05185003E62BB /* Due-Date@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA45EDBD17B05185003E62BB /* Due-Date@2x.png */; };
+		FA45EDC217B051A9003E62BB /* Description.png in Resources */ = {isa = PBXBuildFile; fileRef = FA45EDC017B051A9003E62BB /* Description.png */; };
+		FA45EDC317B051A9003E62BB /* Description@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA45EDC117B051A9003E62BB /* Description@2x.png */; };
+		FA45EDC617B052E1003E62BB /* To-Do.png in Resources */ = {isa = PBXBuildFile; fileRef = FA45EDC417B052E1003E62BB /* To-Do.png */; };
+		FA45EDC717B052E1003E62BB /* To-Do@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA45EDC517B052E1003E62BB /* To-Do@2x.png */; };
 		FA4874A2177A680000F9C023 /* CarDocsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA4874A0177A680000F9C023 /* CarDocsViewController.m */; };
 		FA4874A3177A680000F9C023 /* CarDocsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA4874A1177A680000F9C023 /* CarDocsViewController.xib */; };
 		FA4874AC177C860600F9C023 /* CarErrorViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA4874AA177C860500F9C023 /* CarErrorViewController.m */; };
@@ -276,6 +282,12 @@
 		FA45EDA817AFDF46003E62BB /* star-hollow@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "star-hollow@2x.png"; sourceTree = "<group>"; };
 		FA45EDB817B01D24003E62BB /* Action-To-Do.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Action-To-Do.png"; sourceTree = "<group>"; };
 		FA45EDB917B01D24003E62BB /* Action-To-Do@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Action-To-Do@2x.png"; sourceTree = "<group>"; };
+		FA45EDBC17B05185003E62BB /* Due-Date.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Due-Date.png"; sourceTree = "<group>"; };
+		FA45EDBD17B05185003E62BB /* Due-Date@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Due-Date@2x.png"; sourceTree = "<group>"; };
+		FA45EDC017B051A9003E62BB /* Description.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Description.png; sourceTree = "<group>"; };
+		FA45EDC117B051A9003E62BB /* Description@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Description@2x.png"; sourceTree = "<group>"; };
+		FA45EDC417B052E1003E62BB /* To-Do.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "To-Do.png"; sourceTree = "<group>"; };
+		FA45EDC517B052E1003E62BB /* To-Do@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "To-Do@2x.png"; sourceTree = "<group>"; };
 		FA48749F177A680000F9C023 /* CarDocsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CarDocsViewController.h; sourceTree = "<group>"; };
 		FA4874A0177A680000F9C023 /* CarDocsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CarDocsViewController.m; sourceTree = "<group>"; };
 		FA4874A1177A680000F9C023 /* CarDocsViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CarDocsViewController.xib; sourceTree = "<group>"; };
@@ -430,6 +442,12 @@
 			isa = PBXGroup;
 			children = (
 				FA09EA7B17A0858D0042878C /* Docs Design */,
+				FA45EDC417B052E1003E62BB /* To-Do.png */,
+				FA45EDC517B052E1003E62BB /* To-Do@2x.png */,
+				FA45EDC017B051A9003E62BB /* Description.png */,
+				FA45EDC117B051A9003E62BB /* Description@2x.png */,
+				FA45EDBC17B05185003E62BB /* Due-Date.png */,
+				FA45EDBD17B05185003E62BB /* Due-Date@2x.png */,
 				FA36A2F617A7ED0D00471018 /* Car-Make.png */,
 				FA36A2F717A7ED0D00471018 /* Car-Make@2x.png */,
 				FA36A2F817A7ED0D00471018 /* Driver.png */,
@@ -1038,6 +1056,12 @@
 				FA45EDB717AFDF46003E62BB /* star-hollow@2x.png in Resources */,
 				FA45EDBA17B01D24003E62BB /* Action-To-Do.png in Resources */,
 				FA45EDBB17B01D24003E62BB /* Action-To-Do@2x.png in Resources */,
+				FA45EDBE17B05185003E62BB /* Due-Date.png in Resources */,
+				FA45EDBF17B05185003E62BB /* Due-Date@2x.png in Resources */,
+				FA45EDC217B051A9003E62BB /* Description.png in Resources */,
+				FA45EDC317B051A9003E62BB /* Description@2x.png in Resources */,
+				FA45EDC617B052E1003E62BB /* To-Do.png in Resources */,
+				FA45EDC717B052E1003E62BB /* To-Do@2x.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

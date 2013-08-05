@@ -23,6 +23,7 @@
 @synthesize datePicker;
 @synthesize formData;
 @synthesize description;
+@synthesize keyboardControls;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -54,11 +55,11 @@
 	self.expirationDate.text = [self getStringFromDate:self.datePicker.date withFormat:@"dd/MM/yyyy"];
 }
 
-- (void)formDone
+- (IBAction)formDone:(UIButton *)button
 {
-	[self.formData setObject:self.name.text forKey:@"name"];
+//	[self.formData setObject:self.name.text forKey:@"name"];
 	[self.formData setObject:self.expirationDate.text forKey:@"expirationDate"];
-	[self.formData setObject:self.description.text forKey:@"description"];
+//	[self.formData setObject:self.description.text forKey:@"description"];
 	[self.formData setObject:[self getStringFromDate:[NSDate date] withFormat:@"dd/MM/yyyy"] forKey:@"initialDate"];
 	
 	if (!self.name.text || !self.expirationDate.text) {
@@ -83,17 +84,51 @@
 	[self dismissModalViewControllerAnimated:YES];
 }
 
+#pragma mark UITextField Delegate
+
+- (void)textFieldDidEndEditing:(UITextField *)textField
+{
+	if ([textField isEqual:self.title]) {
+		[self.formData setObject:self.name.text forKey:@"name"];
+	} else if ([textField isEqual:self.expirationDate]) {
+		[self.formData setObject:self.expirationDate.text forKey:@"expirationDate"];
+		[self.formData setObject:[self getStringFromDate:[NSDate date] withFormat:@"dd/MM/yyyy"] forKey:@"initialDate"];
+
+	}
+}
+
+#pragma mark BSKeyboardControls
+
+- (void)keyboardControlsDonePressed:(BSKeyboardControls *)keyboardControls
+{
+    [self.keyboardControls.activeField resignFirstResponder];
+}
+
+- (void)textFieldDidBeginEditing:(UITextField *)textField
+{
+    [self.keyboardControls setActiveField:textField];
+}
+
+- (void)textViewDidBeginEditing:(UITextView *)textView
+{
+    [self.keyboardControls setActiveField:textView];
+}
+
+#pragma mark View Lifecycle
+
 - (void)viewDidLoad
 {
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
-	UIBarButtonItem *doneButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemDone target:self action:@selector(formDone)];
-	self.navigationItem.rightBarButtonItem = doneButton;
-	[doneButton release];
 	
-	UIBarButtonItem *cancelButton = [[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemCancel target:self action:@selector(formCancelled)];
-	self.navigationItem.leftBarButtonItem = cancelButton;
-	[cancelButton release];
+	NSString *imagePath = [[NSBundle mainBundle] pathForResource:@"Evoque-Background@2x" ofType:@"png"];
+	self.view.backgroundColor = [UIColor colorWithPatternImage:[UIImage imageWithContentsOfFile:imagePath]];
+
+	UIColor *whiteColor = [UIColor whiteColor];
+	self.name.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"To Do Name" attributes:@{NSForegroundColorAttributeName: whiteColor}];
+//	self.description.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Description" attributes:@{NSForegroundColorAttributeName: whiteColor}];
+
+
 	
 	self.formData = [[NSMutableDictionary alloc] init];
 	
@@ -103,6 +138,10 @@
 	self.expirationDate.inputView = datePicker;
 	
 	self.description.placeholder = @"Description";
+	
+	NSArray *textFields = [NSArray arrayWithObjects:self.name, self.description, self.expirationDate, nil];
+	[self setKeyboardControls:[[BSKeyboardControls alloc] initWithFields:textFields]];
+	[self.keyboardControls setDelegate:self];
 }
 
 - (void)didReceiveMemoryWarning
