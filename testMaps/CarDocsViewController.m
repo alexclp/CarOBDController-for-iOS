@@ -11,6 +11,7 @@
 #import "SubclassToDoCell.h"
 #import "HHPanningTableViewCell.h"
 #import "ToDoCustomCell.h"
+#import "AddToDoViewController.h"
 
 #define BUTTON_LEFT_MARGIN 10.0
 #define BUTTON_SPACING 25.0
@@ -19,13 +20,13 @@
 
 @property (strong, nonatomic) NSArray *toDoRaw;
 @property (strong, nonatomic) NSMutableDictionary *toDosByDates;
+@property (strong, nonatomic) NSMutableDictionary *toDosByTitles;
 @property (strong, nonatomic) NSMutableArray *dates;
 
 @property (strong, nonatomic) NSArray *buttonData;
 @property (strong, nonatomic) NSMutableArray *buttons;
 
 - (void)setupSideSwipeView;
--(UIImage*) imageFilledWith:(UIColor*)color using:(UIImage*)startImage;
 
 @end
 
@@ -36,6 +37,7 @@
 @synthesize dates;
 @synthesize buttonData;
 @synthesize buttons;
+@synthesize toDosByTitles;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -80,23 +82,20 @@
 - (void)userDidFinishedAddingDocument
 {
 	self.toDoRaw = [[NSArray alloc] initWithArray:[[CarInfoDatabase database] getAllToDos]];
-	
-//	self.sortedToDos = [[NSMutableArray alloc] init];
-//	
-//	for (NSDictionary *toDo in self.toDoRaw) {
-//		NSMutableDictionary *dict = [[NSMutableDictionary alloc] init];
-//		[dict setObject:[toDo objectForKey:@"name"] forKey:@"name"];
-//		[dict setObject:[self getNumberOfDaysFromDate:[toDo objectForKey:@"expirationDate"]] forKey:@"days"];
-//
-//	}
-	
+
 	self.dates = [[NSMutableArray alloc] init];
 	self.toDosByDates = [[NSMutableDictionary alloc] init];
+	self.toDosByTitles = [[NSMutableDictionary alloc] init];
 	
 	for (NSDictionary *toDo in self.toDoRaw) {
 		NSString *days = [self getNumberOfDaysFromDate:[toDo objectForKey:@"expirationDate"]];
+		NSString *expirationDate = [toDo objectForKey:@"expirationDate"];
+		NSString *title = [toDo objectForKey:@"name"];
+		NSString *description = [toDo objectForKey:@"description"];
+		
 		[self.dates addObject:days];
-		[self.toDosByDates setObject:[toDo objectForKey:@"name"] forKey:days];
+		[self.toDosByDates setObject:title forKey:days];
+		[self.toDosByTitles setObject:@{@"description": description, @"date": expirationDate, @"name": title} forKey:title];
 	}
 	
 	NSSortDescriptor *descriptor = [[NSSortDescriptor alloc] initWithKey:@"self" ascending:YES];
@@ -124,15 +123,6 @@
 {
 	AddToDoViewController *vc = [[AddToDoViewController alloc] init];
 	vc.delegate = self;
-//	UINavigationController *navigationController = [[UINavigationController alloc] initWithRootViewController:vc];
-	
-	// You can even set the style of stuff before you show it
-	
-	// And now you want to present the view in a modal fashion
-//	[self presentModalViewController:navigationController animated:YES];
-	
-//	[self presentModalViewController:vc animated:YES];
-//	[vc release];
 	
 	[self.navigationController pushViewController:vc animated:YES];
 }
@@ -170,7 +160,6 @@
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section
 {
 	NSInteger rows = self.toDoRaw.count;
-	NSLog(@"rows = %d", rows);
 	return rows;
 }
 
@@ -182,7 +171,6 @@
 		cell = (SubclassToDoCell *)[SubclassToDoCell cellFromNibNamed:@"SubclassToDoCell"];
 		UIView *drawerView = [[UIView alloc] initWithFrame:cell.frame];
 		drawerView.backgroundColor = [UIColor greenColor];
-		
 	}
 	
 	cell.supressDeleteButton = ![self gestureRecognizersSupported];
@@ -199,12 +187,16 @@
 
 #pragma mark User Interaction
 
-- (IBAction) touchUpInsideAction:(UIButton*)button
+- (IBAction)touchUpInsideAction:(UIButton *)button
 {	
 	NSUInteger index = [self.buttons indexOfObject:button];
-
+	NSIndexPath *indexPath = [tableView indexPathForCell:sideSwipeCell];
+	
 	if (index == 0) {
-		NSLog(@"edit button");
+		AddToDoViewController *vc = [[AddToDoViewController alloc] init];
+		vc.formData = [[NSMutableDictionary alloc] initWithDictionary:[self.toDosByTitles objectForKey:[self.toDosByDates objectForKey:[self.dates objectAtIndex:indexPath.row]]]];
+		[self.navigationController pushViewController:vc animated:YES];
+		[vc release];
 	} else if (index == 1) {
 		NSLog(@"snooze button");
 	} else {

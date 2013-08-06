@@ -60,7 +60,7 @@
 	[self.formData setObject:self.name.text forKey:@"name"];
 	[self.formData setObject:self.expirationDate.text forKey:@"expirationDate"];
 	[self.formData setObject:self.description.text forKey:@"description"];
-	[self.formData setObject:[self getStringFromDate:[NSDate date] withFormat:@"dd/MM/yyyy"] forKey:@"initialDate"];
+//	[self.formData setObject:[self getStringFromDate:[NSDate date] withFormat:@"dd/MM/yyyy"] forKey:@"initialDate"];
 	
 	if (!self.name.text || !self.expirationDate.text) {
 		UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Atentie!" message:@"Completati toate campurile!" delegate:self cancelButtonTitle:@"OK" otherButtonTitles:nil];
@@ -126,12 +126,13 @@
 
 	UIColor *whiteColor = [UIColor whiteColor];
 	self.name.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"To Do Name" attributes:@{NSForegroundColorAttributeName: whiteColor}];
-//	self.description.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Description" attributes:@{NSForegroundColorAttributeName: whiteColor}];
 	self.expirationDate.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Expiration Date" attributes:@{NSForegroundColorAttributeName: whiteColor}];
 
+	if (!self.formData) {
+		self.formData = [[NSMutableDictionary alloc] init];
+	}
 	
-	self.formData = [[NSMutableDictionary alloc] init];
-	
+		
 	self.datePicker = [[UIDatePicker alloc] init];
 	[self.datePicker addTarget:self action:@selector(selectedExpirationDate) forControlEvents:UIControlEventValueChanged];
 	self.datePicker.datePickerMode = UIDatePickerModeDate;
@@ -143,6 +144,10 @@
 	NSArray *textFields = [NSArray arrayWithObjects:self.name, self.description, self.expirationDate, nil];
 	[self setKeyboardControls:[[BSKeyboardControls alloc] initWithFields:textFields]];
 	[self.keyboardControls setDelegate:self];
+	
+	self.name.text = [self.formData objectForKey:@"name"];
+	self.description.text = [self.formData objectForKey:@"description"];
+	self.expirationDate.text = [self.formData objectForKey:@"date"];
 }
 
 - (void)viewWillAppear:(BOOL)animated
