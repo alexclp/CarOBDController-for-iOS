@@ -104,6 +104,7 @@
 		FA45EDC617B052E1003E62BB /* To-Do.png in Resources */ = {isa = PBXBuildFile; fileRef = FA45EDC417B052E1003E62BB /* To-Do.png */; };
 		FA45EDC717B052E1003E62BB /* To-Do@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA45EDC517B052E1003E62BB /* To-Do@2x.png */; };
 		FA45EDC917B14094003E62BB /* Park-Get-Directions.png in Resources */ = {isa = PBXBuildFile; fileRef = FA45EDC817B14094003E62BB /* Park-Get-Directions.png */; };
+		FA45EDCD17B14575003E62BB /* car-park.gpx in Resources */ = {isa = PBXBuildFile; fileRef = FA45EDCC17B14575003E62BB /* car-park.gpx */; };
 		FA4874A2177A680000F9C023 /* CarDocsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA4874A0177A680000F9C023 /* CarDocsViewController.m */; };
 		FA4874A3177A680000F9C023 /* CarDocsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA4874A1177A680000F9C023 /* CarDocsViewController.xib */; };
 		FA4874AC177C860600F9C023 /* CarErrorViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA4874AA177C860500F9C023 /* CarErrorViewController.m */; };
@@ -290,6 +291,7 @@
 		FA45EDC417B052E1003E62BB /* To-Do.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "To-Do.png"; sourceTree = "<group>"; };
 		FA45EDC517B052E1003E62BB /* To-Do@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "To-Do@2x.png"; sourceTree = "<group>"; };
 		FA45EDC817B14094003E62BB /* Park-Get-Directions.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Park-Get-Directions.png"; sourceTree = "<group>"; };
+		FA45EDCC17B14575003E62BB /* car-park.gpx */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = "car-park.gpx"; sourceTree = "<group>"; };
 		FA48749F177A680000F9C023 /* CarDocsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CarDocsViewController.h; sourceTree = "<group>"; };
 		FA4874A0177A680000F9C023 /* CarDocsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CarDocsViewController.m; sourceTree = "<group>"; };
 		FA4874A1177A680000F9C023 /* CarDocsViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CarDocsViewController.xib; sourceTree = "<group>"; };
@@ -647,6 +649,7 @@
 		FA55B09C1775B6790019DF23 = {
 			isa = PBXGroup;
 			children = (
+				FA45EDCC17B14575003E62BB /* car-park.gpx */,
 				FA96332D1778668A00849035 /* CarData.db */,
 				FA44A0FC17902B1D00232CF5 /* location.gpx */,
 				FA55B0AE1775B6790019DF23 /* CarOBDController */,
@@ -1066,6 +1069,7 @@
 				FA45EDC617B052E1003E62BB /* To-Do.png in Resources */,
 				FA45EDC717B052E1003E62BB /* To-Do@2x.png in Resources */,
 				FA45EDC917B14094003E62BB /* Park-Get-Directions.png in Resources */,
+				FA45EDCD17B14575003E62BB /* car-park.gpx in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

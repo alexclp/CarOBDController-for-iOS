@@ -131,8 +131,10 @@
 	// And now you want to present the view in a modal fashion
 //	[self presentModalViewController:navigationController animated:YES];
 	
-	[self presentModalViewController:vc animated:YES];
-	[vc release];
+//	[self presentModalViewController:vc animated:YES];
+//	[vc release];
+	
+	[self.navigationController pushViewController:vc animated:YES];
 }
 
 - (IBAction)deleteDoc:(UIButton *)button

@@ -57,9 +57,9 @@
 
 - (IBAction)formDone:(UIButton *)button
 {
-//	[self.formData setObject:self.name.text forKey:@"name"];
+	[self.formData setObject:self.name.text forKey:@"name"];
 	[self.formData setObject:self.expirationDate.text forKey:@"expirationDate"];
-//	[self.formData setObject:self.description.text forKey:@"description"];
+	[self.formData setObject:self.description.text forKey:@"description"];
 	[self.formData setObject:[self getStringFromDate:[NSDate date] withFormat:@"dd/MM/yyyy"] forKey:@"initialDate"];
 	
 	if (!self.name.text || !self.expirationDate.text) {
@@ -74,7 +74,7 @@
 	
 	[self.delegate userDidFinishedAddingDocument];
 	
-	[self dismissModalViewControllerAnimated:YES];
+	[self.navigationController popViewControllerAnimated:YES];
 }
 
 - (void)formCancelled
@@ -90,10 +90,10 @@
 {
 	if ([textField isEqual:self.title]) {
 		[self.formData setObject:self.name.text forKey:@"name"];
+		NSLog(@"lalala");
 	} else if ([textField isEqual:self.expirationDate]) {
 		[self.formData setObject:self.expirationDate.text forKey:@"expirationDate"];
 		[self.formData setObject:[self getStringFromDate:[NSDate date] withFormat:@"dd/MM/yyyy"] forKey:@"initialDate"];
-
 	}
 }
 
@@ -127,7 +127,7 @@
 	UIColor *whiteColor = [UIColor whiteColor];
 	self.name.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"To Do Name" attributes:@{NSForegroundColorAttributeName: whiteColor}];
 //	self.description.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Description" attributes:@{NSForegroundColorAttributeName: whiteColor}];
-
+	self.expirationDate.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Expiration Date" attributes:@{NSForegroundColorAttributeName: whiteColor}];
 
 	
 	self.formData = [[NSMutableDictionary alloc] init];
@@ -137,11 +137,26 @@
 	self.datePicker.datePickerMode = UIDatePickerModeDate;
 	self.expirationDate.inputView = datePicker;
 	
+	self.description.placeholderColor = [UIColor whiteColor];
 	self.description.placeholder = @"Description";
 	
 	NSArray *textFields = [NSArray arrayWithObjects:self.name, self.description, self.expirationDate, nil];
 	[self setKeyboardControls:[[BSKeyboardControls alloc] initWithFields:textFields]];
 	[self.keyboardControls setDelegate:self];
+}
+
+- (void)viewWillAppear:(BOOL)animated
+{
+	self.navigationController.navigationBarHidden = YES;
+	
+	[super viewWillAppear:animated];
+}
+
+- (void)viewWillDisappear:(BOOL)animated
+{
+	self.navigationController.navigationBarHidden = NO;
+	
+	[super viewWillDisappear:animated];
 }
 
 - (void)didReceiveMemoryWarning
