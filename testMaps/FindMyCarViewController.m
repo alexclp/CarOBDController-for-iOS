@@ -33,7 +33,6 @@
 
 - (NSDictionary *)deviceLocation
 {
-	//	CLLocation *theLocation = [[CLLocation alloc]  initWithLatitude:self.locationManager.location.coordinate.latitude longitude:self.locationManager.location.coordinate.longitude];
 	NSMutableDictionary *theLocation = [[[NSMutableDictionary alloc] init] autorelease];
 	[theLocation setObject:[NSString stringWithFormat:@"%f", self.locationManager.location.coordinate.latitude] forKey:@"latitude"];
 	[theLocation setObject:[NSString stringWithFormat:@"%f" ,self.locationManager.location.coordinate.longitude] forKey:@"longitude"];
@@ -48,6 +47,11 @@
 	
 	NSString *stringFromDate = [formatter stringFromDate:date];
 	return stringFromDate;
+}
+
+- (IBAction)popViewController:(UIButton *)button
+{
+	[self.navigationController popViewControllerAnimated:YES];
 }
 
 - (IBAction)getDirections:(UIButton *)button
@@ -123,6 +127,8 @@
 	[self.view setNeedsDisplay];
 }
 
+#pragma mark View Lifecycle
+
 - (void)viewDidLoad
 {
     [super viewDidLoad];
@@ -135,7 +141,6 @@
 
 	
 	[self showAnnotationOnScreen];
-
 }
 
 - (void)viewWillAppear:(BOOL)animated
@@ -145,7 +150,17 @@
     self.locationManager.desiredAccuracy = kCLLocationAccuracyBest; // 100 m
     [self.locationManager startUpdatingLocation];
 	[self showAnnotationOnScreen];
+	
+	[self.navigationController setNavigationBarHidden:YES];
+	
 	[super viewWillAppear:animated];
+}
+
+- (void)viewWillDisappear:(BOOL)animated
+{
+	[self.navigationController setNavigationBarHidden:NO];
+	
+	[super viewWillDisappear:animated];
 }
 
 - (void)didReceiveMemoryWarning

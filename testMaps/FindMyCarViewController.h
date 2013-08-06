@@ -29,5 +29,6 @@
 
 - (IBAction)getDirections:(UIButton *)button;
 - (IBAction)parkCar:(UIButton *)button;
+- (IBAction)popViewController:(UIButton *)button;
 
 @end
