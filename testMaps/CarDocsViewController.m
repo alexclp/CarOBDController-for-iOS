@@ -48,7 +48,24 @@
     return self;
 }
 
-- (void) setupSideSwipeView
+- (NSString *)getStringFromDate:(NSDate *)date withFormat:(NSString *)format
+{
+	NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
+	[formatter setDateFormat:format];
+	
+	return [formatter stringFromDate:date];
+}
+
+- (NSDate *)getDateFromString:(NSString *)string withFormat:(NSString *)format
+{
+	NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
+	[formatter setDateFormat:format];
+	
+	return [formatter dateFromString:string];
+}
+
+
+- (void)setupSideSwipeView
 {
 	self.sideSwipeView.backgroundColor = [UIColor colorWithPatternImage:[UIImage imageNamed:@"Action-To-Do.png"]];
 
@@ -102,6 +119,25 @@
 	[descriptor release];
 	
 	self.dates = (NSMutableArray *)[self.dates sortedArrayUsingDescriptors:descriptors];
+}
+
+- (void)snoozeToDo:(NSDictionary *)toDo
+{
+	NSMutableDictionary *dictionary = [[NSMutableDictionary alloc] init];
+	
+	NSDate *date = [self getDateFromString:[toDo objectForKey:@"date"] withFormat:@"dd/MM/yyyy"];
+	NSDateComponents *dateComponents = [[NSDateComponents alloc] init];
+	[dateComponents setDay:1];
+	NSDate *newDate = [[NSCalendar currentCalendar] dateByAddingComponents:dateComponents toDate:date options:0];
+	[dateComponents release];
+	
+	[dictionary setObject:[self getStringFromDate:newDate withFormat:@"dd/MM/yyyy"] forKey:@"expirationDate"];
+	[dictionary setObject:[self getStringFromDate:[NSDate date] withFormat:@"dd/MM/yyyy"] forKey:@"initialDate"];
+	[dictionary setObject:[toDo objectForKey:@"name"] forKey:@"name"];
+	[dictionary setObject:[toDo objectForKey:@"description"] forKey:@"description"];
+	[dictionary setObject:[toDo objectForKey:@"rowID"] forKey:@"rowID"];
+	
+	[[CarInfoDatabase database] updateToDoWithInfo:dictionary];
 }
 
 #pragma mark To Do Delegate
@@ -204,7 +240,9 @@
 		[self.navigationController pushViewController:vc animated:YES];
 		[vc release];
 	} else if (index == 1) {
-		NSLog(@"snooze button");
+		[self snoozeToDo:[self.toDosByTitles objectForKey:[self.toDosByDates objectForKey:[self.dates objectAtIndex:indexPath.row]]]];
+		[self getDataFromDatabase];
+		[self.tableView reloadData];
 	} else {
 		[[CarInfoDatabase database] deleteToDoWithData:[self.toDosByTitles objectForKey:[self.toDosByDates objectForKey:[self.dates objectAtIndex:indexPath.row]]]];
 		[self getDataFromDatabase];
@@ -243,6 +281,7 @@
 	NSString *imagePath = [[NSBundle mainBundle] pathForResource:@"Evoque-Background@2x" ofType:@"png"];
 	self.view.backgroundColor = [UIColor colorWithPatternImage:[UIImage imageWithContentsOfFile:imagePath]];
 
+	[self getDataFromDatabase];
 	
 	buttons = [[NSMutableArray alloc] initWithCapacity:4];
 	
