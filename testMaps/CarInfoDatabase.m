@@ -43,6 +43,27 @@ static CarInfoDatabase *database;
 	[super dealloc];
 }
 
+#pragma mark Delete Database
+
+- (void)deleteToDoWithData:(NSDictionary *)data
+{
+	sqlite3_stmt *statement;
+	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
+	const char *dbPath = [self.pathToDatabase UTF8String];
+	
+	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
+		NSString *deleteSQL = [NSString stringWithFormat:@"delete from car_doc where rowid = \"%@\"", [data objectForKey:@"rowID"]];
+		const char *delete_stmt = [deleteSQL UTF8String];
+		
+		sqlite3_prepare_v2(database, delete_stmt, -1, &statement, NULL);
+		if (sqlite3_step(statement) == SQLITE_DONE) {
+			NSLog(@"to do deleted");
+		} else {
+			NSLog(@"to do failed to delete");
+		}
+	}
+}
+
 #pragma mark Update Database
 
 - (void)updateCarDocumentWithData:(NSDictionary *)data
@@ -65,6 +86,30 @@ static CarInfoDatabase *database;
 		sqlite3_close(database);
 	}
 }
+
+- (void)updateToDoWithInfo:(NSDictionary *)data
+{
+	sqlite3_stmt *statement;
+	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
+	const char *dbPath = [self.pathToDatabase UTF8String];
+	
+	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
+		NSString *updateSQL = [NSString stringWithFormat:@"update car_doc set carid = \"01\", description = \"%@\", initial_date = \"%@\", expiration_date = \"%@\", name = \"%@\" where row_id = \"%@\"", [data objectForKey:@"description"], [data objectForKey:@"initialDate"], [data objectForKey:@"expirationDate"], [data objectForKey:@"name"], [data objectForKey:@"rowID"]];
+		NSLog(@"update = %@", updateSQL);
+		const char *update_stmt = [updateSQL UTF8String];
+		
+		sqlite3_prepare_v2(database, update_stmt, -1, &statement, NULL);
+		if (sqlite3_step(statement) == SQLITE_DONE) {
+			NSLog(@"ToDo updated");
+		} else {
+			NSLog(@"ToDo update failed");
+		}
+		sqlite3_finalize(statement);
+		sqlite3_close(database);
+	}
+}
+
+#pragma mark Insert To Do
 
 - (void)updateCarInfoWithData:(Car *)car
 {
@@ -654,7 +699,7 @@ static CarInfoDatabase *database;
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
-		const char *query = [@"select carid, name, description, initial_date, expiration_date from car_doc" UTF8String];
+		const char *query = [@"select carid, name, description, initial_date, expiration_date, rowid from car_doc" UTF8String];
 		
 		if (sqlite3_prepare_v2(database, query, -1, &statement, NULL) == SQLITE_OK) {
 			
@@ -665,11 +710,13 @@ static CarInfoDatabase *database;
 				NSString *description = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 2)];
 				NSString *initialDate = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 3)];
 				NSString *expirationDate = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 4)];
+				NSString *rowID = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 5)];
 				
 				[todo setObject:name forKey:@"name"];
 				[todo setObject:description forKey:@"description"];
 				[todo setObject:initialDate forKey:@"initialDate"];
 				[todo setObject:expirationDate forKey:@"expirationDate"];
+				[todo setObject:rowID forKey:@"rowID"];
 				
 				[arrayToAdd addObject:todo];
 				

@@ -92,10 +92,11 @@
 		NSString *expirationDate = [toDo objectForKey:@"expirationDate"];
 		NSString *title = [toDo objectForKey:@"name"];
 		NSString *description = [toDo objectForKey:@"description"];
+		NSString *rowID = [toDo objectForKey:@"rowID"];
 		
 		[self.dates addObject:days];
 		[self.toDosByDates setObject:title forKey:days];
-		[self.toDosByTitles setObject:@{@"description": description, @"date": expirationDate, @"name": title} forKey:title];
+		[self.toDosByTitles setObject:@{@"description": description, @"date": expirationDate, @"name": title, @"rowID": rowID} forKey:title];
 	}
 	
 	NSSortDescriptor *descriptor = [[NSSortDescriptor alloc] initWithKey:@"self" ascending:YES];

@@ -21,6 +21,7 @@
 
 @interface AddToDoViewController : UIViewController <BSKeyboardControlsDelegate, UITextFieldDelegate, UITextViewDelegate>
 
+@property (assign, nonatomic) BOOL initial;
 @property (strong, nonatomic) id <ToDoDelegate> delegate;
 @property (strong, nonatomic) UIDatePicker *datePicker;
 @property (strong, nonatomic) NSMutableDictionary *formData;

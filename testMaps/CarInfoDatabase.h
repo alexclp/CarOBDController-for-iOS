@@ -22,6 +22,8 @@
 
 + (CarInfoDatabase *)database;
 
+- (void)deleteToDoWithData:(NSDictionary *)data;
+
 - (void)insertData:(NSArray *)data withSessionID:(NSString *)ID;
 - (void)insertNewSessionWithDate:(NSString *)date;
 - (void)insertCarDocument:(NSDictionary *)document;
@@ -52,5 +54,6 @@
 
 - (void)updateCarDocumentWithData:(NSDictionary *)data;
 - (void)updateCarInfoWithData:(Car *)car;
+- (void)updateToDoWithInfo:(NSDictionary *)data;
 
 @end

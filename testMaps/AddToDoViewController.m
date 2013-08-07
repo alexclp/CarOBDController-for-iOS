@@ -24,6 +24,7 @@
 @synthesize formData;
 @synthesize description;
 @synthesize keyboardControls;
+@synthesize initial;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -60,15 +61,18 @@
 	[self.formData setObject:self.name.text forKey:@"name"];
 	[self.formData setObject:self.expirationDate.text forKey:@"expirationDate"];
 	[self.formData setObject:self.description.text forKey:@"description"];
-//	[self.formData setObject:[self getStringFromDate:[NSDate date] withFormat:@"dd/MM/yyyy"] forKey:@"initialDate"];
+	[self.formData setObject:[self getStringFromDate:[NSDate date] withFormat:@"dd/MM/yyyy"] forKey:@"initialDate"];
 	
 	if (!self.name.text || !self.expirationDate.text) {
 		UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Atentie!" message:@"Completati toate campurile!" delegate:self cancelButtonTitle:@"OK" otherButtonTitles:nil];
 		[alertView show];
 		[alertView release];
 	}
-	
-	[[CarInfoDatabase database] insertToDo:self.formData];
+	if (self.initial) {
+		[[CarInfoDatabase database] insertToDo:self.formData];
+	} else {
+		[[CarInfoDatabase database] updateToDoWithInfo:self.formData];
+	}
 	
 	[self.formData release];
 	
@@ -77,20 +81,12 @@
 	[self.navigationController popViewControllerAnimated:YES];
 }
 
-- (void)formCancelled
-{
-	[self.formData release];
-	
-	[self dismissModalViewControllerAnimated:YES];
-}
-
 #pragma mark UITextField Delegate
 
 - (void)textFieldDidEndEditing:(UITextField *)textField
 {
 	if ([textField isEqual:self.title]) {
 		[self.formData setObject:self.name.text forKey:@"name"];
-		NSLog(@"lalala");
 	} else if ([textField isEqual:self.expirationDate]) {
 		[self.formData setObject:self.expirationDate.text forKey:@"expirationDate"];
 		[self.formData setObject:[self getStringFromDate:[NSDate date] withFormat:@"dd/MM/yyyy"] forKey:@"initialDate"];
@@ -128,11 +124,13 @@
 	self.name.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"To Do Name" attributes:@{NSForegroundColorAttributeName: whiteColor}];
 	self.expirationDate.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Expiration Date" attributes:@{NSForegroundColorAttributeName: whiteColor}];
 
+	self.initial = NO;
+	
 	if (!self.formData) {
 		self.formData = [[NSMutableDictionary alloc] init];
+		self.initial = YES;
 	}
-	
-		
+			
 	self.datePicker = [[UIDatePicker alloc] init];
 	[self.datePicker addTarget:self action:@selector(selectedExpirationDate) forControlEvents:UIControlEventValueChanged];
 	self.datePicker.datePickerMode = UIDatePickerModeDate;
