@@ -77,12 +77,10 @@
 	return [NSString stringWithFormat:@"%d", (int)interval/86400];
 }
 
-#pragma mark To Do Delegate
-
-- (void)userDidFinishedAddingDocument
+- (void)getDataFromDatabase
 {
 	self.toDoRaw = [[NSArray alloc] initWithArray:[[CarInfoDatabase database] getAllToDos]];
-
+	
 	self.dates = [[NSMutableArray alloc] init];
 	self.toDosByDates = [[NSMutableDictionary alloc] init];
 	self.toDosByTitles = [[NSMutableDictionary alloc] init];
@@ -104,6 +102,13 @@
 	[descriptor release];
 	
 	self.dates = (NSMutableArray *)[self.dates sortedArrayUsingDescriptors:descriptors];
+}
+
+#pragma mark To Do Delegate
+
+- (void)userDidFinishedAddingDocument
+{
+	[self getDataFromDatabase];
 	
 	[self.tableView reloadData];
 }
@@ -201,7 +206,9 @@
 	} else if (index == 1) {
 		NSLog(@"snooze button");
 	} else {
-		NSLog(@"delete button");
+		[[CarInfoDatabase database] deleteToDoWithData:[self.toDosByTitles objectForKey:[self.toDosByDates objectForKey:[self.dates objectAtIndex:indexPath.row]]]];
+		[self getDataFromDatabase];
+		[self.tableView reloadData];
 	}
 	
 	[self removeSideSwipeView:YES];
