@@ -81,6 +81,30 @@
 
 - (void)getCarDocs
 {
+	NSArray *toDos = [[CarInfoDatabase database] getAllToDos];
+	NSMutableArray *dates = [[NSMutableArray alloc] init];
+	NSMutableDictionary *dictionary = [[NSMutableDictionary alloc] init];
+	
+	NSDateFormatter *dF = [[NSDateFormatter alloc] init];
+	[dF setDateFormat:@"dd/MM/yyyy"];
+	
+	for (NSDictionary *toDo in toDos) {
+		NSDate *date = [dF dateFromString:[toDo objectForKey:@"expirationDate"]];
+		[dates addObject:date];
+		[dictionary setObject:toDo forKey:date];
+	}
+	[dF release];
+	
+	NSSortDescriptor *descriptor = [[NSSortDescriptor alloc] initWithKey:@"self" ascending:YES];
+	NSArray *descriptors = [NSArray arrayWithObject: descriptor];
+	[descriptor release];
+	
+	self.sortedDocs = [dates sortedArrayUsingDescriptors:descriptors];
+	self.dateDocs = [[NSDictionary alloc] initWithDictionary:dictionary.copy];
+	[dictionary release];
+	[dates release];
+	
+	/*
 	NSArray *docs = [[CarInfoDatabase database] getAllCarDocuments];
 	NSMutableArray *dates = [[NSMutableArray alloc] init];
 	NSMutableDictionary *dictionary = [[NSMutableDictionary alloc] init];
@@ -112,6 +136,7 @@
 	self.dateDocs = [[NSDictionary alloc] initWithDictionary:dictionary.copy];
 	[dictionary release];
 	[dates release];
+	 */
 }
 
 - (void)computeDataFrom:(NSArray *)array
@@ -332,20 +357,25 @@
 }
 
 - (void)setUpToDos
-{
+{	
 	NSArray *arrayOfLabels = [NSArray arrayWithObjects:self.urgentToDo1, self.urgentToDo2, self.regularToDo1, self.regularToDo2, nil];
 	NSArray *arrayOfDays = [NSArray arrayWithObjects:self.urgentDays1, self.urgentDays2, self.regularDays1, self.regularDays2, nil];
 	NSArray *arrayOfDots = [NSArray arrayWithObjects:self.dotRow1, self.dotRow2, self.dotRow3, self.dotRow4, nil];
 	NSDateFormatter *dF = [[NSDateFormatter alloc] init];
 	[dF setDateFormat:@"dd/MM/yyyy"];
+	
+	
 	for (int i = 0; i < self.sortedDocs.count; i++) {
 		UILabel *label = [arrayOfLabels objectAtIndex:i];
 		UILabel *days = [arrayOfDays objectAtIndex:i];
 		UIImageView *dotImage = [arrayOfDots objectAtIndex:i];
-		CarDocument *doc = [self.dateDocs objectForKey:[self.sortedDocs objectAtIndex:i]];
-		label.text = doc.name;
+//		CarDocument *doc = [self.dateDocs objectForKey:[self.sortedDocs objectAtIndex:i]];
+//		label.text = doc.name;
 		
-		NSDate *date = [dF dateFromString:doc.expirationDate];
+		NSDictionary *todo = [self.dateDocs objectForKey:[self.sortedDocs objectAtIndex:i]];
+		label.text = [todo objectForKey:@"name"];
+		
+		NSDate *date = [dF dateFromString:[todo objectForKey:@"expirationDate"]];
 		NSTimeInterval interval = [date timeIntervalSinceNow];
 		days.text = [NSString stringWithFormat:@"%d", (int)interval/86400];
 		if (days.text.intValue > 10) {
@@ -363,8 +393,8 @@
 	self.navigationItem.hidesBackButton = YES;
 	
 	[self setUpTimeline];
-//	[self getCarDocs];
-//	[self setUpToDos];
+	[self getCarDocs];
+	[self setUpToDos];
 	self.title = @"Choose action";
 	NSString *imagePath = [[NSBundle mainBundle] pathForResource:@"Evoque-Background@2x" ofType:@"png"];
 	self.view.backgroundColor = [UIColor colorWithPatternImage:[UIImage imageWithContentsOfFile:imagePath]];

@@ -896,18 +896,10 @@
 						<reference key="IBUITextColor" ref="74317853"/>
 						<nil key="IBUIHighlightedColor"/>
 						<int key="IBUIBaselineAdjustment">0</int>
-						<object class="IBUIFontDescription" key="IBUIFontDescription" id="728505048">
-							<string key="name">HelveticaNeue-Medium</string>
-							<string key="family">Helvetica Neue</string>
-							<int key="traits">0</int>
-							<double key="pointSize">15</double>
-						</object>
-						<object class="NSFont" key="IBUIFont" id="170818363">
-							<string key="NSName">HelveticaNeue-Medium</string>
-							<double key="NSSize">15</double>
-							<int key="NSfFlags">16</int>
-						</object>
-						<bool key="IBUIAdjustsFontSizeToFit">NO</bool>
+						<float key="IBUIMinimumFontSize">7</float>
+						<bool key="IBUIAdjustsLetterSpacingToFitWidth">YES</bool>
+						<reference key="IBUIFontDescription" ref="768920660"/>
+						<reference key="IBUIFont" ref="121593860"/>
 					</object>
 					<object class="IBUILabel" id="237319354">
 						<reference key="NSNextResponder" ref="191373211"/>
@@ -926,9 +918,10 @@
 						<reference key="IBUITextColor" ref="74317853"/>
 						<nil key="IBUIHighlightedColor"/>
 						<int key="IBUIBaselineAdjustment">0</int>
-						<reference key="IBUIFontDescription" ref="728505048"/>
-						<reference key="IBUIFont" ref="170818363"/>
-						<bool key="IBUIAdjustsFontSizeToFit">NO</bool>
+						<float key="IBUIMinimumFontSize">7</float>
+						<bool key="IBUIAdjustsLetterSpacingToFitWidth">YES</bool>
+						<reference key="IBUIFontDescription" ref="768920660"/>
+						<reference key="IBUIFont" ref="121593860"/>
 					</object>
 					<object class="IBUILabel" id="297003358">
 						<reference key="NSNextResponder" ref="191373211"/>
@@ -947,9 +940,10 @@
 						<reference key="IBUITextColor" ref="74317853"/>
 						<nil key="IBUIHighlightedColor"/>
 						<int key="IBUIBaselineAdjustment">0</int>
-						<reference key="IBUIFontDescription" ref="728505048"/>
-						<reference key="IBUIFont" ref="170818363"/>
-						<bool key="IBUIAdjustsFontSizeToFit">NO</bool>
+						<float key="IBUIMinimumFontSize">7</float>
+						<bool key="IBUIAdjustsLetterSpacingToFitWidth">YES</bool>
+						<reference key="IBUIFontDescription" ref="768920660"/>
+						<reference key="IBUIFont" ref="121593860"/>
 					</object>
 					<object class="IBUILabel" id="923028795">
 						<reference key="NSNextResponder" ref="191373211"/>
@@ -968,9 +962,10 @@
 						<reference key="IBUITextColor" ref="74317853"/>
 						<nil key="IBUIHighlightedColor"/>
 						<int key="IBUIBaselineAdjustment">0</int>
-						<reference key="IBUIFontDescription" ref="728505048"/>
-						<reference key="IBUIFont" ref="170818363"/>
-						<bool key="IBUIAdjustsFontSizeToFit">NO</bool>
+						<float key="IBUIMinimumFontSize">7</float>
+						<bool key="IBUIAdjustsLetterSpacingToFitWidth">YES</bool>
+						<reference key="IBUIFontDescription" ref="768920660"/>
+						<reference key="IBUIFont" ref="121593860"/>
 					</object>
 					<object class="IBUIButton" id="305551470">
 						<reference key="NSNextResponder" ref="191373211"/>
