@@ -33,12 +33,10 @@
 @synthesize ownerName;
 @synthesize skillLevel;
 @synthesize placemark;
-@synthesize fConsumption;
 @synthesize fFirstAddressLabel;
 @synthesize fLength;
 @synthesize fSecondAddressLabel;
 @synthesize fSpeed;
-@synthesize sConsumption;
 @synthesize sFirstAddressLabel;
 @synthesize sLength;
 @synthesize sSecondAddressLabel;
@@ -114,38 +112,30 @@
 	NSArray *current = [array objectAtIndex:0];
 	NSMutableArray *locations = [[NSMutableArray alloc] init];
 	int speedSum = 0;
-	int consumptionSum = 0;
 	for (NSDictionary *data in current) {
 		NSString *speed = [data objectForKey:@"speed"];
 		speedSum += speed.intValue;
-		NSString *consumption = [data objectForKey:@"consumption"];
-		consumptionSum += consumption.intValue;
 		NSString *lng = [data objectForKey:@"longitude"];
 		NSString *lat = [data objectForKey:@"latitude"];
 		CLLocation *location = [[CLLocation alloc] initWithLatitude:lng.doubleValue longitude:lat.doubleValue];
 		[locations addObject:location];
 	}
 	NSString *distance = [self computeDistancesFromArray:locations andTimeline:1];
-	self.fConsumption.text = [NSString stringWithFormat:@"%d", consumptionSum/current.count];
 	self.fSpeed.text = [NSString stringWithFormat:@"%d", speedSum/current.count];
 	self.fLength.text = [NSString stringWithFormat:@"%.2f", distance.doubleValue/1000];
 	
 	current = [array objectAtIndex:1];
 	locations = [[NSMutableArray alloc] init];
 	speedSum = 0;
-	consumptionSum = 0;
 	for (NSDictionary *data in current) {
 		NSString *speed = [data objectForKey:@"speed"];
 		speedSum += speed.intValue;
-		NSString *consumption = [data objectForKey:@"consumption"];
-		consumptionSum += consumption.intValue;
 		NSString *lng = [data objectForKey:@"longitude"];
 		NSString *lat = [data objectForKey:@"latitude"];
 		CLLocation *location = [[CLLocation alloc] initWithLatitude:lng.doubleValue longitude:lat.doubleValue];
 		[locations addObject:location];
 	}
 	distance = [self computeDistancesFromArray:locations andTimeline:2];
-	self.sConsumption.text = [NSString stringWithFormat:@"%d", consumptionSum/current.count];
 	self.sSpeed.text = [NSString stringWithFormat:@"%d", speedSum/current.count];
 	self.sLength.text = [NSString stringWithFormat:@"%.2f", distance.doubleValue/1000];
 }

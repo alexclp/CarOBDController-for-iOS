@@ -22,13 +22,11 @@
 @property (strong, nonatomic) IBOutlet UILabel *fSecondAddressLabel;
 @property (strong, nonatomic) IBOutlet UILabel *fLength;
 @property (strong, nonatomic) IBOutlet UILabel *fSpeed;
-@property (strong, nonatomic) IBOutlet UILabel *fConsumption;
 
 @property (strong, nonatomic) IBOutlet UILabel *sFirstAddressLabel;
 @property (strong, nonatomic) IBOutlet UILabel *sSecondAddressLabel;
 @property (strong, nonatomic) IBOutlet UILabel *sLength;
 @property (strong, nonatomic) IBOutlet UILabel *sSpeed;
-@property (strong, nonatomic) IBOutlet UILabel *sConsumption;
 
 @property (strong, nonatomic) IBOutlet UILabel *urgentToDo1;
 @property (strong, nonatomic) IBOutlet UILabel *urgentToDo2;
