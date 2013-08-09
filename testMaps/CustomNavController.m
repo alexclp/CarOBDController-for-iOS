@@ -87,6 +87,8 @@
 
 - (void)scanTool:(FLScanTool*)scanTool didReceiveResponse:(NSArray*)responses
 {
+	[[NSNotificationCenter defaultCenter] postNotificationName:@"ConnectedToOBD" object:self];
+	
 	/*
 	FLECUSensor *sensor	=	nil;
 	
