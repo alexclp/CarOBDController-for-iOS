@@ -110,6 +110,7 @@
 		FA4874AC177C860600F9C023 /* CarErrorViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA4874AA177C860500F9C023 /* CarErrorViewController.m */; };
 		FA4874AD177C860600F9C023 /* CarErrorViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA4874AB177C860500F9C023 /* CarErrorViewController.xib */; };
 		FA4874B517819C3D00F9C023 /* F3BarGauge.m in Sources */ = {isa = PBXBuildFile; fileRef = FA4874B417819C3D00F9C023 /* F3BarGauge.m */; };
+		FA4EBCBC17B468B40088D5C8 /* CustomNavController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA4EBCBB17B468B40088D5C8 /* CustomNavController.m */; };
 		FA55B0A91775B6790019DF23 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA55B0A81775B6790019DF23 /* UIKit.framework */; };
 		FA55B0AB1775B6790019DF23 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA55B0AA1775B6790019DF23 /* Foundation.framework */; };
 		FA55B0AD1775B6790019DF23 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA55B0AC1775B6790019DF23 /* CoreGraphics.framework */; };
@@ -301,6 +302,8 @@
 		FA4874B317819C3D00F9C023 /* F3BarGauge.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = F3BarGauge.h; sourceTree = "<group>"; };
 		FA4874B417819C3D00F9C023 /* F3BarGauge.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = F3BarGauge.m; sourceTree = "<group>"; };
 		FA4923391791693D00285B2B /* Reveal.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = Reveal.framework; sourceTree = "<group>"; };
+		FA4EBCBA17B468B40088D5C8 /* CustomNavController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CustomNavController.h; sourceTree = "<group>"; };
+		FA4EBCBB17B468B40088D5C8 /* CustomNavController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CustomNavController.m; sourceTree = "<group>"; };
 		FA55B0A51775B6790019DF23 /* CarOBDController.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CarOBDController.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FA55B0A81775B6790019DF23 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
 		FA55B0AA1775B6790019DF23 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
@@ -602,6 +605,8 @@
 		FA48749E177A51E500F9C023 /* View Controllers */ = {
 			isa = PBXGroup;
 			children = (
+				FA4EBCBA17B468B40088D5C8 /* CustomNavController.h */,
+				FA4EBCBB17B468B40088D5C8 /* CustomNavController.m */,
 				FA96332F1779B5BE00849035 /* RootViewController.h */,
 				FA9633301779B5BE00849035 /* RootViewController.m */,
 				FA9633311779B5BE00849035 /* RootViewController.xib */,
@@ -1140,6 +1145,7 @@
 				FA849DA817A9389F0027BAE8 /* IQSegmentedNextPrevious.m in Sources */,
 				FA45ED9717AFD94F003E62BB /* SideSwipeTableViewCell.m in Sources */,
 				FA45ED9817AFD94F003E62BB /* SideSwipeTableViewController.m in Sources */,
+				FA4EBCBC17B468B40088D5C8 /* CustomNavController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

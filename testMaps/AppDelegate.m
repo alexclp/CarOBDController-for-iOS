@@ -10,6 +10,7 @@
 #import "RootViewController.h"
 #import "SettingsViewController.h"
 #import "IQKeyBoardManager.h"
+#import "CustomNavController.h"
 
 @implementation AppDelegate
 
@@ -36,7 +37,7 @@
 	
 	if ([[NSUserDefaults standardUserDefaults] boolForKey:@"HasLaunchedOnce"]) {
         // app already launched
-		UINavigationController *frontViewController = [[UINavigationController alloc] initWithRootViewController:[[RootViewController alloc] init]];
+		CustomNavController *frontViewController = [[CustomNavController alloc] initWithRootViewController:[[RootViewController alloc] init]];
 		self.window.rootViewController = frontViewController;
 		[self.window addSubview:frontViewController.view];
 	} else {
