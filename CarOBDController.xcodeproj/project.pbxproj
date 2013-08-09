@@ -69,6 +69,9 @@
 		FA36A30317A7ED0D00471018 /* Save-Button@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA36A2FB17A7ED0D00471018 /* Save-Button@2x.png */; };
 		FA36A30417A7ED0D00471018 /* Year.png in Resources */ = {isa = PBXBuildFile; fileRef = FA36A2FC17A7ED0D00471018 /* Year.png */; };
 		FA36A30517A7ED0D00471018 /* Year@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA36A2FD17A7ED0D00471018 /* Year@2x.png */; };
+		FA42055D17B5052100DFA005 /* Connection-OFF.png in Resources */ = {isa = PBXBuildFile; fileRef = FA42055B17B5052100DFA005 /* Connection-OFF.png */; };
+		FA42055E17B5052100DFA005 /* Connection-ON.png in Resources */ = {isa = PBXBuildFile; fileRef = FA42055C17B5052100DFA005 /* Connection-ON.png */; };
+		FA42056017B5059200DFA005 /* Settings.png in Resources */ = {isa = PBXBuildFile; fileRef = FA42055F17B5059200DFA005 /* Settings.png */; };
 		FA42F3BE178C36780077BB30 /* FavoriteContactsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA42F3BC178C36780077BB30 /* FavoriteContactsViewController.m */; };
 		FA42F3BF178C36780077BB30 /* FavoriteContactsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA42F3BD178C36780077BB30 /* FavoriteContactsViewController.xib */; };
 		FA42F3C4178C51850077BB30 /* CarListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA42F3C2178C51850077BB30 /* CarListViewController.m */; };
@@ -252,6 +255,9 @@
 		FA36A2FB17A7ED0D00471018 /* Save-Button@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Save-Button@2x.png"; sourceTree = "<group>"; };
 		FA36A2FC17A7ED0D00471018 /* Year.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Year.png; sourceTree = "<group>"; };
 		FA36A2FD17A7ED0D00471018 /* Year@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Year@2x.png"; sourceTree = "<group>"; };
+		FA42055B17B5052100DFA005 /* Connection-OFF.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Connection-OFF.png"; sourceTree = "<group>"; };
+		FA42055C17B5052100DFA005 /* Connection-ON.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Connection-ON.png"; sourceTree = "<group>"; };
+		FA42055F17B5059200DFA005 /* Settings.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Settings.png; sourceTree = "<group>"; };
 		FA42F3BB178C36780077BB30 /* FavoriteContactsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FavoriteContactsViewController.h; sourceTree = "<group>"; };
 		FA42F3BC178C36780077BB30 /* FavoriteContactsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FavoriteContactsViewController.m; sourceTree = "<group>"; };
 		FA42F3BD178C36780077BB30 /* FavoriteContactsViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = FavoriteContactsViewController.xib; sourceTree = "<group>"; };
@@ -493,10 +499,13 @@
 				FA07A84C179CB43000E81A39 /* Evoque-Background@2x.png */,
 				FA07A84D179CB43000E81A39 /* Find-My-Car.png */,
 				FA07A84E179CB43000E81A39 /* Find-My-Car@2x.png */,
+				FA42055F17B5059200DFA005 /* Settings.png */,
 				FA07A84F179CB43000E81A39 /* Header-BG.png */,
 				FA07A850179CB43000E81A39 /* Header-BG@2x.png */,
 				FA07A854179CB43000E81A39 /* line.png */,
 				FA07A855179CB43000E81A39 /* line@2x.png */,
+				FA42055B17B5052100DFA005 /* Connection-OFF.png */,
+				FA42055C17B5052100DFA005 /* Connection-ON.png */,
 				FA07A856179CB43000E81A39 /* Time-Tracker-&-Parking.png */,
 				FA07A857179CB43000E81A39 /* Time-Tracker-&-Parking@2x.png */,
 				FA07A858179CB43000E81A39 /* Timeline.png */,
@@ -1075,6 +1084,9 @@
 				FA45EDC717B052E1003E62BB /* To-Do@2x.png in Resources */,
 				FA45EDC917B14094003E62BB /* Park-Get-Directions.png in Resources */,
 				FA45EDCD17B14575003E62BB /* car-park.gpx in Resources */,
+				FA42055D17B5052100DFA005 /* Connection-OFF.png in Resources */,
+				FA42055E17B5052100DFA005 /* Connection-ON.png in Resources */,
+				FA42056017B5059200DFA005 /* Settings.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
