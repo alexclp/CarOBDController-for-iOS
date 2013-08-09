@@ -14,9 +14,9 @@
 
 @interface RootViewController : UIViewController <CarParkedResponse>
 
-// UIView stuff
-
 @property (strong, nonatomic) IBOutlet UILabel *ownerName;
+
+@property (strong, nonatomic) IBOutlet UIImageView *connectionStatusImage;
 
 @property (strong, nonatomic) IBOutlet UILabel *fFirstAddressLabel;
 @property (strong, nonatomic) IBOutlet UILabel *fSecondAddressLabel;
@@ -61,5 +61,6 @@
 - (IBAction)pushDocsViewController:(UIButton *)button;
 - (IBAction)pushErrorViewController:(UIButton *)button;
 - (IBAction)showTimeElapsedFromParking:(UIButton *)button;
+- (IBAction)tryConnection:(UIButton *)button;
 
 @end

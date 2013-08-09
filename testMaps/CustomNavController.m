@@ -198,13 +198,13 @@
 
 - (void)viewWillAppear:(BOOL)animated
 {
-	[self startScan];
+//	[self startScan];
 	[super viewWillAppear:animated];
 }
 
 - (void)viewWillDisappear:(BOOL)animated
 {
-	[self stopScan];
+//	[self stopScan];
 	
 	[[NSNotificationCenter defaultCenter] removeObserver:self name:@"StopScan" object:nil];
 	[[NSNotificationCenter defaultCenter] removeObserver:self name:@"StartScan" object:nil];

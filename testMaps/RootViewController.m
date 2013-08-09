@@ -24,6 +24,7 @@
 @property (strong, nonatomic) CLGeocoder *geocoder;
 @property (strong, nonatomic) NSDictionary *dateDocs;
 @property (strong, nonatomic) NSArray *sortedDocs;
+@property (assign, nonatomic) BOOL connected;
 
 @end
 
@@ -60,6 +61,8 @@
 @synthesize skillLabel;
 @synthesize parkingLabel;
 @synthesize parkingPlacemark;
+@synthesize connectionStatusImage;
+@synthesize connected;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -103,40 +106,7 @@
 	self.dateDocs = [[NSDictionary alloc] initWithDictionary:dictionary.copy];
 	[dictionary release];
 	[dates release];
-	
-	/*
-	NSArray *docs = [[CarInfoDatabase database] getAllCarDocuments];
-	NSMutableArray *dates = [[NSMutableArray alloc] init];
-	NSMutableDictionary *dictionary = [[NSMutableDictionary alloc] init];
-	
-	NSDateFormatter *dF = [[NSDateFormatter alloc] init];
-	[dF setDateFormat:@"dd/MM/yyyy"];
 
-	for (CarDocument *doc in docs) {
-		NSDate *date = [dF dateFromString:doc.initialDate];
-		NSCalendar *currentCalendar = [NSCalendar currentCalendar];
-		NSDateComponents *dateComponent = [[[NSDateComponents alloc] init] autorelease];
-		[dateComponent setMonth:doc.duration.integerValue];
-		NSDate *finalDate = [currentCalendar dateByAddingComponents:dateComponent toDate:date options:0];
-		doc.expirationDate = [dF stringFromDate:finalDate];
-	}
-	
-	for (CarDocument *doc in docs) {
-		NSDate *date = [dF dateFromString:doc.expirationDate];
-		[dates addObject:date];
-		[dictionary setObject:doc forKey:date];
-	}
-	[dF release];
-	
-	NSSortDescriptor *descriptor = [[NSSortDescriptor alloc] initWithKey:@"self" ascending:YES];
-	NSArray *descriptors = [NSArray arrayWithObject: descriptor];
-	[descriptor release];
-	
-	self.sortedDocs = [dates sortedArrayUsingDescriptors:descriptors];
-	self.dateDocs = [[NSDictionary alloc] initWithDictionary:dictionary.copy];
-	[dictionary release];
-	[dates release];
-	 */
 }
 
 - (void)computeDataFrom:(NSArray *)array
@@ -301,7 +271,6 @@
 - (IBAction)showTimeElapsedFromParking:(UIButton *)button
 {
 	NSDictionary *dictionary = [[CarInfoDatabase database] getParkingSpot];
-	NSLog(@"dict = %@", dictionary);
 	if ([self.parkingLabel.text isEqualToString:@"Parking"] || [self.parkingLabel.text isEqualToString:[NSString stringWithFormat:@"%@ %@", self.placemark.subThoroughfare, self.placemark.thoroughfare]] || [self.parkingLabel.text isEqualToString:[NSString stringWithFormat:@"lat:%@, long:%@", [dictionary objectForKey:@"latitude"], [dictionary objectForKey:@"longitude"]]]) {
 		NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
 		[formatter setDateFormat:@"yyyy-MM-dd HH:mm:ss"];
@@ -321,6 +290,23 @@
 	} else {
 		self.parkingLabel.text = @"Parking";
 	}
+}
+
+- (IBAction)tryConnection:(UIButton *)button
+{
+	if (!self.connected) {
+		[[NSNotificationCenter defaultCenter] postNotificationName:@"StartScan" object:nil];
+	} else {
+		[[NSNotificationCenter defaultCenter] postNotificationName:@"StopScan" object:nil];
+		self.connected = NO;
+		self.connectionStatusImage.image = [UIImage imageNamed:@"Connection-OFF.png"];
+	}
+}
+
+- (void)connectedToODB
+{
+	self.connected = YES;
+	self.connectionStatusImage.image = [UIImage imageNamed:@"Connection-ON.png"];
 }
 
 - (void)testingMode
@@ -347,8 +333,6 @@
 	}];
 }
 
-#pragma mark View Lifecycle
-
 - (void)setUpTimeline
 {
 	NSArray *sessionsData = [[CarInfoDatabase database] getTimelineDataFromSessions:[[CarInfoDatabase database] getLastTwoSessions]];
@@ -369,8 +353,6 @@
 		UILabel *label = [arrayOfLabels objectAtIndex:i];
 		UILabel *days = [arrayOfDays objectAtIndex:i];
 		UIImageView *dotImage = [arrayOfDots objectAtIndex:i];
-//		CarDocument *doc = [self.dateDocs objectForKey:[self.sortedDocs objectAtIndex:i]];
-//		label.text = doc.name;
 		
 		NSDictionary *todo = [self.dateDocs objectForKey:[self.sortedDocs objectAtIndex:i]];
 		label.text = [todo objectForKey:@"name"];
@@ -386,11 +368,15 @@
 	}
 }
 
+#pragma mark View Lifecycle
+
 - (void)viewDidLoad
 {
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
 	self.navigationItem.hidesBackButton = YES;
+	
+	self.connected = NO;
 	
 	[self setUpTimeline];
 	[self getCarDocs];
@@ -419,6 +405,16 @@
 	UIBarButtonItem *testingButton = [[UIBarButtonItem alloc] initWithTitle:@"Testing" style:UIBarButtonItemStyleBordered target:self action:@selector(testingMode)];
 	self.navigationItem.rightBarButtonItem = testingButton;
 	[testingButton release];
+}
+
+- (void)viewWillAppear:(BOOL)animated
+{
+	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(connectedToOBD) name:@"ConnectedToOBD" object:nil];
+}
+
+- (void)viewWillDisappear:(BOOL)animated
+{
+	[[NSNotificationCenter defaultCenter] removeObserver:self name:@"ConnectedToOBD" object:nil];
 }
 
 - (void)didReceiveMemoryWarning
