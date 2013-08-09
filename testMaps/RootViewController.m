@@ -102,9 +102,9 @@
 	
 	self.sortedDocs = [dates sortedArrayUsingDescriptors:descriptors];
 	self.dateDocs = [[NSDictionary alloc] initWithDictionary:dictionary.copy];
+	
 	[dictionary release];
 	[dates release];
-
 }
 
 - (void)computeDataFrom:(NSArray *)array
@@ -117,7 +117,7 @@
 		speedSum += speed.intValue;
 		NSString *lng = [data objectForKey:@"longitude"];
 		NSString *lat = [data objectForKey:@"latitude"];
-		CLLocation *location = [[CLLocation alloc] initWithLatitude:lng.doubleValue longitude:lat.doubleValue];
+		CLLocation *location = [[[CLLocation alloc] initWithLatitude:lng.doubleValue longitude:lat.doubleValue] autorelease];
 		[locations addObject:location];
 	}
 	NSString *distance = [self computeDistancesFromArray:locations andTimeline:1];
@@ -132,7 +132,7 @@
 		speedSum += speed.intValue;
 		NSString *lng = [data objectForKey:@"longitude"];
 		NSString *lat = [data objectForKey:@"latitude"];
-		CLLocation *location = [[CLLocation alloc] initWithLatitude:lng.doubleValue longitude:lat.doubleValue];
+		CLLocation *location = [[[CLLocation alloc] initWithLatitude:lng.doubleValue longitude:lat.doubleValue] autorelease];
 		[locations addObject:location];
 	}
 	distance = [self computeDistancesFromArray:locations andTimeline:2];
@@ -269,6 +269,7 @@
 		interval *= -1;
 		self.parkingLabel.font = [UIFont fontWithName:@"HelveticaNeue" size:17.0];
 		self.parkingLabel.text = [self stringFromTimeInterval:interval];
+		[formatter release];
 	} else if (self.placemark) {
 		if (self.placemark.thoroughfare && self.placemark.locality) {
 			self.parkingLabel.font = [UIFont fontWithName:@"HelveticaNeue" size:14.0];
@@ -321,6 +322,8 @@
 			NSLog(@"%@", error.debugDescription);
 		}
 	}];
+	
+	[location release];
 }
 
 - (void)setUpTimeline
@@ -356,6 +359,8 @@
 			dotImage.image = [UIImage imageNamed:@"base@2x.png"];
 		}
 	}
+	
+	[dF release];
 }
 
 #pragma mark View Lifecycle
@@ -405,6 +410,28 @@
 - (void)viewWillDisappear:(BOOL)animated
 {
 	[[NSNotificationCenter defaultCenter] removeObserver:self name:@"ConnectedToOBD" object:nil];
+}
+
+- (void)viewDidUnload
+{
+	[self.parkingPlacemark release], self.parkingPlacemark = nil;
+	[self.placemark release], self.placemark = nil;
+	[self.geocoder release], self.geocoder = nil;
+	[self.dateDocs release], self.dateDocs = nil;
+	[self.sortedDocs release], self.sortedDocs = nil;
+	
+	[super viewDidUnload];
+}
+
+- (void)dealloc
+{
+	[self.parkingPlacemark release], self.parkingPlacemark = nil;
+	[self.placemark release], self.placemark = nil;
+	[self.geocoder release], self.geocoder = nil;
+	[self.dateDocs release], self.dateDocs = nil;
+	[self.sortedDocs release], self.sortedDocs = nil;
+	
+	[super dealloc];
 }
 
 - (void)didReceiveMemoryWarning

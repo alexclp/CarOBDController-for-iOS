@@ -221,6 +221,18 @@
 	// Do any additional setup after loading the view.
 }
 
+- (void)viewDidUnload
+{
+	
+	[super viewDidUnload];
+}
+
+- (void)dealloc
+{
+	
+	[super dealloc];
+}
+
 - (void)didReceiveMemoryWarning
 {
     [super didReceiveMemoryWarning];
