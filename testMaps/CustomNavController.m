@@ -205,11 +205,18 @@
 - (void)viewWillDisappear:(BOOL)animated
 {
 	[self stopScan];
+	
+	[[NSNotificationCenter defaultCenter] removeObserver:self name:@"StopScan" object:nil];
+	[[NSNotificationCenter defaultCenter] removeObserver:self name:@"StartScan" object:nil];
+	
 	[super viewWillDisappear:animated];
 }
 
 - (void)viewDidLoad
 {
+	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(stopScan) name:@"StopScan" object:nil];
+	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(startScan) name:@"StartScan" object:nil];
+	
     [super viewDidLoad];
 	// Do any additional setup after loading the view.
 }
