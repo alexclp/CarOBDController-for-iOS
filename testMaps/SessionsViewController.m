@@ -61,12 +61,17 @@
 	firstTrafficData = [array objectAtIndex:0];
 	int distance = 0;
 	CLLocation *firstLocation = [[CLLocation alloc] initWithLatitude:firstTrafficData.latitude.doubleValue longitude:firstTrafficData.longitude.doubleValue];
+	CLLocation *secondLocation = [[CLLocation alloc] init];
 	for (int i = 1; i < array.count; i++) {
 		secondTrafficData = [array objectAtIndex:i];
-		CLLocation *secondLocation = [[CLLocation alloc] initWithLatitude:secondTrafficData.latitude.doubleValue longitude:secondTrafficData.longitude.doubleValue];
+		secondLocation = [[CLLocation alloc] initWithLatitude:secondTrafficData.latitude.doubleValue longitude:secondTrafficData.longitude.doubleValue];
 		distance += [secondLocation distanceFromLocation:firstLocation];
 		firstLocation = secondLocation;
 	}
+	[firstTrafficData release];
+	[secondTrafficData release];
+	[firstLocation release];
+	[secondLocation release];
 	
 	return [NSString stringWithFormat:@"%d", distance];
 }
@@ -79,6 +84,7 @@
 	MapViewController *mvc = [[MapViewController alloc] init];
 	mvc.session = [[NSString alloc] initWithString:[NSString stringWithFormat:@"%@", [self.sessionsArray objectAtIndex:indexPath.row]]];
 	[self.navigationController pushViewController:mvc animated:YES];
+	[mvc release];
 }
 
 #pragma mark UITableView Data Source Methods
@@ -124,6 +130,30 @@
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
 	[self getDataFromDatabase];
+}
+
+- (void)viewDidUnload
+{
+	[self.tableView release], self.tableView = nil;
+	
+	[self.averageSpeeds release], self.averageSpeeds = nil;
+	[self.distancesArray release], self.distancesArray = nil;
+	[self.accelerationsArray release], self.accelerationsArray = nil;
+	[self.sessionsArray release], self.sessionsArray = nil;
+	
+	[super viewDidUnload];
+}
+
+- (void)dealloc
+{
+	[self.tableView release], self.tableView = nil;
+	
+	[self.averageSpeeds release], self.averageSpeeds = nil;
+	[self.distancesArray release], self.distancesArray = nil;
+	[self.accelerationsArray release], self.accelerationsArray = nil;
+	[self.sessionsArray release], self.sessionsArray = nil;
+	
+	[super dealloc];
 }
 
 - (void)didReceiveMemoryWarning
