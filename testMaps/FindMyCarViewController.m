@@ -46,6 +46,8 @@
 	[formatter setDateFormat:@"yyyy-MM-dd HH:mm:ss"];
 	
 	NSString *stringFromDate = [formatter stringFromDate:date];
+	[formatter release];
+	
 	return stringFromDate;
 }
 
@@ -66,6 +68,8 @@
 		MKMapItem *mapItem = [[MKMapItem alloc] initWithPlacemark:placemark];
 		[mapItem setName:@"My car"];
 		
+		[placemark release];
+		
 		// Set the directions mode to "Walking"
 		// Can use MKLaunchOptionsDirectionsModeDriving instead
 		NSDictionary *launchOptions = @{MKLaunchOptionsDirectionsModeKey : MKLaunchOptionsDirectionsModeDriving};
@@ -75,6 +79,7 @@
 		// Set the direction mode in the launchOptions dictionary
 		[MKMapItem openMapsWithItems:@[currentLocationMapItem, mapItem]
 					   launchOptions:launchOptions];
+		[mapItem release];
 	}
 }
 
@@ -89,6 +94,8 @@
 	[dictionary setObject:@"01" forKey:@"carID"];
 	//	Writting to database next
 	[[CarInfoDatabase database] insertParkingSpotWithData:dictionary];
+	[dictionary release];
+	
 	UIAlertView *success = [[UIAlertView alloc] initWithTitle:@"Success!" message:@"Parcare realizata cu success" delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil];
 	[success show];
 	[success release];
@@ -161,6 +168,24 @@
 	[self.navigationController setNavigationBarHidden:NO];
 	
 	[super viewWillDisappear:animated];
+}
+
+- (void)viewDidUnload
+{
+	[self.coordinates release], self.coordinates = nil;
+	[self.locationManager release], self.locationManager = nil;
+	[self.delegate release], self.delegate = nil;
+	
+	[super viewDidUnload];
+}
+
+- (void)dealloc
+{
+	[self.coordinates release], self.coordinates = nil;
+	[self.locationManager release], self.locationManager = nil;
+	[self.delegate release], self.delegate = nil;
+	
+	[super dealloc];
 }
 
 - (void)didReceiveMemoryWarning
