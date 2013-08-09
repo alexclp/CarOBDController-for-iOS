@@ -420,6 +420,32 @@
 	[self.dateDocs release], self.dateDocs = nil;
 	[self.sortedDocs release], self.sortedDocs = nil;
 	
+	[self.ownerName release], self.ownerName = nil;
+	[self.fFirstAddressLabel release], self.fFirstAddressLabel = nil;
+	[self.fSecondAddressLabel release], self.fSecondAddressLabel = nil;
+	[self.fLength release], self.fLength = nil;
+	[self.fSpeed release], self.fSpeed = nil;
+	[self.sFirstAddressLabel release], self.sFirstAddressLabel = nil;
+	[self.sSecondAddressLabel release], self.sSecondAddressLabel = nil;
+	[self.sLength release], self.sLength = nil;
+	[self.sSpeed release], self.sSpeed = nil;
+	[self.urgentDays1 release], self.urgentDays1 = nil;
+	[self.urgentDays2 release], self.urgentDays2 = nil;
+	[self.urgentToDo1 release], self.urgentToDo1 = nil;
+	[self.urgentToDo2 release], self.urgentToDo2 = nil;
+	[self.regularDays1 release], self.regularDays1 = nil;
+	[self.regularDays2 release], self.regularDays2 = nil;
+	[self.regularToDo1 release], self.regularToDo1 = nil;
+	[self.regularToDo2 release], self.regularToDo2 = nil;
+	[self.scoreLabel release], self.scoreLabel = nil;
+	[self.skillLabel release], self.skillLabel = nil;
+	[self.dotRow1 release], self.dotRow1 = nil;
+	[self.dotRow2 release], self.dotRow2 = nil;
+	[self.dotRow3 release], self.dotRow3 = nil;
+	[self.dotRow4 release], self.dotRow4 = nil;
+	[self.parkingLabel release], self.parkingLabel = nil;
+	[self.skillLevel release], self.skillLevel = nil;
+	
 	[super viewDidUnload];
 }
 
@@ -430,6 +456,32 @@
 	[self.geocoder release], self.geocoder = nil;
 	[self.dateDocs release], self.dateDocs = nil;
 	[self.sortedDocs release], self.sortedDocs = nil;
+	
+	[self.ownerName release], self.ownerName = nil;
+	[self.fFirstAddressLabel release], self.fFirstAddressLabel = nil;
+	[self.fSecondAddressLabel release], self.fSecondAddressLabel = nil;
+	[self.fLength release], self.fLength = nil;
+	[self.fSpeed release], self.fSpeed = nil;
+	[self.sFirstAddressLabel release], self.sFirstAddressLabel = nil;
+	[self.sSecondAddressLabel release], self.sSecondAddressLabel = nil;
+	[self.sLength release], self.sLength = nil;
+	[self.sSpeed release], self.sSpeed = nil;
+	[self.urgentDays1 release], self.urgentDays1 = nil;
+	[self.urgentDays2 release], self.urgentDays2 = nil;
+	[self.urgentToDo1 release], self.urgentToDo1 = nil;
+	[self.urgentToDo2 release], self.urgentToDo2 = nil;
+	[self.regularDays1 release], self.regularDays1 = nil;
+	[self.regularDays2 release], self.regularDays2 = nil;
+	[self.regularToDo1 release], self.regularToDo1 = nil;
+	[self.regularToDo2 release], self.regularToDo2 = nil;
+	[self.scoreLabel release], self.scoreLabel = nil;
+	[self.skillLabel release], self.skillLabel = nil;
+	[self.dotRow1 release], self.dotRow1 = nil;
+	[self.dotRow2 release], self.dotRow2 = nil;
+	[self.dotRow3 release], self.dotRow3 = nil;
+	[self.dotRow4 release], self.dotRow4 = nil;
+	[self.parkingLabel release], self.parkingLabel = nil;
+	[self.skillLevel release], self.skillLevel = nil;
 	
 	[super dealloc];
 }
