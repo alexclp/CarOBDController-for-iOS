@@ -32,7 +32,6 @@
 @synthesize ownerName;
 @synthesize mechanicNumber;
 @synthesize textFields;
-@synthesize keyboardToolbar;
 @synthesize keyboardControls;
 @synthesize carMakesPickerView;
 @synthesize carModelPickerView;
@@ -251,6 +250,37 @@
 	
 	[super viewWillAppear:animated];
 	
+}
+
+- (void)viewDidUnload
+{
+	[self.carInfo release], self.carInfo = nil;
+	[self.keyboardControls release], self.keyboardControls = nil;
+	[self.textFields release], self.textFields = nil;
+	[self.carMakesArray release], self.carMakesArray = nil;
+	[self.carModelsArray release], self.carModelsArray = nil;
+	[self.fuelTypesArray release], self.fuelTypesArray = nil;
+	
+	[self.makeName release], self.makeName = nil;
+	[self.modelName release], self.modelName = nil;
+	[self.fuelType release], self.fuelType = nil;
+	[self.carYear release], self.carYear = nil;
+	[self.vinCode release], self.vinCode = nil;
+	[self.chasisCode release], self.chasisCode = nil;
+	[self.ownerName release], self.ownerName = nil;
+	[self.mechanicNumber release], self.mechanicNumber = nil;
+	[self.carMakesPickerView release], self.carMakesPickerView = nil;
+	[self.carModelPickerView release], self.carModelPickerView = nil;
+	[self.fuelTypesPickerView release], self.fuelTypesPickerView = nil;
+	
+	[super viewDidUnload];
+}
+
+- (void)dealloc
+{
+	
+	
+	[super dealloc];
 }
 
 - (void)didReceiveMemoryWarning

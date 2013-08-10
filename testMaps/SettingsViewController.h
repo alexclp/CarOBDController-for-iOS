@@ -27,8 +27,6 @@
 @property (strong, nonatomic) NSArray *carModelsArray;
 @property (strong, nonatomic) NSArray *fuelTypesArray;
 
-@property (strong, nonatomic) IBOutlet UIToolbar *keyboardToolbar;
-
 @property (strong, nonatomic) IBOutlet UITextField *makeName;
 @property (strong, nonatomic) IBOutlet UITextField *modelName;
 @property (strong, nonatomic) IBOutlet UITextField *fuelType;
