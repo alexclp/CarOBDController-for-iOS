@@ -223,12 +223,14 @@
 
 - (void)viewDidUnload
 {
+	[self.scanTool release], self.scanTool = nil;
 	
 	[super viewDidUnload];
 }
 
 - (void)dealloc
 {
+	[self.scanTool release], self.scanTool = nil;
 	
 	[super dealloc];
 }
