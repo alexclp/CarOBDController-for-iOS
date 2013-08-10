@@ -40,7 +40,10 @@
 	NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
 	[formatter setDateFormat:format];
 	
-	return [formatter stringFromDate:date];
+	NSString *result = [formatter stringFromDate:date];
+	[formatter release];
+	
+	return result;
 }
 
 - (NSDate *)getDateFromString:(NSString *)string withFormat:(NSString *)format
@@ -48,7 +51,10 @@
 	NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
 	[formatter setDateFormat:format];
 	
-	return [formatter dateFromString:format];
+	NSDate *result = [formatter dateFromString:string];
+	[formatter release];
+	
+	return result;
 }
 
 - (void)selectedExpirationDate
@@ -160,6 +166,34 @@
 	self.navigationController.navigationBarHidden = NO;
 	
 	[super viewWillDisappear:animated];
+}
+
+- (void)viewDidUnload
+{
+	[self.delegate release], self.delegate = nil;
+	[self.datePicker release], self.datePicker = nil;
+	[self.formData release], self.formData = nil;
+	[self.keyboardControls release], self.keyboardControls = nil;
+	
+	[self.name release], self.name = nil;
+	[self.expirationDate release], self.expirationDate = nil;
+	[self.description release], self.description = nil;
+	
+	[super viewDidUnload];
+}
+
+- (void)dealloc
+{
+	[self.delegate release], self.delegate = nil;
+	[self.datePicker release], self.datePicker = nil;
+	[self.formData release], self.formData = nil;
+	[self.keyboardControls release], self.keyboardControls = nil;
+	
+	[self.name release], self.name = nil;
+	[self.expirationDate release], self.expirationDate = nil;
+	[self.description release], self.description = nil;
+	
+	[super dealloc];
 }
 
 - (void)didReceiveMemoryWarning
