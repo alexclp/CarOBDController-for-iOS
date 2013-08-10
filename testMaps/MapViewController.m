@@ -40,7 +40,7 @@
 	for (TrafficData *tdata in self.carDataArray) {
 		CLLocationDegrees latitude = tdata.latitude.doubleValue;
 		CLLocationDegrees longitude = tdata.longitude.doubleValue;
-		CLLocation *location = [[CLLocation alloc] initWithLatitude:latitude longitude:longitude];
+		CLLocation *location = [[[CLLocation alloc] initWithLatitude:latitude longitude:longitude] autorelease];
 		[arrayToAdd addObject:location];
 	}
 	return arrayToAdd;
@@ -82,6 +82,8 @@
 		[pin setPinColor:(csAnnotation.annotationType == CSMapAnnotationTypeEnd) ? MKPinAnnotationColorRed : MKPinAnnotationColorGreen];
 		
 		annotationView = pin;
+		
+		[pin release];
 	}
 	
 	[annotationView setEnabled:YES];
@@ -103,44 +105,10 @@
 	self.placeMark = [[CLPlacemark alloc] init];
 	
 	self.carDataArray = [[NSArray alloc] initWithArray:[[CarInfoDatabase database] getDataBaseInfoWithSessionID:self.session]];
-//	NSLog(@"cardata = %@", self.carDataArray);
 	
 	NSMutableArray *points = [[NSMutableArray alloc] initWithArray:[self getArrayOfPoints]];
-	CLLocation *firstPoint = [points objectAtIndex:0];
-	CLLocation *lastPoint = [points objectAtIndex:points.count - 1];
 	
-	[self.geoCoder reverseGeocodeLocation:firstPoint completionHandler:^(NSArray *placemarks, NSError *error) {
-        NSLog(@"Found placemarks: %@, error: %@", placemarks, error);
-        if (error == nil && [placemarks count] > 0) {
-            self.placeMark = [placemarks lastObject];
-            NSString *string = [NSString stringWithFormat:@"%@ %@\n%@ %@\n%@\n%@",
-                                 placeMark.subThoroughfare, placeMark.thoroughfare,
-                                 placeMark.postalCode, placeMark.locality,
-                                 placeMark.administrativeArea,
-                                 placeMark.country];
-			NSLog(@"string = %@", string);
-        } else {
-            NSLog(@"%@", error.debugDescription);
-        }
-    } ];
-
-	[self.geoCoder reverseGeocodeLocation:lastPoint completionHandler:^(NSArray *placemarks, NSError *error) {
-        NSLog(@"Found placemarks: %@, error: %@", placemarks, error);
-        if (error == nil && [placemarks count] > 0) {
-            self.placeMark = [placemarks lastObject];
-            NSString *string = [NSString stringWithFormat:@"%@ %@\n%@ %@\n%@\n%@",
-								placeMark.subThoroughfare, placeMark.thoroughfare,
-								placeMark.postalCode, placeMark.locality,
-								placeMark.administrativeArea,
-								placeMark.country];
-			NSLog(@"string = %@", string);
-        } else {
-            NSLog(@"%@", error.debugDescription);
-        }
-    } ];
-
-	
-	if (points.count > 0) {
+		if (points.count > 0) {
 		//
 		// Create our map view and add it as as subview.
 		//
@@ -166,6 +134,32 @@
 		[self.mapView addAnnotation:annotation];
 		self.routeView = [[CSMapRouteLayerView alloc] initWithRoute:points mapView:self.mapView];
 	}
+	[points release];
+}
+
+- (void)viewDidUnload
+{
+	[self.mapView release], self.mapView = nil;
+	[self.routeView release], self.routeView = nil;
+	[self.carDataArray release], self.carDataArray = nil;
+	[self.session release], self.session = nil;
+	[self.geoCoder release], self.geoCoder = nil;
+	[self.placeMark release], self.placeMark = nil;
+	
+	[super viewDidUnload];
+}
+
+- (void)dealloc
+{
+	[self.mapView release], self.mapView = nil;
+	[self.routeView release], self.routeView = nil;
+	[self.carDataArray release], self.carDataArray = nil;
+	[self.session release], self.session = nil;
+	[self.geoCoder release], self.geoCoder = nil;
+	[self.placeMark release], self.placeMark = nil;
+
+	
+	[super dealloc];
 }
 
 - (void)didReceiveMemoryWarning
