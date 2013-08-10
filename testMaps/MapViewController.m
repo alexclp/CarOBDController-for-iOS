@@ -82,8 +82,6 @@
 		[pin setPinColor:(csAnnotation.annotationType == CSMapAnnotationTypeEnd) ? MKPinAnnotationColorRed : MKPinAnnotationColorGreen];
 		
 		annotationView = pin;
-		
-		[pin release];
 	}
 	
 	[annotationView setEnabled:YES];
@@ -139,7 +137,7 @@
 
 - (void)viewDidUnload
 {
-	[self.mapView release], self.mapView = nil;
+//	[self.mapView release], self.mapView = nil;
 	[self.routeView release], self.routeView = nil;
 	[self.carDataArray release], self.carDataArray = nil;
 	[self.session release], self.session = nil;
@@ -150,7 +148,7 @@
 
 - (void)dealloc
 {
-	[self.mapView release], self.mapView = nil;
+//	[self.mapView release], self.mapView = nil;
 	[self.routeView release], self.routeView = nil;
 	[self.carDataArray release], self.carDataArray = nil;
 	[self.session release], self.session = nil;

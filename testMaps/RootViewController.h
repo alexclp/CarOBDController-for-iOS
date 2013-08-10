@@ -14,43 +14,43 @@
 
 @interface RootViewController : UIViewController <CarParkedResponse>
 
-@property (strong, nonatomic) IBOutlet UILabel *ownerName;
+@property (retain, nonatomic) IBOutlet UILabel *ownerName;
 
-@property (strong, nonatomic) IBOutlet UIImageView *connectionStatusImage;
+@property (retain, nonatomic) IBOutlet UIImageView *connectionStatusImage;
 
-@property (strong, nonatomic) IBOutlet UILabel *fFirstAddressLabel;
-@property (strong, nonatomic) IBOutlet UILabel *fSecondAddressLabel;
-@property (strong, nonatomic) IBOutlet UILabel *fLength;
-@property (strong, nonatomic) IBOutlet UILabel *fSpeed;
+@property (retain, nonatomic) IBOutlet UILabel *fFirstAddressLabel;
+@property (retain, nonatomic) IBOutlet UILabel *fSecondAddressLabel;
+@property (retain, nonatomic) IBOutlet UILabel *fLength;
+@property (retain, nonatomic) IBOutlet UILabel *fSpeed;
 
-@property (strong, nonatomic) IBOutlet UILabel *sFirstAddressLabel;
-@property (strong, nonatomic) IBOutlet UILabel *sSecondAddressLabel;
-@property (strong, nonatomic) IBOutlet UILabel *sLength;
-@property (strong, nonatomic) IBOutlet UILabel *sSpeed;
+@property (retain, nonatomic) IBOutlet UILabel *sFirstAddressLabel;
+@property (retain, nonatomic) IBOutlet UILabel *sSecondAddressLabel;
+@property (retain, nonatomic) IBOutlet UILabel *sLength;
+@property (retain, nonatomic) IBOutlet UILabel *sSpeed;
 
-@property (strong, nonatomic) IBOutlet UILabel *urgentToDo1;
-@property (strong, nonatomic) IBOutlet UILabel *urgentToDo2;
-@property (strong, nonatomic) IBOutlet UILabel *regularToDo1;
-@property (strong, nonatomic) IBOutlet UILabel *regularToDo2;
+@property (retain, nonatomic) IBOutlet UILabel *urgentToDo1;
+@property (retain, nonatomic) IBOutlet UILabel *urgentToDo2;
+@property (retain, nonatomic) IBOutlet UILabel *regularToDo1;
+@property (retain, nonatomic) IBOutlet UILabel *regularToDo2;
 
-@property (strong, nonatomic) IBOutlet UILabel *urgentDays1;
-@property (strong, nonatomic) IBOutlet UILabel *urgentDays2;
-@property (strong, nonatomic) IBOutlet UILabel *regularDays1;
-@property (strong, nonatomic) IBOutlet UILabel *regularDays2;
+@property (retain, nonatomic) IBOutlet UILabel *urgentDays1;
+@property (retain, nonatomic) IBOutlet UILabel *urgentDays2;
+@property (retain, nonatomic) IBOutlet UILabel *regularDays1;
+@property (retain, nonatomic) IBOutlet UILabel *regularDays2;
 
-@property (strong, nonatomic) IBOutlet UILabel *scoreLabel;
-@property (strong, nonatomic) IBOutlet UILabel *skillLabel;
+@property (retain, nonatomic) IBOutlet UILabel *scoreLabel;
+@property (retain, nonatomic) IBOutlet UILabel *skillLabel;
 
-@property (strong, nonatomic) IBOutlet UIImageView *dotRow1;
-@property (strong, nonatomic) IBOutlet UIImageView *dotRow2;
-@property (strong, nonatomic) IBOutlet UIImageView *dotRow3;
-@property (strong, nonatomic) IBOutlet UIImageView *dotRow4;
+@property (retain, nonatomic) IBOutlet UIImageView *dotRow1;
+@property (retain, nonatomic) IBOutlet UIImageView *dotRow2;
+@property (retain, nonatomic) IBOutlet UIImageView *dotRow3;
+@property (retain, nonatomic) IBOutlet UIImageView *dotRow4;
 
-@property (strong, nonatomic) IBOutlet UILabel *parkingLabel;
+@property (retain, nonatomic) IBOutlet UILabel *parkingLabel;
 
-@property (strong, nonatomic) IBOutlet STKSpinnerView *skillLevel;
+@property (retain, nonatomic) IBOutlet STKSpinnerView *skillLevel;
 
-@property (strong, nonatomic) CLPlacemark *parkingPlacemark;
+@property (retain, nonatomic) CLPlacemark *parkingPlacemark;
 
 - (IBAction)pushFirstSessionMaps:(UIButton *)buttton;
 - (IBAction)pushSecondSessionMaps:(UIButton *)button;

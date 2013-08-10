@@ -14,11 +14,11 @@
 
 @interface MapViewController : UIViewController <MKMapViewDelegate>
 
-@property (strong, nonatomic) MKMapView *mapView;
-@property (strong, nonatomic) CSMapRouteLayerView *routeView;
-@property (strong, nonatomic) NSArray *carDataArray;
-@property (strong, nonatomic) NSString *session;
-@property (strong, nonatomic) CLGeocoder *geoCoder;
-@property (strong, nonatomic) CLPlacemark *placeMark;
+@property (retain, nonatomic) MKMapView *mapView;
+@property (retain, nonatomic) CSMapRouteLayerView *routeView;
+@property (retain, nonatomic) NSArray *carDataArray;
+@property (retain, nonatomic) NSString *session;
+@property (retain, nonatomic) CLGeocoder *geoCoder;
+@property (retain, nonatomic) CLPlacemark *placeMark;
 
 @end

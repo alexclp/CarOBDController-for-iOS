@@ -10,11 +10,11 @@
 
 @interface SessionsViewController : UIViewController <UITableViewDataSource, UITableViewDelegate>
 
-@property (strong, nonatomic) IBOutlet UITableView *tableView;
+@property (retain, nonatomic) IBOutlet UITableView *tableView;
 @property (assign, nonatomic) NSInteger numberOfSessions;
-@property (strong, nonatomic) NSMutableArray *averageSpeeds;
-@property (strong, nonatomic) NSMutableArray *distancesArray;
-@property (strong, nonatomic) NSArray *accelerationsArray;
-@property (strong, nonatomic) NSArray *sessionsArray;
+@property (retain, nonatomic) NSMutableArray *averageSpeeds;
+@property (retain, nonatomic) NSMutableArray *distancesArray;
+@property (retain, nonatomic) NSArray *accelerationsArray;
+@property (retain, nonatomic) NSArray *sessionsArray;
 
 @end

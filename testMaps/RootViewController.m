@@ -405,6 +405,7 @@
 - (void)viewWillAppear:(BOOL)animated
 {
 	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(connectedToOBD) name:@"ConnectedToOBD" object:nil];
+	[self.navigationController setNavigationBarHidden:NO];
 	[self setUpTimeline];
 	[self getCarDocs];
 	[self setUpToDos];
@@ -451,6 +452,7 @@
 	
 	[super viewDidUnload];
 }
+ 
 
 - (void)dealloc
 {

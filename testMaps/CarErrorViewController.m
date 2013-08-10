@@ -218,15 +218,15 @@
 
 - (void)viewDidAppear:(BOOL)animated
 {
-	[self startScan];
 	[self.navigationController setNavigationBarHidden:YES];
+	[self startScan];
 	[super viewDidAppear:animated];
 }
 
 - (void)viewDidDisappear:(BOOL)animated
 {
-	[self stopScan];
 	[self.navigationController setNavigationBarHidden:NO];
+	[self stopScan];
 	[super viewDidDisappear:animated];
 }
 

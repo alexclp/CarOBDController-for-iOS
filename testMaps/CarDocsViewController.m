@@ -301,9 +301,6 @@
 	[self.toDoRaw release], self.toDoRaw = nil;
 	[self.toDosByDates release], self.toDosByDates = nil;
 	[self.toDosByTitles release], self.toDosByTitles = nil;
-	if (self.dates.retainCount > 0) {
-		[self.dates release], self.dates = nil;
-	}
 	[self.buttonData release], self.buttonData = nil;
 	[self.buttons release], self.buttons = nil;
 	
@@ -316,9 +313,6 @@
 	[self.toDoRaw release], self.toDoRaw = nil;
 	[self.toDosByDates release], self.toDosByDates = nil;
 	[self.toDosByTitles release], self.toDosByTitles = nil;
-	if (self.dates.retainCount > 0) {
-		[self.dates release], self.dates = nil;
-	}
 	[self.buttonData release], self.buttonData = nil;
 	[self.buttons release], self.buttons = nil;
 	

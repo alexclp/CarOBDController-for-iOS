@@ -14,7 +14,7 @@
 
 @interface CarDocsViewController : SideSwipeTableViewController <ToDoDelegate, UITableViewDataSource, UITableViewDelegate, HHPanningTableViewCellDelegate>
 
-@property (strong, nonatomic) IBOutlet UITableView *tableView;
+@property (retain, nonatomic) IBOutlet UITableView *tableView;
 
 - (IBAction)backButtonPressed:(UIButton *)button;
 - (IBAction)addDoc:(UIButton *)button;

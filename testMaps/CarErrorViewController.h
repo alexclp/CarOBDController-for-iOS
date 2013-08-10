@@ -12,11 +12,11 @@
 
 @interface CarErrorViewController : UIViewController <FLScanToolDelegate, UITextFieldDelegate, BSKeyboardControlsDelegate>
 
-@property (strong, nonatomic) FLScanTool *scanTool;
-@property (strong, nonatomic) BSKeyboardControls *keyboardControls;
+@property (retain, nonatomic) FLScanTool *scanTool;
+@property (retain, nonatomic) BSKeyboardControls *keyboardControls;
 
-@property (strong, nonatomic) IBOutlet UITextField *errorCode;
-@property (strong, nonatomic) IBOutlet UILabel *errorDescrption;
+@property (retain, nonatomic) IBOutlet UITextField *errorCode;
+@property (retain, nonatomic) IBOutlet UILabel *errorDescrption;
 
 - (IBAction)callMechanic:(UIButton *)button;
 - (IBAction)backButtonPressed:(UIButton *)button;
