@@ -64,16 +64,18 @@
 
 - (IBAction)formDone:(UIButton *)button
 {
+	if (!self.name.text || !self.expirationDate.text ||self.description.text) {
+		UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Atentie!" message:@"Completati toate campurile!" delegate:self cancelButtonTitle:@"OK" otherButtonTitles:nil];
+		[alertView show];
+		[alertView release];
+		
+		return;
+	}
 	[self.formData setObject:self.name.text forKey:@"name"];
 	[self.formData setObject:self.expirationDate.text forKey:@"expirationDate"];
 	[self.formData setObject:self.description.text forKey:@"description"];
 	[self.formData setObject:[self getStringFromDate:[NSDate date] withFormat:@"dd/MM/yyyy"] forKey:@"initialDate"];
-	
-	if (!self.name.text || !self.expirationDate.text) {
-		UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Atentie!" message:@"Completati toate campurile!" delegate:self cancelButtonTitle:@"OK" otherButtonTitles:nil];
-		[alertView show];
-		[alertView release];
-	}
+
 	if (self.initial) {
 		[[CarInfoDatabase database] insertToDo:self.formData];
 	} else {
