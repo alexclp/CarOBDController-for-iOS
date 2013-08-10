@@ -170,10 +170,7 @@
 
 - (void)viewDidUnload
 {
-	[self.delegate release], self.delegate = nil;
 	[self.datePicker release], self.datePicker = nil;
-	[self.formData release], self.formData = nil;
-	[self.keyboardControls release], self.keyboardControls = nil;
 	
 	[self.name release], self.name = nil;
 	[self.expirationDate release], self.expirationDate = nil;
@@ -184,10 +181,7 @@
 
 - (void)dealloc
 {
-	[self.delegate release], self.delegate = nil;
 	[self.datePicker release], self.datePicker = nil;
-	[self.formData release], self.formData = nil;
-	[self.keyboardControls release], self.keyboardControls = nil;
 	
 	[self.name release], self.name = nil;
 	[self.expirationDate release], self.expirationDate = nil;

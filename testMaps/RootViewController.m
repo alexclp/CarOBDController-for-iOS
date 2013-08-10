@@ -405,6 +405,9 @@
 - (void)viewWillAppear:(BOOL)animated
 {
 	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(connectedToOBD) name:@"ConnectedToOBD" object:nil];
+	[self setUpTimeline];
+	[self getCarDocs];
+	[self setUpToDos];
 }
 
 - (void)viewWillDisappear:(BOOL)animated
@@ -418,7 +421,7 @@
 	[self.placemark release], self.placemark = nil;
 	[self.geocoder release], self.geocoder = nil;
 	[self.dateDocs release], self.dateDocs = nil;
-	[self.sortedDocs release], self.sortedDocs = nil;
+//	[self.sortedDocs release], self.sortedDocs = nil;
 	
 	[self.ownerName release], self.ownerName = nil;
 	[self.fFirstAddressLabel release], self.fFirstAddressLabel = nil;
@@ -455,7 +458,7 @@
 	[self.placemark release], self.placemark = nil;
 	[self.geocoder release], self.geocoder = nil;
 	[self.dateDocs release], self.dateDocs = nil;
-	[self.sortedDocs release], self.sortedDocs = nil;
+//	[self.sortedDocs release], self.sortedDocs = nil;
 	
 	[self.ownerName release], self.ownerName = nil;
 	[self.fFirstAddressLabel release], self.fFirstAddressLabel = nil;

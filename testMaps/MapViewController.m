@@ -144,7 +144,6 @@
 	[self.carDataArray release], self.carDataArray = nil;
 	[self.session release], self.session = nil;
 	[self.geoCoder release], self.geoCoder = nil;
-	[self.placeMark release], self.placeMark = nil;
 	
 	[super viewDidUnload];
 }
@@ -156,8 +155,6 @@
 	[self.carDataArray release], self.carDataArray = nil;
 	[self.session release], self.session = nil;
 	[self.geoCoder release], self.geoCoder = nil;
-	[self.placeMark release], self.placeMark = nil;
-
 	
 	[super dealloc];
 }
