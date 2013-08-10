@@ -53,7 +53,10 @@
 	NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
 	[formatter setDateFormat:format];
 	
-	return [formatter stringFromDate:date];
+	NSString *result = [formatter stringFromDate:date];
+	[formatter release];
+	
+	return result;
 }
 
 - (NSDate *)getDateFromString:(NSString *)string withFormat:(NSString *)format
@@ -61,7 +64,10 @@
 	NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
 	[formatter setDateFormat:format];
 	
-	return [formatter dateFromString:string];
+	NSDate *result = [formatter dateFromString:string];
+	[formatter release];
+	
+	return result;
 }
 
 
@@ -90,6 +96,8 @@
 	
 	NSDate *finalDate = [formatter dateFromString:date];
 	NSTimeInterval interval = [finalDate timeIntervalSinceNow];
+	
+	[formatter release];
 	
 	return [NSString stringWithFormat:@"%d", (int)interval/86400];
 }
@@ -138,6 +146,7 @@
 	[dictionary setObject:[toDo objectForKey:@"rowID"] forKey:@"rowID"];
 	
 	[[CarInfoDatabase database] updateToDoWithInfo:dictionary];
+	[dictionary release];
 }
 
 #pragma mark To Do Delegate
@@ -167,6 +176,7 @@
 	vc.delegate = self;
 	
 	[self.navigationController pushViewController:vc animated:YES];
+	[vc release];
 }
 
 - (IBAction)deleteDoc:(UIButton *)button
@@ -187,7 +197,7 @@
 	UITableViewCell *cell = [self.tableView cellForRowAtIndexPath:indexPath];
 	
 	if ([cell isKindOfClass:[SubclassToDoCell class]]) {
-		SubclassToDoCell *panningTableViewCell = (SubclassToDoCell*)cell;
+		SubclassToDoCell *panningTableViewCell = (SubclassToDoCell *)cell;
 		
 		if ([panningTableViewCell isDrawerRevealed]) {
 			return nil;
@@ -211,8 +221,6 @@
 	ToDoCustomCell *cell = [self.tableView dequeueReusableCellWithIdentifier:cellIdentifier];
 	if (cell == nil) {
 		cell = (SubclassToDoCell *)[SubclassToDoCell cellFromNibNamed:@"SubclassToDoCell"];
-		UIView *drawerView = [[UIView alloc] initWithFrame:cell.frame];
-		drawerView.backgroundColor = [UIColor greenColor];
 	}
 	
 	cell.supressDeleteButton = ![self gestureRecognizersSupported];
@@ -276,17 +284,41 @@
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
 	
-	[self.tableView registerNib:[UINib nibWithNibName:@"SubclassToDoCell"
-											   bundle:nil] forCellReuseIdentifier:@"ToDoCell"];
 	NSString *imagePath = [[NSBundle mainBundle] pathForResource:@"Evoque-Background@2x" ofType:@"png"];
 	self.view.backgroundColor = [UIColor colorWithPatternImage:[UIImage imageWithContentsOfFile:imagePath]];
 
 	[self getDataFromDatabase];
 	
-	buttons = [[NSMutableArray alloc] initWithCapacity:4];
+	self.buttons = [[NSMutableArray alloc] initWithCapacity:4];
 	
 	self.sideSwipeView = [[UIView alloc] initWithFrame:CGRectMake(self.tableView.frame.origin.x/100, self.tableView.frame.origin.y/100, self.tableView.frame.size.width, 50)];
 	[self setupSideSwipeView];
+}
+
+- (void)viewDidUnload
+{
+	[self.tableView release], self.tableView = nil;
+	[self.toDoRaw release], self.toDoRaw = nil;
+	[self.toDosByDates release], self.toDosByDates = nil;
+	[self.toDosByTitles release], self.toDosByTitles = nil;
+	[self.dates release], self.dates = nil;
+	[self.buttonData release], self.buttonData = nil;
+	[self.buttons release], self.buttons = nil;
+	
+	[super viewDidUnload];
+}
+
+- (void)dealloc
+{
+	[self.tableView release], self.tableView = nil;
+	[self.toDoRaw release], self.toDoRaw = nil;
+	[self.toDosByDates release], self.toDosByDates = nil;
+	[self.toDosByTitles release], self.toDosByTitles = nil;
+	[self.dates release], self.dates = nil;
+	[self.buttonData release], self.buttonData = nil;
+	[self.buttons release], self.buttons = nil;
+	
+	[super dealloc];
 }
 
 - (void)didReceiveMemoryWarning
