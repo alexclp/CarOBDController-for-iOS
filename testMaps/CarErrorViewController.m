@@ -230,6 +230,26 @@
 	[super viewDidDisappear:animated];
 }
 
+- (void)viewDidUnload
+{
+	[self.scanTool release], self.scanTool = nil;
+	[self.keyboardControls release], self.keyboardControls = nil;
+	[self.errorCode release], self.errorCode = nil;
+	[self.errorDescrption release], self.errorDescrption = nil;
+	
+	[super viewDidUnload];
+}
+
+- (void)dealloc
+{
+	[self.scanTool release], self.scanTool = nil;
+	[self.keyboardControls release], self.keyboardControls = nil;
+	[self.errorCode release], self.errorCode = nil;
+	[self.errorDescrption release], self.errorDescrption = nil;
+	
+	[super dealloc];
+}
+
 - (void)didReceiveMemoryWarning
 {
     [super didReceiveMemoryWarning];
