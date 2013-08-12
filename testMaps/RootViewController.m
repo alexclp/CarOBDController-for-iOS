@@ -403,6 +403,18 @@
 	UIBarButtonItem *testingButton = [[UIBarButtonItem alloc] initWithTitle:@"Testing" style:UIBarButtonItemStyleBordered target:self action:@selector(testingMode)];
 	self.navigationItem.rightBarButtonItem = testingButton;
 	[testingButton release];
+	
+	
+	// If Iphone/iPod Touch
+	if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPhone) {
+		// If iPhone 5 or new iPod Touch
+		if([UIScreen mainScreen].bounds.size.height == 568){
+			RootViewController *myViewController = [[RootViewController alloc] initWithNibName:@"RootViewController" bundle:nil];
+		} else{
+			// Regular iPhone
+			RootViewController *myViewController = [[RootViewController alloc] initWithNibName:@"RootViewController@3.5" bundle:nil];
+		}
+	}
 }
 
 - (void)viewWillAppear:(BOOL)animated
