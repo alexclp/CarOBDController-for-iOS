@@ -24,6 +24,8 @@
 @synthesize session;
 @synthesize geoCoder;
 @synthesize placeMark;
+@synthesize backButton;
+@synthesize backButtonImage;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -91,6 +93,12 @@
 	
 }
 
+#pragma mark User Interaction
+
+- (IBAction)backButtonPressed:(UIButton *)button
+{
+	[self.navigationController popViewControllerAnimated:YES];
+}
 
 #pragma mark View Lifecycle
 
@@ -133,6 +141,33 @@
 		self.routeView = [[CSMapRouteLayerView alloc] initWithRoute:points mapView:self.mapView];
 	}
 	[points release];
+	
+	self.backButtonImage = [[UIImageView alloc] initWithFrame:CGRectMake(248.0, 9.0, 52.0, 49.0)];
+	self.backButtonImage.image = [UIImage imageNamed:@"Back@2x.png"];
+	self.backButtonImage.contentMode = UIViewContentModeCenter;
+	[self.mapView addSubview:self.backButtonImage];
+	
+	self.backButton = [UIButton buttonWithType:UIButtonTypeCustom];
+	[self.backButton addTarget:self action:@selector(backButtonPressed:) forControlEvents:UIControlEventTouchUpInside];
+	self.backButton.titleLabel.text = @"";
+	self.backButton.frame = CGRectMake(248.0, 9.0, 52.0, 49.0);
+	[self.mapView addSubview:self.backButton];
+	
+}
+
+- (void)viewWillAppear:(BOOL)animated
+{
+	[self.navigationController setNavigationBarHidden:YES];
+	
+	[super viewWillAppear:animated];
+	
+}
+
+- (void)viewWillDisappear:(BOOL)animated
+{
+	[self.navigationController setNavigationBarHidden:NO];
+	
+	[super viewWillDisappear:animated];
 }
 
 - (void)viewDidUnload

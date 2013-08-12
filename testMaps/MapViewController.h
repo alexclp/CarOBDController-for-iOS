@@ -21,4 +21,9 @@
 @property (retain, nonatomic) CLGeocoder *geoCoder;
 @property (retain, nonatomic) CLPlacemark *placeMark;
 
+@property (retain, nonatomic) UIButton *backButton;
+@property (retain, nonatomic) UIImageView *backButtonImage;
+
+- (IBAction)backButtonPressed:(UIButton *)button;
+
 @end
