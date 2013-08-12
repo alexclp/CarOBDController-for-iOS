@@ -161,6 +161,7 @@
 		FA55B1321775CED10019DF23 /* CFNetwork.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA55B1311775CED00019DF23 /* CFNetwork.framework */; };
 		FA55B1371775D4CC0019DF23 /* ModalViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA55B1351775D4CB0019DF23 /* ModalViewController.m */; };
 		FA55B1381775D4CC0019DF23 /* ModalViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA55B1361775D4CB0019DF23 /* ModalViewController.xib */; };
+		FA6E0C2717B9923300283C26 /* RootViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA6E0C2617B9923300283C26 /* RootViewController.xib */; };
 		FA79348F178EDDE100A46761 /* FindMyCarViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA79348D178EDDE100A46761 /* FindMyCarViewController.m */; };
 		FA793490178EDDE100A46761 /* FindMyCarViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA79348E178EDDE100A46761 /* FindMyCarViewController.xib */; };
 		FA808EE8179413D700DB840A /* RoundProgressBar.m in Sources */ = {isa = PBXBuildFile; fileRef = FA808EE7179413D700DB840A /* RoundProgressBar.m */; };
@@ -390,6 +391,7 @@
 		FA55B1341775D4CB0019DF23 /* ModalViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ModalViewController.h; sourceTree = "<group>"; };
 		FA55B1351775D4CB0019DF23 /* ModalViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ModalViewController.m; sourceTree = "<group>"; };
 		FA55B1361775D4CB0019DF23 /* ModalViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = ModalViewController.xib; sourceTree = "<group>"; };
+		FA6E0C2617B9923300283C26 /* RootViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = RootViewController.xib; sourceTree = "<group>"; };
 		FA79348C178EDDE100A46761 /* FindMyCarViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FindMyCarViewController.h; sourceTree = "<group>"; };
 		FA79348D178EDDE100A46761 /* FindMyCarViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FindMyCarViewController.m; sourceTree = "<group>"; };
 		FA79348E178EDDE100A46761 /* FindMyCarViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = FindMyCarViewController.xib; sourceTree = "<group>"; };
@@ -622,6 +624,7 @@
 				FA96332F1779B5BE00849035 /* RootViewController.h */,
 				FA9633301779B5BE00849035 /* RootViewController.m */,
 				FA36BEB317B8FC0800157177 /* RootViewController@3.5.xib */,
+				FA6E0C2617B9923300283C26 /* RootViewController.xib */,
 				FA79348C178EDDE100A46761 /* FindMyCarViewController.h */,
 				FA79348D178EDDE100A46761 /* FindMyCarViewController.m */,
 				FA79348E178EDDE100A46761 /* FindMyCarViewController.xib */,
@@ -1091,6 +1094,7 @@
 				FA42056217B5102200DFA005 /* Connection-ON.png in Resources */,
 				FA42056417B5126100DFA005 /* Timeline-2.png in Resources */,
 				FA36BEB417B8FC0800157177 /* RootViewController@3.5.xib in Resources */,
+				FA6E0C2717B9923300283C26 /* RootViewController.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

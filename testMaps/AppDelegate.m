@@ -12,6 +12,8 @@
 #import "IQKeyBoardManager.h"
 #import "CustomNavController.h"
 
+#define IS_IPHONE_5 ( fabs( ( double )[ [ UIScreen mainScreen ] bounds ].size.height - ( double )568 ) < DBL_EPSILON )
+
 @implementation AppDelegate
 
 
@@ -37,7 +39,12 @@
 	
 	if ([[NSUserDefaults standardUserDefaults] boolForKey:@"HasLaunchedOnce"]) {
         // app already launched
-		CustomNavController *frontViewController = [[CustomNavController alloc] initWithRootViewController:[[RootViewController alloc] initWithNibName:@"RootViewController@3.5" bundle:[NSBundle mainBundle]]];
+		CustomNavController *frontViewController = nil;
+		if (IS_IPHONE_5 ) {
+			frontViewController = [[CustomNavController alloc] initWithRootViewController:[[RootViewController alloc] initWithNibName:@"RootViewController" bundle:[NSBundle mainBundle]]];
+		} else {
+			frontViewController = [[CustomNavController alloc] initWithRootViewController:[[RootViewController alloc] initWithNibName:@"RootViewController@3.5" bundle:[NSBundle mainBundle]]];
+		}
 		self.window.rootViewController = frontViewController;
 		[self.window addSubview:frontViewController.view];
 	} else {
