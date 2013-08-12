@@ -37,7 +37,7 @@
 	
 	if ([[NSUserDefaults standardUserDefaults] boolForKey:@"HasLaunchedOnce"]) {
         // app already launched
-		CustomNavController *frontViewController = [[CustomNavController alloc] initWithRootViewController:[[RootViewController alloc] init]];
+		CustomNavController *frontViewController = [[CustomNavController alloc] initWithRootViewController:[[RootViewController alloc] initWithNibName:@"RootViewController@3.5" bundle:[NSBundle mainBundle]]];
 		self.window.rootViewController = frontViewController;
 		[self.window addSubview:frontViewController.view];
 	} else {

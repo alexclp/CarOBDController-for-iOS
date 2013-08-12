@@ -169,7 +169,6 @@
 		FA849DA817A9389F0027BAE8 /* IQSegmentedNextPrevious.m in Sources */ = {isa = PBXBuildFile; fileRef = FA849DA617A9389F0027BAE8 /* IQSegmentedNextPrevious.m */; };
 		FA96332E1778668A00849035 /* CarData.db in Resources */ = {isa = PBXBuildFile; fileRef = FA96332D1778668A00849035 /* CarData.db */; };
 		FA9633321779B5BE00849035 /* RootViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA9633301779B5BE00849035 /* RootViewController.m */; };
-		FA9633331779B5BE00849035 /* RootViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA9633311779B5BE00849035 /* RootViewController.xib */; };
 		FA9633371779DA6E00849035 /* SessionsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA9633351779DA6D00849035 /* SessionsViewController.m */; };
 		FA9633381779DA6E00849035 /* SessionsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA9633361779DA6E00849035 /* SessionsViewController.xib */; };
 		FA96333C1779DF8300849035 /* SessionCustomCell.m in Sources */ = {isa = PBXBuildFile; fileRef = FA96333B1779DF8300849035 /* SessionCustomCell.m */; };
@@ -405,7 +404,6 @@
 		FA96332D1778668A00849035 /* CarData.db */ = {isa = PBXFileReference; lastKnownFileType = file; path = CarData.db; sourceTree = "<group>"; };
 		FA96332F1779B5BE00849035 /* RootViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RootViewController.h; sourceTree = "<group>"; };
 		FA9633301779B5BE00849035 /* RootViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RootViewController.m; sourceTree = "<group>"; };
-		FA9633311779B5BE00849035 /* RootViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = RootViewController.xib; sourceTree = "<group>"; };
 		FA9633341779DA6D00849035 /* SessionsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SessionsViewController.h; sourceTree = "<group>"; };
 		FA9633351779DA6D00849035 /* SessionsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SessionsViewController.m; sourceTree = "<group>"; };
 		FA9633361779DA6E00849035 /* SessionsViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = SessionsViewController.xib; sourceTree = "<group>"; };
@@ -623,7 +621,6 @@
 				FA4EBCBB17B468B40088D5C8 /* CustomNavController.m */,
 				FA96332F1779B5BE00849035 /* RootViewController.h */,
 				FA9633301779B5BE00849035 /* RootViewController.m */,
-				FA9633311779B5BE00849035 /* RootViewController.xib */,
 				FA36BEB317B8FC0800157177 /* RootViewController@3.5.xib */,
 				FA79348C178EDDE100A46761 /* FindMyCarViewController.h */,
 				FA79348D178EDDE100A46761 /* FindMyCarViewController.m */,
@@ -997,7 +994,6 @@
 				FA55B12B1775CE550019DF23 /* MainViewController.xib in Resources */,
 				FA55B1381775D4CC0019DF23 /* ModalViewController.xib in Resources */,
 				FA96332E1778668A00849035 /* CarData.db in Resources */,
-				FA9633331779B5BE00849035 /* RootViewController.xib in Resources */,
 				FA9633381779DA6E00849035 /* SessionsViewController.xib in Resources */,
 				FA9633411779DFC600849035 /* SubclassSessionCell.xib in Resources */,
 				FA4874A3177A680000F9C023 /* CarDocsViewController.xib in Resources */,
