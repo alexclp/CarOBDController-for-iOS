@@ -69,6 +69,7 @@
 		FA36A30317A7ED0D00471018 /* Save-Button@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA36A2FB17A7ED0D00471018 /* Save-Button@2x.png */; };
 		FA36A30417A7ED0D00471018 /* Year.png in Resources */ = {isa = PBXBuildFile; fileRef = FA36A2FC17A7ED0D00471018 /* Year.png */; };
 		FA36A30517A7ED0D00471018 /* Year@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA36A2FD17A7ED0D00471018 /* Year@2x.png */; };
+		FA36BEB417B8FC0800157177 /* RootViewController@3.5.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA36BEB317B8FC0800157177 /* RootViewController@3.5.xib */; };
 		FA42055D17B5052100DFA005 /* Connection-OFF.png in Resources */ = {isa = PBXBuildFile; fileRef = FA42055B17B5052100DFA005 /* Connection-OFF.png */; };
 		FA42056017B5059200DFA005 /* SettingsNewFlat.png in Resources */ = {isa = PBXBuildFile; fileRef = FA42055F17B5059200DFA005 /* SettingsNewFlat.png */; };
 		FA42056217B5102200DFA005 /* Connection-ON.png in Resources */ = {isa = PBXBuildFile; fileRef = FA42056117B5101E00DFA005 /* Connection-ON.png */; };
@@ -256,6 +257,7 @@
 		FA36A2FB17A7ED0D00471018 /* Save-Button@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Save-Button@2x.png"; sourceTree = "<group>"; };
 		FA36A2FC17A7ED0D00471018 /* Year.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Year.png; sourceTree = "<group>"; };
 		FA36A2FD17A7ED0D00471018 /* Year@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Year@2x.png"; sourceTree = "<group>"; };
+		FA36BEB317B8FC0800157177 /* RootViewController@3.5.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = "RootViewController@3.5.xib"; sourceTree = "<group>"; };
 		FA42055B17B5052100DFA005 /* Connection-OFF.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Connection-OFF.png"; sourceTree = "<group>"; };
 		FA42055F17B5059200DFA005 /* SettingsNewFlat.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SettingsNewFlat.png; sourceTree = "<group>"; };
 		FA42056117B5101E00DFA005 /* Connection-ON.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Connection-ON.png"; sourceTree = "<group>"; };
@@ -622,6 +624,7 @@
 				FA96332F1779B5BE00849035 /* RootViewController.h */,
 				FA9633301779B5BE00849035 /* RootViewController.m */,
 				FA9633311779B5BE00849035 /* RootViewController.xib */,
+				FA36BEB317B8FC0800157177 /* RootViewController@3.5.xib */,
 				FA79348C178EDDE100A46761 /* FindMyCarViewController.h */,
 				FA79348D178EDDE100A46761 /* FindMyCarViewController.m */,
 				FA79348E178EDDE100A46761 /* FindMyCarViewController.xib */,
@@ -1091,6 +1094,7 @@
 				FA42056017B5059200DFA005 /* SettingsNewFlat.png in Resources */,
 				FA42056217B5102200DFA005 /* Connection-ON.png in Resources */,
 				FA42056417B5126100DFA005 /* Timeline-2.png in Resources */,
+				FA36BEB417B8FC0800157177 /* RootViewController@3.5.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
