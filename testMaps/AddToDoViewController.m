@@ -64,7 +64,7 @@
 
 - (IBAction)formDone:(UIButton *)button
 {
-	if (!self.name.text || !self.expirationDate.text ||self.description.text) {
+	if (!self.name.text || !self.expirationDate.text || !self.description.text) {
 		UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Atentie!" message:@"Completati toate campurile!" delegate:self cancelButtonTitle:@"OK" otherButtonTitles:nil];
 		[alertView show];
 		[alertView release];
