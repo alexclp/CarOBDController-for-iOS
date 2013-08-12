@@ -14,6 +14,7 @@
 #import "RootViewController.h"
 
 #define kOFFSET_FOR_KEYBOARD 80.0
+#define IS_IPHONE_5 ( fabs( ( double )[ [ UIScreen mainScreen ] bounds ].size.height - ( double )568 ) < DBL_EPSILON )
 
 @interface SettingsViewController ()
 
@@ -172,11 +173,17 @@
 //	Save data, then pop view controller
 	if (first) {
 		[[CarInfoDatabase database] insertCar:self.carInfo];
+		
+		if (IS_IPHONE_5) {
+			[self.navigationController pushViewController:[[RootViewController alloc] initWithNibName:@"RootViewController" bundle:nil] animated:YES];
+		} else {
+			[self.navigationController pushViewController:[[RootViewController alloc] initWithNibName:@"RootViewController@3.5" bundle:nil] animated:YES];
+		}
+		
 	} else {
 		[[CarInfoDatabase database] updateCarInfoWithData:self.carInfo];
+		[self.navigationController popViewControllerAnimated:YES];
 	}
-	
-	[self.navigationController popViewControllerAnimated:YES];
 }
 
 #pragma mark View Lifecycle
