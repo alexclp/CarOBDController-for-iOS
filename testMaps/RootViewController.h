@@ -18,7 +18,7 @@
 
 @property (retain, nonatomic) IBOutlet UIImageView *connectionStatusImage;
 
-@property (retain, nonatomic) IBOutlet UILabel *fFirstAddressLabel;
+@property (strong, nonatomic) IBOutlet UILabel *fFirstAddressLabel;
 @property (retain, nonatomic) IBOutlet UILabel *fSecondAddressLabel;
 @property (retain, nonatomic) IBOutlet UILabel *fLength;
 @property (retain, nonatomic) IBOutlet UILabel *fSpeed;

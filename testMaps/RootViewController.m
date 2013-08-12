@@ -261,7 +261,7 @@
 - (IBAction)showTimeElapsedFromParking:(UIButton *)button
 {
 	NSDictionary *dictionary = [[CarInfoDatabase database] getParkingSpot];
-	if ([self.parkingLabel.text isEqualToString:@"Parking"] || [self.parkingLabel.text isEqualToString:[NSString stringWithFormat:@"%@ %@", self.placemark.subThoroughfare, self.placemark.thoroughfare]] || [self.parkingLabel.text isEqualToString:[NSString stringWithFormat:@"lat:%@, long:%@", [dictionary objectForKey:@"latitude"], [dictionary objectForKey:@"longitude"]]]) {
+	if ([self.parkingLabel.text isEqualToString:@"Parking"] || [self.parkingLabel.text isEqualToString:[NSString stringWithFormat:@"%@ %@", self.parkingPlacemark.subThoroughfare, self.parkingPlacemark.thoroughfare]] || [self.parkingLabel.text isEqualToString:[NSString stringWithFormat:@"lat:%@, long:%@", [dictionary objectForKey:@"latitude"], [dictionary objectForKey:@"longitude"]]]) {
 		NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
 		[formatter setDateFormat:@"yyyy-MM-dd HH:mm:ss"];
 		NSDate *dateFromString = [formatter dateFromString:[dictionary objectForKey:@"date"]];
@@ -270,10 +270,10 @@
 		self.parkingLabel.font = [UIFont fontWithName:@"HelveticaNeue" size:17.0];
 		self.parkingLabel.text = [self stringFromTimeInterval:interval];
 		[formatter release];
-	} else if (self.placemark) {
-		if (self.placemark.thoroughfare && self.placemark.locality) {
+	} else if (self.parkingPlacemark) {
+		if (self.parkingPlacemark.thoroughfare && self.parkingPlacemark.locality) {
 			self.parkingLabel.font = [UIFont fontWithName:@"HelveticaNeue" size:14.0];
-			self.parkingLabel.text = [NSString stringWithFormat:@"%@ %@", self.placemark.subThoroughfare, self.placemark.thoroughfare];
+			self.parkingLabel.text = [NSString stringWithFormat:@"%@ %@", self.parkingPlacemark.subThoroughfare, self.parkingPlacemark.thoroughfare];
 		} else {
 			self.parkingLabel.font = [UIFont fontWithName:@"HelveticaNeue" size:14.0];
 			self.parkingLabel.text = [NSString stringWithFormat: @"lat:%@, long:%@", [dictionary objectForKey:@"latitude"], [dictionary objectForKey:@"longitude"]];
@@ -313,11 +313,13 @@
 	self.geocoder = [[CLGeocoder alloc] init];
 	NSDictionary *dictionary = [[CarInfoDatabase database] getParkingSpot];
 	
+	NSLog(@"hello");
+	
 	CLLocation *location = [[CLLocation alloc] initWithLatitude:[[dictionary objectForKey:@"latitude"] doubleValue] longitude:[[dictionary objectForKey:@"longitude"] doubleValue]];
 	
 	[self.geocoder reverseGeocodeLocation:location completionHandler:^(NSArray *placemarks, NSError *error) {
 		if (error == nil && [placemarks count] > 0) {
-			self.placemark = [placemarks lastObject];
+			self.parkingPlacemark = [placemarks lastObject];
 		} else {
 			NSLog(@"%@", error.debugDescription);
 		}
@@ -329,6 +331,7 @@
 - (void)setUpTimeline
 {
 	NSArray *sessionsData = [[CarInfoDatabase database] getTimelineDataFromSessions:[[CarInfoDatabase database] getLastTwoSessions]];
+	
 	
 	[self computeDataFrom:sessionsData];
 }

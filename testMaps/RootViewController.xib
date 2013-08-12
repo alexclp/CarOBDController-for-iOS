@@ -910,6 +910,7 @@
 						<string key="NSFrame">{{5, 477}, {310, 27}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
 						<reference key="NSWindow"/>
+						<reference key="NSNextKeyView"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
 						<bool key="IBUIClipsSubviews">YES</bool>
@@ -1280,14 +1281,6 @@
 				</object>
 				<object class="IBConnectionRecord">
 					<object class="IBCocoaTouchOutletConnection" key="connection">
-						<string key="label">fFirstAddressLabel</string>
-						<reference key="source" ref="372490531"/>
-						<reference key="destination" ref="532999612"/>
-					</object>
-					<int key="connectionID">1402</int>
-				</object>
-				<object class="IBConnectionRecord">
-					<object class="IBCocoaTouchOutletConnection" key="connection">
 						<string key="label">fSecondAddressLabel</string>
 						<reference key="source" ref="372490531"/>
 						<reference key="destination" ref="992864697"/>
@@ -1477,6 +1470,14 @@
 						<reference key="destination" ref="233847932"/>
 					</object>
 					<int key="connectionID">4130</int>
+				</object>
+				<object class="IBConnectionRecord">
+					<object class="IBCocoaTouchOutletConnection" key="connection">
+						<string key="label">fFirstAddressLabel</string>
+						<reference key="source" ref="372490531"/>
+						<reference key="destination" ref="532999612"/>
+					</object>
+					<int key="connectionID">4358</int>
 				</object>
 				<object class="IBConnectionRecord">
 					<object class="IBCocoaTouchEventConnection" key="connection">
@@ -7046,7 +7047,7 @@
 			<nil key="activeLocalization"/>
 			<dictionary class="NSMutableDictionary" key="localizations"/>
 			<nil key="sourceID"/>
-			<int key="maxID">4356</int>
+			<int key="maxID">4358</int>
 		</object>
 		<object class="IBClassDescriber" key="IBDocument.Classes">
 			<array class="NSMutableArray" key="referencedPartialClassDescriptions">
