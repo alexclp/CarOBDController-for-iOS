@@ -18,6 +18,8 @@
 #import "CarDocument.h"
 #import "Car.h"
 
+#define IS_IPHONE_5 ( fabs( ( double )[ [ UIScreen mainScreen ] bounds ].size.height - ( double )568 ) < DBL_EPSILON )
+
 @interface RootViewController ()
 
 @property (strong, nonatomic) CLPlacemark *placemark;
@@ -215,9 +217,15 @@
 
 - (IBAction)pushSettingsViewController:(UIButton *)button
 {
-	SettingsViewController *svc = [[SettingsViewController alloc] init];
-	[self.navigationController pushViewController:svc animated:YES];
-	[svc release];
+	if (IS_IPHONE_5) {
+		SettingsViewController *svc = [[SettingsViewController alloc] initWithNibName:@"SettingsViewController" bundle:nil];
+		[self.navigationController pushViewController:svc animated:YES];
+		[svc release];
+	} else {
+		SettingsViewController *svc = [[SettingsViewController alloc] initWithNibName:@"SettingsViewController@3.5" bundle:nil];
+		[self.navigationController pushViewController:svc animated:YES];
+		[svc release];
+	}
 }
 
 - (IBAction)pushFirstSessionMaps:(UIButton *)buttton
