@@ -171,7 +171,7 @@
 - (IBAction)doneButtonPressed:(UIButton *)button
 {
 //	Save data, then pop view controller
-	if (first) {
+	if (self.first) {
 		[[CarInfoDatabase database] insertCar:self.carInfo];
 		
 		if (IS_IPHONE_5) {
