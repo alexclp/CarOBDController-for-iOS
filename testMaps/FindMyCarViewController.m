@@ -164,9 +164,7 @@
 }
 
 - (void)viewWillDisappear:(BOOL)animated
-{
-	[self.navigationController setNavigationBarHidden:NO];
-	
+{	
 	[super viewWillDisappear:animated];
 }
 

@@ -199,6 +199,7 @@
 - (void)viewWillAppear:(BOOL)animated
 {
 //	[self startScan];
+	[self setNavigationBarHidden:YES];
 	[super viewWillAppear:animated];
 }
 

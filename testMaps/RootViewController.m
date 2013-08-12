@@ -428,7 +428,6 @@
 
 - (void)viewWillDisappear:(BOOL)animated
 {
-	[self.navigationController setNavigationBarHidden:NO];
 	[[NSNotificationCenter defaultCenter] removeObserver:self name:@"ConnectedToOBD" object:nil];
 }
 
