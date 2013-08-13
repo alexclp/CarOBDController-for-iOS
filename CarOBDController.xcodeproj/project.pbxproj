@@ -78,21 +78,6 @@
 		FA456047178902720032C867 /* AddressBook.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA456046178902720032C867 /* AddressBook.framework */; };
 		FA45ED9717AFD94F003E62BB /* SideSwipeTableViewCell.m in Sources */ = {isa = PBXBuildFile; fileRef = FA45ED9417AFD94F003E62BB /* SideSwipeTableViewCell.m */; };
 		FA45ED9817AFD94F003E62BB /* SideSwipeTableViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA45ED9617AFD94F003E62BB /* SideSwipeTableViewController.m */; };
-		FA45EDA917AFDF46003E62BB /* action.png in Resources */ = {isa = PBXBuildFile; fileRef = FA45ED9A17AFDF46003E62BB /* action.png */; };
-		FA45EDAA17AFDF46003E62BB /* action@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA45ED9B17AFDF46003E62BB /* action@2x.png */; };
-		FA45EDAB17AFDF46003E62BB /* dotted-pattern.png in Resources */ = {isa = PBXBuildFile; fileRef = FA45ED9C17AFDF46003E62BB /* dotted-pattern.png */; };
-		FA45EDAC17AFDF46003E62BB /* dotted-pattern@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA45ED9D17AFDF46003E62BB /* dotted-pattern@2x.png */; };
-		FA45EDAD17AFDF46003E62BB /* inner-shadow.png in Resources */ = {isa = PBXBuildFile; fileRef = FA45ED9E17AFDF46003E62BB /* inner-shadow.png */; };
-		FA45EDAE17AFDF46003E62BB /* paperclip.png in Resources */ = {isa = PBXBuildFile; fileRef = FA45ED9F17AFDF46003E62BB /* paperclip.png */; };
-		FA45EDAF17AFDF46003E62BB /* paperclip@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA45EDA017AFDF46003E62BB /* paperclip@2x.png */; };
-		FA45EDB017AFDF46003E62BB /* person.png in Resources */ = {isa = PBXBuildFile; fileRef = FA45EDA117AFDF46003E62BB /* person.png */; };
-		FA45EDB117AFDF46003E62BB /* person@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA45EDA217AFDF46003E62BB /* person@2x.png */; };
-		FA45EDB217AFDF46003E62BB /* reply.png in Resources */ = {isa = PBXBuildFile; fileRef = FA45EDA317AFDF46003E62BB /* reply.png */; };
-		FA45EDB317AFDF46003E62BB /* reply@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA45EDA417AFDF46003E62BB /* reply@2x.png */; };
-		FA45EDB417AFDF46003E62BB /* retweet-outline-button-item.png in Resources */ = {isa = PBXBuildFile; fileRef = FA45EDA517AFDF46003E62BB /* retweet-outline-button-item.png */; };
-		FA45EDB517AFDF46003E62BB /* retweet-outline-button-item@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA45EDA617AFDF46003E62BB /* retweet-outline-button-item@2x.png */; };
-		FA45EDB617AFDF46003E62BB /* star-hollow.png in Resources */ = {isa = PBXBuildFile; fileRef = FA45EDA717AFDF46003E62BB /* star-hollow.png */; };
-		FA45EDB717AFDF46003E62BB /* star-hollow@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA45EDA817AFDF46003E62BB /* star-hollow@2x.png */; };
 		FA45EDBA17B01D24003E62BB /* Action-To-Do.png in Resources */ = {isa = PBXBuildFile; fileRef = FA45EDB817B01D24003E62BB /* Action-To-Do.png */; };
 		FA45EDBB17B01D24003E62BB /* Action-To-Do@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA45EDB917B01D24003E62BB /* Action-To-Do@2x.png */; };
 		FA45EDBE17B05185003E62BB /* Due-Date.png in Resources */ = {isa = PBXBuildFile; fileRef = FA45EDBC17B05185003E62BB /* Due-Date.png */; };
@@ -246,21 +231,6 @@
 		FA45ED9417AFD94F003E62BB /* SideSwipeTableViewCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SideSwipeTableViewCell.m; sourceTree = "<group>"; };
 		FA45ED9517AFD94F003E62BB /* SideSwipeTableViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SideSwipeTableViewController.h; sourceTree = "<group>"; };
 		FA45ED9617AFD94F003E62BB /* SideSwipeTableViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SideSwipeTableViewController.m; sourceTree = "<group>"; };
-		FA45ED9A17AFDF46003E62BB /* action.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = action.png; sourceTree = "<group>"; };
-		FA45ED9B17AFDF46003E62BB /* action@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "action@2x.png"; sourceTree = "<group>"; };
-		FA45ED9C17AFDF46003E62BB /* dotted-pattern.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "dotted-pattern.png"; sourceTree = "<group>"; };
-		FA45ED9D17AFDF46003E62BB /* dotted-pattern@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "dotted-pattern@2x.png"; sourceTree = "<group>"; };
-		FA45ED9E17AFDF46003E62BB /* inner-shadow.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "inner-shadow.png"; sourceTree = "<group>"; };
-		FA45ED9F17AFDF46003E62BB /* paperclip.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = paperclip.png; sourceTree = "<group>"; };
-		FA45EDA017AFDF46003E62BB /* paperclip@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "paperclip@2x.png"; sourceTree = "<group>"; };
-		FA45EDA117AFDF46003E62BB /* person.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = person.png; sourceTree = "<group>"; };
-		FA45EDA217AFDF46003E62BB /* person@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "person@2x.png"; sourceTree = "<group>"; };
-		FA45EDA317AFDF46003E62BB /* reply.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = reply.png; sourceTree = "<group>"; };
-		FA45EDA417AFDF46003E62BB /* reply@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "reply@2x.png"; sourceTree = "<group>"; };
-		FA45EDA517AFDF46003E62BB /* retweet-outline-button-item.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "retweet-outline-button-item.png"; sourceTree = "<group>"; };
-		FA45EDA617AFDF46003E62BB /* retweet-outline-button-item@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "retweet-outline-button-item@2x.png"; sourceTree = "<group>"; };
-		FA45EDA717AFDF46003E62BB /* star-hollow.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "star-hollow.png"; sourceTree = "<group>"; };
-		FA45EDA817AFDF46003E62BB /* star-hollow@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "star-hollow@2x.png"; sourceTree = "<group>"; };
 		FA45EDB817B01D24003E62BB /* Action-To-Do.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Action-To-Do.png"; sourceTree = "<group>"; };
 		FA45EDB917B01D24003E62BB /* Action-To-Do@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Action-To-Do@2x.png"; sourceTree = "<group>"; };
 		FA45EDBC17B05185003E62BB /* Due-Date.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Due-Date.png"; sourceTree = "<group>"; };
@@ -496,21 +466,6 @@
 		FA45ED9217AFD915003E62BB /* iDev Recipes (Swiping) */ = {
 			isa = PBXGroup;
 			children = (
-				FA45ED9A17AFDF46003E62BB /* action.png */,
-				FA45ED9B17AFDF46003E62BB /* action@2x.png */,
-				FA45ED9C17AFDF46003E62BB /* dotted-pattern.png */,
-				FA45ED9D17AFDF46003E62BB /* dotted-pattern@2x.png */,
-				FA45ED9E17AFDF46003E62BB /* inner-shadow.png */,
-				FA45ED9F17AFDF46003E62BB /* paperclip.png */,
-				FA45EDA017AFDF46003E62BB /* paperclip@2x.png */,
-				FA45EDA117AFDF46003E62BB /* person.png */,
-				FA45EDA217AFDF46003E62BB /* person@2x.png */,
-				FA45EDA317AFDF46003E62BB /* reply.png */,
-				FA45EDA417AFDF46003E62BB /* reply@2x.png */,
-				FA45EDA517AFDF46003E62BB /* retweet-outline-button-item.png */,
-				FA45EDA617AFDF46003E62BB /* retweet-outline-button-item@2x.png */,
-				FA45EDA717AFDF46003E62BB /* star-hollow.png */,
-				FA45EDA817AFDF46003E62BB /* star-hollow@2x.png */,
 				FA45ED9317AFD94F003E62BB /* SideSwipeTableViewCell.h */,
 				FA45ED9417AFD94F003E62BB /* SideSwipeTableViewCell.m */,
 				FA45ED9517AFD94F003E62BB /* SideSwipeTableViewController.h */,
@@ -907,21 +862,6 @@
 				FA36A30317A7ED0D00471018 /* Save-Button@2x.png in Resources */,
 				FA36A30417A7ED0D00471018 /* Year.png in Resources */,
 				FA36A30517A7ED0D00471018 /* Year@2x.png in Resources */,
-				FA45EDA917AFDF46003E62BB /* action.png in Resources */,
-				FA45EDAA17AFDF46003E62BB /* action@2x.png in Resources */,
-				FA45EDAB17AFDF46003E62BB /* dotted-pattern.png in Resources */,
-				FA45EDAC17AFDF46003E62BB /* dotted-pattern@2x.png in Resources */,
-				FA45EDAD17AFDF46003E62BB /* inner-shadow.png in Resources */,
-				FA45EDAE17AFDF46003E62BB /* paperclip.png in Resources */,
-				FA45EDAF17AFDF46003E62BB /* paperclip@2x.png in Resources */,
-				FA45EDB017AFDF46003E62BB /* person.png in Resources */,
-				FA45EDB117AFDF46003E62BB /* person@2x.png in Resources */,
-				FA45EDB217AFDF46003E62BB /* reply.png in Resources */,
-				FA45EDB317AFDF46003E62BB /* reply@2x.png in Resources */,
-				FA45EDB417AFDF46003E62BB /* retweet-outline-button-item.png in Resources */,
-				FA45EDB517AFDF46003E62BB /* retweet-outline-button-item@2x.png in Resources */,
-				FA45EDB617AFDF46003E62BB /* star-hollow.png in Resources */,
-				FA45EDB717AFDF46003E62BB /* star-hollow@2x.png in Resources */,
 				FA45EDBA17B01D24003E62BB /* Action-To-Do.png in Resources */,
 				FA45EDBB17B01D24003E62BB /* Action-To-Do@2x.png in Resources */,
 				FA45EDBE17B05185003E62BB /* Due-Date.png in Resources */,
