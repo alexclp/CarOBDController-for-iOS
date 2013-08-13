@@ -169,6 +169,7 @@
 		FA849DA117A8859F0027BAE8 /* BSKeyboardControls.m in Sources */ = {isa = PBXBuildFile; fileRef = FA849DA017A8859F0027BAE8 /* BSKeyboardControls.m */; settings = {COMPILER_FLAGS = "-fobjc-arc"; }; };
 		FA849DA717A9389F0027BAE8 /* IQKeyBoardManager.m in Sources */ = {isa = PBXBuildFile; fileRef = FA849DA417A9389F0027BAE8 /* IQKeyBoardManager.m */; };
 		FA849DA817A9389F0027BAE8 /* IQSegmentedNextPrevious.m in Sources */ = {isa = PBXBuildFile; fileRef = FA849DA617A9389F0027BAE8 /* IQSegmentedNextPrevious.m */; };
+		FA8F7BA017BA3B0900D36D0A /* Add-To-Do.png in Resources */ = {isa = PBXBuildFile; fileRef = FA8F7B9F17BA3B0900D36D0A /* Add-To-Do.png */; };
 		FA96332E1778668A00849035 /* CarData.db in Resources */ = {isa = PBXBuildFile; fileRef = FA96332D1778668A00849035 /* CarData.db */; };
 		FA9633321779B5BE00849035 /* RootViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA9633301779B5BE00849035 /* RootViewController.m */; };
 		FA9633371779DA6E00849035 /* SessionsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA9633351779DA6D00849035 /* SessionsViewController.m */; };
@@ -404,6 +405,7 @@
 		FA849DA417A9389F0027BAE8 /* IQKeyBoardManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = IQKeyBoardManager.m; sourceTree = "<group>"; };
 		FA849DA517A9389F0027BAE8 /* IQSegmentedNextPrevious.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = IQSegmentedNextPrevious.h; sourceTree = "<group>"; };
 		FA849DA617A9389F0027BAE8 /* IQSegmentedNextPrevious.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = IQSegmentedNextPrevious.m; sourceTree = "<group>"; };
+		FA8F7B9F17BA3B0900D36D0A /* Add-To-Do.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Add-To-Do.png"; sourceTree = "<group>"; };
 		FA96332D1778668A00849035 /* CarData.db */ = {isa = PBXFileReference; lastKnownFileType = file; path = CarData.db; sourceTree = "<group>"; };
 		FA96332F1779B5BE00849035 /* RootViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RootViewController.h; sourceTree = "<group>"; };
 		FA9633301779B5BE00849035 /* RootViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RootViewController.m; sourceTree = "<group>"; };
@@ -462,6 +464,7 @@
 				FA09EA7B17A0858D0042878C /* Docs Design */,
 				FA45EDC417B052E1003E62BB /* To-Do.png */,
 				FA45EDC517B052E1003E62BB /* To-Do@2x.png */,
+				FA8F7B9F17BA3B0900D36D0A /* Add-To-Do.png */,
 				FA45EDC017B051A9003E62BB /* Description.png */,
 				FA45EDC117B051A9003E62BB /* Description@2x.png */,
 				FA45EDBC17B05185003E62BB /* Due-Date.png */,
@@ -1097,6 +1100,7 @@
 				FA36BEB417B8FC0800157177 /* RootViewController@3.5.xib in Resources */,
 				FA6E0C2717B9923300283C26 /* RootViewController.xib in Resources */,
 				FA6E0C2917B9A07200283C26 /* SettingsViewController@3.5.xib in Resources */,
+				FA8F7BA017BA3B0900D36D0A /* Add-To-Do.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
