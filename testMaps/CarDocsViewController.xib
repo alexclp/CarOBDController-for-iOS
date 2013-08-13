@@ -41,9 +41,8 @@
 					<object class="IBUIImageView" id="673225188">
 						<reference key="NSNextResponder" ref="191373211"/>
 						<int key="NSvFlags">274</int>
-						<string key="NSFrame">{{8, 515}, {304, 34}}</string>
+						<string key="NSFrame">{{8, 511}, {304, 38}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="528534836"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIUserInteractionEnabled">NO</bool>
@@ -58,7 +57,7 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{14, 495}, {292, 46}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
+						<reference key="NSNextKeyView"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
 						<float key="IBUIAlpha">0.10000000149011612</float>
@@ -90,7 +89,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{277, 20}, {35, 34}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="698001928"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIUserInteractionEnabled">NO</bool>
@@ -105,7 +103,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{277, 20}, {35, 34}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="777188132"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -133,7 +130,6 @@
 						<int key="NSvFlags">274</int>
 						<string key="NSFrame">{{-7, 62}, {327, 378}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="673225188"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<object class="NSColor" key="IBUIBackgroundColor">
@@ -154,7 +150,6 @@
 				</array>
 				<string key="NSFrame">{{0, 20}, {320, 548}}</string>
 				<reference key="NSSuperview"/>
-				<reference key="NSWindow"/>
 				<reference key="NSNextKeyView" ref="350341873"/>
 				<object class="NSColor" key="IBUIBackgroundColor">
 					<int key="NSColorSpace">3</int>
@@ -260,7 +255,7 @@
 						<int key="objectID">1</int>
 						<reference key="object" ref="191373211"/>
 						<array class="NSMutableArray" key="children">
-							<object class="IBNSLayoutConstraint" id="442289975">
+							<object class="IBNSLayoutConstraint" id="971288051">
 								<reference key="firstItem" ref="673225188"/>
 								<int key="firstAttribute">3</int>
 								<int key="relation">0</int>
@@ -268,7 +263,7 @@
 								<int key="secondAttribute">3</int>
 								<float key="multiplier">1</float>
 								<object class="IBLayoutConstant" key="constant">
-									<double key="value">515</double>
+									<double key="value">511</double>
 								</object>
 								<float key="priority">1000</float>
 								<reference key="containingView" ref="191373211"/>
@@ -292,7 +287,7 @@
 								<float key="scoringTypeFloat">24</float>
 								<int key="contentType">2</int>
 							</object>
-							<object class="IBNSLayoutConstraint" id="176063354">
+							<object class="IBNSLayoutConstraint" id="983161050">
 								<reference key="firstItem" ref="191373211"/>
 								<int key="firstAttribute">4</int>
 								<int key="relation">0</int>
@@ -324,7 +319,7 @@
 								<float key="scoringTypeFloat">22</float>
 								<int key="contentType">2</int>
 							</object>
-							<object class="IBNSLayoutConstraint" id="498821936">
+							<object class="IBNSLayoutConstraint" id="919134670">
 								<reference key="firstItem" ref="528534836"/>
 								<int key="firstAttribute">9</int>
 								<int key="relation">0</int>
@@ -404,7 +399,7 @@
 								<float key="scoringTypeFloat">29</float>
 								<int key="contentType">3</int>
 							</object>
-							<object class="IBNSLayoutConstraint" id="715302913">
+							<object class="IBNSLayoutConstraint" id="404819774">
 								<reference key="firstItem" ref="777188132"/>
 								<int key="firstAttribute">3</int>
 								<int key="relation">0</int>
@@ -420,7 +415,7 @@
 								<float key="scoringTypeFloat">24</float>
 								<int key="contentType">3</int>
 							</object>
-							<object class="IBNSLayoutConstraint" id="749065904">
+							<object class="IBNSLayoutConstraint" id="797465534">
 								<reference key="firstItem" ref="777188132"/>
 								<int key="firstAttribute">6</int>
 								<int key="relation">0</int>
@@ -436,7 +431,7 @@
 								<float key="scoringTypeFloat">29</float>
 								<int key="contentType">3</int>
 							</object>
-							<object class="IBNSLayoutConstraint" id="895223173">
+							<object class="IBNSLayoutConstraint" id="224630426">
 								<reference key="firstItem" ref="777188132"/>
 								<int key="firstAttribute">3</int>
 								<int key="relation">0</int>
@@ -464,7 +459,7 @@
 						<int key="objectID">617</int>
 						<reference key="object" ref="673225188"/>
 						<array class="NSMutableArray" key="children">
-							<object class="IBNSLayoutConstraint" id="1016523206">
+							<object class="IBNSLayoutConstraint" id="306910336">
 								<reference key="firstItem" ref="673225188"/>
 								<int key="firstAttribute">8</int>
 								<int key="relation">0</int>
@@ -472,7 +467,7 @@
 								<int key="secondAttribute">0</int>
 								<float key="multiplier">1</float>
 								<object class="IBLayoutConstant" key="constant">
-									<double key="value">34</double>
+									<double key="value">38</double>
 								</object>
 								<float key="priority">1000</float>
 								<reference key="containingView" ref="673225188"/>
@@ -504,7 +499,7 @@
 						<int key="objectID">641</int>
 						<reference key="object" ref="528534836"/>
 						<array class="NSMutableArray" key="children">
-							<object class="IBNSLayoutConstraint" id="943516059">
+							<object class="IBNSLayoutConstraint" id="32619264">
 								<reference key="firstItem" ref="528534836"/>
 								<int key="firstAttribute">8</int>
 								<int key="relation">0</int>
@@ -520,7 +515,7 @@
 								<float key="scoringTypeFloat">9</float>
 								<int key="contentType">1</int>
 							</object>
-							<object class="IBNSLayoutConstraint" id="508910891">
+							<object class="IBNSLayoutConstraint" id="852836674">
 								<reference key="firstItem" ref="528534836"/>
 								<int key="firstAttribute">7</int>
 								<int key="relation">0</int>
@@ -544,7 +539,7 @@
 						<int key="objectID">668</int>
 						<reference key="object" ref="350341873"/>
 						<array class="NSMutableArray" key="children">
-							<object class="IBNSLayoutConstraint" id="294555806">
+							<object class="IBNSLayoutConstraint" id="1016523206">
 								<reference key="firstItem" ref="350341873"/>
 								<int key="firstAttribute">8</int>
 								<int key="relation">0</int>
@@ -664,12 +659,12 @@
 					</object>
 					<object class="IBObjectRecord">
 						<int key="objectID">890</int>
-						<reference key="object" ref="508910891"/>
+						<reference key="object" ref="852836674"/>
 						<reference key="parent" ref="528534836"/>
 					</object>
 					<object class="IBObjectRecord">
 						<int key="objectID">892</int>
-						<reference key="object" ref="294555806"/>
+						<reference key="object" ref="1016523206"/>
 						<reference key="parent" ref="350341873"/>
 					</object>
 					<object class="IBObjectRecord">
@@ -684,7 +679,7 @@
 					</object>
 					<object class="IBObjectRecord">
 						<int key="objectID">897</int>
-						<reference key="object" ref="498821936"/>
+						<reference key="object" ref="919134670"/>
 						<reference key="parent" ref="191373211"/>
 					</object>
 					<object class="IBObjectRecord">
@@ -694,38 +689,38 @@
 					</object>
 					<object class="IBObjectRecord">
 						<int key="objectID">899</int>
-						<reference key="object" ref="895223173"/>
+						<reference key="object" ref="224630426"/>
 						<reference key="parent" ref="191373211"/>
 					</object>
 					<object class="IBObjectRecord">
 						<int key="objectID">900</int>
-						<reference key="object" ref="749065904"/>
+						<reference key="object" ref="797465534"/>
 						<reference key="parent" ref="191373211"/>
 					</object>
 					<object class="IBObjectRecord">
 						<int key="objectID">901</int>
-						<reference key="object" ref="715302913"/>
+						<reference key="object" ref="404819774"/>
 						<reference key="parent" ref="191373211"/>
 					</object>
 					<object class="IBObjectRecord">
 						<int key="objectID">902</int>
-						<reference key="object" ref="943516059"/>
+						<reference key="object" ref="32619264"/>
 						<reference key="parent" ref="528534836"/>
 					</object>
 					<object class="IBObjectRecord">
-						<int key="objectID">903</int>
-						<reference key="object" ref="1016523206"/>
-						<reference key="parent" ref="673225188"/>
-					</object>
-					<object class="IBObjectRecord">
 						<int key="objectID">904</int>
-						<reference key="object" ref="176063354"/>
+						<reference key="object" ref="983161050"/>
 						<reference key="parent" ref="191373211"/>
 					</object>
 					<object class="IBObjectRecord">
-						<int key="objectID">905</int>
-						<reference key="object" ref="442289975"/>
+						<int key="objectID">906</int>
+						<reference key="object" ref="971288051"/>
 						<reference key="parent" ref="191373211"/>
+					</object>
+					<object class="IBObjectRecord">
+						<int key="objectID">907</int>
+						<reference key="object" ref="306910336"/>
+						<reference key="parent" ref="673225188"/>
 					</object>
 				</array>
 			</object>
@@ -736,34 +731,34 @@
 				<string key="-2.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="1.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<array class="NSMutableArray" key="1.IBViewMetadataConstraints">
-					<reference ref="895223173"/>
-					<reference ref="749065904"/>
-					<reference ref="715302913"/>
+					<reference ref="224630426"/>
+					<reference ref="797465534"/>
+					<reference ref="404819774"/>
 					<reference ref="105728936"/>
 					<reference ref="64703392"/>
 					<reference ref="275893790"/>
 					<reference ref="360106210"/>
-					<reference ref="498821936"/>
+					<reference ref="919134670"/>
 					<reference ref="68528468"/>
-					<reference ref="176063354"/>
+					<reference ref="983161050"/>
 					<reference ref="298091244"/>
-					<reference ref="442289975"/>
+					<reference ref="971288051"/>
 				</array>
 				<string key="617.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
-				<array key="617.IBViewMetadataConstraints">
+				<array class="NSMutableArray" key="617.IBViewMetadataConstraints">
 					<reference ref="719945757"/>
-					<reference ref="1016523206"/>
+					<reference ref="306910336"/>
 				</array>
 				<boolean value="NO" key="617.IBViewMetadataTranslatesAutoresizingMaskIntoConstraints"/>
 				<string key="641.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<array class="NSMutableArray" key="641.IBViewMetadataConstraints">
-					<reference ref="508910891"/>
-					<reference ref="943516059"/>
+					<reference ref="852836674"/>
+					<reference ref="32619264"/>
 				</array>
 				<boolean value="NO" key="641.IBViewMetadataTranslatesAutoresizingMaskIntoConstraints"/>
 				<string key="668.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<array key="668.IBViewMetadataConstraints">
-					<reference ref="294555806"/>
+					<reference ref="1016523206"/>
 				</array>
 				<boolean value="NO" key="668.IBViewMetadataTranslatesAutoresizingMaskIntoConstraints"/>
 				<string key="680.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
@@ -794,93 +789,17 @@
 				<string key="900.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="901.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="902.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
-				<string key="903.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="904.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
-				<string key="905.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
+				<string key="906.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
+				<string key="907.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 			</dictionary>
 			<dictionary class="NSMutableDictionary" key="unlocalizedProperties"/>
 			<nil key="activeLocalization"/>
 			<dictionary class="NSMutableDictionary" key="localizations"/>
 			<nil key="sourceID"/>
-			<int key="maxID">905</int>
+			<int key="maxID">907</int>
 		</object>
-		<object class="IBClassDescriber" key="IBDocument.Classes">
-			<array class="NSMutableArray" key="referencedPartialClassDescriptions">
-				<object class="IBPartialClassDescription">
-					<string key="className">CarDocsViewController</string>
-					<string key="superclassName">SideSwipeTableViewController</string>
-					<dictionary class="NSMutableDictionary" key="actions">
-						<string key="addDoc:">UIButton</string>
-						<string key="backButtonPressed:">UIButton</string>
-						<string key="deleteDoc:">UIButton</string>
-						<string key="touchUpInsideAction:">UIButton</string>
-					</dictionary>
-					<dictionary class="NSMutableDictionary" key="actionInfosByName">
-						<object class="IBActionInfo" key="addDoc:">
-							<string key="name">addDoc:</string>
-							<string key="candidateClassName">UIButton</string>
-						</object>
-						<object class="IBActionInfo" key="backButtonPressed:">
-							<string key="name">backButtonPressed:</string>
-							<string key="candidateClassName">UIButton</string>
-						</object>
-						<object class="IBActionInfo" key="deleteDoc:">
-							<string key="name">deleteDoc:</string>
-							<string key="candidateClassName">UIButton</string>
-						</object>
-						<object class="IBActionInfo" key="touchUpInsideAction:">
-							<string key="name">touchUpInsideAction:</string>
-							<string key="candidateClassName">UIButton</string>
-						</object>
-					</dictionary>
-					<object class="NSMutableDictionary" key="outlets">
-						<string key="NS.key.0">tableView</string>
-						<string key="NS.object.0">UITableView</string>
-					</object>
-					<object class="NSMutableDictionary" key="toOneOutletInfosByName">
-						<string key="NS.key.0">tableView</string>
-						<object class="IBToOneOutletInfo" key="NS.object.0">
-							<string key="name">tableView</string>
-							<string key="candidateClassName">UITableView</string>
-						</object>
-					</object>
-					<object class="IBClassDescriptionSource" key="sourceIdentifier">
-						<string key="majorKey">IBProjectSource</string>
-						<string key="minorKey">./Classes/CarDocsViewController.h</string>
-					</object>
-				</object>
-				<object class="IBPartialClassDescription">
-					<string key="className">NSLayoutConstraint</string>
-					<string key="superclassName">NSObject</string>
-					<object class="IBClassDescriptionSource" key="sourceIdentifier">
-						<string key="majorKey">IBProjectSource</string>
-						<string key="minorKey">./Classes/NSLayoutConstraint.h</string>
-					</object>
-				</object>
-				<object class="IBPartialClassDescription">
-					<string key="className">SideSwipeTableViewController</string>
-					<string key="superclassName">UIViewController</string>
-					<dictionary class="NSMutableDictionary" key="outlets">
-						<string key="sideSwipeView">UIView</string>
-						<string key="tableView">UITableView</string>
-					</dictionary>
-					<dictionary class="NSMutableDictionary" key="toOneOutletInfosByName">
-						<object class="IBToOneOutletInfo" key="sideSwipeView">
-							<string key="name">sideSwipeView</string>
-							<string key="candidateClassName">UIView</string>
-						</object>
-						<object class="IBToOneOutletInfo" key="tableView">
-							<string key="name">tableView</string>
-							<string key="candidateClassName">UITableView</string>
-						</object>
-					</dictionary>
-					<object class="IBClassDescriptionSource" key="sourceIdentifier">
-						<string key="majorKey">IBProjectSource</string>
-						<string key="minorKey">./Classes/SideSwipeTableViewController.h</string>
-					</object>
-				</object>
-			</array>
-		</object>
+		<object class="IBClassDescriber" key="IBDocument.Classes"/>
 		<int key="IBDocument.localizationMode">0</int>
 		<string key="IBDocument.TargetRuntimeIdentifier">IBCocoaTouchFramework</string>
 		<bool key="IBDocument.PluginDeclaredDependenciesTrackSystemTargetVersion">YES</bool>

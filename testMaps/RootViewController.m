@@ -85,6 +85,7 @@
 - (void)getCarDocs
 {
 	NSArray *toDos = [[CarInfoDatabase database] getAllToDos];
+	
 	NSMutableArray *dates = [[NSMutableArray alloc] init];
 	NSMutableDictionary *dictionary = [[NSMutableDictionary alloc] init];
 	
@@ -102,6 +103,7 @@
 	NSArray *descriptors = [NSArray arrayWithObject: descriptor];
 	[descriptor release];
 	
+	self.sortedDocs = [[NSArray alloc] init];
 	self.sortedDocs = [dates sortedArrayUsingDescriptors:descriptors];
 	self.dateDocs = [[NSDictionary alloc] initWithDictionary:dictionary.copy];
 	
@@ -344,6 +346,23 @@
 	[self computeDataFrom:sessionsData];
 }
 
+- (void)initToDoLabels
+{
+	NSArray *arrayOfLabels = [NSArray arrayWithObjects:self.urgentToDo1, self.urgentToDo2, self.regularToDo1, self.regularToDo2, nil];
+	NSArray *arrayOfDays = [NSArray arrayWithObjects:self.urgentDays1, self.urgentDays2, self.regularDays1, self.regularDays2, nil];
+	NSArray *arrayOfDots = [NSArray arrayWithObjects:self.dotRow1, self.dotRow2, self.dotRow3, self.dotRow4, nil];
+	
+	for (int i = 0; i < 4; i++) {
+		UILabel *label = [arrayOfLabels objectAtIndex:i];
+		UILabel *days = [arrayOfDays objectAtIndex:i];
+		UIImageView *dotImage = [arrayOfDots objectAtIndex:i];
+		
+		label.text = @"";
+		days.text = @"";
+		dotImage.image = nil;
+	}
+}
+
 - (void)setUpToDos
 {	
 	NSArray *arrayOfLabels = [NSArray arrayWithObjects:self.urgentToDo1, self.urgentToDo2, self.regularToDo1, self.regularToDo2, nil];
@@ -380,14 +399,13 @@
 {
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
-	self.navigationItem.hidesBackButton = YES;
 	
 	self.connected = NO;
 	
 	[self setUpTimeline];
 	[self getCarDocs];
 	[self setUpToDos];
-	self.title = @"Choose action";
+	
 	NSString *imagePath = [[NSBundle mainBundle] pathForResource:@"Evoque-Background@2x" ofType:@"png"];
 	self.view.backgroundColor = [UIColor colorWithPatternImage:[UIImage imageWithContentsOfFile:imagePath]];
 		
@@ -407,30 +425,16 @@
 	
 	Car *currentCar = [[CarInfoDatabase database] getCurrentCar];
 	self.ownerName.text = currentCar.ownerName;
-	
-	UIBarButtonItem *testingButton = [[UIBarButtonItem alloc] initWithTitle:@"Testing" style:UIBarButtonItemStyleBordered target:self action:@selector(testingMode)];
-	self.navigationItem.rightBarButtonItem = testingButton;
-	[testingButton release];
-	
-	
-	// If Iphone/iPod Touch
-	if ([[UIDevice currentDevice] userInterfaceIdiom] == UIUserInterfaceIdiomPhone) {
-		// If iPhone 5 or new iPod Touch
-		if([UIScreen mainScreen].bounds.size.height == 568){
-			RootViewController *myViewController = [[RootViewController alloc] initWithNibName:@"RootViewController" bundle:nil];
-		} else{
-			// Regular iPhone
-			RootViewController *myViewController = [[RootViewController alloc] initWithNibName:@"RootViewController@3.5" bundle:nil];
-		}
-	}
 }
 
 - (void)viewWillAppear:(BOOL)animated
 {
 	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(connectedToOBD) name:@"ConnectedToOBD" object:nil];
 	[self.navigationController setNavigationBarHidden:YES];
+	
 	[self setUpTimeline];
 	[self getCarDocs];
+	[self initToDoLabels];
 	[self setUpToDos];
 }
 
