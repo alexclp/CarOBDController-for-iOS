@@ -29,6 +29,15 @@
     // Override point for customization after application launch.
     self.window.backgroundColor = [UIColor whiteColor];
 	
+	UILocalNotification *aNotification = [launchOptions objectForKey: UIApplicationLaunchOptionsLocalNotificationKey];
+	
+    if (aNotification) {
+        //if we're here, than we have a local notification. Add the code to display it to the user
+		[UIApplication sharedApplication].applicationIconBadgeNumber = 0;
+		[[UIApplication sharedApplication] cancelLocalNotification:aNotification];
+    }
+
+	
 	// Disable screen dimming and eventually locking the screen
 	
 	[[UIApplication sharedApplication] setIdleTimerDisabled:YES];
