@@ -256,9 +256,15 @@
 
 - (IBAction)pushDocsViewController:(UIButton *)button
 {
-	CarDocsViewController *vc = [[CarDocsViewController alloc] init];
-	[self.navigationController pushViewController:vc animated:YES];
-	[vc release];
+	if (IS_IPHONE_5) {
+		CarDocsViewController *vc = [[CarDocsViewController alloc] initWithNibName:@"CarDocsViewController" bundle:nil];
+		[self.navigationController pushViewController:vc animated:YES];
+		[vc release];
+	} else {
+		CarDocsViewController *vc = [[CarDocsViewController alloc] initWithNibName:@"CarDocsViewController@3.5" bundle:nil];
+		[self.navigationController pushViewController:vc animated:YES];
+		[vc release];
+	}
 }
 
 - (IBAction)pushErrorViewController:(UIButton *)button
