@@ -355,7 +355,7 @@
 					<object class="IBUILabel" id="86881177">
 						<reference key="NSNextResponder" ref="322679590"/>
 						<int key="NSvFlags">292</int>
-						<string key="NSFrame">{{7, 409}, {75, 21}}</string>
+						<string key="NSFrame">{{10, 409}, {75, 21}}</string>
 						<reference key="NSSuperview" ref="322679590"/>
 						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="146291722"/>
@@ -383,7 +383,6 @@
 						<string key="NSFrame">{{7, 433}, {306, 27}}</string>
 						<reference key="NSSuperview" ref="322679590"/>
 						<reference key="NSWindow"/>
-						<reference key="NSNextKeyView"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
 						<bool key="IBUIClipsSubviews">YES</bool>
@@ -1154,7 +1153,7 @@
 					<object class="IBUIButton" id="146291722">
 						<reference key="NSNextResponder" ref="322679590"/>
 						<int key="NSvFlags">292</int>
-						<string key="NSFrame">{{7, 414}, {306, 46}}</string>
+						<string key="NSFrame">{{6, 414}, {306, 46}}</string>
 						<reference key="NSSuperview" ref="322679590"/>
 						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="753755365"/>
@@ -1528,7 +1527,7 @@
 								<reference key="firstItem" ref="753755365"/>
 								<int key="firstAttribute">5</int>
 								<int key="relation">0</int>
-								<reference key="secondItem" ref="86881177"/>
+								<reference key="secondItem" ref="199553583"/>
 								<int key="secondAttribute">5</int>
 								<float key="multiplier">1</float>
 								<object class="IBLayoutConstant" key="constant">
@@ -1544,7 +1543,7 @@
 								<reference key="firstItem" ref="753755365"/>
 								<int key="firstAttribute">6</int>
 								<int key="relation">0</int>
-								<reference key="secondItem" ref="146291722"/>
+								<reference key="secondItem" ref="227565851"/>
 								<int key="secondAttribute">6</int>
 								<float key="multiplier">1</float>
 								<object class="IBLayoutConstant" key="constant">
@@ -1556,12 +1555,12 @@
 								<float key="scoringTypeFloat">24</float>
 								<int key="contentType">2</int>
 							</object>
-							<object class="IBNSLayoutConstraint" id="425250876">
+							<object class="IBNSLayoutConstraint" id="1049576767">
 								<reference key="firstItem" ref="753755365"/>
-								<int key="firstAttribute">5</int>
+								<int key="firstAttribute">6</int>
 								<int key="relation">0</int>
-								<reference key="secondItem" ref="146291722"/>
-								<int key="secondAttribute">5</int>
+								<reference key="secondItem" ref="786174471"/>
+								<int key="secondAttribute">6</int>
 								<float key="multiplier">1</float>
 								<object class="IBLayoutConstant" key="constant">
 									<double key="value">0.0</double>
@@ -1588,12 +1587,44 @@
 								<float key="scoringTypeFloat">29</float>
 								<int key="contentType">3</int>
 							</object>
-							<object class="IBNSLayoutConstraint" id="759902907">
+							<object class="IBNSLayoutConstraint" id="134711452">
 								<reference key="firstItem" ref="146291722"/>
-								<int key="firstAttribute">6</int>
+								<int key="firstAttribute">5</int>
 								<int key="relation">0</int>
 								<reference key="secondItem" ref="227565851"/>
-								<int key="secondAttribute">6</int>
+								<int key="secondAttribute">5</int>
+								<float key="multiplier">1</float>
+								<object class="IBLayoutConstant" key="constant">
+									<double key="value">0.0</double>
+								</object>
+								<float key="priority">1000</float>
+								<reference key="containingView" ref="322679590"/>
+								<int key="scoringType">6</int>
+								<float key="scoringTypeFloat">24</float>
+								<int key="contentType">2</int>
+							</object>
+							<object class="IBNSLayoutConstraint" id="978544936">
+								<reference key="firstItem" ref="146291722"/>
+								<int key="firstAttribute">5</int>
+								<int key="relation">0</int>
+								<reference key="secondItem" ref="382947335"/>
+								<int key="secondAttribute">5</int>
+								<float key="multiplier">1</float>
+								<object class="IBLayoutConstant" key="constant">
+									<double key="value">0.0</double>
+								</object>
+								<float key="priority">1000</float>
+								<reference key="containingView" ref="322679590"/>
+								<int key="scoringType">6</int>
+								<float key="scoringTypeFloat">24</float>
+								<int key="contentType">2</int>
+							</object>
+							<object class="IBNSLayoutConstraint" id="139595209">
+								<reference key="firstItem" ref="146291722"/>
+								<int key="firstAttribute">9</int>
+								<int key="relation">0</int>
+								<reference key="secondItem" ref="227565851"/>
+								<int key="secondAttribute">9</int>
 								<float key="multiplier">1</float>
 								<object class="IBLayoutConstant" key="constant">
 									<double key="value">0.0</double>
@@ -1668,21 +1699,21 @@
 								<float key="scoringTypeFloat">24</float>
 								<int key="contentType">2</int>
 							</object>
-							<object class="IBNSLayoutConstraint" id="282338835">
+							<object class="IBNSLayoutConstraint" id="540580387">
 								<reference key="firstItem" ref="86881177"/>
 								<int key="firstAttribute">5</int>
 								<int key="relation">0</int>
-								<reference key="secondItem" ref="199553583"/>
+								<reference key="secondItem" ref="322679590"/>
 								<int key="secondAttribute">5</int>
 								<float key="multiplier">1</float>
 								<object class="IBLayoutConstant" key="constant">
-									<double key="value">0.0</double>
+									<double key="value">10</double>
 								</object>
 								<float key="priority">1000</float>
 								<reference key="containingView" ref="322679590"/>
-								<int key="scoringType">6</int>
-								<float key="scoringTypeFloat">24</float>
-								<int key="contentType">2</int>
+								<int key="scoringType">3</int>
+								<float key="scoringTypeFloat">9</float>
+								<int key="contentType">3</int>
 							</object>
 							<object class="IBNSLayoutConstraint" id="878728593">
 								<reference key="firstItem" ref="86881177"/>
@@ -2003,22 +2034,6 @@
 								<int key="scoringType">8</int>
 								<float key="scoringTypeFloat">29</float>
 								<int key="contentType">3</int>
-							</object>
-							<object class="IBNSLayoutConstraint" id="118666846">
-								<reference key="firstItem" ref="786174471"/>
-								<int key="firstAttribute">6</int>
-								<int key="relation">0</int>
-								<reference key="secondItem" ref="146291722"/>
-								<int key="secondAttribute">6</int>
-								<float key="multiplier">1</float>
-								<object class="IBLayoutConstant" key="constant">
-									<double key="value">0.0</double>
-								</object>
-								<float key="priority">1000</float>
-								<reference key="containingView" ref="322679590"/>
-								<int key="scoringType">6</int>
-								<float key="scoringTypeFloat">24</float>
-								<int key="contentType">2</int>
 							</object>
 							<object class="IBNSLayoutConstraint" id="856907397">
 								<reference key="firstItem" ref="786174471"/>
@@ -2564,43 +2579,11 @@
 								<float key="scoringTypeFloat">24</float>
 								<int key="contentType">3</int>
 							</object>
-							<object class="IBNSLayoutConstraint" id="581205126">
-								<reference key="firstItem" ref="382947335"/>
-								<int key="firstAttribute">5</int>
-								<int key="relation">0</int>
-								<reference key="secondItem" ref="224754448"/>
-								<int key="secondAttribute">5</int>
-								<float key="multiplier">1</float>
-								<object class="IBLayoutConstant" key="constant">
-									<double key="value">0.0</double>
-								</object>
-								<float key="priority">1000</float>
-								<reference key="containingView" ref="322679590"/>
-								<int key="scoringType">6</int>
-								<float key="scoringTypeFloat">24</float>
-								<int key="contentType">2</int>
-							</object>
 							<object class="IBNSLayoutConstraint" id="10523871">
 								<reference key="firstItem" ref="382947335"/>
 								<int key="firstAttribute">5</int>
 								<int key="relation">0</int>
 								<reference key="secondItem" ref="196088129"/>
-								<int key="secondAttribute">5</int>
-								<float key="multiplier">1</float>
-								<object class="IBLayoutConstant" key="constant">
-									<double key="value">0.0</double>
-								</object>
-								<float key="priority">1000</float>
-								<reference key="containingView" ref="322679590"/>
-								<int key="scoringType">6</int>
-								<float key="scoringTypeFloat">24</float>
-								<int key="contentType">2</int>
-							</object>
-							<object class="IBNSLayoutConstraint" id="399732722">
-								<reference key="firstItem" ref="382947335"/>
-								<int key="firstAttribute">5</int>
-								<int key="relation">0</int>
-								<reference key="secondItem" ref="227565851"/>
 								<int key="secondAttribute">5</int>
 								<float key="multiplier">1</float>
 								<object class="IBLayoutConstant" key="constant">
@@ -2618,6 +2601,22 @@
 								<int key="relation">0</int>
 								<reference key="secondItem" ref="786174471"/>
 								<int key="secondAttribute">4</int>
+								<float key="multiplier">1</float>
+								<object class="IBLayoutConstant" key="constant">
+									<double key="value">0.0</double>
+								</object>
+								<float key="priority">1000</float>
+								<reference key="containingView" ref="322679590"/>
+								<int key="scoringType">6</int>
+								<float key="scoringTypeFloat">24</float>
+								<int key="contentType">2</int>
+							</object>
+							<object class="IBNSLayoutConstraint" id="73757858">
+								<reference key="firstItem" ref="196088129"/>
+								<int key="firstAttribute">5</int>
+								<int key="relation">0</int>
+								<reference key="secondItem" ref="224754448"/>
+								<int key="secondAttribute">5</int>
 								<float key="multiplier">1</float>
 								<object class="IBLayoutConstant" key="constant">
 									<double key="value">0.0</double>
@@ -2836,22 +2835,6 @@
 								<float key="scoringTypeFloat">24</float>
 								<int key="contentType">2</int>
 							</object>
-							<object class="IBNSLayoutConstraint" id="139595209">
-								<reference key="firstItem" ref="587789989"/>
-								<int key="firstAttribute">9</int>
-								<int key="relation">0</int>
-								<reference key="secondItem" ref="224754448"/>
-								<int key="secondAttribute">9</int>
-								<float key="multiplier">1</float>
-								<object class="IBLayoutConstant" key="constant">
-									<double key="value">0.0</double>
-								</object>
-								<float key="priority">1000</float>
-								<reference key="containingView" ref="322679590"/>
-								<int key="scoringType">6</int>
-								<float key="scoringTypeFloat">24</float>
-								<int key="contentType">2</int>
-							</object>
 							<object class="IBNSLayoutConstraint" id="450780423">
 								<reference key="firstItem" ref="322679590"/>
 								<int key="firstAttribute">4</int>
@@ -2890,6 +2873,22 @@
 								<int key="relation">0</int>
 								<reference key="secondItem" ref="635379048"/>
 								<int key="secondAttribute">5</int>
+								<float key="multiplier">1</float>
+								<object class="IBLayoutConstant" key="constant">
+									<double key="value">0.0</double>
+								</object>
+								<float key="priority">1000</float>
+								<reference key="containingView" ref="322679590"/>
+								<int key="scoringType">6</int>
+								<float key="scoringTypeFloat">24</float>
+								<int key="contentType">2</int>
+							</object>
+							<object class="IBNSLayoutConstraint" id="534335892">
+								<reference key="firstItem" ref="199553583"/>
+								<int key="firstAttribute">6</int>
+								<int key="relation">0</int>
+								<reference key="secondItem" ref="889485610"/>
+								<int key="secondAttribute">6</int>
 								<float key="multiplier">1</float>
 								<object class="IBLayoutConstant" key="constant">
 									<double key="value">0.0</double>
@@ -2948,12 +2947,12 @@
 								<float key="scoringTypeFloat">24</float>
 								<int key="contentType">2</int>
 							</object>
-							<object class="IBNSLayoutConstraint" id="772789856">
+							<object class="IBNSLayoutConstraint" id="842922992">
 								<reference key="firstItem" ref="889485610"/>
-								<int key="firstAttribute">6</int>
+								<int key="firstAttribute">9</int>
 								<int key="relation">0</int>
-								<reference key="secondItem" ref="267684021"/>
-								<int key="secondAttribute">6</int>
+								<reference key="secondItem" ref="224754448"/>
+								<int key="secondAttribute">9</int>
 								<float key="multiplier">1</float>
 								<object class="IBLayoutConstant" key="constant">
 									<double key="value">0.0</double>
@@ -2964,27 +2963,11 @@
 								<float key="scoringTypeFloat">24</float>
 								<int key="contentType">2</int>
 							</object>
-							<object class="IBNSLayoutConstraint" id="312189323">
-								<reference key="firstItem" ref="889485610"/>
-								<int key="firstAttribute">3</int>
-								<int key="relation">0</int>
-								<reference key="secondItem" ref="360303787"/>
-								<int key="secondAttribute">4</int>
-								<float key="multiplier">1</float>
-								<object class="IBNSLayoutSymbolicConstant" key="constant">
-									<double key="value">8</double>
-								</object>
-								<float key="priority">1000</float>
-								<reference key="containingView" ref="322679590"/>
-								<int key="scoringType">6</int>
-								<float key="scoringTypeFloat">24</float>
-								<int key="contentType">3</int>
-							</object>
 							<object class="IBNSLayoutConstraint" id="554383624">
 								<reference key="firstItem" ref="889485610"/>
 								<int key="firstAttribute">4</int>
 								<int key="relation">0</int>
-								<reference key="secondItem" ref="767878285"/>
+								<reference key="secondItem" ref="497708945"/>
 								<int key="secondAttribute">4</int>
 								<float key="multiplier">1</float>
 								<object class="IBLayoutConstant" key="constant">
@@ -3001,6 +2984,22 @@
 								<int key="firstAttribute">3</int>
 								<int key="relation">0</int>
 								<reference key="secondItem" ref="147888458"/>
+								<int key="secondAttribute">4</int>
+								<float key="multiplier">1</float>
+								<object class="IBNSLayoutSymbolicConstant" key="constant">
+									<double key="value">8</double>
+								</object>
+								<float key="priority">1000</float>
+								<reference key="containingView" ref="322679590"/>
+								<int key="scoringType">6</int>
+								<float key="scoringTypeFloat">24</float>
+								<int key="contentType">3</int>
+							</object>
+							<object class="IBNSLayoutConstraint" id="312189323">
+								<reference key="firstItem" ref="267684021"/>
+								<int key="firstAttribute">3</int>
+								<int key="relation">0</int>
+								<reference key="secondItem" ref="360303787"/>
 								<int key="secondAttribute">4</int>
 								<float key="multiplier">1</float>
 								<object class="IBNSLayoutSymbolicConstant" key="constant">
@@ -3300,38 +3299,6 @@
 								<float key="scoringTypeFloat">24</float>
 								<int key="contentType">2</int>
 							</object>
-							<object class="IBNSLayoutConstraint" id="104140586">
-								<reference key="firstItem" ref="1017808847"/>
-								<int key="firstAttribute">6</int>
-								<int key="relation">0</int>
-								<reference key="secondItem" ref="538322290"/>
-								<int key="secondAttribute">6</int>
-								<float key="multiplier">1</float>
-								<object class="IBLayoutConstant" key="constant">
-									<double key="value">0.0</double>
-								</object>
-								<float key="priority">1000</float>
-								<reference key="containingView" ref="322679590"/>
-								<int key="scoringType">6</int>
-								<float key="scoringTypeFloat">24</float>
-								<int key="contentType">2</int>
-							</object>
-							<object class="IBNSLayoutConstraint" id="983457096">
-								<reference key="firstItem" ref="1017808847"/>
-								<int key="firstAttribute">3</int>
-								<int key="relation">0</int>
-								<reference key="secondItem" ref="321339314"/>
-								<int key="secondAttribute">3</int>
-								<float key="multiplier">1</float>
-								<object class="IBLayoutConstant" key="constant">
-									<double key="value">0.0</double>
-								</object>
-								<float key="priority">1000</float>
-								<reference key="containingView" ref="322679590"/>
-								<int key="scoringType">6</int>
-								<float key="scoringTypeFloat">24</float>
-								<int key="contentType">2</int>
-							</object>
 							<object class="IBNSLayoutConstraint" id="173318146">
 								<reference key="firstItem" ref="1017808847"/>
 								<int key="firstAttribute">6</int>
@@ -3476,6 +3443,38 @@
 								<float key="scoringTypeFloat">24</float>
 								<int key="contentType">3</int>
 							</object>
+							<object class="IBNSLayoutConstraint" id="79851567">
+								<reference key="firstItem" ref="502333831"/>
+								<int key="firstAttribute">3</int>
+								<int key="relation">0</int>
+								<reference key="secondItem" ref="830439680"/>
+								<int key="secondAttribute">4</int>
+								<float key="multiplier">1</float>
+								<object class="IBNSLayoutSymbolicConstant" key="constant">
+									<double key="value">8</double>
+								</object>
+								<float key="priority">1000</float>
+								<reference key="containingView" ref="322679590"/>
+								<int key="scoringType">6</int>
+								<float key="scoringTypeFloat">24</float>
+								<int key="contentType">3</int>
+							</object>
+							<object class="IBNSLayoutConstraint" id="25754202">
+								<reference key="firstItem" ref="502333831"/>
+								<int key="firstAttribute">3</int>
+								<int key="relation">0</int>
+								<reference key="secondItem" ref="1017808847"/>
+								<int key="secondAttribute">4</int>
+								<float key="multiplier">1</float>
+								<object class="IBNSLayoutSymbolicConstant" key="constant">
+									<double key="value">8</double>
+								</object>
+								<float key="priority">1000</float>
+								<reference key="containingView" ref="322679590"/>
+								<int key="scoringType">6</int>
+								<float key="scoringTypeFloat">24</float>
+								<int key="contentType">3</int>
+							</object>
 							<object class="IBNSLayoutConstraint" id="454591606">
 								<reference key="firstItem" ref="502333831"/>
 								<int key="firstAttribute">6</int>
@@ -3508,21 +3507,21 @@
 								<float key="scoringTypeFloat">24</float>
 								<int key="contentType">3</int>
 							</object>
-							<object class="IBNSLayoutConstraint" id="293753696">
+							<object class="IBNSLayoutConstraint" id="740777385">
 								<reference key="firstItem" ref="538322290"/>
-								<int key="firstAttribute">3</int>
+								<int key="firstAttribute">6</int>
 								<int key="relation">0</int>
-								<reference key="secondItem" ref="830439680"/>
-								<int key="secondAttribute">4</int>
+								<reference key="secondItem" ref="129712874"/>
+								<int key="secondAttribute">6</int>
 								<float key="multiplier">1</float>
-								<object class="IBNSLayoutSymbolicConstant" key="constant">
-									<double key="value">8</double>
+								<object class="IBLayoutConstant" key="constant">
+									<double key="value">0.0</double>
 								</object>
 								<float key="priority">1000</float>
 								<reference key="containingView" ref="322679590"/>
 								<int key="scoringType">6</int>
 								<float key="scoringTypeFloat">24</float>
-								<int key="contentType">3</int>
+								<int key="contentType">2</int>
 							</object>
 							<object class="IBNSLayoutConstraint" id="190233816">
 								<reference key="firstItem" ref="538322290"/>
@@ -3556,22 +3555,6 @@
 								<float key="scoringTypeFloat">24</float>
 								<int key="contentType">2</int>
 							</object>
-							<object class="IBNSLayoutConstraint" id="467775951">
-								<reference key="firstItem" ref="538322290"/>
-								<int key="firstAttribute">3</int>
-								<int key="relation">0</int>
-								<reference key="secondItem" ref="1017808847"/>
-								<int key="secondAttribute">4</int>
-								<float key="multiplier">1</float>
-								<object class="IBNSLayoutSymbolicConstant" key="constant">
-									<double key="value">8</double>
-								</object>
-								<float key="priority">1000</float>
-								<reference key="containingView" ref="322679590"/>
-								<int key="scoringType">6</int>
-								<float key="scoringTypeFloat">24</float>
-								<int key="contentType">3</int>
-							</object>
 							<object class="IBNSLayoutConstraint" id="297776333">
 								<reference key="firstItem" ref="538322290"/>
 								<int key="firstAttribute">3</int>
@@ -3593,22 +3576,6 @@
 								<int key="firstAttribute">5</int>
 								<int key="relation">0</int>
 								<reference key="secondItem" ref="657681993"/>
-								<int key="secondAttribute">5</int>
-								<float key="multiplier">1</float>
-								<object class="IBLayoutConstant" key="constant">
-									<double key="value">0.0</double>
-								</object>
-								<float key="priority">1000</float>
-								<reference key="containingView" ref="322679590"/>
-								<int key="scoringType">6</int>
-								<float key="scoringTypeFloat">24</float>
-								<int key="contentType">2</int>
-							</object>
-							<object class="IBNSLayoutConstraint" id="469540357">
-								<reference key="firstItem" ref="360303787"/>
-								<int key="firstAttribute">5</int>
-								<int key="relation">0</int>
-								<reference key="secondItem" ref="321339314"/>
 								<int key="secondAttribute">5</int>
 								<float key="multiplier">1</float>
 								<object class="IBLayoutConstant" key="constant">
@@ -3700,22 +3667,6 @@
 								<float key="scoringTypeFloat">40</float>
 								<int key="contentType">2</int>
 							</object>
-							<object class="IBNSLayoutConstraint" id="615252266">
-								<reference key="firstItem" ref="321339314"/>
-								<int key="firstAttribute">5</int>
-								<int key="relation">0</int>
-								<reference key="secondItem" ref="657129244"/>
-								<int key="secondAttribute">5</int>
-								<float key="multiplier">1</float>
-								<object class="IBLayoutConstant" key="constant">
-									<double key="value">0.0</double>
-								</object>
-								<float key="priority">1000</float>
-								<reference key="containingView" ref="322679590"/>
-								<int key="scoringType">6</int>
-								<float key="scoringTypeFloat">24</float>
-								<int key="contentType">2</int>
-							</object>
 							<object class="IBNSLayoutConstraint" id="775000084">
 								<reference key="firstItem" ref="321339314"/>
 								<int key="firstAttribute">3</int>
@@ -3747,6 +3698,54 @@
 								<int key="scoringType">3</int>
 								<float key="scoringTypeFloat">9</float>
 								<int key="contentType">3</int>
+							</object>
+							<object class="IBNSLayoutConstraint" id="983457096">
+								<reference key="firstItem" ref="830439680"/>
+								<int key="firstAttribute">3</int>
+								<int key="relation">0</int>
+								<reference key="secondItem" ref="1017808847"/>
+								<int key="secondAttribute">3</int>
+								<float key="multiplier">1</float>
+								<object class="IBLayoutConstant" key="constant">
+									<double key="value">0.0</double>
+								</object>
+								<float key="priority">1000</float>
+								<reference key="containingView" ref="322679590"/>
+								<int key="scoringType">6</int>
+								<float key="scoringTypeFloat">24</float>
+								<int key="contentType">2</int>
+							</object>
+							<object class="IBNSLayoutConstraint" id="420694263">
+								<reference key="firstItem" ref="830439680"/>
+								<int key="firstAttribute">5</int>
+								<int key="relation">0</int>
+								<reference key="secondItem" ref="360303787"/>
+								<int key="secondAttribute">5</int>
+								<float key="multiplier">1</float>
+								<object class="IBLayoutConstant" key="constant">
+									<double key="value">0.0</double>
+								</object>
+								<float key="priority">1000</float>
+								<reference key="containingView" ref="322679590"/>
+								<int key="scoringType">6</int>
+								<float key="scoringTypeFloat">24</float>
+								<int key="contentType">2</int>
+							</object>
+							<object class="IBNSLayoutConstraint" id="468729683">
+								<reference key="firstItem" ref="830439680"/>
+								<int key="firstAttribute">5</int>
+								<int key="relation">0</int>
+								<reference key="secondItem" ref="657129244"/>
+								<int key="secondAttribute">5</int>
+								<float key="multiplier">1</float>
+								<object class="IBLayoutConstant" key="constant">
+									<double key="value">0.0</double>
+								</object>
+								<float key="priority">1000</float>
+								<reference key="containingView" ref="322679590"/>
+								<int key="scoringType">6</int>
+								<float key="scoringTypeFloat">24</float>
+								<int key="contentType">2</int>
 							</object>
 							<object class="IBNSLayoutConstraint" id="822316962">
 								<reference key="firstItem" ref="830439680"/>
@@ -3834,7 +3833,6 @@
 							<reference ref="321339314"/>
 							<reference ref="502333831"/>
 							<reference ref="889485610"/>
-							<reference ref="146291722"/>
 							<reference ref="510002755"/>
 							<reference ref="786174471"/>
 							<reference ref="1019418006"/>
@@ -3843,6 +3841,7 @@
 							<reference ref="378769638"/>
 							<reference ref="1066553148"/>
 							<reference ref="382947335"/>
+							<reference ref="146291722"/>
 						</array>
 						<reference key="parent" ref="0"/>
 					</object>
@@ -6061,16 +6060,6 @@
 						<reference key="parent" ref="322679590"/>
 					</object>
 					<object class="IBObjectRecord">
-						<int key="objectID">1524</int>
-						<reference key="object" ref="425250876"/>
-						<reference key="parent" ref="322679590"/>
-					</object>
-					<object class="IBObjectRecord">
-						<int key="objectID">1531</int>
-						<reference key="object" ref="99017624"/>
-						<reference key="parent" ref="322679590"/>
-					</object>
-					<object class="IBObjectRecord">
 						<int key="objectID">1539</int>
 						<reference key="object" ref="331317378"/>
 						<reference key="parent" ref="146291722"/>
@@ -6196,11 +6185,6 @@
 						<reference key="parent" ref="36824311"/>
 					</object>
 					<object class="IBObjectRecord">
-						<int key="objectID">1688</int>
-						<reference key="object" ref="282338835"/>
-						<reference key="parent" ref="322679590"/>
-					</object>
-					<object class="IBObjectRecord">
 						<int key="objectID">1689</int>
 						<reference key="object" ref="528868488"/>
 						<reference key="parent" ref="322679590"/>
@@ -6285,26 +6269,6 @@
 						<reference key="parent" ref="322679590"/>
 					</object>
 					<object class="IBObjectRecord">
-						<int key="objectID">1718</int>
-						<reference key="object" ref="615252266"/>
-						<reference key="parent" ref="322679590"/>
-					</object>
-					<object class="IBObjectRecord">
-						<int key="objectID">1720</int>
-						<reference key="object" ref="554383624"/>
-						<reference key="parent" ref="322679590"/>
-					</object>
-					<object class="IBObjectRecord">
-						<int key="objectID">1723</int>
-						<reference key="object" ref="312189323"/>
-						<reference key="parent" ref="322679590"/>
-					</object>
-					<object class="IBObjectRecord">
-						<int key="objectID">1732</int>
-						<reference key="object" ref="467775951"/>
-						<reference key="parent" ref="322679590"/>
-					</object>
-					<object class="IBObjectRecord">
 						<int key="objectID">1737</int>
 						<reference key="object" ref="937329959"/>
 						<reference key="parent" ref="322679590"/>
@@ -6312,11 +6276,6 @@
 					<object class="IBObjectRecord">
 						<int key="objectID">1738</int>
 						<reference key="object" ref="734942383"/>
-						<reference key="parent" ref="322679590"/>
-					</object>
-					<object class="IBObjectRecord">
-						<int key="objectID">1742</int>
-						<reference key="object" ref="469540357"/>
 						<reference key="parent" ref="322679590"/>
 					</object>
 					<object class="IBObjectRecord">
@@ -6345,18 +6304,8 @@
 						<reference key="parent" ref="322679590"/>
 					</object>
 					<object class="IBObjectRecord">
-						<int key="objectID">1762</int>
-						<reference key="object" ref="399732722"/>
-						<reference key="parent" ref="322679590"/>
-					</object>
-					<object class="IBObjectRecord">
 						<int key="objectID">1763</int>
 						<reference key="object" ref="10523871"/>
-						<reference key="parent" ref="322679590"/>
-					</object>
-					<object class="IBObjectRecord">
-						<int key="objectID">1764</int>
-						<reference key="object" ref="581205126"/>
 						<reference key="parent" ref="322679590"/>
 					</object>
 					<object class="IBObjectRecord">
@@ -6375,18 +6324,8 @@
 						<reference key="parent" ref="322679590"/>
 					</object>
 					<object class="IBObjectRecord">
-						<int key="objectID">1769</int>
-						<reference key="object" ref="139595209"/>
-						<reference key="parent" ref="322679590"/>
-					</object>
-					<object class="IBObjectRecord">
 						<int key="objectID">1770</int>
 						<reference key="object" ref="454591606"/>
-						<reference key="parent" ref="322679590"/>
-					</object>
-					<object class="IBObjectRecord">
-						<int key="objectID">1773</int>
-						<reference key="object" ref="293753696"/>
 						<reference key="parent" ref="322679590"/>
 					</object>
 					<object class="IBObjectRecord">
@@ -6395,44 +6334,104 @@
 						<reference key="parent" ref="322679590"/>
 					</object>
 					<object class="IBObjectRecord">
-						<int key="objectID">1776</int>
-						<reference key="object" ref="983457096"/>
-						<reference key="parent" ref="322679590"/>
-					</object>
-					<object class="IBObjectRecord">
-						<int key="objectID">1777</int>
-						<reference key="object" ref="430369991"/>
-						<reference key="parent" ref="322679590"/>
-					</object>
-					<object class="IBObjectRecord">
-						<int key="objectID">1778</int>
-						<reference key="object" ref="104140586"/>
-						<reference key="parent" ref="322679590"/>
-					</object>
-					<object class="IBObjectRecord">
-						<int key="objectID">1779</int>
-						<reference key="object" ref="772789856"/>
-						<reference key="parent" ref="322679590"/>
-					</object>
-					<object class="IBObjectRecord">
 						<int key="objectID">1780</int>
 						<reference key="object" ref="424522973"/>
-						<reference key="parent" ref="322679590"/>
-					</object>
-					<object class="IBObjectRecord">
-						<int key="objectID">1781</int>
-						<reference key="object" ref="759902907"/>
-						<reference key="parent" ref="322679590"/>
-					</object>
-					<object class="IBObjectRecord">
-						<int key="objectID">1782</int>
-						<reference key="object" ref="118666846"/>
 						<reference key="parent" ref="322679590"/>
 					</object>
 					<object class="IBObjectRecord">
 						<int key="objectID">1783</int>
 						<reference key="object" ref="45235654"/>
 						<reference key="parent" ref="382947335"/>
+					</object>
+					<object class="IBObjectRecord">
+						<int key="objectID">1786</int>
+						<reference key="object" ref="73757858"/>
+						<reference key="parent" ref="322679590"/>
+					</object>
+					<object class="IBObjectRecord">
+						<int key="objectID">1787</int>
+						<reference key="object" ref="139595209"/>
+						<reference key="parent" ref="322679590"/>
+					</object>
+					<object class="IBObjectRecord">
+						<int key="objectID">1788</int>
+						<reference key="object" ref="25754202"/>
+						<reference key="parent" ref="322679590"/>
+					</object>
+					<object class="IBObjectRecord">
+						<int key="objectID">1789</int>
+						<reference key="object" ref="1049576767"/>
+						<reference key="parent" ref="322679590"/>
+					</object>
+					<object class="IBObjectRecord">
+						<int key="objectID">1790</int>
+						<reference key="object" ref="468729683"/>
+						<reference key="parent" ref="322679590"/>
+					</object>
+					<object class="IBObjectRecord">
+						<int key="objectID">1791</int>
+						<reference key="object" ref="312189323"/>
+						<reference key="parent" ref="322679590"/>
+					</object>
+					<object class="IBObjectRecord">
+						<int key="objectID">1792</int>
+						<reference key="object" ref="420694263"/>
+						<reference key="parent" ref="322679590"/>
+					</object>
+					<object class="IBObjectRecord">
+						<int key="objectID">1793</int>
+						<reference key="object" ref="978544936"/>
+						<reference key="parent" ref="322679590"/>
+					</object>
+					<object class="IBObjectRecord">
+						<int key="objectID">1794</int>
+						<reference key="object" ref="99017624"/>
+						<reference key="parent" ref="322679590"/>
+					</object>
+					<object class="IBObjectRecord">
+						<int key="objectID">1795</int>
+						<reference key="object" ref="554383624"/>
+						<reference key="parent" ref="322679590"/>
+					</object>
+					<object class="IBObjectRecord">
+						<int key="objectID">1796</int>
+						<reference key="object" ref="79851567"/>
+						<reference key="parent" ref="322679590"/>
+					</object>
+					<object class="IBObjectRecord">
+						<int key="objectID">1797</int>
+						<reference key="object" ref="983457096"/>
+						<reference key="parent" ref="322679590"/>
+					</object>
+					<object class="IBObjectRecord">
+						<int key="objectID">1798</int>
+						<reference key="object" ref="134711452"/>
+						<reference key="parent" ref="322679590"/>
+					</object>
+					<object class="IBObjectRecord">
+						<int key="objectID">1799</int>
+						<reference key="object" ref="842922992"/>
+						<reference key="parent" ref="322679590"/>
+					</object>
+					<object class="IBObjectRecord">
+						<int key="objectID">1800</int>
+						<reference key="object" ref="740777385"/>
+						<reference key="parent" ref="322679590"/>
+					</object>
+					<object class="IBObjectRecord">
+						<int key="objectID">1801</int>
+						<reference key="object" ref="430369991"/>
+						<reference key="parent" ref="322679590"/>
+					</object>
+					<object class="IBObjectRecord">
+						<int key="objectID">1803</int>
+						<reference key="object" ref="534335892"/>
+						<reference key="parent" ref="322679590"/>
+					</object>
+					<object class="IBObjectRecord">
+						<int key="objectID">1805</int>
+						<reference key="object" ref="540580387"/>
+						<reference key="parent" ref="322679590"/>
 					</object>
 				</array>
 			</object>
@@ -6647,8 +6646,6 @@
 				<string key="1510.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="1513.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="1523.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
-				<string key="1524.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
-				<string key="1531.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="1539.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="1540.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="1541.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
@@ -6675,7 +6672,6 @@
 				<string key="1685.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="1686.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="1687.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
-				<string key="1688.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="1689.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="1690.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="1691.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
@@ -6691,42 +6687,45 @@
 					<reference ref="45235654"/>
 				</array>
 				<boolean value="NO" key="1714.IBViewMetadataTranslatesAutoresizingMaskIntoConstraints"/>
-				<string key="1718.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
-				<string key="1720.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
-				<string key="1723.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
-				<string key="1732.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="1737.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="1738.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
-				<string key="1742.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="1746.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="1751.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="1756.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="1760.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="1761.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
-				<string key="1762.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="1763.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
-				<string key="1764.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="1765.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="1766.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="1767.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
-				<string key="1769.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="1770.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
-				<string key="1773.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="1775.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
-				<string key="1776.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
-				<string key="1777.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
-				<string key="1778.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
-				<string key="1779.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="1780.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
-				<string key="1781.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
-				<string key="1782.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="1783.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
+				<string key="1786.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
+				<string key="1787.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
+				<string key="1788.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
+				<string key="1789.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
+				<string key="1790.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
+				<string key="1791.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
+				<string key="1792.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
+				<string key="1793.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
+				<string key="1794.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
+				<string key="1795.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
+				<string key="1796.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
+				<string key="1797.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
+				<string key="1798.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
+				<string key="1799.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="180.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<array class="NSMutableArray" key="180.IBViewMetadataConstraints">
 					<reference ref="339525670"/>
 					<reference ref="935071445"/>
 				</array>
 				<boolean value="NO" key="180.IBViewMetadataTranslatesAutoresizingMaskIntoConstraints"/>
+				<string key="1800.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
+				<string key="1801.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
+				<string key="1803.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
+				<string key="1805.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="190.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<array key="190.IBViewMetadataConstraints">
 					<reference ref="668581041"/>
@@ -6737,23 +6736,25 @@
 					<reference ref="294909184"/>
 					<reference ref="706739034"/>
 					<reference ref="822316962"/>
+					<reference ref="468729683"/>
+					<reference ref="420694263"/>
+					<reference ref="983457096"/>
 					<reference ref="671080912"/>
 					<reference ref="775000084"/>
-					<reference ref="615252266"/>
 					<reference ref="550052130"/>
 					<reference ref="367994367"/>
 					<reference ref="572377695"/>
 					<reference ref="700056965"/>
 					<reference ref="734942383"/>
-					<reference ref="469540357"/>
 					<reference ref="176205662"/>
 					<reference ref="297776333"/>
-					<reference ref="467775951"/>
 					<reference ref="937329959"/>
 					<reference ref="190233816"/>
-					<reference ref="293753696"/>
+					<reference ref="740777385"/>
 					<reference ref="144550650"/>
 					<reference ref="454591606"/>
+					<reference ref="25754202"/>
+					<reference ref="79851567"/>
 					<reference ref="832131359"/>
 					<reference ref="1016788593"/>
 					<reference ref="843733462"/>
@@ -6763,8 +6764,6 @@
 					<reference ref="355283999"/>
 					<reference ref="168922804"/>
 					<reference ref="173318146"/>
-					<reference ref="983457096"/>
-					<reference ref="104140586"/>
 					<reference ref="695968327"/>
 					<reference ref="558138496"/>
 					<reference ref="952179715"/>
@@ -6783,17 +6782,17 @@
 					<reference ref="306230773"/>
 					<reference ref="775174895"/>
 					<reference ref="875069615"/>
+					<reference ref="312189323"/>
 					<reference ref="148270336"/>
 					<reference ref="554383624"/>
-					<reference ref="312189323"/>
-					<reference ref="772789856"/>
+					<reference ref="842922992"/>
 					<reference ref="892194692"/>
 					<reference ref="395697753"/>
 					<reference ref="550881863"/>
+					<reference ref="534335892"/>
 					<reference ref="902108882"/>
 					<reference ref="536671757"/>
 					<reference ref="450780423"/>
-					<reference ref="139595209"/>
 					<reference ref="191454146"/>
 					<reference ref="973354409"/>
 					<reference ref="757970183"/>
@@ -6807,10 +6806,9 @@
 					<reference ref="284315238"/>
 					<reference ref="154872331"/>
 					<reference ref="1020579950"/>
+					<reference ref="73757858"/>
 					<reference ref="329639923"/>
-					<reference ref="399732722"/>
 					<reference ref="10523871"/>
-					<reference ref="581205126"/>
 					<reference ref="421933044"/>
 					<reference ref="424522973"/>
 					<reference ref="1037792815"/>
@@ -6845,7 +6843,6 @@
 					<reference ref="700439243"/>
 					<reference ref="339974692"/>
 					<reference ref="856907397"/>
-					<reference ref="118666846"/>
 					<reference ref="279332387"/>
 					<reference ref="894811477"/>
 					<reference ref="528868488"/>
@@ -6866,14 +6863,16 @@
 					<reference ref="216872933"/>
 					<reference ref="941264942"/>
 					<reference ref="878728593"/>
-					<reference ref="282338835"/>
+					<reference ref="540580387"/>
 					<reference ref="554884618"/>
 					<reference ref="676677737"/>
 					<reference ref="720889333"/>
 					<reference ref="231566276"/>
-					<reference ref="759902907"/>
+					<reference ref="139595209"/>
+					<reference ref="978544936"/>
+					<reference ref="134711452"/>
 					<reference ref="843505307"/>
-					<reference ref="425250876"/>
+					<reference ref="1049576767"/>
 					<reference ref="99017624"/>
 					<reference ref="430369991"/>
 				</array>
@@ -7062,7 +7061,7 @@
 			<nil key="activeLocalization"/>
 			<dictionary class="NSMutableDictionary" key="localizations"/>
 			<nil key="sourceID"/>
-			<int key="maxID">1784</int>
+			<int key="maxID">1805</int>
 		</object>
 		<object class="IBClassDescriber" key="IBDocument.Classes">
 			<array class="NSMutableArray" key="referencedPartialClassDescriptions">
