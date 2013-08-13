@@ -172,7 +172,6 @@
 {
 	[self.coordinates release], self.coordinates = nil;
 	[self.locationManager release], self.locationManager = nil;
-	[self.delegate release], self.delegate = nil;
 	
 	[super viewDidUnload];
 }
@@ -181,7 +180,6 @@
 {
 	[self.coordinates release], self.coordinates = nil;
 	[self.locationManager release], self.locationManager = nil;
-	[self.delegate release], self.delegate = nil;
 	
 	[super dealloc];
 }
