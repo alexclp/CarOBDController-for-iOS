@@ -445,8 +445,8 @@
 
 - (void)viewDidUnload
 {
-	[self.parkingPlacemark release], self.parkingPlacemark = nil;
-	[self.placemark release], self.placemark = nil;
+//	[self.parkingPlacemark release], self.parkingPlacemark = nil;
+//	[self.placemark release], self.placemark = nil;
 	[self.geocoder release], self.geocoder = nil;
 	[self.dateDocs release], self.dateDocs = nil;
 //	[self.sortedDocs release], self.sortedDocs = nil;
@@ -483,8 +483,8 @@
 
 - (void)dealloc
 {
-	[self.parkingPlacemark release], self.parkingPlacemark = nil;
-	[self.placemark release], self.placemark = nil;
+//	[self.parkingPlacemark release], self.parkingPlacemark = nil;
+//	[self.placemark release], self.placemark = nil;
 	[self.geocoder release], self.geocoder = nil;
 	[self.dateDocs release], self.dateDocs = nil;
 //	[self.sortedDocs release], self.sortedDocs = nil;
