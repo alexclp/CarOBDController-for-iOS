@@ -62,6 +62,17 @@
 	self.expirationDate.text = [self getStringFromDate:self.datePicker.date withFormat:@"dd/MM/yyyy"];
 }
 
+- (void)scheduleNotification
+{
+	UILocalNotification *notification = [[UILocalNotification alloc] init];
+	notification.fireDate = [self getDateFromString:[self.formData objectForKey:@"expirationDate"] withFormat:@"dd/MM/yyyy"];
+	notification.timeZone = [NSTimeZone defaultTimeZone];
+	
+	notification.alertAction = [self.formData objectForKey:@"name"];
+	[[UIApplication sharedApplication] scheduleLocalNotification:notification];
+	[notification release];
+}
+
 - (IBAction)formDone:(UIButton *)button
 {
 	if (!self.name.text || !self.expirationDate.text || !self.description.text) {
@@ -81,6 +92,8 @@
 	} else {
 		[[CarInfoDatabase database] updateToDoWithInfo:self.formData];
 	}
+	
+	[self scheduleNotification];
 	
 	[self.formData release];
 	
