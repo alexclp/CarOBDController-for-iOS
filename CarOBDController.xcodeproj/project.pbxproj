@@ -71,10 +71,6 @@
 		FA42056017B5059200DFA005 /* SettingsNewFlat.png in Resources */ = {isa = PBXBuildFile; fileRef = FA42055F17B5059200DFA005 /* SettingsNewFlat.png */; };
 		FA42056217B5102200DFA005 /* Connection-ON.png in Resources */ = {isa = PBXBuildFile; fileRef = FA42056117B5101E00DFA005 /* Connection-ON.png */; };
 		FA42056417B5126100DFA005 /* Timeline-2.png in Resources */ = {isa = PBXBuildFile; fileRef = FA42056317B5125D00DFA005 /* Timeline-2.png */; };
-		FA42F3BE178C36780077BB30 /* FavoriteContactsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA42F3BC178C36780077BB30 /* FavoriteContactsViewController.m */; };
-		FA42F3BF178C36780077BB30 /* FavoriteContactsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA42F3BD178C36780077BB30 /* FavoriteContactsViewController.xib */; };
-		FA42F3C4178C51850077BB30 /* CarListViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA42F3C2178C51850077BB30 /* CarListViewController.m */; };
-		FA42F3C5178C51850077BB30 /* CarListViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA42F3C3178C51850077BB30 /* CarListViewController.xib */; };
 		FA44A0FD17902B1D00232CF5 /* location.gpx in Resources */ = {isa = PBXBuildFile; fileRef = FA44A0FC17902B1D00232CF5 /* location.gpx */; };
 		FA4560421788B44D0032C867 /* SettingsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA4560401788B44D0032C867 /* SettingsViewController.m */; };
 		FA4560431788B44D0032C867 /* SettingsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA4560411788B44D0032C867 /* SettingsViewController.xib */; };
@@ -166,12 +162,8 @@
 		FA96333C1779DF8300849035 /* SessionCustomCell.m in Sources */ = {isa = PBXBuildFile; fileRef = FA96333B1779DF8300849035 /* SessionCustomCell.m */; };
 		FA96333F1779DFB300849035 /* SubclassSessionCell.m in Sources */ = {isa = PBXBuildFile; fileRef = FA96333E1779DFB300849035 /* SubclassSessionCell.m */; };
 		FA9633411779DFC600849035 /* SubclassSessionCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA9633401779DFC600849035 /* SubclassSessionCell.xib */; };
-		FAA0F11D178D6AC800D7B3C6 /* FuelTypesViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FAA0F11B178D6AC800D7B3C6 /* FuelTypesViewController.m */; };
-		FAA0F11E178D6AC800D7B3C6 /* FuelTypesViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FAA0F11C178D6AC800D7B3C6 /* FuelTypesViewController.xib */; };
 		FAA5077D179D5F760019330F /* To-Do-Background in Resources */ = {isa = PBXBuildFile; fileRef = FAA5077C179D5F760019330F /* To-Do-Background */; };
 		FAA50780179D67800019330F /* CarDocument.m in Sources */ = {isa = PBXBuildFile; fileRef = FAA5077F179D67800019330F /* CarDocument.m */; };
-		FAA50868178C22BD00AB962B /* ContactsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FAA50866178C22BD00AB962B /* ContactsViewController.m */; };
-		FAA50869178C22BD00AB962B /* ContactsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FAA50867178C22BD00AB962B /* ContactsViewController.xib */; };
 		FAE083EB179579CE00B321FB /* STKSpinnerView.m in Sources */ = {isa = PBXBuildFile; fileRef = FAE083EA179579CE00B321FB /* STKSpinnerView.m */; };
 /* End PBXBuildFile section */
 
@@ -244,12 +236,6 @@
 		FA42055F17B5059200DFA005 /* SettingsNewFlat.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = SettingsNewFlat.png; sourceTree = "<group>"; };
 		FA42056117B5101E00DFA005 /* Connection-ON.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Connection-ON.png"; sourceTree = "<group>"; };
 		FA42056317B5125D00DFA005 /* Timeline-2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Timeline-2.png"; sourceTree = "<group>"; };
-		FA42F3BB178C36780077BB30 /* FavoriteContactsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FavoriteContactsViewController.h; sourceTree = "<group>"; };
-		FA42F3BC178C36780077BB30 /* FavoriteContactsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FavoriteContactsViewController.m; sourceTree = "<group>"; };
-		FA42F3BD178C36780077BB30 /* FavoriteContactsViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = FavoriteContactsViewController.xib; sourceTree = "<group>"; };
-		FA42F3C1178C51850077BB30 /* CarListViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CarListViewController.h; sourceTree = "<group>"; };
-		FA42F3C2178C51850077BB30 /* CarListViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CarListViewController.m; sourceTree = "<group>"; };
-		FA42F3C3178C51850077BB30 /* CarListViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CarListViewController.xib; sourceTree = "<group>"; };
 		FA44A0FC17902B1D00232CF5 /* location.gpx */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = location.gpx; sourceTree = "<group>"; };
 		FA45603F1788B44D0032C867 /* SettingsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SettingsViewController.h; sourceTree = "<group>"; };
 		FA4560401788B44D0032C867 /* SettingsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SettingsViewController.m; sourceTree = "<group>"; };
@@ -383,15 +369,9 @@
 		FA96333D1779DFB300849035 /* SubclassSessionCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SubclassSessionCell.h; sourceTree = "<group>"; };
 		FA96333E1779DFB300849035 /* SubclassSessionCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SubclassSessionCell.m; sourceTree = "<group>"; };
 		FA9633401779DFC600849035 /* SubclassSessionCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = SubclassSessionCell.xib; sourceTree = "<group>"; };
-		FAA0F11A178D6AC800D7B3C6 /* FuelTypesViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FuelTypesViewController.h; sourceTree = "<group>"; };
-		FAA0F11B178D6AC800D7B3C6 /* FuelTypesViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FuelTypesViewController.m; sourceTree = "<group>"; };
-		FAA0F11C178D6AC800D7B3C6 /* FuelTypesViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = FuelTypesViewController.xib; sourceTree = "<group>"; };
 		FAA5077C179D5F760019330F /* To-Do-Background */ = {isa = PBXFileReference; lastKnownFileType = file; path = "To-Do-Background"; sourceTree = SOURCE_ROOT; };
 		FAA5077E179D67800019330F /* CarDocument.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CarDocument.h; sourceTree = "<group>"; };
 		FAA5077F179D67800019330F /* CarDocument.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CarDocument.m; sourceTree = "<group>"; };
-		FAA50865178C22BD00AB962B /* ContactsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = ContactsViewController.h; sourceTree = "<group>"; };
-		FAA50866178C22BD00AB962B /* ContactsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = ContactsViewController.m; sourceTree = "<group>"; };
-		FAA50867178C22BD00AB962B /* ContactsViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = ContactsViewController.xib; sourceTree = "<group>"; };
 		FAE083E9179579CE00B321FB /* STKSpinnerView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = STKSpinnerView.h; sourceTree = "<group>"; };
 		FAE083EA179579CE00B321FB /* STKSpinnerView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = STKSpinnerView.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -513,19 +493,6 @@
 			name = "ToDo Cell";
 			sourceTree = "<group>";
 		};
-		FA42F3C0178C516A0077BB30 /* Contacts */ = {
-			isa = PBXGroup;
-			children = (
-				FA42F3BB178C36780077BB30 /* FavoriteContactsViewController.h */,
-				FA42F3BC178C36780077BB30 /* FavoriteContactsViewController.m */,
-				FA42F3BD178C36780077BB30 /* FavoriteContactsViewController.xib */,
-				FAA50865178C22BD00AB962B /* ContactsViewController.h */,
-				FAA50866178C22BD00AB962B /* ContactsViewController.m */,
-				FAA50867178C22BD00AB962B /* ContactsViewController.xib */,
-			);
-			name = Contacts;
-			sourceTree = "<group>";
-		};
 		FA45ED9217AFD915003E62BB /* iDev Recipes (Swiping) */ = {
 			isa = PBXGroup;
 			children = (
@@ -596,7 +563,6 @@
 				FA4560401788B44D0032C867 /* SettingsViewController.m */,
 				FA4560411788B44D0032C867 /* SettingsViewController.xib */,
 				FA6E0C2817B9A07200283C26 /* SettingsViewController@3.5.xib */,
-				FAA50864178B7A2000AB962B /* Settings View Controllers */,
 			);
 			name = "View Controllers";
 			sourceTree = "<group>";
@@ -813,20 +779,6 @@
 			name = "Session Cell";
 			sourceTree = "<group>";
 		};
-		FAA50864178B7A2000AB962B /* Settings View Controllers */ = {
-			isa = PBXGroup;
-			children = (
-				FA42F3C0178C516A0077BB30 /* Contacts */,
-				FA42F3C1178C51850077BB30 /* CarListViewController.h */,
-				FA42F3C2178C51850077BB30 /* CarListViewController.m */,
-				FA42F3C3178C51850077BB30 /* CarListViewController.xib */,
-				FAA0F11A178D6AC800D7B3C6 /* FuelTypesViewController.h */,
-				FAA0F11B178D6AC800D7B3C6 /* FuelTypesViewController.m */,
-				FAA0F11C178D6AC800D7B3C6 /* FuelTypesViewController.xib */,
-			);
-			name = "Settings View Controllers";
-			sourceTree = "<group>";
-		};
 		FAE083E8179579BE00B321FB /* STKSpinner */ = {
 			isa = PBXGroup;
 			children = (
@@ -897,10 +849,6 @@
 				FA4874A3177A680000F9C023 /* CarDocsViewController.xib in Resources */,
 				FA4874AD177C860600F9C023 /* CarErrorViewController.xib in Resources */,
 				FA4560431788B44D0032C867 /* SettingsViewController.xib in Resources */,
-				FAA50869178C22BD00AB962B /* ContactsViewController.xib in Resources */,
-				FA42F3BF178C36780077BB30 /* FavoriteContactsViewController.xib in Resources */,
-				FA42F3C5178C51850077BB30 /* CarListViewController.xib in Resources */,
-				FAA0F11E178D6AC800D7B3C6 /* FuelTypesViewController.xib in Resources */,
 				FA793490178EDDE100A46761 /* FindMyCarViewController.xib in Resources */,
 				FA44A0FD17902B1D00232CF5 /* location.gpx in Resources */,
 				FA07A85A179CB43000E81A39 /* Base-UL.png in Resources */,
@@ -1035,10 +983,6 @@
 				FA4874A2177A680000F9C023 /* CarDocsViewController.m in Sources */,
 				FA4874AC177C860600F9C023 /* CarErrorViewController.m in Sources */,
 				FA4560421788B44D0032C867 /* SettingsViewController.m in Sources */,
-				FAA50868178C22BD00AB962B /* ContactsViewController.m in Sources */,
-				FA42F3BE178C36780077BB30 /* FavoriteContactsViewController.m in Sources */,
-				FA42F3C4178C51850077BB30 /* CarListViewController.m in Sources */,
-				FAA0F11D178D6AC800D7B3C6 /* FuelTypesViewController.m in Sources */,
 				FA79348F178EDDE100A46761 /* FindMyCarViewController.m in Sources */,
 				FAE083EB179579CE00B321FB /* STKSpinnerView.m in Sources */,
 				FAA50780179D67800019330F /* CarDocument.m in Sources */,
