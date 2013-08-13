@@ -156,7 +156,7 @@
 	for (UILocalNotification *notification in arrayOfNotifications) {
 		if ([notification.alertAction isEqualToString:notificationTitle]) {
 			[[UIApplication sharedApplication] cancelLocalNotification:notification];
-			break;
+			return;
 		}
 	}
 }
