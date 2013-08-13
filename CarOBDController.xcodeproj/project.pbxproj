@@ -163,6 +163,7 @@
 		FA55B1381775D4CC0019DF23 /* ModalViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA55B1361775D4CB0019DF23 /* ModalViewController.xib */; };
 		FA6E0C2717B9923300283C26 /* RootViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA6E0C2617B9923300283C26 /* RootViewController.xib */; };
 		FA6E0C2917B9A07200283C26 /* SettingsViewController@3.5.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA6E0C2817B9A07200283C26 /* SettingsViewController@3.5.xib */; };
+		FA75778117BACBDA00083A06 /* CarDocsViewController@3.5.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA75778017BACBDA00083A06 /* CarDocsViewController@3.5.xib */; };
 		FA79348F178EDDE100A46761 /* FindMyCarViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA79348D178EDDE100A46761 /* FindMyCarViewController.m */; };
 		FA793490178EDDE100A46761 /* FindMyCarViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA79348E178EDDE100A46761 /* FindMyCarViewController.xib */; };
 		FA808EE8179413D700DB840A /* RoundProgressBar.m in Sources */ = {isa = PBXBuildFile; fileRef = FA808EE7179413D700DB840A /* RoundProgressBar.m */; };
@@ -394,6 +395,7 @@
 		FA55B1361775D4CB0019DF23 /* ModalViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = ModalViewController.xib; sourceTree = "<group>"; };
 		FA6E0C2617B9923300283C26 /* RootViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = RootViewController.xib; sourceTree = "<group>"; };
 		FA6E0C2817B9A07200283C26 /* SettingsViewController@3.5.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = "SettingsViewController@3.5.xib"; sourceTree = "<group>"; };
+		FA75778017BACBDA00083A06 /* CarDocsViewController@3.5.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = "CarDocsViewController@3.5.xib"; sourceTree = "<group>"; };
 		FA79348C178EDDE100A46761 /* FindMyCarViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FindMyCarViewController.h; sourceTree = "<group>"; };
 		FA79348D178EDDE100A46761 /* FindMyCarViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FindMyCarViewController.m; sourceTree = "<group>"; };
 		FA79348E178EDDE100A46761 /* FindMyCarViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = FindMyCarViewController.xib; sourceTree = "<group>"; };
@@ -647,6 +649,7 @@
 				FA48749F177A680000F9C023 /* CarDocsViewController.h */,
 				FA4874A0177A680000F9C023 /* CarDocsViewController.m */,
 				FA4874A1177A680000F9C023 /* CarDocsViewController.xib */,
+				FA75778017BACBDA00083A06 /* CarDocsViewController@3.5.xib */,
 				FA0C0B8117A2976B002295F8 /* AddToDoViewController.h */,
 				FA0C0B8217A2976B002295F8 /* AddToDoViewController.m */,
 				FA0C0B8317A2976B002295F8 /* AddToDoViewController.xib */,
@@ -1101,6 +1104,7 @@
 				FA6E0C2717B9923300283C26 /* RootViewController.xib in Resources */,
 				FA6E0C2917B9A07200283C26 /* SettingsViewController@3.5.xib in Resources */,
 				FA8F7BA017BA3B0900D36D0A /* Add-To-Do.png in Resources */,
+				FA75778117BACBDA00083A06 /* CarDocsViewController@3.5.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
