@@ -89,6 +89,13 @@
 	[self.navigationController popViewControllerAnimated:YES];
 }
 
+- (IBAction)formCanceled:(UIButton *)button
+{
+	[self.formData release];
+	[self.delegate userDidPressCancelButton];
+	[self.navigationController popViewControllerAnimated:YES];
+}
+
 #pragma mark UITextField Delegate
 
 - (void)textFieldDidEndEditing:(UITextField *)textField

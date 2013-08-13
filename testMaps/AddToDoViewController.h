@@ -32,5 +32,6 @@
 @property (retain, nonatomic) IBOutlet UIPlaceHolderTextView *description;
 
 - (IBAction)formDone:(UIButton *)button;
+- (IBAction)formCanceled:(UIButton *)button;
 
 @end
