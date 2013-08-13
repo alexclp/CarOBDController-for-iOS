@@ -313,7 +313,7 @@
 						<string key="NSFrame">{{163, 380}, {153, 26}}</string>
 						<reference key="NSSuperview" ref="322679590"/>
 						<reference key="NSWindow"/>
-						<reference key="NSNextKeyView" ref="382947335"/>
+						<reference key="NSNextKeyView" ref="786174471"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIUserInteractionEnabled">NO</bool>
 						<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
@@ -328,7 +328,7 @@
 						<string key="NSFrame">{{6, 408}, {307, 52}}</string>
 						<reference key="NSSuperview" ref="322679590"/>
 						<reference key="NSWindow"/>
-						<reference key="NSNextKeyView" ref="86881177"/>
+						<reference key="NSNextKeyView" ref="146291722"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIUserInteractionEnabled">NO</bool>
 						<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
@@ -343,7 +343,7 @@
 						<string key="NSFrame">{{6, 314}, {152, 92}}</string>
 						<reference key="NSSuperview" ref="322679590"/>
 						<reference key="NSWindow"/>
-						<reference key="NSNextKeyView" ref="278423913"/>
+						<reference key="NSNextKeyView" ref="382947335"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIUserInteractionEnabled">NO</bool>
 						<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
@@ -358,7 +358,7 @@
 						<string key="NSFrame">{{10, 409}, {75, 21}}</string>
 						<reference key="NSSuperview" ref="322679590"/>
 						<reference key="NSWindow"/>
-						<reference key="NSNextKeyView" ref="146291722"/>
+						<reference key="NSNextKeyView" ref="753755365"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
 						<bool key="IBUIClipsSubviews">YES</bool>
@@ -383,6 +383,7 @@
 						<string key="NSFrame">{{7, 433}, {306, 27}}</string>
 						<reference key="NSSuperview" ref="322679590"/>
 						<reference key="NSWindow"/>
+						<reference key="NSNextKeyView"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
 						<bool key="IBUIClipsSubviews">YES</bool>
@@ -613,7 +614,7 @@
 						<string key="NSFrame">{{130, 336}, {19, 21}}</string>
 						<reference key="NSSuperview" ref="322679590"/>
 						<reference key="NSWindow"/>
-						<reference key="NSNextKeyView" ref="1019418006"/>
+						<reference key="NSNextKeyView" ref="422119677"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
 						<bool key="IBUIClipsSubviews">YES</bool>
@@ -1114,7 +1115,7 @@
 						<string key="NSFrame">{{244, 321}, {69, 26}}</string>
 						<reference key="NSSuperview" ref="322679590"/>
 						<reference key="NSWindow"/>
-						<reference key="NSNextKeyView" ref="422119677"/>
+						<reference key="NSNextKeyView" ref="227565851"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
 						<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
@@ -1135,7 +1136,7 @@
 						<string key="NSFrame">{{166, 341}, {147, 54}}</string>
 						<reference key="NSSuperview" ref="322679590"/>
 						<reference key="NSWindow"/>
-						<reference key="NSNextKeyView" ref="227565851"/>
+						<reference key="NSNextKeyView" ref="1019418006"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
 						<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
@@ -1156,7 +1157,7 @@
 						<string key="NSFrame">{{6, 414}, {306, 46}}</string>
 						<reference key="NSSuperview" ref="322679590"/>
 						<reference key="NSWindow"/>
-						<reference key="NSNextKeyView" ref="753755365"/>
+						<reference key="NSNextKeyView" ref="86881177"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
 						<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
@@ -1177,7 +1178,7 @@
 						<string key="NSFrame">{{6, 321}, {148, 74}}</string>
 						<reference key="NSSuperview" ref="322679590"/>
 						<reference key="NSWindow"/>
-						<reference key="NSNextKeyView" ref="786174471"/>
+						<reference key="NSNextKeyView" ref="278423913"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
 						<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
