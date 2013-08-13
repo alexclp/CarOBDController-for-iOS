@@ -312,7 +312,6 @@
 		FA4874AB177C860500F9C023 /* CarErrorViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CarErrorViewController.xib; sourceTree = "<group>"; };
 		FA4874B317819C3D00F9C023 /* F3BarGauge.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = F3BarGauge.h; sourceTree = "<group>"; };
 		FA4874B417819C3D00F9C023 /* F3BarGauge.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = F3BarGauge.m; sourceTree = "<group>"; };
-		FA4923391791693D00285B2B /* Reveal.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; path = Reveal.framework; sourceTree = "<group>"; };
 		FA4EBCBA17B468B40088D5C8 /* CustomNavController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CustomNavController.h; sourceTree = "<group>"; };
 		FA4EBCBB17B468B40088D5C8 /* CustomNavController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CustomNavController.m; sourceTree = "<group>"; };
 		FA55B0A51775B6790019DF23 /* CarOBDController.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CarOBDController.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -692,7 +691,6 @@
 		FA55B0A71775B6790019DF23 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				FA4923391791693D00285B2B /* Reveal.framework */,
 				FA456046178902720032C867 /* AddressBook.framework */,
 				FA4560441789026E0032C867 /* AddressBookUI.framework */,
 				FA55B1311775CED00019DF23 /* CFNetwork.framework */,
