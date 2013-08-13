@@ -148,6 +148,19 @@
 	[dictionary release];
 }
 
+- (void)cancelNotificationFromIndexPath:(NSIndexPath *)indexPath
+{
+	NSString *notificationTitle = [self.toDosByDates objectForKey:[self.dates objectAtIndex:indexPath.row]];
+	NSArray *arrayOfNotifications = [[UIApplication sharedApplication] scheduledLocalNotifications];
+	
+	for (UILocalNotification *notification in arrayOfNotifications) {
+		if ([notification.alertAction isEqualToString:notificationTitle]) {
+			[[UIApplication sharedApplication] cancelLocalNotification:notification];
+			break;
+		}
+	}
+}
+
 #pragma mark To Do Delegate
 
 - (void)userDidFinishedAddingDocument
@@ -178,11 +191,6 @@
 	[vc release];
 }
 
-- (IBAction)deleteDoc:(UIButton *)button
-{
-	
-}
-
 #pragma mark UITableView Delegate
 
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)indexPath
@@ -199,6 +207,7 @@
 		SubclassToDoCell *panningTableViewCell = (SubclassToDoCell *)cell;
 		
 		if ([panningTableViewCell isDrawerRevealed]) {
+			
 			return nil;
 		}
 	}
@@ -251,6 +260,7 @@
 		[self getDataFromDatabase];
 		[self.tableView reloadData];
 	} else {
+		[self cancelNotificationFromIndexPath:indexPath];
 		[[CarInfoDatabase database] deleteToDoWithData:[self.toDosByTitles objectForKey:[self.toDosByDates objectForKey:[self.dates objectAtIndex:indexPath.row]]]];
 		[self getDataFromDatabase];
 		[self.tableView reloadData];
