@@ -16,7 +16,6 @@
 
 @implementation AppDelegate
 
-
 - (void)dealloc
 {
 	[_window release];
@@ -110,6 +109,13 @@
 - (void)applicationWillTerminate:(UIApplication *)application
 {
 	// Called when the application is about to terminate. Save data if appropriate. See also applicationDidEnterBackground:.
+}
+
+- (void)application:(UIApplication *)application didReceiveLocalNotification:(UILocalNotification *)notification
+{
+	//if we're here, than we have a local notification. Add the code to display it to the user
+	[UIApplication sharedApplication].applicationIconBadgeNumber = 0;
+	[[UIApplication sharedApplication] cancelLocalNotification:notification];
 }
 
 @end
