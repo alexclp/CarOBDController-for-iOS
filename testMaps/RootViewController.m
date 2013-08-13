@@ -7,9 +7,7 @@
 //
 
 #import "RootViewController.h"
-#import "MainViewController.h"
 #import "MapViewController.h"
-#import "SessionsViewController.h"
 #import "CarDocsViewController.h"
 #import "CarErrorViewController.h"
 #import "SettingsViewController.h"
@@ -316,13 +314,6 @@
 	self.connectionStatusImage.image = [UIImage imageNamed:@"Connection-ON.png"];
 }
 
-- (void)testingMode
-{
-	MainViewController *vc = [[MainViewController alloc] init];
-	[self.navigationController pushViewController:vc animated:YES];
-	[vc release];
-}
-
 - (void)carWasParked
 {
 	self.parkingPlacemark = [[CLPlacemark alloc] init];
@@ -489,11 +480,8 @@
 
 - (void)dealloc
 {
-//	[self.parkingPlacemark release], self.parkingPlacemark = nil;
-//	[self.placemark release], self.placemark = nil;
 	[self.geocoder release], self.geocoder = nil;
 	[self.dateDocs release], self.dateDocs = nil;
-//	[self.sortedDocs release], self.sortedDocs = nil;
 	
 	[self.ownerName release], self.ownerName = nil;
 	[self.fFirstAddressLabel release], self.fFirstAddressLabel = nil;

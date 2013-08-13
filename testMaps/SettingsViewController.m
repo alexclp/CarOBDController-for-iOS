@@ -7,8 +7,6 @@
 //
 
 #import "SettingsViewController.h"
-#import "ContactsViewController.h"
-#import "FavoriteContactsViewController.h"
 #import "CarInfoDatabase.h"
 #import "Car.h"
 #import "RootViewController.h"

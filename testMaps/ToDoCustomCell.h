@@ -7,9 +7,8 @@
 //
 
 #import <UIKit/UIKit.h>
-#import "HHPanningTableViewCell.h"
 
-@interface ToDoCustomCell : HHPanningTableViewCell
+@interface ToDoCustomCell : UITableViewCell
 
 @property (strong, nonatomic) IBOutlet UILabel *toDoName;
 @property (strong, nonatomic) IBOutlet UIImageView *dot;

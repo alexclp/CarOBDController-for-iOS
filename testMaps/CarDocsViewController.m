@@ -9,7 +9,6 @@
 #import "CarDocsViewController.h"
 #import "CarInfoDatabase.h"
 #import "SubclassToDoCell.h"
-#import "HHPanningTableViewCell.h"
 #import "ToDoCustomCell.h"
 #import "AddToDoViewController.h"
 

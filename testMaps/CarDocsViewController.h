@@ -8,11 +8,10 @@
 
 #import <UIKit/UIKit.h>
 #import "AddToDoViewController.h"
-#import "HHPanningTableViewCell.h"
 #import "SideSwipeTableViewController.h"
 #import <QuartzCore/QuartzCore.h>
 
-@interface CarDocsViewController : SideSwipeTableViewController <ToDoDelegate, UITableViewDataSource, UITableViewDelegate, HHPanningTableViewCellDelegate>
+@interface CarDocsViewController : SideSwipeTableViewController <ToDoDelegate, UITableViewDataSource, UITableViewDelegate>
 
 @property (retain, nonatomic) IBOutlet UITableView *tableView;
 
