@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="4488.2" systemVersion="12E55" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="4488.2" systemVersion="12E55" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none">
     <dependencies>
         <deployment defaultVersion="1536" identifier="iOS"/>
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="3715.3"/>
@@ -23,46 +23,43 @@
             <rect key="frame" x="0.0" y="0.0" width="320" height="568"/>
             <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
             <subviews>
-                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" image="Car-Make.png" translatesAutoresizingMaskIntoConstraints="NO" id="12" userLabel="Car Make Image">
+                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" image="Car-Make.png" id="12" userLabel="Car Make Image">
                     <rect key="frame" x="33" y="54" width="255" height="50"/>
                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                    <constraints>
-                        <constraint firstAttribute="width" constant="255" id="17"/>
-                    </constraints>
                 </imageView>
-                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" image="Car-Make.png" translatesAutoresizingMaskIntoConstraints="NO" id="31" userLabel="Car Model Image">
+                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" image="Car-Make.png" id="31" userLabel="Car Model Image">
                     <rect key="frame" x="33" y="112" width="255" height="50"/>
                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                 </imageView>
-                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" image="Car-Make.png" translatesAutoresizingMaskIntoConstraints="NO" id="40" userLabel="Fuel Type Image">
+                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" image="Car-Make.png" id="40" userLabel="Fuel Type Image">
                     <rect key="frame" x="33" y="170" width="255" height="50"/>
                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                 </imageView>
-                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" image="Car-Make.png" translatesAutoresizingMaskIntoConstraints="NO" id="48" userLabel="VIN Code Image">
+                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" image="Car-Make.png" id="48" userLabel="VIN Code Image">
                     <rect key="frame" x="33" y="228" width="255" height="50"/>
                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                 </imageView>
-                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" image="Car-Make.png" translatesAutoresizingMaskIntoConstraints="NO" id="56" userLabel="Chasis Code Image">
+                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" image="Car-Make.png" id="56" userLabel="Chasis Code Image">
                     <rect key="frame" x="33" y="286" width="255" height="50"/>
                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                 </imageView>
-                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" image="Year.png" translatesAutoresizingMaskIntoConstraints="NO" id="65" userLabel="Car Year Image">
+                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" image="Year.png" id="65" userLabel="Car Year Image">
                     <rect key="frame" x="33" y="344" width="255" height="50"/>
                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                 </imageView>
-                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" image="Driver.png" translatesAutoresizingMaskIntoConstraints="NO" id="74" userLabel="Owner Name Image">
+                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" image="Driver.png" id="74" userLabel="Owner Name Image">
                     <rect key="frame" x="33" y="402" width="255" height="50"/>
                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                 </imageView>
-                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" image="Driver.png" translatesAutoresizingMaskIntoConstraints="NO" id="82" userLabel="Mechanic Number Image">
+                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" image="Driver.png" id="82" userLabel="Mechanic Number Image">
                     <rect key="frame" x="33" y="460" width="255" height="50"/>
                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                 </imageView>
-                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" image="Save-Button.png" translatesAutoresizingMaskIntoConstraints="NO" id="91" userLabel="Done Button Image">
+                <imageView userInteractionEnabled="NO" contentMode="scaleToFill" image="Save-Button.png" id="91" userLabel="Done Button Image">
                     <rect key="frame" x="33" y="518" width="255" height="50"/>
                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                 </imageView>
-                <button opaque="NO" alpha="0.10000000149011612" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="260" userLabel="Done Button">
+                <button opaque="NO" alpha="0.10000000149011612" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="roundedRect" lineBreakMode="middleTruncation" id="260" userLabel="Done Button">
                     <rect key="frame" x="33" y="518" width="255" height="50"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                     <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
@@ -73,13 +70,9 @@
                         <action selector="doneButtonPressed:" destination="-1" eventType="touchUpInside" id="273"/>
                     </connections>
                 </button>
-                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="281" userLabel="Make Name Textfield">
-                    <rect key="frame" x="55" y="46" width="194" height="25"/>
+                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" minimumFontSize="17" id="281" userLabel="Make Name Textfield">
+                    <rect key="frame" x="55" y="66" width="194" height="25"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                    <constraints>
-                        <constraint firstAttribute="height" constant="25" id="290"/>
-                        <constraint firstAttribute="width" constant="194" id="386"/>
-                    </constraints>
                     <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
                     <fontDescription key="fontDescription" name="HelveticaNeue-BoldItalic" family="Helvetica Neue" pointSize="14"/>
                     <textInputTraits key="textInputTraits"/>
@@ -87,12 +80,9 @@
                         <outlet property="delegate" destination="-1" id="376"/>
                     </connections>
                 </textField>
-                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="306" userLabel="Model Name Textfield">
-                    <rect key="frame" x="55" y="104" width="194" height="25"/>
+                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" minimumFontSize="17" id="306" userLabel="Model Name Textfield">
+                    <rect key="frame" x="55" y="124" width="194" height="25"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                    <constraints>
-                        <constraint firstAttribute="height" constant="25" id="307"/>
-                    </constraints>
                     <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
                     <fontDescription key="fontDescription" name="HelveticaNeue-BoldItalic" family="Helvetica Neue" pointSize="14"/>
                     <textInputTraits key="textInputTraits"/>
@@ -100,12 +90,9 @@
                         <outlet property="delegate" destination="-1" id="377"/>
                     </connections>
                 </textField>
-                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="317" userLabel="Fuel Type Textfield">
-                    <rect key="frame" x="55" y="162" width="194" height="25"/>
+                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" minimumFontSize="17" id="317" userLabel="Fuel Type Textfield">
+                    <rect key="frame" x="55" y="182" width="194" height="25"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                    <constraints>
-                        <constraint firstAttribute="height" constant="25" id="319"/>
-                    </constraints>
                     <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
                     <fontDescription key="fontDescription" name="HelveticaNeue-BoldItalic" family="Helvetica Neue" pointSize="14"/>
                     <textInputTraits key="textInputTraits"/>
@@ -113,12 +100,9 @@
                         <outlet property="delegate" destination="-1" id="378"/>
                     </connections>
                 </textField>
-                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="325" userLabel="VIN Code Textfield">
-                    <rect key="frame" x="55" y="220" width="194" height="25"/>
+                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" minimumFontSize="17" id="325" userLabel="VIN Code Textfield">
+                    <rect key="frame" x="55" y="240" width="194" height="25"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                    <constraints>
-                        <constraint firstAttribute="height" constant="25" id="326"/>
-                    </constraints>
                     <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
                     <fontDescription key="fontDescription" name="HelveticaNeue-BoldItalic" family="Helvetica Neue" pointSize="14"/>
                     <textInputTraits key="textInputTraits"/>
@@ -126,12 +110,9 @@
                         <outlet property="delegate" destination="-1" id="379"/>
                     </connections>
                 </textField>
-                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="333" userLabel="Chasis Code Textfield">
+                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" minimumFontSize="17" id="333" userLabel="Chasis Code Textfield">
                     <rect key="frame" x="55" y="298" width="194" height="25"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                    <constraints>
-                        <constraint firstAttribute="height" constant="25" id="334"/>
-                    </constraints>
                     <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
                     <fontDescription key="fontDescription" name="HelveticaNeue-BoldItalic" family="Helvetica Neue" pointSize="14"/>
                     <textInputTraits key="textInputTraits"/>
@@ -139,12 +120,9 @@
                         <outlet property="delegate" destination="-1" id="380"/>
                     </connections>
                 </textField>
-                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="341" userLabel="Car Year Textfield">
+                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" minimumFontSize="17" id="341" userLabel="Car Year Textfield">
                     <rect key="frame" x="55" y="356" width="194" height="25"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                    <constraints>
-                        <constraint firstAttribute="height" constant="25" id="342"/>
-                    </constraints>
                     <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
                     <fontDescription key="fontDescription" name="HelveticaNeue-BoldItalic" family="Helvetica Neue" pointSize="14"/>
                     <textInputTraits key="textInputTraits"/>
@@ -152,12 +130,9 @@
                         <outlet property="delegate" destination="-1" id="381"/>
                     </connections>
                 </textField>
-                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="349" userLabel="Owner Name Textfield">
+                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" minimumFontSize="17" id="349" userLabel="Owner Name Textfield">
                     <rect key="frame" x="55" y="414" width="194" height="25"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                    <constraints>
-                        <constraint firstAttribute="height" constant="25" id="350"/>
-                    </constraints>
                     <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
                     <fontDescription key="fontDescription" name="HelveticaNeue-BoldItalic" family="Helvetica Neue" pointSize="14"/>
                     <textInputTraits key="textInputTraits"/>
@@ -165,12 +140,9 @@
                         <outlet property="delegate" destination="-1" id="382"/>
                     </connections>
                 </textField>
-                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" minimumFontSize="17" translatesAutoresizingMaskIntoConstraints="NO" id="357" userLabel="Mechanic Number Textfield">
+                <textField opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" minimumFontSize="17" id="357" userLabel="Mechanic Number Textfield">
                     <rect key="frame" x="55" y="472" width="194" height="25"/>
                     <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                    <constraints>
-                        <constraint firstAttribute="height" constant="25" id="358"/>
-                    </constraints>
                     <color key="textColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
                     <fontDescription key="fontDescription" name="HelveticaNeue-BoldItalic" family="Helvetica Neue" pointSize="14"/>
                     <textInputTraits key="textInputTraits"/>
@@ -180,61 +152,6 @@
                 </textField>
             </subviews>
             <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="calibratedWhite"/>
-            <constraints>
-                <constraint firstItem="31" firstAttribute="leading" secondItem="12" secondAttribute="leading" id="36"/>
-                <constraint firstItem="31" firstAttribute="top" secondItem="12" secondAttribute="bottom" constant="8" symbolic="YES" id="39"/>
-                <constraint firstItem="40" firstAttribute="top" secondItem="31" secondAttribute="bottom" constant="8" symbolic="YES" id="45"/>
-                <constraint firstItem="40" firstAttribute="trailing" secondItem="31" secondAttribute="trailing" id="46"/>
-                <constraint firstItem="40" firstAttribute="leading" secondItem="31" secondAttribute="leading" id="47"/>
-                <constraint firstItem="48" firstAttribute="leading" secondItem="40" secondAttribute="leading" id="53"/>
-                <constraint firstItem="48" firstAttribute="trailing" secondItem="40" secondAttribute="trailing" id="54"/>
-                <constraint firstItem="48" firstAttribute="top" secondItem="40" secondAttribute="bottom" constant="8" symbolic="YES" id="55"/>
-                <constraint firstItem="56" firstAttribute="trailing" secondItem="48" secondAttribute="trailing" id="61"/>
-                <constraint firstItem="56" firstAttribute="leading" secondItem="48" secondAttribute="leading" id="63"/>
-                <constraint firstItem="56" firstAttribute="top" secondItem="48" secondAttribute="bottom" constant="8" symbolic="YES" id="64"/>
-                <constraint firstItem="65" firstAttribute="trailing" secondItem="56" secondAttribute="trailing" id="70"/>
-                <constraint firstItem="65" firstAttribute="leading" secondItem="56" secondAttribute="leading" id="71"/>
-                <constraint firstItem="65" firstAttribute="top" secondItem="56" secondAttribute="bottom" constant="8" symbolic="YES" id="72"/>
-                <constraint firstItem="74" firstAttribute="leading" secondItem="65" secondAttribute="leading" id="79"/>
-                <constraint firstItem="74" firstAttribute="top" secondItem="65" secondAttribute="bottom" constant="8" symbolic="YES" id="80"/>
-                <constraint firstItem="74" firstAttribute="trailing" secondItem="65" secondAttribute="trailing" id="81"/>
-                <constraint firstItem="82" firstAttribute="top" secondItem="74" secondAttribute="bottom" constant="8" symbolic="YES" id="87"/>
-                <constraint firstItem="82" firstAttribute="trailing" secondItem="74" secondAttribute="trailing" id="88"/>
-                <constraint firstItem="82" firstAttribute="leading" secondItem="74" secondAttribute="leading" id="89"/>
-                <constraint firstItem="91" firstAttribute="bottom" secondItem="1" secondAttribute="bottom" id="96"/>
-                <constraint firstItem="91" firstAttribute="top" secondItem="82" secondAttribute="bottom" constant="8" symbolic="YES" id="100"/>
-                <constraint firstItem="12" firstAttribute="trailing" secondItem="31" secondAttribute="trailing" id="188"/>
-                <constraint firstItem="260" firstAttribute="leading" secondItem="91" secondAttribute="leading" id="265"/>
-                <constraint firstItem="260" firstAttribute="top" secondItem="82" secondAttribute="bottom" constant="8" symbolic="YES" id="266"/>
-                <constraint firstItem="82" firstAttribute="leading" secondItem="260" secondAttribute="leading" id="267"/>
-                <constraint firstItem="260" firstAttribute="bottom" secondItem="1" secondAttribute="bottom" id="270"/>
-                <constraint firstItem="91" firstAttribute="trailing" secondItem="260" secondAttribute="trailing" id="272"/>
-                <constraint firstItem="82" firstAttribute="trailing" secondItem="260" secondAttribute="trailing" id="288"/>
-                <constraint firstItem="306" firstAttribute="leading" secondItem="281" secondAttribute="leading" id="312"/>
-                <constraint firstItem="40" firstAttribute="centerX" secondItem="1" secondAttribute="centerX" id="314"/>
-                <constraint firstItem="306" firstAttribute="trailing" secondItem="281" secondAttribute="trailing" id="315"/>
-                <constraint firstItem="306" firstAttribute="top" secondItem="1" secondAttribute="top" constant="104" id="316"/>
-                <constraint firstItem="317" firstAttribute="leading" secondItem="306" secondAttribute="leading" id="322"/>
-                <constraint firstItem="317" firstAttribute="top" secondItem="1" secondAttribute="top" constant="162" id="323"/>
-                <constraint firstItem="317" firstAttribute="trailing" secondItem="306" secondAttribute="trailing" id="324"/>
-                <constraint firstItem="325" firstAttribute="leading" secondItem="317" secondAttribute="leading" id="330"/>
-                <constraint firstItem="325" firstAttribute="top" secondItem="1" secondAttribute="top" constant="220" id="331"/>
-                <constraint firstItem="325" firstAttribute="trailing" secondItem="317" secondAttribute="trailing" id="332"/>
-                <constraint firstItem="333" firstAttribute="trailing" secondItem="325" secondAttribute="trailing" id="338"/>
-                <constraint firstItem="333" firstAttribute="leading" secondItem="325" secondAttribute="leading" id="339"/>
-                <constraint firstAttribute="bottom" secondItem="333" secondAttribute="bottom" constant="245" id="340"/>
-                <constraint firstItem="341" firstAttribute="trailing" secondItem="333" secondAttribute="trailing" id="346"/>
-                <constraint firstAttribute="bottom" secondItem="341" secondAttribute="bottom" constant="187" id="347"/>
-                <constraint firstItem="341" firstAttribute="leading" secondItem="333" secondAttribute="leading" id="348"/>
-                <constraint firstAttribute="bottom" secondItem="349" secondAttribute="bottom" constant="129" id="354"/>
-                <constraint firstItem="349" firstAttribute="leading" secondItem="341" secondAttribute="leading" id="355"/>
-                <constraint firstItem="349" firstAttribute="trailing" secondItem="341" secondAttribute="trailing" id="356"/>
-                <constraint firstItem="357" firstAttribute="trailing" secondItem="349" secondAttribute="trailing" id="362"/>
-                <constraint firstAttribute="bottom" secondItem="357" secondAttribute="bottom" constant="71" id="363"/>
-                <constraint firstItem="357" firstAttribute="leading" secondItem="349" secondAttribute="leading" id="364"/>
-                <constraint firstItem="281" firstAttribute="leading" secondItem="1" secondAttribute="leading" constant="55" id="384"/>
-                <constraint firstItem="281" firstAttribute="top" secondItem="1" secondAttribute="top" constant="46" id="385"/>
-            </constraints>
             <simulatedStatusBarMetrics key="simulatedStatusBarMetrics"/>
             <simulatedScreenMetrics key="simulatedDestinationMetrics" type="retina4"/>
         </view>
