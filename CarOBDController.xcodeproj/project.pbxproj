@@ -50,6 +50,7 @@
 		FA0C0B9117A3EF38002295F8 /* SubclassToDoCell.m in Sources */ = {isa = PBXBuildFile; fileRef = FA0C0B9017A3EF38002295F8 /* SubclassToDoCell.m */; };
 		FA0C0B9317A3EFA9002295F8 /* SubclassToDoCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA0C0B9217A3EFA9002295F8 /* SubclassToDoCell.xib */; };
 		FA2C7223179DC62F00C30F6C /* base_green@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA2C7222179DC62E00C30F6C /* base_green@2x.png */; };
+		FA2CE4E317BF960600D834D0 /* db.txt in Resources */ = {isa = PBXBuildFile; fileRef = FA2CE4E217BF960600D834D0 /* db.txt */; };
 		FA36A2EE17A7E00400471018 /* Call-Mechanic.png in Resources */ = {isa = PBXBuildFile; fileRef = FA36A2E617A7E00400471018 /* Call-Mechanic.png */; };
 		FA36A2EF17A7E00400471018 /* Call-Mechanic@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA36A2E717A7E00400471018 /* Call-Mechanic@2x.png */; };
 		FA36A2F017A7E00400471018 /* Error-Description.png in Resources */ = {isa = PBXBuildFile; fileRef = FA36A2E817A7E00400471018 /* Error-Description.png */; };
@@ -200,6 +201,7 @@
 		FA0C0B9017A3EF38002295F8 /* SubclassToDoCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SubclassToDoCell.m; sourceTree = "<group>"; };
 		FA0C0B9217A3EFA9002295F8 /* SubclassToDoCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = SubclassToDoCell.xib; sourceTree = "<group>"; };
 		FA2C7222179DC62E00C30F6C /* base_green@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "base_green@2x.png"; sourceTree = "<group>"; };
+		FA2CE4E217BF960600D834D0 /* db.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = db.txt; sourceTree = "<group>"; };
 		FA36A2E617A7E00400471018 /* Call-Mechanic.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Call-Mechanic.png"; sourceTree = "<group>"; };
 		FA36A2E717A7E00400471018 /* Call-Mechanic@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Call-Mechanic@2x.png"; sourceTree = "<group>"; };
 		FA36A2E817A7E00400471018 /* Error-Description.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Error-Description.png"; sourceTree = "<group>"; };
@@ -525,6 +527,7 @@
 		FA55B09C1775B6790019DF23 = {
 			isa = PBXGroup;
 			children = (
+				FA2CE4E217BF960600D834D0 /* db.txt */,
 				FA45EDCC17B14575003E62BB /* car-park.gpx */,
 				FA96332D1778668A00849035 /* CarData.db */,
 				FA44A0FC17902B1D00232CF5 /* location.gpx */,
@@ -881,6 +884,7 @@
 				FA6E0C2917B9A07200283C26 /* SettingsViewController@3.5.xib in Resources */,
 				FA8F7BA017BA3B0900D36D0A /* Add-To-Do.png in Resources */,
 				FA75778117BACBDA00083A06 /* CarDocsViewController@3.5.xib in Resources */,
+				FA2CE4E317BF960600D834D0 /* db.txt in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

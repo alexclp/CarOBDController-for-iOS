@@ -47,7 +47,6 @@
 								<int key="NSvFlags">292</int>
 								<string key="NSFrame">{{55, 45}, {50, 50}}</string>
 								<reference key="NSSuperview" ref="93241285"/>
-								<reference key="NSWindow"/>
 								<reference key="NSNextKeyView" ref="498933842"/>
 								<string key="NSReuseIdentifierKey">_NS:9</string>
 								<bool key="IBUIOpaque">NO</bool>
@@ -83,7 +82,6 @@
 								<array class="NSMutableArray" key="NSSubviews"/>
 								<string key="NSFrame">{{20, 15}, {112, 109}}</string>
 								<reference key="NSSuperview" ref="93241285"/>
-								<reference key="NSWindow"/>
 								<reference key="NSNextKeyView" ref="601573015"/>
 								<string key="NSReuseIdentifierKey">_NS:9</string>
 								<object class="NSColor" key="IBUIBackgroundColor">
@@ -98,7 +96,6 @@
 						</array>
 						<string key="NSFrame">{{5, 5}, {152, 139}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="809738464"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<object class="NSColor" key="IBUIBackgroundColor">
@@ -117,7 +114,6 @@
 								<int key="NSvFlags">292</int>
 								<string key="NSFrameSize">{49, 21}</string>
 								<reference key="NSSuperview" ref="183398379"/>
-								<reference key="NSWindow"/>
 								<reference key="NSNextKeyView" ref="345016438"/>
 								<string key="NSReuseIdentifierKey">_NS:9</string>
 								<bool key="IBUIOpaque">NO</bool>
@@ -151,7 +147,6 @@
 								<int key="NSvFlags">292</int>
 								<string key="NSFrame">{{0, 20}, {140, 31}}</string>
 								<reference key="NSSuperview" ref="183398379"/>
-								<reference key="NSWindow"/>
 								<reference key="NSNextKeyView" ref="878264962"/>
 								<string key="NSReuseIdentifierKey">_NS:9</string>
 								<bool key="IBUIOpaque">NO</bool>
@@ -181,7 +176,6 @@
 								<int key="NSvFlags">292</int>
 								<string key="NSFrame">{{0, 88}, {140, 20}}</string>
 								<reference key="NSSuperview" ref="183398379"/>
-								<reference key="NSWindow"/>
 								<reference key="NSNextKeyView" ref="209392923"/>
 								<string key="NSReuseIdentifierKey">_NS:9</string>
 								<bool key="IBUIOpaque">NO</bool>
@@ -211,7 +205,6 @@
 								<int key="NSvFlags">292</int>
 								<string key="NSFrame">{{0, 59}, {81, 21}}</string>
 								<reference key="NSSuperview" ref="183398379"/>
-								<reference key="NSWindow"/>
 								<reference key="NSNextKeyView" ref="598101227"/>
 								<string key="NSReuseIdentifierKey">_NS:9</string>
 								<bool key="IBUIOpaque">NO</bool>
@@ -234,7 +227,6 @@
 						</array>
 						<string key="NSFrame">{{168, 5}, {152, 139}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="503151134"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<object class="NSColor" key="IBUIBackgroundColor">
@@ -249,7 +241,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{5, 187}, {310, 95}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="532999612"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIUserInteractionEnabled">NO</bool>
@@ -264,7 +255,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{5, 187}, {303, 21}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="163737911"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -298,7 +288,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{20, 205}, {280, 21}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="831376655"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -320,7 +309,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{5, 224}, {303, 21}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="229130480"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -342,7 +330,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{56, 261}, {69, 21}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="779024429"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -368,7 +355,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{207, 261}, {66, 21}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="835423891"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -394,7 +380,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{56, 247}, {69, 21}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="943159278"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -420,7 +405,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{207, 247}, {66, 21}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="953708686"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -446,7 +430,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{5, 187}, {310, 95}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="992864697"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -481,7 +464,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{5, 290}, {310, 95}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="944949826"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIUserInteractionEnabled">NO</bool>
@@ -493,7 +475,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{5, 290}, {303, 21}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="751191316"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -515,7 +496,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{5, 327}, {303, 21}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="40440014"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -537,7 +517,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{20, 309}, {280, 21}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="377150266"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -559,7 +538,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{56, 364}, {69, 21}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="559124001"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -585,7 +563,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{207, 364}, {66, 21}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="362897839"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -607,7 +584,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{56, 349}, {69, 21}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="205350432"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -633,7 +609,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{207, 349}, {66, 21}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="864076901"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -659,7 +634,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{5, 290}, {310, 95}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="414740358"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -681,7 +655,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{168, 393}, {147, 68}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="369050838"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIUserInteractionEnabled">NO</bool>
@@ -696,7 +669,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{168, 460}, {147, 26}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="947738970"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIUserInteractionEnabled">NO</bool>
@@ -711,7 +683,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{168, 438}, {147, 48}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="607735600"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -732,7 +703,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{5, 489}, {310, 59}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="280037048"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIUserInteractionEnabled">NO</bool>
@@ -747,7 +717,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{5, 393}, {155, 88}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="305551470"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIUserInteractionEnabled">NO</bool>
@@ -762,7 +731,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{20, 393}, {69, 21}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="635109591"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -784,7 +752,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{20, 417}, {69, 20}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="849089366"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -806,7 +773,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{20, 437}, {69, 21}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="1018777072"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -828,7 +794,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{20, 457}, {69, 21}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="177551919"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -850,7 +815,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{5, 393}, {155, 88}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="344561315"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -872,7 +836,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{5, 489}, {310, 59}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="303395483"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -894,7 +857,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{20, 492}, {51, 21}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="328341701"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -919,8 +881,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{5, 521}, {310, 27}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
-						<reference key="NSNextKeyView"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
 						<bool key="IBUIClipsSubviews">YES</bool>
@@ -950,7 +910,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{126, 394}, {24, 20}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="351569506"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIUserInteractionEnabled">NO</bool>
@@ -961,7 +920,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{126, 417}, {24, 20}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="297003358"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIUserInteractionEnabled">NO</bool>
@@ -972,7 +930,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{126, 438}, {24, 20}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="63934790"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIUserInteractionEnabled">NO</bool>
@@ -983,7 +940,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{126, 461}, {24, 20}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="1013669850"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIUserInteractionEnabled">NO</bool>
@@ -994,7 +950,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{129, 393}, {19, 21}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="237319354"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -1029,7 +984,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{129, 417}, {19, 21}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="10845260"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -1060,7 +1014,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{129, 437}, {19, 21}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="663171500"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -1088,7 +1041,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{129, 460}, {19, 21}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="462645352"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -1109,7 +1061,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{168, 423}, {147, 38}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="411044937"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -1147,7 +1098,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{273, 393}, {42, 30}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="923028795"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -1168,7 +1118,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{5, 142}, {152, 37}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="842029831"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIUserInteractionEnabled">NO</bool>
@@ -1183,7 +1132,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{163, 142}, {152, 37}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="406672211"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIUserInteractionEnabled">NO</bool>
@@ -1198,7 +1146,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{163, 142}, {152, 37}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="183398379"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -1219,7 +1166,6 @@
 						<int key="NSvFlags">292</int>
 						<string key="NSFrame">{{5, 142}, {152, 37}}</string>
 						<reference key="NSSuperview" ref="191373211"/>
-						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="233847932"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIOpaque">NO</bool>
@@ -1238,7 +1184,6 @@
 				</array>
 				<string key="NSFrame">{{0, 20}, {320, 548}}</string>
 				<reference key="NSSuperview"/>
-				<reference key="NSWindow"/>
 				<reference key="NSNextKeyView" ref="93241285"/>
 				<object class="NSColor" key="IBUIBackgroundColor">
 					<int key="NSColorSpace">3</int>
@@ -7100,212 +7045,7 @@
 			<nil key="sourceID"/>
 			<int key="maxID">4470</int>
 		</object>
-		<object class="IBClassDescriber" key="IBDocument.Classes">
-			<array class="NSMutableArray" key="referencedPartialClassDescriptions">
-				<object class="IBPartialClassDescription">
-					<string key="className">NSLayoutConstraint</string>
-					<string key="superclassName">NSObject</string>
-					<object class="IBClassDescriptionSource" key="sourceIdentifier">
-						<string key="majorKey">IBProjectSource</string>
-						<string key="minorKey">./Classes/NSLayoutConstraint.h</string>
-					</object>
-				</object>
-				<object class="IBPartialClassDescription">
-					<string key="className">RootViewController</string>
-					<string key="superclassName">UIViewController</string>
-					<dictionary class="NSMutableDictionary" key="actions">
-						<string key="pushDocsViewController:">UIButton</string>
-						<string key="pushErrorViewController:">UIButton</string>
-						<string key="pushFirstSessionMaps:">UIButton</string>
-						<string key="pushParkingViewController:">UIButton</string>
-						<string key="pushSecondSessionMaps:">UIButton</string>
-						<string key="pushSettingsViewController:">UIButton</string>
-						<string key="showTimeElapsedFromParking:">UIButton</string>
-						<string key="tryConnection:">UIButton</string>
-					</dictionary>
-					<dictionary class="NSMutableDictionary" key="actionInfosByName">
-						<object class="IBActionInfo" key="pushDocsViewController:">
-							<string key="name">pushDocsViewController:</string>
-							<string key="candidateClassName">UIButton</string>
-						</object>
-						<object class="IBActionInfo" key="pushErrorViewController:">
-							<string key="name">pushErrorViewController:</string>
-							<string key="candidateClassName">UIButton</string>
-						</object>
-						<object class="IBActionInfo" key="pushFirstSessionMaps:">
-							<string key="name">pushFirstSessionMaps:</string>
-							<string key="candidateClassName">UIButton</string>
-						</object>
-						<object class="IBActionInfo" key="pushParkingViewController:">
-							<string key="name">pushParkingViewController:</string>
-							<string key="candidateClassName">UIButton</string>
-						</object>
-						<object class="IBActionInfo" key="pushSecondSessionMaps:">
-							<string key="name">pushSecondSessionMaps:</string>
-							<string key="candidateClassName">UIButton</string>
-						</object>
-						<object class="IBActionInfo" key="pushSettingsViewController:">
-							<string key="name">pushSettingsViewController:</string>
-							<string key="candidateClassName">UIButton</string>
-						</object>
-						<object class="IBActionInfo" key="showTimeElapsedFromParking:">
-							<string key="name">showTimeElapsedFromParking:</string>
-							<string key="candidateClassName">UIButton</string>
-						</object>
-						<object class="IBActionInfo" key="tryConnection:">
-							<string key="name">tryConnection:</string>
-							<string key="candidateClassName">UIButton</string>
-						</object>
-					</dictionary>
-					<dictionary class="NSMutableDictionary" key="outlets">
-						<string key="connectionStatusImage">UIImageView</string>
-						<string key="dotRow1">UIImageView</string>
-						<string key="dotRow2">UIImageView</string>
-						<string key="dotRow3">UIImageView</string>
-						<string key="dotRow4">UIImageView</string>
-						<string key="fFirstAddressLabel">UILabel</string>
-						<string key="fLength">UILabel</string>
-						<string key="fSecondAddressLabel">UILabel</string>
-						<string key="fSpeed">UILabel</string>
-						<string key="ownerName">UILabel</string>
-						<string key="parkingLabel">UILabel</string>
-						<string key="regularDays1">UILabel</string>
-						<string key="regularDays2">UILabel</string>
-						<string key="regularToDo1">UILabel</string>
-						<string key="regularToDo2">UILabel</string>
-						<string key="sFirstAddressLabel">UILabel</string>
-						<string key="sLength">UILabel</string>
-						<string key="sSecondAddressLabel">UILabel</string>
-						<string key="sSpeed">UILabel</string>
-						<string key="scoreLabel">UILabel</string>
-						<string key="skillLabel">UILabel</string>
-						<string key="skillLevel">STKSpinnerView</string>
-						<string key="urgentDays1">UILabel</string>
-						<string key="urgentDays2">UILabel</string>
-						<string key="urgentToDo1">UILabel</string>
-						<string key="urgentToDo2">UILabel</string>
-					</dictionary>
-					<dictionary class="NSMutableDictionary" key="toOneOutletInfosByName">
-						<object class="IBToOneOutletInfo" key="connectionStatusImage">
-							<string key="name">connectionStatusImage</string>
-							<string key="candidateClassName">UIImageView</string>
-						</object>
-						<object class="IBToOneOutletInfo" key="dotRow1">
-							<string key="name">dotRow1</string>
-							<string key="candidateClassName">UIImageView</string>
-						</object>
-						<object class="IBToOneOutletInfo" key="dotRow2">
-							<string key="name">dotRow2</string>
-							<string key="candidateClassName">UIImageView</string>
-						</object>
-						<object class="IBToOneOutletInfo" key="dotRow3">
-							<string key="name">dotRow3</string>
-							<string key="candidateClassName">UIImageView</string>
-						</object>
-						<object class="IBToOneOutletInfo" key="dotRow4">
-							<string key="name">dotRow4</string>
-							<string key="candidateClassName">UIImageView</string>
-						</object>
-						<object class="IBToOneOutletInfo" key="fFirstAddressLabel">
-							<string key="name">fFirstAddressLabel</string>
-							<string key="candidateClassName">UILabel</string>
-						</object>
-						<object class="IBToOneOutletInfo" key="fLength">
-							<string key="name">fLength</string>
-							<string key="candidateClassName">UILabel</string>
-						</object>
-						<object class="IBToOneOutletInfo" key="fSecondAddressLabel">
-							<string key="name">fSecondAddressLabel</string>
-							<string key="candidateClassName">UILabel</string>
-						</object>
-						<object class="IBToOneOutletInfo" key="fSpeed">
-							<string key="name">fSpeed</string>
-							<string key="candidateClassName">UILabel</string>
-						</object>
-						<object class="IBToOneOutletInfo" key="ownerName">
-							<string key="name">ownerName</string>
-							<string key="candidateClassName">UILabel</string>
-						</object>
-						<object class="IBToOneOutletInfo" key="parkingLabel">
-							<string key="name">parkingLabel</string>
-							<string key="candidateClassName">UILabel</string>
-						</object>
-						<object class="IBToOneOutletInfo" key="regularDays1">
-							<string key="name">regularDays1</string>
-							<string key="candidateClassName">UILabel</string>
-						</object>
-						<object class="IBToOneOutletInfo" key="regularDays2">
-							<string key="name">regularDays2</string>
-							<string key="candidateClassName">UILabel</string>
-						</object>
-						<object class="IBToOneOutletInfo" key="regularToDo1">
-							<string key="name">regularToDo1</string>
-							<string key="candidateClassName">UILabel</string>
-						</object>
-						<object class="IBToOneOutletInfo" key="regularToDo2">
-							<string key="name">regularToDo2</string>
-							<string key="candidateClassName">UILabel</string>
-						</object>
-						<object class="IBToOneOutletInfo" key="sFirstAddressLabel">
-							<string key="name">sFirstAddressLabel</string>
-							<string key="candidateClassName">UILabel</string>
-						</object>
-						<object class="IBToOneOutletInfo" key="sLength">
-							<string key="name">sLength</string>
-							<string key="candidateClassName">UILabel</string>
-						</object>
-						<object class="IBToOneOutletInfo" key="sSecondAddressLabel">
-							<string key="name">sSecondAddressLabel</string>
-							<string key="candidateClassName">UILabel</string>
-						</object>
-						<object class="IBToOneOutletInfo" key="sSpeed">
-							<string key="name">sSpeed</string>
-							<string key="candidateClassName">UILabel</string>
-						</object>
-						<object class="IBToOneOutletInfo" key="scoreLabel">
-							<string key="name">scoreLabel</string>
-							<string key="candidateClassName">UILabel</string>
-						</object>
-						<object class="IBToOneOutletInfo" key="skillLabel">
-							<string key="name">skillLabel</string>
-							<string key="candidateClassName">UILabel</string>
-						</object>
-						<object class="IBToOneOutletInfo" key="skillLevel">
-							<string key="name">skillLevel</string>
-							<string key="candidateClassName">STKSpinnerView</string>
-						</object>
-						<object class="IBToOneOutletInfo" key="urgentDays1">
-							<string key="name">urgentDays1</string>
-							<string key="candidateClassName">UILabel</string>
-						</object>
-						<object class="IBToOneOutletInfo" key="urgentDays2">
-							<string key="name">urgentDays2</string>
-							<string key="candidateClassName">UILabel</string>
-						</object>
-						<object class="IBToOneOutletInfo" key="urgentToDo1">
-							<string key="name">urgentToDo1</string>
-							<string key="candidateClassName">UILabel</string>
-						</object>
-						<object class="IBToOneOutletInfo" key="urgentToDo2">
-							<string key="name">urgentToDo2</string>
-							<string key="candidateClassName">UILabel</string>
-						</object>
-					</dictionary>
-					<object class="IBClassDescriptionSource" key="sourceIdentifier">
-						<string key="majorKey">IBProjectSource</string>
-						<string key="minorKey">./Classes/RootViewController.h</string>
-					</object>
-				</object>
-				<object class="IBPartialClassDescription">
-					<string key="className">STKSpinnerView</string>
-					<string key="superclassName">UIView</string>
-					<object class="IBClassDescriptionSource" key="sourceIdentifier">
-						<string key="majorKey">IBProjectSource</string>
-						<string key="minorKey">./Classes/STKSpinnerView.h</string>
-					</object>
-				</object>
-			</array>
-		</object>
+		<object class="IBClassDescriber" key="IBDocument.Classes"/>
 		<int key="IBDocument.localizationMode">0</int>
 		<string key="IBDocument.TargetRuntimeIdentifier">IBCocoaTouchFramework</string>
 		<object class="NSMutableDictionary" key="IBDocument.PluginDeclaredDevelopmentDependencies">

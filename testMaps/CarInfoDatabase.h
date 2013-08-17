@@ -22,6 +22,9 @@
 
 + (CarInfoDatabase *)database;
 
+- (void)checkIfDatabaseExists;
+- (void)createDatabase;
+
 - (void)deleteToDoWithData:(NSDictionary *)data;
 
 - (void)insertData:(NSArray *)data withSessionID:(NSString *)ID;

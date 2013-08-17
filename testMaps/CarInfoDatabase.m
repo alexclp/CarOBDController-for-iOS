@@ -43,6 +43,16 @@ static CarInfoDatabase *database;
 	[super dealloc];
 }
 
+- (void)checkIfDatabaseExists
+{
+	
+}
+
+- (void)createDatabase
+{
+	
+}
+
 #pragma mark Delete Database
 
 - (void)deleteToDoWithData:(NSDictionary *)data
