@@ -10,6 +10,7 @@
 #import "CarInfoDatabase.h"
 #import "Car.h"
 #import "RootViewController.h"
+#import "SVProgressHUD.h"
 
 #define kOFFSET_FOR_KEYBOARD 80.0
 #define IS_IPHONE_5 ( fabs( ( double )[ [ UIScreen mainScreen ] bounds ].size.height - ( double )568 ) < DBL_EPSILON )
@@ -193,7 +194,7 @@
 	
 	NSString *imagePath = [[NSBundle mainBundle] pathForResource:@"Evoque-Background-Blur@2x" ofType:@"png"];
 	self.view.backgroundColor = [UIColor colorWithPatternImage:[UIImage imageWithContentsOfFile:imagePath]];
-
+	
 	UIColor *whiteColor = [UIColor whiteColor];
 	self.makeName.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Make name" attributes:@{NSForegroundColorAttributeName: whiteColor}];
 	self.modelName.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Model name" attributes:@{NSForegroundColorAttributeName: whiteColor}];
@@ -209,6 +210,14 @@
 	
 	[self setKeyboardControls:[[BSKeyboardControls alloc] initWithFields:self.textFields]];
 	[self.keyboardControls setDelegate:self];
+	
+	if (!self.initialSetup) {
+		[self checkForLastSettings];
+	} else {
+		[SVProgressHUD showWithStatus:@"Configuring database for the first time. This might take a while."];
+		[[CarInfoDatabase database] checkIfDatabaseExists];
+		[SVProgressHUD dismiss];
+	}
 	
 	self.carMakesPickerView = [[UIPickerView alloc] initWithFrame:CGRectMake(0, 43, 320, 480)];
 	self.carMakesPickerView.delegate = self;
@@ -236,10 +245,6 @@
 	self.fuelTypesArray = [[CarInfoDatabase database] getAllFuelTypes];
 	
 	self.carInfo = [[Car alloc] init];
-	
-	if (!self.initialSetup) {
-		[self checkForLastSettings];
-	}
 }
 
 - (void)viewWillDisappear:(BOOL)animated

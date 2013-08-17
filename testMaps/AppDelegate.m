@@ -61,8 +61,6 @@
         [[NSUserDefaults standardUserDefaults] synchronize];
         // This is the first launch ever
 		
-		[[CarInfoDatabase database] checkIfDatabaseExists];
-		
 		CustomNavController *navCon = nil;
 		
 		if (IS_IPHONE_5) {
@@ -70,7 +68,6 @@
 			settings.initialSetup = YES;
 			navCon = [[CustomNavController alloc] initWithRootViewController:settings];
 			[settings release];
-
 		} else {
 			SettingsViewController *settings = [[SettingsViewController alloc] initWithNibName:@"SettingsViewController@3.5" bundle:nil];
 			settings.initialSetup = YES;
