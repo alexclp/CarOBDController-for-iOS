@@ -11,6 +11,7 @@
 #import "SettingsViewController.h"
 #import "IQKeyBoardManager.h"
 #import "CustomNavController.h"
+#import "CarInfoDatabase.h"
 
 #define IS_IPHONE_5 ( fabs( ( double )[ [ UIScreen mainScreen ] bounds ].size.height - ( double )568 ) < DBL_EPSILON )
 
@@ -59,6 +60,8 @@
         [[NSUserDefaults standardUserDefaults] setBool:YES forKey:@"HasLaunchedOnce"];
         [[NSUserDefaults standardUserDefaults] synchronize];
         // This is the first launch ever
+		
+		[[CarInfoDatabase database] checkIfDatabaseExists];
 		
 		CustomNavController *navCon = nil;
 		

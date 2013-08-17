@@ -51,6 +51,8 @@
 		FA0C0B9317A3EFA9002295F8 /* SubclassToDoCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA0C0B9217A3EFA9002295F8 /* SubclassToDoCell.xib */; };
 		FA2C7223179DC62F00C30F6C /* base_green@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA2C7222179DC62E00C30F6C /* base_green@2x.png */; };
 		FA2CE4E317BF960600D834D0 /* db.txt in Resources */ = {isa = PBXBuildFile; fileRef = FA2CE4E217BF960600D834D0 /* db.txt */; };
+		FA2CE4E817BF9F1200D834D0 /* SVProgressHUD.bundle in Resources */ = {isa = PBXBuildFile; fileRef = FA2CE4E517BF9F1200D834D0 /* SVProgressHUD.bundle */; };
+		FA2CE4E917BF9F1200D834D0 /* SVProgressHUD.m in Sources */ = {isa = PBXBuildFile; fileRef = FA2CE4E717BF9F1200D834D0 /* SVProgressHUD.m */; };
 		FA36A2EE17A7E00400471018 /* Call-Mechanic.png in Resources */ = {isa = PBXBuildFile; fileRef = FA36A2E617A7E00400471018 /* Call-Mechanic.png */; };
 		FA36A2EF17A7E00400471018 /* Call-Mechanic@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA36A2E717A7E00400471018 /* Call-Mechanic@2x.png */; };
 		FA36A2F017A7E00400471018 /* Error-Description.png in Resources */ = {isa = PBXBuildFile; fileRef = FA36A2E817A7E00400471018 /* Error-Description.png */; };
@@ -143,7 +145,6 @@
 		FA849DA717A9389F0027BAE8 /* IQKeyBoardManager.m in Sources */ = {isa = PBXBuildFile; fileRef = FA849DA417A9389F0027BAE8 /* IQKeyBoardManager.m */; };
 		FA849DA817A9389F0027BAE8 /* IQSegmentedNextPrevious.m in Sources */ = {isa = PBXBuildFile; fileRef = FA849DA617A9389F0027BAE8 /* IQSegmentedNextPrevious.m */; };
 		FA8F7BA017BA3B0900D36D0A /* Add-To-Do.png in Resources */ = {isa = PBXBuildFile; fileRef = FA8F7B9F17BA3B0900D36D0A /* Add-To-Do.png */; };
-		FA96332E1778668A00849035 /* CarData.db in Resources */ = {isa = PBXBuildFile; fileRef = FA96332D1778668A00849035 /* CarData.db */; };
 		FA9633321779B5BE00849035 /* RootViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA9633301779B5BE00849035 /* RootViewController.m */; };
 		FA96333C1779DF8300849035 /* SessionCustomCell.m in Sources */ = {isa = PBXBuildFile; fileRef = FA96333B1779DF8300849035 /* SessionCustomCell.m */; };
 		FA96333F1779DFB300849035 /* SubclassSessionCell.m in Sources */ = {isa = PBXBuildFile; fileRef = FA96333E1779DFB300849035 /* SubclassSessionCell.m */; };
@@ -202,6 +203,9 @@
 		FA0C0B9217A3EFA9002295F8 /* SubclassToDoCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = SubclassToDoCell.xib; sourceTree = "<group>"; };
 		FA2C7222179DC62E00C30F6C /* base_green@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "base_green@2x.png"; sourceTree = "<group>"; };
 		FA2CE4E217BF960600D834D0 /* db.txt */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = db.txt; sourceTree = "<group>"; };
+		FA2CE4E517BF9F1200D834D0 /* SVProgressHUD.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; path = SVProgressHUD.bundle; sourceTree = "<group>"; };
+		FA2CE4E617BF9F1200D834D0 /* SVProgressHUD.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SVProgressHUD.h; sourceTree = "<group>"; };
+		FA2CE4E717BF9F1200D834D0 /* SVProgressHUD.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SVProgressHUD.m; sourceTree = "<group>"; };
 		FA36A2E617A7E00400471018 /* Call-Mechanic.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Call-Mechanic.png"; sourceTree = "<group>"; };
 		FA36A2E717A7E00400471018 /* Call-Mechanic@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Call-Mechanic@2x.png"; sourceTree = "<group>"; };
 		FA36A2E817A7E00400471018 /* Error-Description.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Error-Description.png"; sourceTree = "<group>"; };
@@ -333,7 +337,6 @@
 		FA849DA517A9389F0027BAE8 /* IQSegmentedNextPrevious.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = IQSegmentedNextPrevious.h; sourceTree = "<group>"; };
 		FA849DA617A9389F0027BAE8 /* IQSegmentedNextPrevious.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = IQSegmentedNextPrevious.m; sourceTree = "<group>"; };
 		FA8F7B9F17BA3B0900D36D0A /* Add-To-Do.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Add-To-Do.png"; sourceTree = "<group>"; };
-		FA96332D1778668A00849035 /* CarData.db */ = {isa = PBXFileReference; lastKnownFileType = file; path = CarData.db; sourceTree = "<group>"; };
 		FA96332F1779B5BE00849035 /* RootViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = RootViewController.h; sourceTree = "<group>"; };
 		FA9633301779B5BE00849035 /* RootViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = RootViewController.m; sourceTree = "<group>"; };
 		FA96333A1779DF8300849035 /* SessionCustomCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = SessionCustomCell.h; path = ../SessionCustomCell.h; sourceTree = "<group>"; };
@@ -465,6 +468,16 @@
 			name = "ToDo Cell";
 			sourceTree = "<group>";
 		};
+		FA2CE4E417BF9EF200D834D0 /* SVProgressHud */ = {
+			isa = PBXGroup;
+			children = (
+				FA2CE4E517BF9F1200D834D0 /* SVProgressHUD.bundle */,
+				FA2CE4E617BF9F1200D834D0 /* SVProgressHUD.h */,
+				FA2CE4E717BF9F1200D834D0 /* SVProgressHUD.m */,
+			);
+			name = SVProgressHud;
+			sourceTree = "<group>";
+		};
 		FA45ED9217AFD915003E62BB /* iDev Recipes (Swiping) */ = {
 			isa = PBXGroup;
 			children = (
@@ -529,7 +542,6 @@
 			children = (
 				FA2CE4E217BF960600D834D0 /* db.txt */,
 				FA45EDCC17B14575003E62BB /* car-park.gpx */,
-				FA96332D1778668A00849035 /* CarData.db */,
 				FA44A0FC17902B1D00232CF5 /* location.gpx */,
 				FA55B0AE1775B6790019DF23 /* CarOBDController */,
 				FA55B0A71775B6790019DF23 /* Frameworks */,
@@ -710,6 +722,7 @@
 		FA9633391779DE2A00849035 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				FA2CE4E417BF9EF200D834D0 /* SVProgressHud */,
 				FA45ED9217AFD915003E62BB /* iDev Recipes (Swiping) */,
 				FA849DA217A9388C0027BAE8 /* KeyboardManager */,
 				FA849D9E17A8855D0027BAE8 /* BSKeyboardControls */,
@@ -802,7 +815,6 @@
 				FA55B0BD1775B6790019DF23 /* Default@2x.png in Resources */,
 				FA55B0BF1775B6790019DF23 /* Default-568h@2x.png in Resources */,
 				FA55B0C91775B68B0019DF23 /* MapViewController.xib in Resources */,
-				FA96332E1778668A00849035 /* CarData.db in Resources */,
 				FA9633411779DFC600849035 /* SubclassSessionCell.xib in Resources */,
 				FA4874A3177A680000F9C023 /* CarDocsViewController.xib in Resources */,
 				FA4874AD177C860600F9C023 /* CarErrorViewController.xib in Resources */,
@@ -885,6 +897,7 @@
 				FA8F7BA017BA3B0900D36D0A /* Add-To-Do.png in Resources */,
 				FA75778117BACBDA00083A06 /* CarDocsViewController@3.5.xib in Resources */,
 				FA2CE4E317BF960600D834D0 /* db.txt in Resources */,
+				FA2CE4E817BF9F1200D834D0 /* SVProgressHUD.bundle in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -940,6 +953,7 @@
 				FA45ED9717AFD94F003E62BB /* SideSwipeTableViewCell.m in Sources */,
 				FA45ED9817AFD94F003E62BB /* SideSwipeTableViewController.m in Sources */,
 				FA4EBCBC17B468B40088D5C8 /* CustomNavController.m in Sources */,
+				FA2CE4E917BF9F1200D834D0 /* SVProgressHUD.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

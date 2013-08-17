@@ -169,7 +169,7 @@
 - (IBAction)doneButtonPressed:(UIButton *)button
 {
 //	Save data, then pop view controller
-	if (self.first) {
+	if (self.initialSetup) {
 		[[CarInfoDatabase database] insertCar:self.carInfo];
 		
 		if (IS_IPHONE_5) {
@@ -236,8 +236,10 @@
 	self.fuelTypesArray = [[CarInfoDatabase database] getAllFuelTypes];
 	
 	self.carInfo = [[Car alloc] init];
-	[self checkForLastSettings];
 	
+	if (!self.initialSetup) {
+		[self checkForLastSettings];
+	}
 }
 
 - (void)viewWillDisappear:(BOOL)animated

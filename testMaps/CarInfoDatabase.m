@@ -55,14 +55,18 @@ static CarInfoDatabase *database;
 	
 	// Build the path to the database file
 	NSString *databasePath = [[NSString alloc] initWithString:[docsDir stringByAppendingPathComponent:@"CarData.db"]];
+	NSLog(@"path = %@", self.pathToDatabase);
+	NSLog(@"initial path = %@", databasePath);
+	self.pathToDatabase = [[NSString alloc] initWithString:databasePath];
 	
 	NSFileManager *filemgr = [NSFileManager defaultManager];
 	
 	if ([filemgr fileExistsAtPath:databasePath] == NO) {
 		[self createDatabaseAtPath:databasePath];
 	}
-	
+
 	[filemgr release];
+	[databasePath release];
 }
 
 - (void)createDatabaseAtPath:(NSString *)path
@@ -72,12 +76,15 @@ static CarInfoDatabase *database;
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
 		char *errorMessage;
 		
-		NSString *createStatement = [NSString stringWithContentsOfFile:@"db.txt" encoding:NSUTF8StringEncoding error:nil];
+		NSString *appFile = [[NSBundle mainBundle] pathForResource:@"db" ofType:@"txt"];
+		NSString *createStatement = [NSString stringWithContentsOfFile:appFile encoding:NSUTF8StringEncoding error:nil];
+//		NSLog(@"create = %@", createStatement);
 		const char *sql_stmt = [createStatement UTF8String];
 		
 		if (sqlite3_exec(database, sql_stmt, NULL, NULL, &errorMessage) != SQLITE_OK) {
 			NSLog(@"Failed to create database");
 		}
+		NSLog(@"success");
 		sqlite3_close(database);
 	}
 }
@@ -87,7 +94,6 @@ static CarInfoDatabase *database;
 - (void)deleteToDoWithData:(NSDictionary *)data
 {
 	sqlite3_stmt *statement;
-	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
@@ -108,7 +114,6 @@ static CarInfoDatabase *database;
 - (void)updateCarDocumentWithData:(NSDictionary *)data
 {
 	sqlite3_stmt *statement;
-	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
@@ -129,7 +134,6 @@ static CarInfoDatabase *database;
 - (void)updateToDoWithInfo:(NSDictionary *)data
 {
 	sqlite3_stmt *statement;
-	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
@@ -153,7 +157,6 @@ static CarInfoDatabase *database;
 - (void)updateCarInfoWithData:(Car *)car
 {
 	sqlite3_stmt *statement;
-	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
@@ -176,7 +179,6 @@ static CarInfoDatabase *database;
 - (void)insertParkingSpotWithData:(NSDictionary *)data
 {
 	sqlite3_stmt *statement;
-	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
 
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
@@ -198,7 +200,6 @@ static CarInfoDatabase *database;
 {
 	sqlite3_stmt *statement;
 	
-	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
@@ -219,7 +220,6 @@ static CarInfoDatabase *database;
 - (void)insertContact:(NSDictionary *)contacts
 {
 	sqlite3_stmt *statement;
-	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
@@ -241,7 +241,6 @@ static CarInfoDatabase *database;
 {
 	self.currentDate = [[NSString alloc] initWithString:date];
 	sqlite3_stmt *statement;
-	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
@@ -265,7 +264,6 @@ static CarInfoDatabase *database;
 {
 	sqlite3_stmt *statement;
 	
-	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbpath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbpath, &database) == SQLITE_OK)
@@ -289,7 +287,6 @@ static CarInfoDatabase *database;
 - (void)insertCarDocument:(NSDictionary *)document
 {
 	sqlite3_stmt *statement;
-	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
 
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
@@ -309,7 +306,6 @@ static CarInfoDatabase *database;
 - (void)insertToDo:(NSDictionary *)toDo
 {
 	sqlite3_stmt *statement;
-	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
@@ -333,7 +329,6 @@ static CarInfoDatabase *database;
 	NSString *averageSpeed = [NSString string];
 	NSString *query = [NSString stringWithFormat:@"SELECT avg(replace(speed,\"km/h\",\"\")) FROM TrafficData WHERE session_id=%@", sessionID];
 	sqlite3_stmt *statement;
-	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
@@ -351,7 +346,6 @@ static CarInfoDatabase *database;
 	NSMutableArray *toAdd = [[NSMutableArray alloc] init];
 	NSString *query = [NSString stringWithFormat:@"SELECT carID, date, lng, lat, speed, rpm, consumption FROM TrafficData WHERE session_id=%@ order by date", sessionID];
 	sqlite3_stmt *statement;
-	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbpath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbpath, &database) == SQLITE_OK)
@@ -378,7 +372,6 @@ static CarInfoDatabase *database;
 {
 	NSString *sessionID = [NSString string];
 	sqlite3_stmt *statement;
-	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
@@ -402,7 +395,6 @@ static CarInfoDatabase *database;
 {
 	NSMutableArray *array = [NSMutableArray array];
 	sqlite3_stmt *statement;
-	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
@@ -426,7 +418,6 @@ static CarInfoDatabase *database;
 {
 	NSMutableArray *array = [NSMutableArray array];
 	sqlite3_stmt *statement;
-	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open (dbPath, &database) == SQLITE_OK) {
@@ -450,7 +441,6 @@ static CarInfoDatabase *database;
 {
 	NSString *errorInfo = [[NSString alloc] init];
 	sqlite3_stmt *statement;
-	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
@@ -472,7 +462,6 @@ static CarInfoDatabase *database;
 {
 	NSMutableDictionary *dictionary = [[NSMutableDictionary alloc] init];
 	sqlite3_stmt *statement;
-	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
@@ -496,7 +485,6 @@ static CarInfoDatabase *database;
 	NSMutableArray *arrayToAdd = [[NSMutableArray alloc] init];
 	sqlite3_stmt *statement;
 	
-	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
@@ -519,7 +507,6 @@ static CarInfoDatabase *database;
 	NSMutableArray *arrayToAdd = [[NSMutableArray alloc] init];
 	sqlite3_stmt *statement;
 	
-	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
@@ -548,7 +535,6 @@ static CarInfoDatabase *database;
 	sqlite3_stmt *statement;
 	Car *selectedCar = [[Car alloc] init];
 	
-	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
@@ -587,7 +573,6 @@ static CarInfoDatabase *database;
 	NSMutableDictionary *dictionary = [[NSMutableDictionary alloc] init];
 	
 	sqlite3_stmt *statement;
-	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
@@ -612,7 +597,6 @@ static CarInfoDatabase *database;
 	NSMutableArray *array = [[NSMutableArray alloc] init];
 	
 	sqlite3_stmt *statement;
-	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
@@ -635,7 +619,6 @@ static CarInfoDatabase *database;
 {
 	NSMutableArray *mainArray = [[NSMutableArray alloc] init];
 	
-	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	for (NSString *session in sessions) {
@@ -674,7 +657,6 @@ static CarInfoDatabase *database;
 	NSMutableArray *array = [[NSMutableArray alloc] init];
 	sqlite3_stmt *statement;
 	
-	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
@@ -703,7 +685,6 @@ static CarInfoDatabase *database;
 	NSString *rpmt = [[NSString alloc] init];
 	sqlite3_stmt *statement1;
 	
-	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
@@ -734,7 +715,6 @@ static CarInfoDatabase *database;
 	NSMutableArray *arrayToAdd = [[NSMutableArray alloc] init];
 	sqlite3_stmt *statement;
 	
-	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
@@ -773,7 +753,6 @@ static CarInfoDatabase *database;
 	sqlite3_stmt *statement;
 	NSMutableSet *toAdd = [[NSMutableSet alloc] init];
 	
-	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
@@ -796,7 +775,6 @@ static CarInfoDatabase *database;
 	sqlite3_stmt *statement;
 	NSMutableArray *toAdd = [[NSMutableArray alloc] init];
 	
-	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
@@ -819,7 +797,6 @@ static CarInfoDatabase *database;
 	sqlite3_stmt *statement;
 	NSMutableArray *toAdd = [[NSMutableArray alloc] init];
 	
-	self.pathToDatabase = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
