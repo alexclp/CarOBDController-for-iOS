@@ -45,12 +45,41 @@ static CarInfoDatabase *database;
 
 - (void)checkIfDatabaseExists
 {
+	NSString *docsDir;
+	NSArray *dirPaths;
 	
+	// Get the documents directory
+	dirPaths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES);
+	
+	docsDir = [dirPaths objectAtIndex:0];
+	
+	// Build the path to the database file
+	NSString *databasePath = [[NSString alloc] initWithString:[docsDir stringByAppendingPathComponent:@"CarData.db"]];
+	
+	NSFileManager *filemgr = [NSFileManager defaultManager];
+	
+	if ([filemgr fileExistsAtPath:databasePath] == NO) {
+		[self createDatabaseAtPath:databasePath];
+	}
+	
+	[filemgr release];
 }
 
-- (void)createDatabase
+- (void)createDatabaseAtPath:(NSString *)path
 {
+	const char *dbPath = [path UTF8String];
 	
+	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
+		char *errorMessage;
+		
+		NSString *createStatement = [NSString stringWithContentsOfFile:@"db.txt" encoding:NSUTF8StringEncoding error:nil];
+		const char *sql_stmt = [createStatement UTF8String];
+		
+		if (sqlite3_exec(database, sql_stmt, NULL, NULL, &errorMessage) != SQLITE_OK) {
+			NSLog(@"Failed to create database");
+		}
+		sqlite3_close(database);
+	}
 }
 
 #pragma mark Delete Database

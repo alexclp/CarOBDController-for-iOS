@@ -23,7 +23,7 @@
 + (CarInfoDatabase *)database;
 
 - (void)checkIfDatabaseExists;
-- (void)createDatabase;
+- (void)createDatabaseAtPath:(NSString *)path;
 
 - (void)deleteToDoWithData:(NSDictionary *)data;
 
