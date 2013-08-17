@@ -319,9 +319,7 @@
 	self.parkingPlacemark = [[CLPlacemark alloc] init];
 	self.geocoder = [[CLGeocoder alloc] init];
 	NSDictionary *dictionary = [[CarInfoDatabase database] getParkingSpot];
-	
-	NSLog(@"hello");
-	
+
 	CLLocation *location = [[CLLocation alloc] initWithLatitude:[[dictionary objectForKey:@"latitude"] doubleValue] longitude:[[dictionary objectForKey:@"longitude"] doubleValue]];
 	
 	[self.geocoder reverseGeocodeLocation:location completionHandler:^(NSArray *placemarks, NSError *error) {
@@ -338,9 +336,11 @@
 - (void)setUpTimeline
 {
 	NSArray *sessionsData = [[CarInfoDatabase database] getTimelineDataFromSessions:[[CarInfoDatabase database] getLastTwoSessions]];
+	NSLog(@"data = %@", sessionsData);
+	if (sessionsData.count > 0) {
+		[self computeDataFrom:sessionsData];
+	}
 	
-	
-	[self computeDataFrom:sessionsData];
 }
 
 - (void)initToDoLabels

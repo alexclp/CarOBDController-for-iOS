@@ -30,6 +30,19 @@ static CarInfoDatabase *database;
 {
 	if (self = [super init]) {
 		NSString *sqlDb = [[NSBundle mainBundle] pathForResource:@"CarData" ofType:@"db"];
+		
+		NSString *docsDir;
+		NSArray *dirPaths;
+		
+		// Get the documents directory
+		dirPaths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES);
+		
+		docsDir = [dirPaths objectAtIndex:0];
+		
+		// Build the path to the database file
+		NSString *databasePath = [[NSString alloc] initWithString:[docsDir stringByAppendingPathComponent:@"CarData.db"]];
+		self.pathToDatabase = [[NSString alloc] initWithString:databasePath];
+		
 		if (sqlite3_open([sqlDb UTF8String], &database) != SQLITE_OK) {
 			NSLog(@"Failed to open database!");
 		}
@@ -180,16 +193,19 @@ static CarInfoDatabase *database;
 {
 	sqlite3_stmt *statement;
 	const char *dbPath = [self.pathToDatabase UTF8String];
+	NSLog(@"path = %s", dbPath);
 
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
 		NSString *insertSQL = [NSString stringWithFormat:@"INSERT INTO CarPark (carID, date, lng, lat) VALUES (\"%@\", \"%@\", \"%@\", \"%@\")", [data objectForKey:@"carID"] , [data objectForKey:@"date"], [data objectForKey:@"longitude"], [data objectForKey:@"latitude"]];
 		const char *insert_stmt = [insertSQL UTF8String];
+		NSLog(@"insert = %s", insert_stmt);
 		
 		sqlite3_prepare_v2(database, insert_stmt, -1, &statement, NULL);
+		NSLog(@"sqlit3 = %d", sqlite3_step(statement));
 		if (sqlite3_step(statement) == SQLITE_DONE) {
 			NSLog(@"Parking spot added");
 		} else {
-			NSLog(@"Parking spot failed to add");
+			NSLog(@"Parking spot failed to add = %s", sqlite3_errmsg(database));
 		}
 		sqlite3_finalize(statement);
 		sqlite3_close(database);
@@ -403,8 +419,19 @@ static CarInfoDatabase *database;
 		
 		if (sqlite3_prepare_v2(database, query_stmt, -1, &statement, NULL) == SQLITE_OK) {
 			while (sqlite3_step(statement) == SQLITE_ROW) {
-				NSString *sessionID = [NSString stringWithUTF8String:(char *) sqlite3_column_text(statement, 0)];
-				[array addObject:sessionID];
+				
+				@try {
+					NSString *sessionID = [NSString stringWithUTF8String:(char *) sqlite3_column_text(statement, 0)];
+					[array addObject:sessionID];
+				}
+				@catch (NSException *exception) {
+					NSString *sessionID = nil;
+					[array addObject:sessionID];
+				}
+				@finally {
+					
+				}
+				
 			}
 			sqlite3_finalize(statement);
 		}
@@ -630,24 +657,36 @@ static CarInfoDatabase *database;
 			
 			if (sqlite3_prepare_v2(database, query_stmt, -1, &statement, NULL) == SQLITE_OK) {
 				while (sqlite3_step(statement) == SQLITE_ROW) {
-					NSString *speed = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 0)];
-					NSString *lng = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 1)];
-					NSString *lat = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 2)];
-					NSString *consumption = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 3)];
 					
-					NSMutableDictionary *dictionary = [[NSMutableDictionary alloc] initWithCapacity:4];
-					[dictionary setObject:speed forKey:@"speed"];
-					[dictionary setObject:lat forKey:@"latitude"];
-					[dictionary setObject:lng forKey:@"longitude"];
-					[dictionary setObject:consumption forKey:@"consumption"];
-					
-					[arrayToAdd addObject:dictionary];
+					@try {
+						NSString *speed = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 0)];
+						NSString *lng = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 1)];
+						NSString *lat = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 2)];
+						NSString *consumption = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 3)];
+						
+						NSMutableDictionary *dictionary = [[NSMutableDictionary alloc] initWithCapacity:4];
+						[dictionary setObject:speed forKey:@"speed"];
+						[dictionary setObject:lat forKey:@"latitude"];
+						[dictionary setObject:lng forKey:@"longitude"];
+						[dictionary setObject:consumption forKey:@"consumption"];
+						
+						[arrayToAdd addObject:dictionary];
+						NSLog(@"lala");
+					}
+					@catch (NSException *exception) {
+												
+					}
+					@finally {
+						
+					}
 				}
 				sqlite3_finalize(statement);
 			}
 			sqlite3_close(database);
 		}
-		[mainArray addObject:arrayToAdd];
+		if (arrayToAdd.count > 0) {
+			[mainArray addObject:arrayToAdd];
+		}
 	}
 	return mainArray.copy;
 }

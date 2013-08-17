@@ -178,6 +178,7 @@
 		} else {
 			[self.navigationController pushViewController:[[RootViewController alloc] initWithNibName:@"RootViewController@3.5" bundle:nil] animated:YES];
 		}
+		self.initialSetup = NO;
 		
 	} else {
 		[[CarInfoDatabase database] updateCarInfoWithData:self.carInfo];
@@ -245,6 +246,8 @@
 	self.fuelTypesArray = [[CarInfoDatabase database] getAllFuelTypes];
 	
 	self.carInfo = [[Car alloc] init];
+	
+	self.initialSetup = NO;
 }
 
 - (void)viewWillDisappear:(BOOL)animated
