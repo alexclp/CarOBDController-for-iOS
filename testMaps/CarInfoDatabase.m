@@ -368,15 +368,24 @@ static CarInfoDatabase *database;
 	{
 		if (sqlite3_prepare_v2(database, [query UTF8String], -1, &statement, nil) == SQLITE_OK) {
 			while (sqlite3_step(statement) == SQLITE_ROW) {
-				NSString *carID = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 0)];
-				NSString *date = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 1)];
-				NSString *lng = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 2)];
-				NSString *lat = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 3)];
-		//		NSString *speed = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 4)];
-		//		NSString *rpm = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 5)];
-				NSString *consumption = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 6)];
-				TrafficData *trafficData = [TrafficData trafficDataWithCarID:carID date:date latitude:lat longitude:lng speed:nil RPM:nil andConsumption:consumption];
-				[toAdd addObject:trafficData];
+				@try {
+					NSString *carID = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 0)];
+					NSString *date = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 1)];
+					NSString *lng = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 2)];
+					NSString *lat = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 3)];
+					//		NSString *speed = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 4)];
+					//		NSString *rpm = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 5)];
+					NSString *consumption = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 6)];
+					TrafficData *trafficData = [TrafficData trafficDataWithCarID:carID date:date latitude:lat longitude:lng speed:nil RPM:nil andConsumption:consumption];
+					[toAdd addObject:trafficData];
+
+				}
+				@catch (NSException *exception) {
+
+				}
+				@finally {
+
+				}
 			}
 			sqlite3_finalize(statement);
 		}
@@ -632,8 +641,17 @@ static CarInfoDatabase *database;
 		
 		if (sqlite3_prepare_v2(database, query_stmt, -1, &statement, NULL) == SQLITE_OK) {
 			while (sqlite3_step(statement) == SQLITE_ROW) {
-				NSString *sessionID = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 0)];
-				[array addObject:sessionID];
+				@try {
+					NSString *sessionID = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 0)];
+					[array addObject:sessionID];
+				}
+				@catch (NSException *exception) {
+					
+				}
+				@finally {
+					
+				}
+				
 			}
 			sqlite3_finalize(statement);
 		}
@@ -644,6 +662,10 @@ static CarInfoDatabase *database;
 
 - (NSArray *)getTimelineDataFromSessions:(NSArray *)sessions
 {
+	if (sessions.count == 0) {
+		return nil;
+	}
+	
 	NSMutableArray *mainArray = [[NSMutableArray alloc] init];
 	
 	const char *dbPath = [self.pathToDatabase UTF8String];
@@ -671,10 +693,9 @@ static CarInfoDatabase *database;
 						[dictionary setObject:consumption forKey:@"consumption"];
 						
 						[arrayToAdd addObject:dictionary];
-						NSLog(@"lala");
 					}
 					@catch (NSException *exception) {
-												
+						
 					}
 					@finally {
 						
@@ -685,6 +706,7 @@ static CarInfoDatabase *database;
 			sqlite3_close(database);
 		}
 		if (arrayToAdd.count > 0) {
+			NSLog(@"array = %@", arrayToAdd);
 			[mainArray addObject:arrayToAdd];
 		}
 	}

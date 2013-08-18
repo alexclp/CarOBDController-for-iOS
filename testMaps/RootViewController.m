@@ -61,6 +61,8 @@
 @synthesize parkingPlacemark;
 @synthesize connectionStatusImage;
 @synthesize connected;
+@synthesize setupFirst;
+@synthesize setupSecond;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -109,11 +111,14 @@
 	[dates release];
 }
 
-- (void)computeDataFrom:(NSArray *)array
+
+
+- (void)setupFirstTimelineFromArray:(NSArray *)array
 {
 	NSArray *current = [array objectAtIndex:0];
 	NSMutableArray *locations = [[NSMutableArray alloc] init];
 	int speedSum = 0;
+	
 	for (NSDictionary *data in current) {
 		NSString *speed = [data objectForKey:@"speed"];
 		speedSum += speed.intValue;
@@ -125,10 +130,15 @@
 	NSString *distance = [self computeDistancesFromArray:locations andTimeline:1];
 	self.fSpeed.text = [NSString stringWithFormat:@"%d", speedSum/current.count];
 	self.fLength.text = [NSString stringWithFormat:@"%.2f", distance.doubleValue/1000];
+	self.setupFirst = YES;
+}
+
+- (void)setupSecondTimelineFromArray:(NSArray *)array
+{
+	NSArray *current = [array objectAtIndex:0];
+	NSMutableArray *locations = [[NSMutableArray alloc] init];
+	int speedSum = 0;
 	
-	current = [array objectAtIndex:1];
-	locations = [[NSMutableArray alloc] init];
-	speedSum = 0;
 	for (NSDictionary *data in current) {
 		NSString *speed = [data objectForKey:@"speed"];
 		speedSum += speed.intValue;
@@ -137,9 +147,10 @@
 		CLLocation *location = [[[CLLocation alloc] initWithLatitude:lng.doubleValue longitude:lat.doubleValue] autorelease];
 		[locations addObject:location];
 	}
-	distance = [self computeDistancesFromArray:locations andTimeline:2];
+	NSString *distance = [self computeDistancesFromArray:locations andTimeline:2];
 	self.sSpeed.text = [NSString stringWithFormat:@"%d", speedSum/current.count];
 	self.sLength.text = [NSString stringWithFormat:@"%.2f", distance.doubleValue/1000];
+	self.setupSecond = YES;
 }
 
 - (NSString *)computeDistancesFromArray:(NSArray *)array andTimeline:(NSInteger)index
@@ -230,6 +241,13 @@
 
 - (IBAction)pushFirstSessionMaps:(UIButton *)buttton
 {
+	if (!self.setupFirst) {
+		UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Attention!" message:@"There is no data to show" delegate:self cancelButtonTitle:@"OK" otherButtonTitles:nil];
+		[alertView show];
+		[alertView release];
+		return;
+	}
+	
     MapViewController *vc = [[MapViewController alloc] init];
     vc.session = [[[CarInfoDatabase database] getLastTwoSessions] objectAtIndex:0];
     [self.navigationController pushViewController:vc animated:YES];
@@ -238,6 +256,13 @@
 
 - (IBAction)pushSecondSessionMaps:(UIButton *)button
 {
+	if (!self.setupSecond) {
+		UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Attention!" message:@"There is no data to show" delegate:self cancelButtonTitle:@"OK" otherButtonTitles:nil];
+		[alertView show];
+		[alertView release];
+		return;
+	}
+	
     MapViewController *vc = [[MapViewController alloc] init];
     vc.session = [[[CarInfoDatabase database] getLastTwoSessions] objectAtIndex:1];
     [self.navigationController pushViewController:vc animated:YES];
@@ -335,10 +360,15 @@
 
 - (void)setUpTimeline
 {
-	NSArray *sessionsData = [[CarInfoDatabase database] getTimelineDataFromSessions:[[CarInfoDatabase database] getLastTwoSessions]];
-	NSLog(@"data = %@", sessionsData);
-	if (sessionsData.count > 0) {
-		[self computeDataFrom:sessionsData];
+//	NSArray *sessionsData = [[CarInfoDatabase database] getTimelineDataFromSessions:[[CarInfoDatabase database] getLastTwoSessions]];
+	
+	NSArray *sessions = [[CarInfoDatabase database] getLastTwoSessions];
+
+	if (sessions.count == 1) {
+		[self setupFirstTimelineFromArray:[[CarInfoDatabase database] getTimelineDataFromSessions:sessions]];
+	} else if (sessions.count == 2) {
+		[self setupFirstTimelineFromArray:[[CarInfoDatabase database] getTimelineDataFromSessions:sessions]];
+		[self setupSecondTimelineFromArray:[[CarInfoDatabase database] getTimelineDataFromSessions:sessions]];
 	}
 	
 }

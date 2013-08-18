@@ -52,6 +52,9 @@
 
 @property (retain, nonatomic) CLPlacemark *parkingPlacemark;
 
+@property (assign, nonatomic) BOOL setupFirst;
+@property (assign, nonatomic) BOOL setupSecond;
+
 - (IBAction)pushFirstSessionMaps:(UIButton *)buttton;
 - (IBAction)pushSecondSessionMaps:(UIButton *)button;
 - (IBAction)pushSettingsViewController:(UIButton *)button;
