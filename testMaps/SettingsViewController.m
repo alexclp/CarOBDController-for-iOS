@@ -246,8 +246,6 @@
 	self.fuelTypesArray = [[CarInfoDatabase database] getAllFuelTypes];
 	
 	self.carInfo = [[Car alloc] init];
-	
-	self.initialSetup = NO;
 }
 
 - (void)viewWillDisappear:(BOOL)animated

@@ -91,13 +91,13 @@ static CarInfoDatabase *database;
 		
 		NSString *appFile = [[NSBundle mainBundle] pathForResource:@"db" ofType:@"txt"];
 		NSString *createStatement = [NSString stringWithContentsOfFile:appFile encoding:NSUTF8StringEncoding error:nil];
-//		NSLog(@"create = %@", createStatement);
 		const char *sql_stmt = [createStatement UTF8String];
 		
-		if (sqlite3_exec(database, sql_stmt, NULL, NULL, &errorMessage) != SQLITE_OK) {
+		if (sqlite3_exec(database, sql_stmt, NULL, NULL, &errorMessage) == SQLITE_OK) {
+			NSLog(@"Creating database...");
+		} else {
 			NSLog(@"Failed to create database");
 		}
-		NSLog(@"success");
 		sqlite3_close(database);
 	}
 }

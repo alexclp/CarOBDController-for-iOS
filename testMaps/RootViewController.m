@@ -450,6 +450,10 @@
 		self.skillLabel.text = @"Advanced";
 	}
 	
+	if (score.intValue < 0) {
+		self.scoreLabel.text = @"0%";
+	}
+	
 	Car *currentCar = [[CarInfoDatabase database] getCurrentCar];
 	self.ownerName.text = currentCar.ownerName;
 }
