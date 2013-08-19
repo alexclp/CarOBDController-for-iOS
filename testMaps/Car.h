@@ -21,5 +21,6 @@
 @property (strong, nonatomic) NSString *fuelID;
 @property (strong, nonatomic) NSString *carMakeID;
 @property (strong, nonatomic) NSString *carModelID;
+@property (strong, nonatomic) NSString *carID;
 
 @end

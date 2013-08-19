@@ -212,6 +212,8 @@
 	[self setKeyboardControls:[[BSKeyboardControls alloc] initWithFields:self.textFields]];
 	[self.keyboardControls setDelegate:self];
 	
+	self.carInfo = [[Car alloc] init];
+	
 	if (!self.initialSetup) {
 		[self checkForLastSettings];
 	} else {
@@ -244,8 +246,6 @@
 	self.carMakesArray = [[CarInfoDatabase database] getCarMakes];
 	
 	self.fuelTypesArray = [[CarInfoDatabase database] getAllFuelTypes];
-	
-	self.carInfo = [[Car alloc] init];
 }
 
 - (void)viewWillDisappear:(BOOL)animated

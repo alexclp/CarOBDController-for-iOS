@@ -15,6 +15,7 @@
 #import "STKSpinnerView.h"
 #import "CarDocument.h"
 #import "Car.h"
+#import "SVProgressHUD.h"
 
 #define IS_IPHONE_5 ( fabs( ( double )[ [ UIScreen mainScreen ] bounds ].size.height - ( double )568 ) < DBL_EPSILON )
 
@@ -326,11 +327,22 @@
 {
 	if (!self.connected) {
 		[[NSNotificationCenter defaultCenter] postNotificationName:@"StartScan" object:nil];
+		NSTimer *timer = [NSTimer scheduledTimerWithTimeInterval:10.0 target:self selector:@selector(failedConnection) userInfo:nil repeats:NO];
+		[SVProgressHUD showWithStatus:@"Connecting"];
 	} else {
 		[[NSNotificationCenter defaultCenter] postNotificationName:@"StopScan" object:nil];
 		self.connected = NO;
 		self.connectionStatusImage.image = [UIImage imageNamed:@"Connection-OFF.png"];
 	}
+}
+
+- (void)failedConnection
+{
+	[SVProgressHUD dismiss];
+	[[NSNotificationCenter defaultCenter] postNotificationName:@"StopScan" object:nil];
+	UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Alert!" message:@"Failed to connect" delegate:self cancelButtonTitle:@"OK" otherButtonTitles:nil];
+	[alertView show];
+	[alertView release];
 }
 
 - (void)connectedToODB
@@ -359,9 +371,7 @@
 }
 
 - (void)setUpTimeline
-{
-//	NSArray *sessionsData = [[CarInfoDatabase database] getTimelineDataFromSessions:[[CarInfoDatabase database] getLastTwoSessions]];
-	
+{	
 	NSArray *sessions = [[CarInfoDatabase database] getLastTwoSessions];
 
 	if (sessions.count == 1) {

@@ -21,5 +21,6 @@
 @synthesize carModelID;
 @synthesize carMakeID;
 @synthesize fuelID;
+@synthesize carID;
 
 @end

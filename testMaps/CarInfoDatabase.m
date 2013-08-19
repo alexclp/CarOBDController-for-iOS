@@ -165,8 +165,6 @@ static CarInfoDatabase *database;
 	}
 }
 
-#pragma mark Insert To Do
-
 - (void)updateCarInfoWithData:(Car *)car
 {
 	sqlite3_stmt *statement;
@@ -574,7 +572,7 @@ static CarInfoDatabase *database;
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
-		NSString *query = @"select owner_name, car_maker, fuel_type, car_model, vin, chassis_no, year, mechanic_tel from cars";
+		NSString *query = @"select owner_name, car_maker, fuel_type, car_model, vin, chassis_no, year, mechanic_tel, carid, car_model_id, car_fuel_id from cars";
 		const char *query_stmt = [query UTF8String];
 		
 		if (sqlite3_prepare_v2(database, query_stmt, -1, &statement, NULL) == SQLITE_OK) {
@@ -587,6 +585,9 @@ static CarInfoDatabase *database;
 				NSString *chassis = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 5)];
 				NSString *year = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 6)];
 				NSString *mechanic = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 7)];
+				NSString *carID = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 8)];
+				NSString *carModelID = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 9)];
+				NSString *carFuelID = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 10)];
 				
 				selectedCar.makeName = maker;
 				selectedCar.ownerName = owner;
@@ -596,6 +597,9 @@ static CarInfoDatabase *database;
 				selectedCar.chasisCode = chassis;
 				selectedCar.carYear = year;
 				selectedCar.mechanicNumber = mechanic;
+				selectedCar.carMakeID = carID;
+				selectedCar.carModelID = carModelID;
+				selectedCar.fuelID = carFuelID;
 			}
 			sqlite3_finalize(statement);
 		}
