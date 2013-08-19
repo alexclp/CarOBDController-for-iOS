@@ -31,7 +31,6 @@
 @synthesize carYear;
 @synthesize ownerName;
 @synthesize mechanicNumber;
-@synthesize textFields;
 @synthesize keyboardControls;
 @synthesize carMakesPickerView;
 @synthesize carModelPickerView;
@@ -207,9 +206,9 @@
 	self.mechanicNumber.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Mechanic phone no" attributes:@{NSForegroundColorAttributeName: whiteColor}];
 	
 	
-	self.textFields = [[NSArray alloc] initWithObjects:self.makeName, self.modelName, self.fuelType, self.vinCode, self.chasisCode, self.carYear, self.ownerName, self.mechanicNumber, nil];
+	NSArray *textFields = [[NSArray alloc] initWithObjects:self.makeName, self.modelName, self.fuelType, self.vinCode, self.chasisCode, self.carYear, self.ownerName, self.mechanicNumber, nil];
 	
-	[self setKeyboardControls:[[BSKeyboardControls alloc] initWithFields:self.textFields]];
+	[self setKeyboardControls:[[BSKeyboardControls alloc] initWithFields:textFields]];
 	[self.keyboardControls setDelegate:self];
 	
 	self.carInfo = [[Car alloc] init];
@@ -268,7 +267,6 @@
 {
 	[self.carInfo release], self.carInfo = nil;
 	[self.keyboardControls release], self.keyboardControls = nil;
-	[self.textFields release], self.textFields = nil;
 	[self.carMakesArray release], self.carMakesArray = nil;
 	[self.carModelsArray release], self.carModelsArray = nil;
 	[self.fuelTypesArray release], self.fuelTypesArray = nil;
@@ -290,7 +288,24 @@
 
 - (void)dealloc
 {
+	[self.carInfo release], self.carInfo = nil;
+	[self.keyboardControls release], self.keyboardControls = nil;
+	[self.carMakesArray release], self.carMakesArray = nil;
+	[self.carModelsArray release], self.carModelsArray = nil;
+	[self.fuelTypesArray release], self.fuelTypesArray = nil;
 	
+	[self.makeName release], self.makeName = nil;
+	[self.modelName release], self.modelName = nil;
+	[self.fuelType release], self.fuelType = nil;
+	[self.carYear release], self.carYear = nil;
+	[self.vinCode release], self.vinCode = nil;
+	[self.chasisCode release], self.chasisCode = nil;
+	[self.ownerName release], self.ownerName = nil;
+	[self.mechanicNumber release], self.mechanicNumber = nil;
+	[self.carMakesPickerView release], self.carMakesPickerView = nil;
+	[self.carModelPickerView release], self.carModelPickerView = nil;
+	[self.fuelTypesPickerView release], self.fuelTypesPickerView = nil;
+
 	
 	[super dealloc];
 }

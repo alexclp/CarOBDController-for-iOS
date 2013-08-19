@@ -8,9 +8,20 @@
 
 #import <UIKit/UIKit.h>
 #import "FLScanTool.h"
+#import <CoreLocation/CoreLocation.h>
 
-@interface CustomNavController : UINavigationController <FLScanToolDelegate>
+@interface CustomNavController : UINavigationController <FLScanToolDelegate, CLLocationManagerDelegate>
 
 @property (strong, nonatomic) FLScanTool *scanTool;
+
+@property (strong, nonatomic) NSArray *carInfo;
+
+@property (strong, nonatomic) NSMutableArray *carData;
+@property (strong, nonatomic) CLLocationManager *locationManager;
+@property (strong, nonatomic) CLLocation *lastLocation;
+@property (strong, nonatomic) NSString *sessionID;
+
+@property (assign, nonatomic) BOOL connected;
+@property (strong, nonatomic) NSTimer *timer;
 
 @end

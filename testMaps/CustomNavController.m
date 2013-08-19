@@ -11,6 +11,8 @@
 #import "FLECUSensor.h"
 #import "FLLogging.h"
 
+#import "CarInfoDatabase.h"
+
 @interface CustomNavController ()
 
 @end
@@ -26,6 +28,15 @@
         // Custom initialization
     }
     return self;
+}
+
+- (NSString *)getCurrentDate
+{
+	NSDate *date = [NSDate date];
+	NSDateFormatter *df = [[NSDateFormatter alloc] init];
+	[df setDateFormat:@"yyyy-MM-dd HH:mm:ss"];
+	NSString *stringFromDate = [df stringFromDate:date];
+	return stringFromDate;
 }
 
 #pragma mark FLScanTool Delegate Methods
@@ -89,7 +100,7 @@
 {
 	[[NSNotificationCenter defaultCenter] postNotificationName:@"ConnectedToOBD" object:self];
 	
-	/*
+
 	FLECUSensor *sensor	=	nil;
 	
 	if (!self.connected){
@@ -112,38 +123,15 @@
 			
 			
 			NSLog(@"RPM = %@", [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:YES], [sensor metricUnitString]]);
-			self.rpmBar.value = [[NSString stringWithFormat:@"%@", [sensor valueForMeasurement1:YES]] floatValue]/1000;
-			self.rpmLabel.text = [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:YES], [sensor metricUnitString]];
 			[self.view setNeedsDisplay];
 			
 		} else if(response.pid == 0x0D) {
 			//			Update Speed display
 			
 			self.carData[4] = [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:YES], [sensor metricUnitString]];
-			self.speedLabel.text = [NSString stringWithFormat:@"%@", [sensor valueForMeasurement1:YES]];
 			[self.view setNeedsDisplay];
 			
 			NSLog(@"SPEED = %@", [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]]);
-		} else if(response.pid == 0x05) {
-			//			engine coolant temp
-			int temp = [[sensor valueForMeasurement1:YES] intValue];
-			self.coolantTemp.text = [NSString stringWithFormat:@"%d C", temp - 40];
-			[self.view setNeedsDisplay];
-			
-			
-		} else if(response.pid == 0x5C){
-			//			Oil temp
-			int temp = [[sensor valueForMeasurement1:YES] intValue];
-			self.oilTemp.text = [NSString stringWithFormat:@"%d C", temp - 40];
-			[self.view setNeedsDisplay];
-			
-		} else if(response.pid == 0x2F) {
-			//			fuel level
-			self.fuelPercentage.text = [NSString stringWithFormat:@"%@ ", [sensor valueForMeasurement1:YES]];
-			self.fuelBar.value = self.fuelPercentage.text.floatValue/10;
-			NSLog(@"FUEL = %@", [NSString stringWithFormat:@"%@ ", [sensor valueForMeasurement1:YES]]);
-			[self.view setNeedsDisplay];
-			
 		}
 	}
 	
@@ -151,7 +139,6 @@
 	[self getNewLocation];
 	
 	[[CarInfoDatabase database] insertData:self.carData withSessionID:self.sessionID];
-	*/
 }
 
 - (void)scanTool:(FLScanTool*)scanTool didReceiveVoltage:(NSString*)voltage
@@ -168,6 +155,35 @@
 {
 	
 }
+
+#pragma mark Location Manager Delegate
+
+- (void)locationManager:(CLLocationManager *)manager didUpdateToLocation:(CLLocation *)newLocation fromLocation:(CLLocation *)oldLocation
+{/*
+  if (!self.lastLocation) {
+  self.lastLocation = newLocation;
+  }
+  */
+    if (newLocation.coordinate.latitude != self.lastLocation.coordinate.latitude &&
+        newLocation.coordinate.longitude != self.lastLocation.coordinate.longitude) {
+        self.lastLocation = newLocation;
+        NSLog(@"New location: %f, %f",
+              self.lastLocation.coordinate.latitude,
+              self.lastLocation.coordinate.longitude);
+        [self.locationManager stopUpdatingLocation];
+    }
+}
+
+- (void)getNewLocation
+{
+    [self.locationManager startUpdatingLocation];
+    NSLog(@"Old location: %f, %f",
+          self.lastLocation.coordinate.latitude,
+          self.lastLocation.coordinate.longitude);
+	self.carData[3] = [NSString stringWithFormat:@"%f", self.lastLocation.coordinate.latitude];
+	self.carData[2] = [NSString stringWithFormat:@"%f", self.lastLocation.coordinate.longitude];
+}
+
 
 #pragma mark Connection to Device
 
@@ -198,15 +214,12 @@
 
 - (void)viewWillAppear:(BOOL)animated
 {
-//	[self startScan];
 	[self setNavigationBarHidden:YES];
 	[super viewWillAppear:animated];
 }
 
 - (void)viewWillDisappear:(BOOL)animated
 {
-//	[self stopScan];
-	
 	[[NSNotificationCenter defaultCenter] removeObserver:self name:@"StopScan" object:nil];
 	[[NSNotificationCenter defaultCenter] removeObserver:self name:@"StartScan" object:nil];
 	

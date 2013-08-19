@@ -20,7 +20,6 @@
 @property (assign, nonatomic) BOOL first;
 
 @property (retain, nonatomic) BSKeyboardControls *keyboardControls;
-@property (retain, nonatomic) NSArray *textFields;
 @property (retain, nonatomic) NSArray *carMakesArray;
 @property (retain, nonatomic) NSArray *carModelsArray;
 @property (retain, nonatomic) NSArray *fuelTypesArray;
