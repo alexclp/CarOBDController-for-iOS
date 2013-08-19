@@ -75,6 +75,8 @@
 		FA42056217B5102200DFA005 /* Connection-ON.png in Resources */ = {isa = PBXBuildFile; fileRef = FA42056117B5101E00DFA005 /* Connection-ON.png */; };
 		FA42056417B5126100DFA005 /* Timeline-2.png in Resources */ = {isa = PBXBuildFile; fileRef = FA42056317B5125D00DFA005 /* Timeline-2.png */; };
 		FA44A0FD17902B1D00232CF5 /* location.gpx in Resources */ = {isa = PBXBuildFile; fileRef = FA44A0FC17902B1D00232CF5 /* location.gpx */; };
+		FA4512E117C22776003A9EF4 /* icon.png in Resources */ = {isa = PBXBuildFile; fileRef = FA4512E017C22776003A9EF4 /* icon.png */; };
+		FA4512E317C22778003A9EF4 /* icon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA4512E217C22778003A9EF4 /* icon@2x.png */; };
 		FA4560421788B44D0032C867 /* SettingsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA4560401788B44D0032C867 /* SettingsViewController.m */; };
 		FA4560431788B44D0032C867 /* SettingsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA4560411788B44D0032C867 /* SettingsViewController.xib */; };
 		FA4560451789026E0032C867 /* AddressBookUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA4560441789026E0032C867 /* AddressBookUI.framework */; };
@@ -228,6 +230,8 @@
 		FA42056117B5101E00DFA005 /* Connection-ON.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Connection-ON.png"; sourceTree = "<group>"; };
 		FA42056317B5125D00DFA005 /* Timeline-2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Timeline-2.png"; sourceTree = "<group>"; };
 		FA44A0FC17902B1D00232CF5 /* location.gpx */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = location.gpx; sourceTree = "<group>"; };
+		FA4512E017C22776003A9EF4 /* icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon.png; sourceTree = "<group>"; };
+		FA4512E217C22778003A9EF4 /* icon@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon@2x.png"; sourceTree = "<group>"; };
 		FA45603F1788B44D0032C867 /* SettingsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SettingsViewController.h; sourceTree = "<group>"; };
 		FA4560401788B44D0032C867 /* SettingsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SettingsViewController.m; sourceTree = "<group>"; };
 		FA4560411788B44D0032C867 /* SettingsViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = SettingsViewController.xib; sourceTree = "<group>"; };
@@ -540,6 +544,8 @@
 		FA55B09C1775B6790019DF23 = {
 			isa = PBXGroup;
 			children = (
+				FA4512E217C22778003A9EF4 /* icon@2x.png */,
+				FA4512E017C22776003A9EF4 /* icon.png */,
 				FA2CE4EA17BFAA0B00D834D0 /* db.txt */,
 				FA45EDCC17B14575003E62BB /* car-park.gpx */,
 				FA44A0FC17902B1D00232CF5 /* location.gpx */,
@@ -898,6 +904,8 @@
 				FA75778117BACBDA00083A06 /* CarDocsViewController@3.5.xib in Resources */,
 				FA2CE4E817BF9F1200D834D0 /* SVProgressHUD.bundle in Resources */,
 				FA2CE4EB17BFAA0B00D834D0 /* db.txt in Resources */,
+				FA4512E117C22776003A9EF4 /* icon.png in Resources */,
+				FA4512E317C22778003A9EF4 /* icon@2x.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
