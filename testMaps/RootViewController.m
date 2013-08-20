@@ -26,6 +26,7 @@
 @property (strong, nonatomic) NSDictionary *dateDocs;
 @property (strong, nonatomic) NSArray *sortedDocs;
 @property (assign, nonatomic) BOOL connected;
+@property (retain, nonatomic) NSTimer *connectingTimer;
 
 @end
 
@@ -64,6 +65,7 @@
 @synthesize connected;
 @synthesize setupFirst;
 @synthesize setupSecond;
+@synthesize connectingTimer;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -307,6 +309,7 @@
 		self.parkingLabel.text = @"Car was not parked";
 		return;
 	}
+	NSLog(@"park = %@", self.parkingPlacemark);
 	if ([self.parkingLabel.text isEqualToString:@"Parking"] || [self.parkingLabel.text isEqualToString:[NSString stringWithFormat:@"%@ %@", self.parkingPlacemark.subThoroughfare, self.parkingPlacemark.thoroughfare]] || [self.parkingLabel.text isEqualToString:[NSString stringWithFormat:@"lat:%@, long:%@", [dictionary objectForKey:@"latitude"], [dictionary objectForKey:@"longitude"]]]) {
 		NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
 		[formatter setDateFormat:@"yyyy-MM-dd HH:mm:ss"];
@@ -333,7 +336,8 @@
 {
 	if (!self.connected) {
 		[[NSNotificationCenter defaultCenter] postNotificationName:@"StartScan" object:nil];
-		NSTimer *timer = [NSTimer scheduledTimerWithTimeInterval:10.0 target:self selector:@selector(failedConnection) userInfo:nil repeats:NO];
+		self.connectingTimer = [[NSTimer alloc] init];
+		self.connectingTimer = [NSTimer scheduledTimerWithTimeInterval:20.0 target:self selector:@selector(failedConnection) userInfo:nil repeats:NO];
 		[SVProgressHUD showWithStatus:@"Connecting"];
 	} else {
 		[[NSNotificationCenter defaultCenter] postNotificationName:@"StopScan" object:nil];
@@ -353,6 +357,8 @@
 
 - (void)connectedToODB
 {
+	[SVProgressHUD dismiss];
+	[self.connectingTimer invalidate];
 	self.connected = YES;
 	self.connectionStatusImage.image = [UIImage imageNamed:@"Connection-ON.png"];
 }
@@ -362,19 +368,21 @@
 	self.parkingPlacemark = [[CLPlacemark alloc] init];
 	self.geocoder = [[CLGeocoder alloc] init];
 	NSDictionary *dictionary = [[CarInfoDatabase database] getParkingSpot];
-	if (!dictionary) {
-		return;
-	}
+	NSLog(@"dict = %@", dictionary);
+
 
 	CLLocation *location = [[CLLocation alloc] initWithLatitude:[[dictionary objectForKey:@"latitude"] doubleValue] longitude:[[dictionary objectForKey:@"longitude"] doubleValue]];
 	
 	[self.geocoder reverseGeocodeLocation:location completionHandler:^(NSArray *placemarks, NSError *error) {
 		if (error == nil && [placemarks count] > 0) {
+			NSLog(@"placemarks = %@", placemarks);
 			self.parkingPlacemark = [placemarks lastObject];
 		} else {
 			NSLog(@"%@", error.debugDescription);
 		}
 	}];
+	
+	NSLog(@"park = %@", self.parkingPlacemark);
 	
 	[location release];
 }
@@ -446,6 +454,8 @@
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
 	
+	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(connectedToODB) name:@"lala" object:nil];
+	
 	self.connected = NO;
 	
 	[self setUpTimeline];
@@ -479,7 +489,7 @@
 
 - (void)viewWillAppear:(BOOL)animated
 {
-	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(connectedToOBD) name:@"ConnectedToOBD" object:nil];
+//	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(connectedToOBD) name:@"lala" object:nil];
 	[self.navigationController setNavigationBarHidden:YES];
 	
 	[self setUpTimeline];
@@ -496,7 +506,7 @@
 
 - (void)viewWillDisappear:(BOOL)animated
 {
-	[[NSNotificationCenter defaultCenter] removeObserver:self name:@"ConnectedToOBD" object:nil];
+//	[[NSNotificationCenter defaultCenter] removeObserver:self name:@"ConnectedToOBD" object:nil];
 }
 
 - (void)viewDidUnload
@@ -506,6 +516,7 @@
 	[self.geocoder release], self.geocoder = nil;
 	[self.dateDocs release], self.dateDocs = nil;
 //	[self.sortedDocs release], self.sortedDocs = nil;
+	[self.connectingTimer release], self.connectingTimer = nil;
 	
 	[self.ownerName release], self.ownerName = nil;
 	[self.fFirstAddressLabel release], self.fFirstAddressLabel = nil;
@@ -541,6 +552,7 @@
 {
 	[self.geocoder release], self.geocoder = nil;
 	[self.dateDocs release], self.dateDocs = nil;
+	[self.connectingTimer release], self.connectingTimer = nil;
 	
 	[self.ownerName release], self.ownerName = nil;
 	[self.fFirstAddressLabel release], self.fFirstAddressLabel = nil;

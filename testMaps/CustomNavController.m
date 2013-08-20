@@ -97,15 +97,12 @@
 
 
 - (void)scanTool:(FLScanTool*)scanTool didReceiveResponse:(NSArray*)responses
-{
-	[[NSNotificationCenter defaultCenter] postNotificationName:@"ConnectedToOBD" object:self];
-	
-
-	FLECUSensor *sensor	=	nil;
+{	
+	FLECUSensor *sensor	= nil;
 	
 	if (!self.connected){
+		[[NSNotificationCenter defaultCenter] postNotificationName:@"lala" object:nil];
 		self.connected = YES;
-		[self dismissViewControllerAnimated:YES completion:nil];
 		NSString *currentDate = [self getCurrentDate];
 		[[CarInfoDatabase database] insertNewSessionWithDate:currentDate];
 		self.sessionID = [[NSString alloc] initWithString:[[CarInfoDatabase database] getSessionID]];
@@ -116,11 +113,12 @@
 		sensor	= [FLECUSensor sensorForPID:response.pid];
 		[sensor setCurrentResponse:response];
 		
+		NSLog(@"got here");
+		
 		if (response.pid == 0x0C) {
 			// Update RPM Display
 			
 			self.carData[5] = [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:YES], [sensor metricUnitString]];
-			
 			
 			NSLog(@"RPM = %@", [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:YES], [sensor metricUnitString]]);
 			[self.view setNeedsDisplay];
@@ -215,6 +213,7 @@
 - (void)viewWillAppear:(BOOL)animated
 {
 	[self setNavigationBarHidden:YES];
+	NSTimer *timer = [NSTimer timerWithTimeInterval:50.0 target:self selector:@selector(startScan) userInfo:nil repeats:YES];
 	[super viewWillAppear:animated];
 }
 
