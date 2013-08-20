@@ -13,6 +13,8 @@
 
 @interface FindMyCarViewController ()
 
+@property (retain, nonatomic) CLPlacemark *parkingPlacemark;
+
 @end
 
 @implementation FindMyCarViewController
@@ -21,6 +23,7 @@
 @synthesize coordinates;
 @synthesize locationManager;
 @synthesize delegate;
+@synthesize parkingPlacemark;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -92,16 +95,33 @@
 	[dictionary setObject:[currentLocation objectForKey:@"longitude"] forKey:@"longitude"];
 	[dictionary setObject:date forKey:@"date"];
 	[dictionary setObject:@"01" forKey:@"carID"];
-	//	Writting to database next
-	[[CarInfoDatabase database] insertParkingSpotWithData:dictionary];
-	[dictionary release];
 	
+	self.parkingPlacemark = [[CLPlacemark alloc] init];
+	CLGeocoder *geocoder = [[CLGeocoder alloc] init];
+	
+	CLLocation *location = [[CLLocation alloc] initWithLatitude:[[dictionary objectForKey:@"latitude"] doubleValue] longitude:[[dictionary objectForKey:@"longitude"] doubleValue]];
+	
+	[geocoder reverseGeocodeLocation:location completionHandler:^(NSArray *placemarks, NSError *error) {
+		if (error == nil && [placemarks count] > 0) {
+			self.parkingPlacemark = [placemarks lastObject];
+			[dictionary setObject:[NSString stringWithFormat:@"%@ %@", self.parkingPlacemark.subThoroughfare, self.parkingPlacemark.thoroughfare] forKey:@"address"];
+			
+			//	Writing to database next
+			[[CarInfoDatabase database] insertParkingSpotWithData:dictionary];
+			[dictionary release];
+
+		} else {
+			NSLog(@"%@", error.debugDescription);
+		}
+	}];
+
+		
 	UIAlertView *success = [[UIAlertView alloc] initWithTitle:@"Success!" message:@"Parcare realizata cu success" delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil];
 	[success show];
 	[success release];
 	
 	[self showAnnotationOnScreen];
-	[self.delegate carWasParked];
+//	[self.delegate carWasParked];
 }
 
 - (void)showAnnotationOnScreen
@@ -119,10 +139,7 @@
     [self.mapView setRegion:viewRegion animated:YES];
 	
 	CLLocationCoordinate2D annotationCoord;
-	
-	//	annotationCoord.latitude = self.cinemaToShow.latitude.doubleValue;
-	//	annotationCoord.longitude = self.cinemaToShow.longitude.doubleValue;
-	
+
 	annotationCoord.latitude = [[self.coordinates objectForKey:@"latitude"] doubleValue];
 	annotationCoord.longitude = [[self.coordinates objectForKey:@"longitude"] doubleValue];
 	

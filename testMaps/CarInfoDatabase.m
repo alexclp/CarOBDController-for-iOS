@@ -194,12 +194,11 @@ static CarInfoDatabase *database;
 	NSLog(@"path = %s", dbPath);
 
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
-		NSString *insertSQL = [NSString stringWithFormat:@"INSERT INTO CarPark (carID, date, lng, lat) VALUES (\"%@\", \"%@\", \"%@\", \"%@\")", [data objectForKey:@"carID"] , [data objectForKey:@"date"], [data objectForKey:@"longitude"], [data objectForKey:@"latitude"]];
+		NSString *insertSQL = [NSString stringWithFormat:@"INSERT INTO CarPark (carID, date, lng, lat, address) VALUES (\"%@\", \"%@\", \"%@\", \"%@\", \"%@\")", [data objectForKey:@"carID"] , [data objectForKey:@"date"], [data objectForKey:@"longitude"], [data objectForKey:@"latitude"], [data objectForKey:@"address"]];
 		const char *insert_stmt = [insertSQL UTF8String];
 		NSLog(@"insert = %s", insert_stmt);
 		
 		sqlite3_prepare_v2(database, insert_stmt, -1, &statement, NULL);
-		NSLog(@"sqlit3 = %d", sqlite3_step(statement));
 		if (sqlite3_step(statement) == SQLITE_DONE) {
 			NSLog(@"Parking spot added");
 		} else {
@@ -616,7 +615,7 @@ static CarInfoDatabase *database;
 	const char *dbPath = [self.pathToDatabase UTF8String];
 	
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
-		NSString *query = @"select lat, lng, date from carpark_v";
+		NSString *query = @"select lat, lng, date, address from carpark_v";
 		const char *query_stmt = [query UTF8String];
 		
 		if (sqlite3_prepare_v2(database, query_stmt, -1, &statement, NULL) == SQLITE_OK) {
@@ -624,6 +623,7 @@ static CarInfoDatabase *database;
 				[dictionary setObject:[NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 0)] forKey:@"latitude"];
 				[dictionary setObject:[NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 1)] forKey:@"longitude"];
 				[dictionary setObject:[NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 2)] forKey:@"date"];
+				[dictionary setObject:[NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 3)] forKey:@"address"];
 			}
 			sqlite3_finalize(statement);
 		}
