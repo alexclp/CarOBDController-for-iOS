@@ -352,7 +352,7 @@
 	[alertView release];
 }
 
-- (void)connectedToODB
+- (void)connectedToOBD
 {
 	[SVProgressHUD dismiss];
 	[self.connectingTimer invalidate];
@@ -446,7 +446,7 @@
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
 	
-	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(connectedToODB) name:@"lala" object:nil];
+	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(connectedToOBD) name:@"ConnectedToOBD" object:nil];
 	
 	self.connected = NO;
 	

@@ -101,7 +101,7 @@
 	FLECUSensor *sensor	= nil;
 	
 	if (!self.connected){
-		[[NSNotificationCenter defaultCenter] postNotificationName:@"lala" object:nil];
+		[[NSNotificationCenter defaultCenter] postNotificationName:@"ConnectedToOBD" object:nil];
 		self.connected = YES;
 		NSString *currentDate = [self getCurrentDate];
 		[[CarInfoDatabase database] insertNewSessionWithDate:currentDate];
