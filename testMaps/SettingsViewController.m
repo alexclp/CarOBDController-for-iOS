@@ -70,6 +70,49 @@
 	self.ownerName.text = self.carInfo.ownerName;
 	self.mechanicNumber.text = self.carInfo.mechanicNumber;
 	self.carYear.text = self.carInfo.carYear;
+	
+	UIColor *whiteColor = [UIColor whiteColor];
+	
+	if ([self.carInfo.makeName isEqualToString:@"(null)"]) {
+		self.makeName.text = nil;
+		self.makeName.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Make name" attributes:@{NSForegroundColorAttributeName: whiteColor}];
+	}
+	
+	if ([self.carInfo.modelName isEqualToString:@"(null)"]) {
+		self.modelName.text = nil;
+		self.modelName.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Model name" attributes:@{NSForegroundColorAttributeName: whiteColor}];
+	}
+
+	if ([self.carInfo.fuelType isEqualToString:@"(null)"]) {
+		self.fuelType.text = nil;
+		self.fuelType.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Fuel type" attributes:@{NSForegroundColorAttributeName: whiteColor}];
+	}
+
+	if ([self.carInfo.vinCode isEqualToString:@"(null)"]) {
+		self.vinCode.text = nil;
+		self.vinCode.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Vin code" attributes:@{NSForegroundColorAttributeName: whiteColor}];
+	}
+
+	if ([self.carInfo.chasisCode isEqualToString:@"(null)"]) {
+		self.chasisCode.text = nil;
+		self.chasisCode.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Chasis code" attributes:@{NSForegroundColorAttributeName: whiteColor}];
+	}
+
+	if ([self.carInfo.ownerName isEqualToString:@"(null)"]) {
+		self.ownerName.text = nil;
+		self.carYear.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Car year" attributes:@{NSForegroundColorAttributeName: whiteColor}];
+	}
+
+	if ([self.carInfo.mechanicNumber isEqualToString:@"(null)"]) {
+		self.mechanicNumber.text = nil;
+		self.ownerName.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Owner name" attributes:@{NSForegroundColorAttributeName: whiteColor}];
+	}
+
+	if ([self.carInfo.carYear isEqualToString:@"(null)"]) {
+		self.carYear.text = nil;
+		self.mechanicNumber.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Mechanic phone no" attributes:@{NSForegroundColorAttributeName: whiteColor}];
+	}
+
 }
 
 #pragma mark UITextField delegate
@@ -142,13 +185,7 @@
 
 - (NSInteger)numberOfComponentsInPickerView:(UIPickerView *)pickerView
 {
-	if (pickerView.tag == 1) {
-		return 1;
-	} else if (pickerView.tag == 2) {
-		return 1;
-	} else if (pickerView.tag == 3) {
-		return 1;
-	}
+	return 1;
 }
 
 #pragma mark BSKeyboardControls
@@ -215,6 +252,7 @@
 	
 	if (!self.initialSetup) {
 		[self checkForLastSettings];
+		NSLog(@"lala");
 	} else {
 		[SVProgressHUD showWithStatus:@"Configuring database for the first time. This might take a while."];
 		[[CarInfoDatabase database] checkIfDatabaseExists];
@@ -250,25 +288,17 @@
 - (void)viewWillDisappear:(BOOL)animated
 {
 	[super viewWillDisappear:animated];
-	if (!initialSetup) {
-//		[[CarInfoDatabase database] updateCarInfoWithData:self.carInfo];
-	}
 }
 
 - (void)viewWillAppear:(BOOL)animated
 {
-	[self.navigationController setNavigationBarHidden:YES];
-	
-	[super viewWillAppear:animated];
-	
+	[super viewWillAppear:animated];	
 }
 
 - (void)viewDidUnload
 {
 	[self.carInfo release], self.carInfo = nil;
 	[self.keyboardControls release], self.keyboardControls = nil;
-	[self.carMakesArray release], self.carMakesArray = nil;
-	[self.carModelsArray release], self.carModelsArray = nil;
 	[self.fuelTypesArray release], self.fuelTypesArray = nil;
 	
 	[self.makeName release], self.makeName = nil;
@@ -290,8 +320,6 @@
 {
 	[self.carInfo release], self.carInfo = nil;
 	[self.keyboardControls release], self.keyboardControls = nil;
-	[self.carMakesArray release], self.carMakesArray = nil;
-	[self.carModelsArray release], self.carModelsArray = nil;
 	[self.fuelTypesArray release], self.fuelTypesArray = nil;
 	
 	[self.makeName release], self.makeName = nil;

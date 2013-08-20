@@ -301,6 +301,12 @@
 - (IBAction)showTimeElapsedFromParking:(UIButton *)button
 {
 	NSDictionary *dictionary = [[CarInfoDatabase database] getParkingSpot];
+	[self carWasParked];
+	if ([dictionary count] == 0) {
+		self.parkingLabel.font = [UIFont fontWithName:@"HelveticaNeue" size:14.0];
+		self.parkingLabel.text = @"Car was not parked";
+		return;
+	}
 	if ([self.parkingLabel.text isEqualToString:@"Parking"] || [self.parkingLabel.text isEqualToString:[NSString stringWithFormat:@"%@ %@", self.parkingPlacemark.subThoroughfare, self.parkingPlacemark.thoroughfare]] || [self.parkingLabel.text isEqualToString:[NSString stringWithFormat:@"lat:%@, long:%@", [dictionary objectForKey:@"latitude"], [dictionary objectForKey:@"longitude"]]]) {
 		NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
 		[formatter setDateFormat:@"yyyy-MM-dd HH:mm:ss"];
@@ -356,6 +362,9 @@
 	self.parkingPlacemark = [[CLPlacemark alloc] init];
 	self.geocoder = [[CLGeocoder alloc] init];
 	NSDictionary *dictionary = [[CarInfoDatabase database] getParkingSpot];
+	if (!dictionary) {
+		return;
+	}
 
 	CLLocation *location = [[CLLocation alloc] initWithLatitude:[[dictionary objectForKey:@"latitude"] doubleValue] longitude:[[dictionary objectForKey:@"longitude"] doubleValue]];
 	
@@ -477,6 +486,12 @@
 	[self getCarDocs];
 	[self initToDoLabels];
 	[self setUpToDos];
+	
+	Car *currentCar = [[CarInfoDatabase database] getCurrentCar];
+	self.ownerName.text = currentCar.ownerName;
+	if ([currentCar.ownerName isEqualToString:@"(null)"]) {
+		self.ownerName.text = nil;
+	}
 }
 
 - (void)viewWillDisappear:(BOOL)animated
