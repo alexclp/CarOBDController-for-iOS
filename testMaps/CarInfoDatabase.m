@@ -710,7 +710,6 @@ static CarInfoDatabase *database;
 			sqlite3_close(database);
 		}
 		if (arrayToAdd.count > 0) {
-			NSLog(@"array = %@", arrayToAdd);
 			[mainArray addObject:arrayToAdd];
 		}
 	}

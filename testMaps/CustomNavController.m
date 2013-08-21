@@ -20,6 +20,7 @@
 @implementation CustomNavController
 
 @synthesize scanTool;
+@synthesize timer;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -65,11 +66,14 @@
 		[[CarInfoDatabase database] insertNewSessionWithDate:currentDate];
 		self.sessionID = [[NSString alloc] initWithString:[[CarInfoDatabase database] getSessionID]];
 	}
+	NSLog(@"DID CONNECT");
 }
 
 - (void)scanToolDidDisconnect:(FLScanTool*)scanTool
 {
 	self.connected = NO;
+	[self.timer invalidate];
+	NSLog(@"DID DISCONNECT");
 }
 
 - (void)scanToolWillSleep:(FLScanTool*)scanTool
@@ -180,6 +184,8 @@
 
 - (void)startScan
 {
+	self.timer = [NSTimer timerWithTimeInterval:50.0 target:self selector:@selector(startScan) userInfo:nil repeats:YES];
+	
 	scanTool = [FLScanTool scanToolForDeviceType:kScanToolDeviceTypeELM327];
 	scanTool.useLocation = YES;
 	scanTool.delegate = self;
@@ -198,6 +204,9 @@
 	}
 	scanTool.sensorScanTargets = nil;
 	scanTool.delegate = nil;
+	
+	self.connected = NO;
+	[self.timer invalidate];
 }
 
 
@@ -205,8 +214,6 @@
 
 - (void)viewWillAppear:(BOOL)animated
 {
-	[self setNavigationBarHidden:YES];
-	NSTimer *timer = [NSTimer timerWithTimeInterval:50.0 target:self selector:@selector(startScan) userInfo:nil repeats:YES];
 	[super viewWillAppear:animated];
 }
 
