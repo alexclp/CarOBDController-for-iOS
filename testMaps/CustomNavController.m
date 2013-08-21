@@ -227,11 +227,30 @@
 
 - (void)viewDidLoad
 {
+    [super viewDidLoad];
+	// Do any additional setup after loading the view.
+
 	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(stopScan) name:@"StopScan" object:nil];
 	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(startScan) name:@"StartScan" object:nil];
 	
-    [super viewDidLoad];
-	// Do any additional setup after loading the view.
+	self.timer = [NSTimer scheduledTimerWithTimeInterval:300.0
+												  target:self
+												selector:@selector(startScan)
+												userInfo:nil
+												 repeats:YES];
+	
+	self.carData = [[NSMutableArray alloc] initWithObjects:@"", @"", @"", @"", @"", @"", @"", @"", @"", @"", nil];
+	self.carData[0] = @"01";
+	self.locationManager = [[CLLocationManager alloc] init];
+	self.locationManager.delegate = self;
+    self.locationManager.distanceFilter = kCLDistanceFilterNone; // whenever we move
+    self.locationManager.desiredAccuracy = kCLLocationAccuracyBest; // 100 m
+    [self.locationManager startUpdatingLocation];
+	NSString *lng = [NSString stringWithFormat:@"%f", self.locationManager.location.coordinate.longitude];
+	NSString *lat = [NSString stringWithFormat:@"%f", self.locationManager.location.coordinate.latitude];
+	self.carData[2] = lng;
+	self.carData[3] = lat;
+	self.carData[6] = @"8";
 }
 
 - (void)viewDidUnload
