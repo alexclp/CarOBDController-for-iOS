@@ -58,7 +58,13 @@
 
 - (void)scanToolDidConnect:(FLScanTool*)scanTool
 {
-	
+	if (!self.connected){
+		[[NSNotificationCenter defaultCenter] postNotificationName:@"ConnectedToOBD" object:nil];
+		self.connected = YES;
+		NSString *currentDate = [self getCurrentDate];
+		[[CarInfoDatabase database] insertNewSessionWithDate:currentDate];
+		self.sessionID = [[NSString alloc] initWithString:[[CarInfoDatabase database] getSessionID]];
+	}
 }
 
 - (void)scanToolDidDisconnect:(FLScanTool*)scanTool
@@ -100,20 +106,10 @@
 {	
 	FLECUSensor *sensor	= nil;
 	
-	if (!self.connected){
-		[[NSNotificationCenter defaultCenter] postNotificationName:@"ConnectedToOBD" object:nil];
-		self.connected = YES;
-		NSString *currentDate = [self getCurrentDate];
-		[[CarInfoDatabase database] insertNewSessionWithDate:currentDate];
-		self.sessionID = [[NSString alloc] initWithString:[[CarInfoDatabase database] getSessionID]];
-	}
-	
 	for (FLScanToolResponse* response in responses) {
 		
 		sensor	= [FLECUSensor sensorForPID:response.pid];
 		[sensor setCurrentResponse:response];
-		
-		NSLog(@"got here");
 		
 		if (response.pid == 0x0C) {
 			// Update RPM Display
@@ -121,13 +117,11 @@
 			self.carData[5] = [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:YES], [sensor metricUnitString]];
 			
 			NSLog(@"RPM = %@", [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:YES], [sensor metricUnitString]]);
-			[self.view setNeedsDisplay];
 			
 		} else if(response.pid == 0x0D) {
 			//			Update Speed display
 			
 			self.carData[4] = [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:YES], [sensor metricUnitString]];
-			[self.view setNeedsDisplay];
 			
 			NSLog(@"SPEED = %@", [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:NO], [sensor metricUnitString]]);
 		}
