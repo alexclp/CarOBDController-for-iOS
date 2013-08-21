@@ -69,9 +69,8 @@
 
 - (void)scanToolDidDisconnect:(FLScanTool*)scanTool
 {
-	
+	self.connected = NO;
 }
-
 
 - (void)scanToolWillSleep:(FLScanTool*)scanTool
 {
