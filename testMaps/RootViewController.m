@@ -138,7 +138,7 @@
 
 - (void)setupSecondTimelineFromArray:(NSArray *)array
 {
-	NSArray *current = [array objectAtIndex:0];
+	NSArray *current = [array objectAtIndex:1];
 	NSMutableArray *locations = [[NSMutableArray alloc] init];
 	int speedSum = 0;
 	
@@ -177,6 +177,9 @@
 				if (error == nil && [placemarks count] > 0) {
 					self.placemark = [placemarks lastObject];
 					self.fFirstAddressLabel.text = [NSString stringWithFormat:@"%@, %@", self.placemark.thoroughfare, self.placemark.locality];
+					if ([self.fFirstAddressLabel.text isEqualToString:@"(null), (null)"]) {
+						self.fFirstAddressLabel.text = [NSString stringWithFormat:@"%f, %f", firstLocation.coordinate.latitude, firstLocation.coordinate.longitude];
+					}
 				} else {
 					NSLog(@"%@", error.debugDescription);
 				}
@@ -189,6 +192,9 @@
 				if (error == nil && [placemarks count] > 0) {
 					self.placemark = [placemarks lastObject];
 					self.fSecondAddressLabel.text = [NSString stringWithFormat:@"%@, %@", self.placemark.thoroughfare, self.placemark.locality];
+					if ([self.fSecondAddressLabel.text isEqualToString:@"(null), (null)"]) {
+						self.fSecondAddressLabel.text = [NSString stringWithFormat:@"%f, %f", lastLocation.coordinate.latitude, lastLocation.coordinate.longitude];
+					}
 				} else {
 					NSLog(@"%@", error.debugDescription);
 				}
@@ -200,6 +206,9 @@
 				if (error == nil && [placemarks count] > 0) {
 					self.placemark = [placemarks lastObject];
 					self.sFirstAddressLabel.text = [NSString stringWithFormat:@"%@, %@", self.placemark.thoroughfare, self.placemark.locality];
+					if ([self.sFirstAddressLabel.text isEqualToString:@"(null), (null)"]) {
+						self.sFirstAddressLabel.text = [NSString stringWithFormat:@"%f, %f", firstLocation.coordinate.latitude, firstLocation.coordinate.longitude];
+					}
 				} else {
 					NSLog(@"%@", error.debugDescription);
 				}
@@ -212,6 +221,9 @@
 				if (error == nil && [placemarks count] > 0) {
 					self.placemark = [placemarks lastObject];
 					self.sSecondAddressLabel.text = [NSString stringWithFormat:@"%@, %@", self.placemark.thoroughfare, self.placemark.locality];
+					if ([self.sSecondAddressLabel.text isEqualToString:@"(null), (null)"]) {
+						self.sSecondAddressLabel.text = [NSString stringWithFormat:@"%f, %f", lastLocation.coordinate.latitude, lastLocation.coordinate.longitude];
+					}
 				} else {
 					NSLog(@"%@", error.debugDescription);
 				}
@@ -498,7 +510,7 @@
 
 - (void)viewWillDisappear:(BOOL)animated
 {
-//	[[NSNotificationCenter defaultCenter] removeObserver:self name:@"ConnectedToOBD" object:nil];
+	[[NSNotificationCenter defaultCenter] removeObserver:self name:@"ConnectedToOBD" object:nil];
 }
 
 - (void)viewDidUnload
