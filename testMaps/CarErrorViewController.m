@@ -11,8 +11,11 @@
 #import "FLECUSensor.h"
 #import "FLLogging.h"
 #import "CarInfoDatabase.h"
+#import "Car.h"
 
 @interface CarErrorViewController ()
+
+@property (retain, nonatomic) Car *currentCar;
 
 @end
 
@@ -21,6 +24,7 @@
 @synthesize errorCode;
 @synthesize errorDescrption;
 @synthesize keyboardControls;
+@synthesize currentCar;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -174,15 +178,29 @@
 
 - (IBAction)callMechanic:(UIButton *)button
 {
-	NSString *phoneNumber = @"+40731209813";
+	self.currentCar = [[Car alloc] init];
+	self.currentCar = [[CarInfoDatabase database] getCurrentCar];
+	
+	NSString *phoneNumber = self.currentCar.mechanicNumber;
     NSString *number = [NSString stringWithFormat:@"%@",phoneNumber];
-    NSURL *callUrl=[NSURL URLWithString:[NSString stringWithFormat:@"tel:%@",number]];
+    NSURL *callUrl = [NSURL URLWithString:[NSString stringWithFormat:@"tel:%@",number]];
+
+	NSString *phoneRegex = @"[235689][0-9]{6}([0-9]{3})?";
+	NSPredicate *test = [NSPredicate predicateWithFormat:@"SELF MATCHES %@", phoneRegex];
+	BOOL matches = [test evaluateWithObject:phoneNumber];
+	
+	if (!matches) {
+		UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Alert" message:@"The phone number you entered in settings is not valid" delegate:self cancelButtonTitle:@"OK" otherButtonTitles:nil];
+		[alert show];
+		[alert release];
+		return;
+	}
 	
 	//check  Call Function available only in iphone
 	if([[UIApplication sharedApplication] canOpenURL:callUrl]) {
         [[UIApplication sharedApplication] openURL:callUrl];
     } else {
-        UIAlertView *alert=[[UIAlertView alloc]initWithTitle:@"ALERT" message:@"This function is only available on the iPhone"  delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil];
+        UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"ALERT" message:@"This function is only available on the iPhone"  delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil];
 		[alert show];
 		[alert release];
 	}
@@ -218,14 +236,14 @@
 
 - (void)viewDidAppear:(BOOL)animated
 {
-//	[self.navigationController setNavigationBarHidden:YES];
+	[self.navigationController setNavigationBarHidden:YES];
 	[self startScan];
 	[super viewDidAppear:animated];
 }
 
 - (void)viewDidDisappear:(BOOL)animated
 {
-//	[self.navigationController setNavigationBarHidden:NO];
+	[self.navigationController setNavigationBarHidden:NO];
 	[self stopScan];
 	[super viewDidDisappear:animated];
 }
@@ -236,6 +254,7 @@
 	[self.keyboardControls release], self.keyboardControls = nil;
 	[self.errorCode release], self.errorCode = nil;
 	[self.errorDescrption release], self.errorDescrption = nil;
+	[self.currentCar release], self.currentCar = nil;
 	
 	[super viewDidUnload];
 }
@@ -246,6 +265,7 @@
 	[self.keyboardControls release], self.keyboardControls = nil;
 	[self.errorCode release], self.errorCode = nil;
 	[self.errorDescrption release], self.errorDescrption = nil;
+	[self.currentCar release], self.currentCar = nil;
 	
 	[super dealloc];
 }
