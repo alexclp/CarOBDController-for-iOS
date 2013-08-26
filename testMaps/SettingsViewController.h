@@ -13,7 +13,7 @@
 @class Car;
 @class JASidePanelController;
 
-@interface SettingsViewController : UIViewController <BSKeyboardControlsDelegate, UITextFieldDelegate, UITextViewDelegate, UIPickerViewDataSource, UIPickerViewDelegate>
+@interface SettingsViewController : UIViewController <BSKeyboardControlsDelegate, UITextFieldDelegate, UIPickerViewDataSource, UIPickerViewDelegate>
 
 @property (assign, nonatomic) BOOL initialSetup;
 @property (retain, nonatomic) Car *carInfo;

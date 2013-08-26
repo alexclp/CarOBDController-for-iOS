@@ -195,11 +195,15 @@
     [self.keyboardControls.activeField resignFirstResponder];
 }
 
+- (void)keyboardControls:(BSKeyboardControls *)keyboardControls selectedField:(UIView *)field inDirection:(BSKeyboardControlsDirection)direction
+{
+	[self.view addSubview:field];
+}
+
 - (void)textFieldDidBeginEditing:(UITextField *)textField
 {
     [self.keyboardControls setActiveField:textField];
 }
-
 
 #pragma mark User Interaction
 
@@ -242,12 +246,6 @@
 	self.ownerName.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Owner name" attributes:@{NSForegroundColorAttributeName: whiteColor}];
 	self.mechanicNumber.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Mechanic phone no" attributes:@{NSForegroundColorAttributeName: whiteColor}];
 	
-	
-	NSArray *textFields = [[NSArray alloc] initWithObjects:self.makeName, self.modelName, self.fuelType, self.vinCode, self.chasisCode, self.carYear, self.ownerName, self.mechanicNumber, nil];
-	
-	[self setKeyboardControls:[[BSKeyboardControls alloc] initWithFields:textFields]];
-	[self.keyboardControls setDelegate:self];
-	
 	self.carInfo = [[Car alloc] init];
 	
 	if (!self.initialSetup) {
@@ -257,7 +255,7 @@
 		[[CarInfoDatabase database] checkIfDatabaseExists];
 		[SVProgressHUD dismiss];
 	}
-	
+
 	self.carMakesPickerView = [[UIPickerView alloc] initWithFrame:CGRectMake(0, 43, 320, 480)];
 	self.carMakesPickerView.delegate = self;
 	self.carMakesPickerView.dataSource = self;
@@ -282,6 +280,12 @@
 	self.carMakesArray = [[CarInfoDatabase database] getCarMakes];
 	
 	self.fuelTypesArray = [[CarInfoDatabase database] getAllFuelTypes];
+	
+	NSArray *textFields = @[self.makeName, self.modelName, self.fuelType, self.vinCode, self.chasisCode, self.carYear, self.ownerName, self.mechanicNumber];
+	
+	self.keyboardControls = [[BSKeyboardControls alloc] initWithFields:textFields];
+	[self setKeyboardControls:self.keyboardControls];
+	[self.keyboardControls setDelegate:self];
 }
 
 - (void)viewWillDisappear:(BOOL)animated
@@ -298,7 +302,6 @@
 - (void)viewDidUnload
 {
 	[self.carInfo release], self.carInfo = nil;
-	[self.keyboardControls release], self.keyboardControls = nil;
 	[self.fuelTypesArray release], self.fuelTypesArray = nil;
 	
 	[self.makeName release], self.makeName = nil;
@@ -319,7 +322,6 @@
 - (void)dealloc
 {
 	[self.carInfo release], self.carInfo = nil;
-	[self.keyboardControls release], self.keyboardControls = nil;
 	[self.fuelTypesArray release], self.fuelTypesArray = nil;
 	
 	[self.makeName release], self.makeName = nil;
@@ -334,7 +336,6 @@
 	[self.carModelPickerView release], self.carModelPickerView = nil;
 	[self.fuelTypesPickerView release], self.fuelTypesPickerView = nil;
 
-	
 	[super dealloc];
 }
 
