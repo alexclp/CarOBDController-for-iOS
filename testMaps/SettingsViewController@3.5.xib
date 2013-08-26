@@ -149,7 +149,6 @@
 						<string key="NSFrame">{{33, 409}, {255, 49}}</string>
 						<reference key="NSSuperview" ref="69174512"/>
 						<reference key="NSWindow"/>
-						<reference key="NSNextKeyView"/>
 						<string key="NSReuseIdentifierKey">_NS:9</string>
 						<bool key="IBUIUserInteractionEnabled">NO</bool>
 						<string key="targetRuntimeIdentifier">IBCocoaTouchFramework</string>
@@ -314,7 +313,7 @@
 					<object class="IBUITextField" id="306533527">
 						<reference key="NSNextResponder" ref="69174512"/>
 						<int key="NSvFlags">292</int>
-						<string key="NSFrame">{{42, 262}, {194, 25}}</string>
+						<string key="NSFrame">{{42, 256}, {194, 25}}</string>
 						<reference key="NSSuperview" ref="69174512"/>
 						<reference key="NSWindow"/>
 						<reference key="NSNextKeyView" ref="567128634"/>
@@ -886,21 +885,21 @@
 								<float key="scoringTypeFloat">24</float>
 								<int key="contentType">2</int>
 							</object>
-							<object class="IBNSLayoutConstraint" id="89541837">
-								<reference key="firstItem" ref="69174512"/>
-								<int key="firstAttribute">4</int>
+							<object class="IBNSLayoutConstraint" id="1032198447">
+								<reference key="firstItem" ref="306533527"/>
+								<int key="firstAttribute">10</int>
 								<int key="relation">0</int>
-								<reference key="secondItem" ref="306533527"/>
-								<int key="secondAttribute">4</int>
+								<reference key="secondItem" ref="96479666"/>
+								<int key="secondAttribute">10</int>
 								<float key="multiplier">1</float>
 								<object class="IBLayoutConstant" key="constant">
-									<double key="value">173</double>
+									<double key="value">0.0</double>
 								</object>
 								<float key="priority">1000</float>
 								<reference key="containingView" ref="69174512"/>
-								<int key="scoringType">3</int>
-								<float key="scoringTypeFloat">9</float>
-								<int key="contentType">3</int>
+								<int key="scoringType">6</int>
+								<float key="scoringTypeFloat">24</float>
+								<int key="contentType">2</int>
 							</object>
 							<object class="IBNSLayoutConstraint" id="591057164">
 								<reference key="firstItem" ref="306533527"/>
@@ -1424,7 +1423,6 @@
 							<reference ref="567128634"/>
 							<reference ref="691388061"/>
 							<reference ref="113010339"/>
-							<reference ref="306533527"/>
 							<reference ref="1016167847"/>
 							<reference ref="627841424"/>
 							<reference ref="998007772"/>
@@ -1432,6 +1430,7 @@
 							<reference ref="767921816"/>
 							<reference ref="957778426"/>
 							<reference ref="539498219"/>
+							<reference ref="306533527"/>
 						</array>
 						<reference key="parent" ref="0"/>
 					</object>
@@ -2173,11 +2172,6 @@
 						<reference key="parent" ref="69174512"/>
 					</object>
 					<object class="IBObjectRecord">
-						<int key="objectID">468</int>
-						<reference key="object" ref="89541837"/>
-						<reference key="parent" ref="69174512"/>
-					</object>
-					<object class="IBObjectRecord">
 						<int key="objectID">470</int>
 						<reference key="object" ref="287323942"/>
 						<reference key="parent" ref="69174512"/>
@@ -2242,6 +2236,11 @@
 						<reference key="object" ref="743850913"/>
 						<reference key="parent" ref="69174512"/>
 					</object>
+					<object class="IBObjectRecord">
+						<int key="objectID">488</int>
+						<reference key="object" ref="1032198447"/>
+						<reference key="parent" ref="69174512"/>
+					</object>
 				</array>
 			</object>
 			<dictionary class="NSMutableDictionary" key="flattenedProperties">
@@ -2302,7 +2301,7 @@
 					<reference ref="545300826"/>
 					<reference ref="359404774"/>
 					<reference ref="591057164"/>
-					<reference ref="89541837"/>
+					<reference ref="1032198447"/>
 					<reference ref="273382358"/>
 					<reference ref="434724986"/>
 					<reference ref="542988567"/>
@@ -2432,7 +2431,6 @@
 				<string key="46.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="464.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="465.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
-				<string key="468.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="47.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="470.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="474.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
@@ -2447,6 +2445,7 @@
 				<string key="485.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="486.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="487.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
+				<string key="488.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<string key="49.IBPluginDependency">com.apple.InterfaceBuilder.IBCocoaTouchPlugin</string>
 				<array key="49.IBViewMetadataConstraints">
 					<reference ref="174181862"/>
@@ -2473,7 +2472,7 @@
 			<nil key="activeLocalization"/>
 			<dictionary class="NSMutableDictionary" key="localizations"/>
 			<nil key="sourceID"/>
-			<int key="maxID">487</int>
+			<int key="maxID">488</int>
 		</object>
 		<object class="IBClassDescriber" key="IBDocument.Classes">
 			<array class="NSMutableArray" key="referencedPartialClassDescriptions">

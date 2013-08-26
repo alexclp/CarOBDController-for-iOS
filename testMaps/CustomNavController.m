@@ -234,12 +234,6 @@
 	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(stopScan) name:@"StopScan" object:nil];
 	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(startScan) name:@"StartScan" object:nil];
 	
-	self.timer = [NSTimer scheduledTimerWithTimeInterval:300.0
-												  target:self
-												selector:@selector(startScan)
-												userInfo:nil
-												 repeats:YES];
-	
 	self.carData = [[NSMutableArray alloc] initWithObjects:@"", @"", @"", @"", @"", @"", @"", @"", @"", @"", nil];
 	self.carData[0] = @"01";
 	self.locationManager = [[CLLocationManager alloc] init];
