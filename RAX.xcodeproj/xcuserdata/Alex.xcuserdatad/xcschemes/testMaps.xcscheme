@@ -16,8 +16,8 @@
                BuildableIdentifier = "primary"
                BlueprintIdentifier = "FA55B0A41775B6790019DF23"
                BuildableName = "CarOBDController.app"
-               BlueprintName = "CarOBDController"
-               ReferencedContainer = "container:CarOBDController.xcodeproj">
+               BlueprintName = "RAX"
+               ReferencedContainer = "container:RAX.xcodeproj">
             </BuildableReference>
          </BuildActionEntry>
       </BuildActionEntries>
@@ -34,8 +34,8 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "FA55B0A41775B6790019DF23"
             BuildableName = "CarOBDController.app"
-            BlueprintName = "CarOBDController"
-            ReferencedContainer = "container:CarOBDController.xcodeproj">
+            BlueprintName = "RAX"
+            ReferencedContainer = "container:RAX.xcodeproj">
          </BuildableReference>
       </MacroExpansion>
    </TestAction>
@@ -53,8 +53,8 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "FA55B0A41775B6790019DF23"
             BuildableName = "CarOBDController.app"
-            BlueprintName = "CarOBDController"
-            ReferencedContainer = "container:CarOBDController.xcodeproj">
+            BlueprintName = "RAX"
+            ReferencedContainer = "container:RAX.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
       <AdditionalOptions>
@@ -71,8 +71,8 @@
             BuildableIdentifier = "primary"
             BlueprintIdentifier = "FA55B0A41775B6790019DF23"
             BuildableName = "CarOBDController.app"
-            BlueprintName = "CarOBDController"
-            ReferencedContainer = "container:CarOBDController.xcodeproj">
+            BlueprintName = "RAX"
+            ReferencedContainer = "container:RAX.xcodeproj">
          </BuildableReference>
       </BuildableProductRunnable>
    </ProfileAction>
