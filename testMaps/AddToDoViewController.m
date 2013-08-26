@@ -163,6 +163,7 @@
 	[self.datePicker addTarget:self action:@selector(selectedExpirationDate) forControlEvents:UIControlEventValueChanged];
 	self.datePicker.datePickerMode = UIDatePickerModeDate;
 	self.expirationDate.inputView = datePicker;
+	self.datePicker.minimumDate = [NSDate date];
 	
 	self.description.placeholderColor = [UIColor whiteColor];
 	self.description.placeholder = @"Description";

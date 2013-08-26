@@ -485,6 +485,7 @@
 	
 	if (score.intValue < 0) {
 		self.scoreLabel.text = @"0%";
+		self.skillLabel.text = @"Beginner";
 	}
 	
 	Car *currentCar = [[CarInfoDatabase database] getCurrentCar];
