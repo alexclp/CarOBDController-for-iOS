@@ -19,13 +19,13 @@
 
 @end
 
-@interface AddToDoViewController : UIViewController <BSKeyboardControlsDelegate, UITextFieldDelegate, UITextViewDelegate>
+@interface AddToDoViewController : UIViewController <UITextFieldDelegate, UITextViewDelegate>
 
 @property (assign, nonatomic) BOOL initial;
 @property (retain, nonatomic) id <ToDoDelegate> delegate;
 @property (retain, nonatomic) UIDatePicker *datePicker;
 @property (retain, nonatomic) NSMutableDictionary *formData;
-@property (retain, nonatomic) BSKeyboardControls *keyboardControls;
+//@property (retain, nonatomic) BSKeyboardControls *keyboardControls;
 
 @property (retain, nonatomic) IBOutlet UITextField *name;
 @property (retain, nonatomic) IBOutlet UITextField *expirationDate;

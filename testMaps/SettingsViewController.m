@@ -31,7 +31,7 @@
 @synthesize carYear;
 @synthesize ownerName;
 @synthesize mechanicNumber;
-@synthesize keyboardControls;
+//@synthesize keyboardControls;
 @synthesize carMakesPickerView;
 @synthesize carModelPickerView;
 @synthesize fuelTypesPickerView;
@@ -192,17 +192,18 @@
 
 - (void)keyboardControlsDonePressed:(BSKeyboardControls *)keyboardControls
 {
-    [self.keyboardControls.activeField resignFirstResponder];
-}
-
-- (void)keyboardControls:(BSKeyboardControls *)keyboardControls selectedField:(UIView *)field inDirection:(BSKeyboardControlsDirection)direction
-{
-	[self.view addSubview:field];
+//    [self.keyboardControls.activeField resignFirstResponder];
 }
 
 - (void)textFieldDidBeginEditing:(UITextField *)textField
 {
-    [self.keyboardControls setActiveField:textField];
+//    [self.keyboardControls setActiveField:textField];
+}
+
+- (BOOL)textFieldShouldReturn:(UITextField *)textField
+{
+	[textField resignFirstResponder];
+	return NO;
 }
 
 #pragma mark User Interaction
@@ -281,11 +282,11 @@
 	
 	self.fuelTypesArray = [[CarInfoDatabase database] getAllFuelTypes];
 	
-	NSArray *textFields = @[self.makeName, self.modelName, self.fuelType, self.vinCode, self.chasisCode, self.carYear, self.ownerName, self.mechanicNumber];
+//	NSArray *textFields = @[self.makeName, self.modelName, self.fuelType, self.vinCode, self.chasisCode, self.carYear, self.ownerName, self.mechanicNumber];
 	
-	self.keyboardControls = [[BSKeyboardControls alloc] initWithFields:textFields];
-	[self setKeyboardControls:self.keyboardControls];
-	[self.keyboardControls setDelegate:self];
+//	self.keyboardControls = [[BSKeyboardControls alloc] initWithFields:textFields];
+//	[self setKeyboardControls:self.keyboardControls];
+//	[self.keyboardControls setDelegate:self];
 }
 
 - (void)viewWillDisappear:(BOOL)animated

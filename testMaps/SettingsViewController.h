@@ -13,13 +13,13 @@
 @class Car;
 @class JASidePanelController;
 
-@interface SettingsViewController : UIViewController <BSKeyboardControlsDelegate, UITextFieldDelegate, UIPickerViewDataSource, UIPickerViewDelegate>
+@interface SettingsViewController : UIViewController <UITextFieldDelegate, UIPickerViewDataSource, UIPickerViewDelegate>
 
 @property (assign, nonatomic) BOOL initialSetup;
 @property (retain, nonatomic) Car *carInfo;
 @property (assign, nonatomic) BOOL first;
 
-@property (retain, nonatomic) BSKeyboardControls *keyboardControls;
+//@property (retain, nonatomic) BSKeyboardControls *keyboardControls;
 @property (retain, nonatomic) NSArray *carMakesArray;
 @property (retain, nonatomic) NSArray *carModelsArray;
 @property (retain, nonatomic) NSArray *fuelTypesArray;

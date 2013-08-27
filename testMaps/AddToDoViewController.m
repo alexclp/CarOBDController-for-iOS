@@ -23,7 +23,7 @@
 @synthesize datePicker;
 @synthesize formData;
 @synthesize description;
-@synthesize keyboardControls;
+//@synthesize keyboardControls;
 @synthesize initial;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
@@ -125,17 +125,17 @@
 
 - (void)keyboardControlsDonePressed:(BSKeyboardControls *)keyboardControls
 {
-    [self.keyboardControls.activeField resignFirstResponder];
+//    [self.keyboardControls.activeField resignFirstResponder];
 }
 
 - (void)textFieldDidBeginEditing:(UITextField *)textField
 {
-    [self.keyboardControls setActiveField:textField];
+//    [self.keyboardControls setActiveField:textField];
 }
 
 - (void)textViewDidBeginEditing:(UITextView *)textView
 {
-    [self.keyboardControls setActiveField:textView];
+//    [self.keyboardControls setActiveField:textView];
 }
 
 #pragma mark View Lifecycle
@@ -168,9 +168,9 @@
 	self.description.placeholderColor = [UIColor whiteColor];
 	self.description.placeholder = @"Description";
 	
-	NSArray *textFields = [NSArray arrayWithObjects:self.name, self.description, self.expirationDate, nil];
-	[self setKeyboardControls:[[BSKeyboardControls alloc] initWithFields:textFields]];
-	[self.keyboardControls setDelegate:self];
+//	NSArray *textFields = [NSArray arrayWithObjects:self.name, self.description, self.expirationDate, nil];
+//	[self setKeyboardControls:[[BSKeyboardControls alloc] initWithFields:textFields]];
+//	[self.keyboardControls setDelegate:self];
 	
 	self.name.text = [self.formData objectForKey:@"name"];
 	self.description.text = [self.formData objectForKey:@"description"];
