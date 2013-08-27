@@ -123,16 +123,6 @@
 
 #pragma mark BSKeyboardControls
 
-- (void)keyboardControlsDonePressed:(BSKeyboardControls *)keyboardControls
-{
-//    [self.keyboardControls.activeField resignFirstResponder];
-}
-
-- (void)textFieldDidBeginEditing:(UITextField *)textField
-{
-//    [self.keyboardControls setActiveField:textField];
-}
-
 - (void)textViewDidBeginEditing:(UITextView *)textView
 {
 //    [self.keyboardControls setActiveField:textView];
@@ -193,9 +183,9 @@
 {
 	[self.datePicker release], self.datePicker = nil;
 	
-	[self.name release], self.name = nil;
-	[self.expirationDate release], self.expirationDate = nil;
-	[self.description release], self.description = nil;
+//	[self.name release], self.name = nil;
+//	[self.expirationDate release], self.expirationDate = nil;
+//	[self.description release], self.description = nil;
 	
 	[super viewDidUnload];
 }
@@ -204,9 +194,9 @@
 {
 	[self.datePicker release], self.datePicker = nil;
 	
-	[self.name release], self.name = nil;
-	[self.expirationDate release], self.expirationDate = nil;
-	[self.description release], self.description = nil;
+//	[self.name release], self.name = nil;
+//	[self.expirationDate release], self.expirationDate = nil;
+//	[self.description release], self.description = nil;
 	
 	[super dealloc];
 }

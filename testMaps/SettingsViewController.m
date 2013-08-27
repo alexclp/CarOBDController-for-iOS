@@ -304,7 +304,7 @@
 {
 	[self.carInfo release], self.carInfo = nil;
 	[self.fuelTypesArray release], self.fuelTypesArray = nil;
-	
+	/*
 	[self.makeName release], self.makeName = nil;
 	[self.modelName release], self.modelName = nil;
 	[self.fuelType release], self.fuelType = nil;
@@ -312,7 +312,7 @@
 	[self.vinCode release], self.vinCode = nil;
 	[self.chasisCode release], self.chasisCode = nil;
 	[self.ownerName release], self.ownerName = nil;
-	[self.mechanicNumber release], self.mechanicNumber = nil;
+	[self.mechanicNumber release], self.mechanicNumber = nil;*/
 	[self.carMakesPickerView release], self.carMakesPickerView = nil;
 	[self.carModelPickerView release], self.carModelPickerView = nil;
 	[self.fuelTypesPickerView release], self.fuelTypesPickerView = nil;
@@ -324,7 +324,7 @@
 {
 	[self.carInfo release], self.carInfo = nil;
 	[self.fuelTypesArray release], self.fuelTypesArray = nil;
-	
+	/*
 	[self.makeName release], self.makeName = nil;
 	[self.modelName release], self.modelName = nil;
 	[self.fuelType release], self.fuelType = nil;
@@ -332,7 +332,7 @@
 	[self.vinCode release], self.vinCode = nil;
 	[self.chasisCode release], self.chasisCode = nil;
 	[self.ownerName release], self.ownerName = nil;
-	[self.mechanicNumber release], self.mechanicNumber = nil;
+	[self.mechanicNumber release], self.mechanicNumber = nil;*/
 	[self.carMakesPickerView release], self.carMakesPickerView = nil;
 	[self.carModelPickerView release], self.carModelPickerView = nil;
 	[self.fuelTypesPickerView release], self.fuelTypesPickerView = nil;
