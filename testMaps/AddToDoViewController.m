@@ -109,6 +109,11 @@
 	[self.navigationController popViewControllerAnimated:YES];
 }
 
+- (void)dismissKeyboard
+{
+	[self.view endEditing:YES];
+}
+
 #pragma mark UITextField Delegate
 
 - (void)textFieldDidEndEditing:(UITextField *)textField
@@ -138,6 +143,10 @@
 	NSString *imagePath = [[NSBundle mainBundle] pathForResource:@"Evoque-Background@2x" ofType:@"png"];
 	self.view.backgroundColor = [UIColor colorWithPatternImage:[UIImage imageWithContentsOfFile:imagePath]];
 
+	UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc]
+								   initWithTarget:self
+								   action:@selector(dismissKeyboard)];
+	
 	UIColor *whiteColor = [UIColor whiteColor];
 	self.name.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"To Do Name" attributes:@{NSForegroundColorAttributeName: whiteColor}];
 	self.expirationDate.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Expiration Date" attributes:@{NSForegroundColorAttributeName: whiteColor}];

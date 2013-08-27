@@ -227,6 +227,11 @@
 	}
 }
 
+- (void)dismissKeyboard
+{
+	[self.view endEditing:YES];
+}
+
 #pragma mark View Lifecycle
 
 - (void)viewDidLoad
@@ -236,6 +241,12 @@
 	
 	NSString *imagePath = [[NSBundle mainBundle] pathForResource:@"Evoque-Background-Blur@2x" ofType:@"png"];
 	self.view.backgroundColor = [UIColor colorWithPatternImage:[UIImage imageWithContentsOfFile:imagePath]];
+	
+	UITapGestureRecognizer *tap = [[UITapGestureRecognizer alloc]
+								   initWithTarget:self
+								   action:@selector(dismissKeyboard)];
+	
+	[self.view addGestureRecognizer:tap];
 	
 	UIColor *whiteColor = [UIColor whiteColor];
 	self.makeName.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Make name" attributes:@{NSForegroundColorAttributeName: whiteColor}];
