@@ -92,9 +92,6 @@
 	[self.scanTool setSensorScanTargets:[NSArray arrayWithObjects:
 										 [NSNumber numberWithInt:0x0C], // Engine RPM
 										 [NSNumber numberWithInt:0x0D], // Vehicle Speed
-										 [NSNumber numberWithInt:0x05], // Engine coolant temperature
-										 [NSNumber numberWithInt:0x5C], // Oil temp
-										 [NSNumber numberWithInt:0x2F], // Fuel level
 										 nil]];
 }
 
@@ -209,7 +206,6 @@
 	[self.timer invalidate];
 }
 
-
 #pragma mark View Lifecycle
 
 - (void)viewWillAppear:(BOOL)animated
@@ -231,6 +227,8 @@
     [super viewDidLoad];
 	// Do any additional setup after loading the view.
 
+	self.timer = [NSTimer timerWithTimeInterval:50.0 target:self selector:@selector(startScan) userInfo:nil repeats:YES];
+	
 	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(stopScan) name:@"StopScan" object:nil];
 	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(startScan) name:@"StartScan" object:nil];
 	
