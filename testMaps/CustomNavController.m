@@ -15,12 +15,15 @@
 
 @interface CustomNavController ()
 
+@property (retain, nonatomic) NSTimer *locationTimer;
+
 @end
 
 @implementation CustomNavController
 
 @synthesize scanTool;
 @synthesize timer;
+@synthesize locationTimer;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -73,6 +76,7 @@
 {
 	self.connected = NO;
 	[self.timer invalidate];
+	[self.locationTimer invalidate];
 	NSLog(@"DID DISCONNECT");
 }
 
@@ -176,12 +180,19 @@
 	self.carData[2] = [NSString stringWithFormat:@"%f", self.lastLocation.coordinate.longitude];
 }
 
+- (void)writeNewLocation
+{
+	[self getNewLocation];
+	[[CarInfoDatabase database] insertData:self.carData withSessionID:self.sessionID];
+}
+
 
 #pragma mark Connection to Device
 
 - (void)startScan
 {
 	self.timer = [NSTimer timerWithTimeInterval:50.0 target:self selector:@selector(startScan) userInfo:nil repeats:YES];
+	self.locationTimer = [NSTimer timerWithTimeInterval:30.0 target:self selector:@selector(writeNewLocation) userInfo:nil repeats:YES];
 	
 	scanTool = [FLScanTool scanToolForDeviceType:kScanToolDeviceTypeELM327];
 	scanTool.useLocation = YES;
