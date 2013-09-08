@@ -16,6 +16,7 @@
 @interface CustomNavController ()
 
 @property (retain, nonatomic) NSTimer *locationTimer;
+@property (retain, nonatomic) CLPlacemark *placemark;
 
 @end
 
@@ -24,6 +25,7 @@
 @synthesize scanTool;
 @synthesize timer;
 @synthesize locationTimer;
+@synthesize placemark;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -243,7 +245,7 @@
 	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(stopScan) name:@"StopScan" object:nil];
 	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(startScan) name:@"StartScan" object:nil];
 	
-	self.carData = [[NSMutableArray alloc] initWithObjects:@"", @"", @"", @"", @"", @"", @"", @"", @"", @"", nil];
+	self.carData = [[NSMutableArray alloc] initWithObjects:@"", @"", @"", @"", @"", @"", @"", @"", @"", nil];
 	self.carData[0] = @"01";
 	self.locationManager = [[CLLocationManager alloc] init];
 	self.locationManager.delegate = self;

@@ -68,8 +68,6 @@ static CarInfoDatabase *database;
 	
 	// Build the path to the database file
 	NSString *databasePath = [[NSString alloc] initWithString:[docsDir stringByAppendingPathComponent:@"CarData.db"]];
-	NSLog(@"path = %@", self.pathToDatabase);
-	NSLog(@"initial path = %@", databasePath);
 	self.pathToDatabase = [[NSString alloc] initWithString:databasePath];
 	
 	NSFileManager *filemgr = [NSFileManager defaultManager];
@@ -179,6 +177,26 @@ static CarInfoDatabase *database;
 			NSLog(@"Car info updated");
 		} else {
 			NSLog(@"Car info failed to update");
+		}
+		sqlite3_finalize(statement);
+		sqlite3_close(database);
+	}
+}
+
+- (void)updateTrafficDataWithAddress:(NSDictionary *)data
+{
+	sqlite3_stmt *statement;
+	const char *dbPath = [self.pathToDatabase UTF8String];
+			
+	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
+		NSString *updateSQL = [NSString stringWithFormat:@"update TrafficData set address = \"%@\" where latitude = \"%@\" and where longitude = \"%@\"", [data objectForKey:@"address"], [data objectForKey:@"latitude"], [data objectForKey:@"longitude"]];
+		const char *update_stmt = [updateSQL UTF8String];
+		
+		sqlite3_prepare_v2(database, update_stmt, -1, &statement, NULL);
+		if (sqlite3_step(statement) == SQLITE_OK) {
+			NSLog(@"Address updated");
+		} else {
+			NSLog(@"Address update failed");
 		}
 		sqlite3_finalize(statement);
 		sqlite3_close(database);
@@ -555,7 +573,6 @@ static CarInfoDatabase *database;
 				[dictionary setObject:phone forKey:@"phone"];
 				[arrayToAdd addObject:dictionary];
 			}
-			
 			sqlite3_finalize(statement);
 		}
 		sqlite3_close(database);
@@ -678,7 +695,7 @@ static CarInfoDatabase *database;
 		sqlite3_stmt *statement;
 		NSMutableArray *arrayToAdd = [[NSMutableArray alloc] init];
 		if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
-			NSString *query = [NSString stringWithFormat:@"select speed, lat, lng, consumption from trafficdata where session_id = %@ order by date", session];
+			NSString *query = [NSString stringWithFormat:@"select speed, lat, lng, consumption, address from trafficdata where session_id = %@ order by date", session];
 			const char *query_stmt = [query UTF8String];
 			
 			if (sqlite3_prepare_v2(database, query_stmt, -1, &statement, NULL) == SQLITE_OK) {
@@ -689,12 +706,14 @@ static CarInfoDatabase *database;
 						NSString *lng = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 1)];
 						NSString *lat = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 2)];
 						NSString *consumption = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 3)];
+						NSString *address = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 4)];
 						
 						NSMutableDictionary *dictionary = [[NSMutableDictionary alloc] initWithCapacity:4];
 						[dictionary setObject:speed forKey:@"speed"];
 						[dictionary setObject:lat forKey:@"latitude"];
 						[dictionary setObject:lng forKey:@"longitude"];
 						[dictionary setObject:consumption forKey:@"consumption"];
+						[dictionary setObject:address forKey:@"address"];
 						
 						[arrayToAdd addObject:dictionary];
 					}

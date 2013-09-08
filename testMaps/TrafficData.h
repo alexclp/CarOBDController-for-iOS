@@ -17,7 +17,8 @@
 @property (strong, nonatomic) NSString *speed;
 @property (strong, nonatomic) NSString *rpm;
 @property (strong, nonatomic) NSString *consumption;
+@property (strong, nonatomic) NSString *address;
 
-+ (TrafficData *)trafficDataWithCarID:(NSString *)ID date:(NSString *)date latitude:(NSString *)lat longitude:(NSString *)lng speed:(NSString *)speed RPM:(NSString *)rpm andConsumption:(NSString *)consumption;
++ (TrafficData *)trafficDataWithCarID:(NSString *)ID date:(NSString *)date latitude:(NSString *)lat longitude:(NSString *)lng speed:(NSString *)speed RPM:(NSString *)rpm andConsumption:(NSString *)consumption andAddress:(NSString *)address;
 
 @end

@@ -114,13 +114,15 @@
 	[dates release];
 }
 
-
-
 - (void)setupFirstTimelineFromArray:(NSArray *)array
 {
 	NSArray *current = [array objectAtIndex:0];
 	NSMutableArray *locations = [[NSMutableArray alloc] init];
 	int speedSum = 0;
+	
+	NSArray *addresses = @[@{@"address": [[current objectAtIndex:0] objectForKey:@"address"]}, @{@"address": [[current objectAtIndex:array.count - 1] objectForKey:@"address"]}];
+	
+	NSMutableArray *temp = [[NSMutableArray alloc] init];
 	
 	for (NSDictionary *data in current) {
 		NSString *speed = [data objectForKey:@"speed"];
@@ -129,11 +131,16 @@
 		NSString *lat = [data objectForKey:@"latitude"];
 		CLLocation *location = [[[CLLocation alloc] initWithLatitude:lng.doubleValue longitude:lat.doubleValue] autorelease];
 		[locations addObject:location];
+		
+		[temp addObject:@{@"longitude": lng, @"latitude": lat}];
 	}
-	NSString *distance = [self computeDistancesFromArray:locations andTimeline:1];
+	NSString *distance = [self computeDistancesFromArray:locations];
 	self.fSpeed.text = [NSString stringWithFormat:@"%d", speedSum/current.count];
 	self.fLength.text = [NSString stringWithFormat:@"%.2f", distance.doubleValue/1000];
 	self.setupFirst = YES;
+	
+	[self updateAddressesFromData:temp.copy];
+	[temp release];
 }
 
 - (void)setupSecondTimelineFromArray:(NSArray *)array
@@ -142,6 +149,10 @@
 	NSMutableArray *locations = [[NSMutableArray alloc] init];
 	int speedSum = 0;
 	
+	NSArray *addresses = @[@{@"address": [[current objectAtIndex:0] objectForKey:@"address"]}, @{@"address": [[current objectAtIndex:array.count - 1] objectForKey:@"address"]}];
+	
+	NSMutableArray *temp = [[NSMutableArray alloc] init];
+	
 	for (NSDictionary *data in current) {
 		NSString *speed = [data objectForKey:@"speed"];
 		speedSum += speed.intValue;
@@ -149,14 +160,131 @@
 		NSString *lat = [data objectForKey:@"latitude"];
 		CLLocation *location = [[[CLLocation alloc] initWithLatitude:lng.doubleValue longitude:lat.doubleValue] autorelease];
 		[locations addObject:location];
+		
+		[temp addObject:@{@"longitude": lng, @"latitude": lat}];
 	}
-	NSString *distance = [self computeDistancesFromArray:locations andTimeline:2];
+	
+	NSString *distance = [self computeDistancesFromArray:locations];
 	self.sSpeed.text = [NSString stringWithFormat:@"%d", speedSum/current.count];
 	self.sLength.text = [NSString stringWithFormat:@"%.2f", distance.doubleValue/1000];
 	self.setupSecond = YES;
+	
+	[self updateAddressesFromData:temp.copy];
+	[temp release];
 }
 
-- (NSString *)computeDistancesFromArray:(NSArray *)array andTimeline:(NSInteger)index
+- (void)updateAddressesForTimeline:(NSInteger)index fromData:(NSArray *)array andAddresses:(NSArray *)addresses
+{
+	CLLocation *firstLocation = [array objectAtIndex:0];
+	CLLocation *lastLocation = [array objectAtIndex:array.count - 1];
+	
+	NSString *firstAddress = [[addresses objectAtIndex:0] objectForKey:@"address"];
+	NSString *secondAddress = [[addresses objectAtIndex:1] objectAtIndex:@"address"];
+	
+	self.geocoder = [[CLGeocoder alloc] init];
+	self.placemark = [[CLPlacemark alloc] init];
+	
+	switch (index) {
+		case 1: {
+			if ([firstAddress isEqualToString:@"(null)"] || !firstAddress) {
+				[self.geocoder reverseGeocodeLocation:firstLocation completionHandler:^(NSArray *placemarks, NSError *error) {
+					if (error == nil && [placemarks count] > 0) {
+						self.placemark = [placemarks lastObject];
+						self.fFirstAddressLabel.text = [NSString stringWithFormat:@"%@, %@", self.placemark.thoroughfare, self.placemark.locality];
+						if ([self.fFirstAddressLabel.text isEqualToString:@"(null), (null)"]) {
+							self.fFirstAddressLabel.text = [NSString stringWithFormat:@"%f, %f", firstLocation.coordinate.latitude, firstLocation.coordinate.longitude];
+						}
+					} else {
+						NSLog(@"%@", error.debugDescription);
+					}
+				}];
+			} else {
+				if ([firstAddress isEqualToString:@"(null), (null"]) {
+					self.fFirstAddressLabel.text = [NSString stringWithFormat:@"%f, %f", firstLocation.coordinate.latitude, firstLocation.coordinate.longitude];
+				} else {
+					self.fFirstAddressLabel.text = firstAddress;
+				}
+			}
+			
+			if ([secondAddress isEqualToString:@"(null)"] || !secondAddress) {
+				self.geocoder = [[CLGeocoder alloc] init];
+				self.placemark = [[CLPlacemark alloc] init];
+				
+				[self.geocoder reverseGeocodeLocation:lastLocation completionHandler:^(NSArray *placemarks, NSError *error) {
+					if (error == nil && [placemarks count] > 0) {
+						self.placemark = [placemarks lastObject];
+						self.fSecondAddressLabel.text = [NSString stringWithFormat:@"%@, %@", self.placemark.thoroughfare, self.placemark.locality];
+						if ([self.fSecondAddressLabel.text isEqualToString:@"(null), (null)"]) {
+							self.fSecondAddressLabel.text = [NSString stringWithFormat:@"%f, %f", lastLocation.coordinate.latitude, lastLocation.coordinate.longitude];
+						}
+					} else {
+						NSLog(@"%@", error.debugDescription);
+					}
+				}];
+			} else {
+				if ([secondAddress isEqualToString:@"(null), (null"]) {
+					self.fSecondAddressLabel.text = [NSString stringWithFormat:@"%f, %f", firstLocation.coordinate.latitude, lastLocation.coordinate.longitude];
+				} else {
+					self.fSecondAddressLabel.text = firstAddress;
+				}
+			}
+			break;
+		}
+		case 2: {
+			if ([firstAddress isEqualToString:@"(null)"] || !firstAddress) {
+				[self.geocoder reverseGeocodeLocation:firstLocation completionHandler:^(NSArray *placemarks, NSError *error) {
+					if (error == nil && [placemarks count] > 0) {
+						self.placemark = [placemarks lastObject];
+						self.sFirstAddressLabel.text = [NSString stringWithFormat:@"%@, %@", self.placemark.thoroughfare, self.placemark.locality];
+						if ([self.sFirstAddressLabel.text isEqualToString:@"(null), (null)"]) {
+							self.sFirstAddressLabel.text = [NSString stringWithFormat:@"%f, %f", firstLocation.coordinate.latitude, firstLocation.coordinate.longitude];
+						}
+					} else {
+						NSLog(@"%@", error.debugDescription);
+					}
+				}];
+			} else {
+				if ([firstAddress isEqualToString:@"(null), (null"]) {
+					self.sFirstAddressLabel.text = [NSString stringWithFormat:@"%f, %f", firstLocation.coordinate.latitude, firstLocation.coordinate.longitude];
+				} else {
+					self.sFirstAddressLabel.text = firstAddress;
+				}
+			}
+			
+			if ([secondAddress isEqualToString:@"(null)"] || !secondAddress) {
+				self.geocoder = [[CLGeocoder alloc] init];
+				self.placemark = [[CLPlacemark alloc] init];
+				
+				[self.geocoder reverseGeocodeLocation:lastLocation completionHandler:^(NSArray *placemarks, NSError *error) {
+					if (error == nil && [placemarks count] > 0) {
+						self.placemark = [placemarks lastObject];
+						self.sSecondAddressLabel.text = [NSString stringWithFormat:@"%@, %@", self.placemark.thoroughfare, self.placemark.locality];
+						if ([self.sSecondAddressLabel.text isEqualToString:@"(null), (null)"]) {
+							self.sSecondAddressLabel.text = [NSString stringWithFormat:@"%f, %f", lastLocation.coordinate.latitude, lastLocation.coordinate.longitude];
+						}
+					} else {
+						NSLog(@"%@", error.debugDescription);
+					}
+				}];
+			} else {
+				if ([secondAddress isEqualToString:@"(null), (null"]) {
+					self.sSecondAddressLabel.text = [NSString stringWithFormat:@"%f, %f", firstLocation.coordinate.latitude, lastLocation.coordinate.longitude];
+				} else {
+					self.sSecondAddressLabel.text = firstAddress;
+				}
+			}
+			
+			break;
+			
+		}
+			
+		default:
+			break;
+	}
+
+}
+
+- (NSString *)computeDistancesFromArray:(NSArray *)array
 {
 	CLLocation *firstLocation = [array objectAtIndex:0];
 	int distance = 0;
@@ -165,77 +293,7 @@
 		distance += [secondLocation distanceFromLocation:firstLocation];
 		firstLocation = secondLocation;
 	}
-	firstLocation = [array objectAtIndex:0];
-	CLLocation *lastLocation = [array objectAtIndex:array.count - 1];
-	
-	self.geocoder = [[CLGeocoder alloc] init];
-	self.placemark = [[CLPlacemark alloc] init];
-	
-	switch (index) {
-		case 1: {
-			[self.geocoder reverseGeocodeLocation:firstLocation completionHandler:^(NSArray *placemarks, NSError *error) {
-				if (error == nil && [placemarks count] > 0) {
-					self.placemark = [placemarks lastObject];
-					self.fFirstAddressLabel.text = [NSString stringWithFormat:@"%@, %@", self.placemark.thoroughfare, self.placemark.locality];
-					if ([self.fFirstAddressLabel.text isEqualToString:@"(null), (null)"]) {
-						self.fFirstAddressLabel.text = [NSString stringWithFormat:@"%f, %f", firstLocation.coordinate.latitude, firstLocation.coordinate.longitude];
-					}
-				} else {
-					NSLog(@"%@", error.debugDescription);
-				}
-			}];
 		
-			self.geocoder = [[CLGeocoder alloc] init];
-			self.placemark = [[CLPlacemark alloc] init];
-			
-			[self.geocoder reverseGeocodeLocation:lastLocation completionHandler:^(NSArray *placemarks, NSError *error) {
-				if (error == nil && [placemarks count] > 0) {
-					self.placemark = [placemarks lastObject];
-					self.fSecondAddressLabel.text = [NSString stringWithFormat:@"%@, %@", self.placemark.thoroughfare, self.placemark.locality];
-					if ([self.fSecondAddressLabel.text isEqualToString:@"(null), (null)"]) {
-						self.fSecondAddressLabel.text = [NSString stringWithFormat:@"%f, %f", lastLocation.coordinate.latitude, lastLocation.coordinate.longitude];
-					}
-				} else {
-					NSLog(@"%@", error.debugDescription);
-				}
-			}];
-			break;
-		}
-		case 2: {
-			[self.geocoder reverseGeocodeLocation:firstLocation completionHandler:^(NSArray *placemarks, NSError *error) {
-				if (error == nil && [placemarks count] > 0) {
-					self.placemark = [placemarks lastObject];
-					self.sFirstAddressLabel.text = [NSString stringWithFormat:@"%@, %@", self.placemark.thoroughfare, self.placemark.locality];
-					if ([self.sFirstAddressLabel.text isEqualToString:@"(null), (null)"]) {
-						self.sFirstAddressLabel.text = [NSString stringWithFormat:@"%f, %f", firstLocation.coordinate.latitude, firstLocation.coordinate.longitude];
-					}
-				} else {
-					NSLog(@"%@", error.debugDescription);
-				}
-			}];
-			
-			self.geocoder = [[CLGeocoder alloc] init];
-			self.placemark = [[CLPlacemark alloc] init];
-			
-			[self.geocoder reverseGeocodeLocation:lastLocation completionHandler:^(NSArray *placemarks, NSError *error) {
-				if (error == nil && [placemarks count] > 0) {
-					self.placemark = [placemarks lastObject];
-					self.sSecondAddressLabel.text = [NSString stringWithFormat:@"%@, %@", self.placemark.thoroughfare, self.placemark.locality];
-					if ([self.sSecondAddressLabel.text isEqualToString:@"(null), (null)"]) {
-						self.sSecondAddressLabel.text = [NSString stringWithFormat:@"%f, %f", lastLocation.coordinate.latitude, lastLocation.coordinate.longitude];
-					}
-				} else {
-					NSLog(@"%@", error.debugDescription);
-				}
-			}];
-			break;
-
-		}
-			
-		default:
-			break;
-	}
-	
 	return [NSString stringWithFormat:@"%d", distance];
 }
 
@@ -449,6 +507,29 @@
 	}
 	
 	[dF release];
+}
+
+- (void)updateAddressesFromData:(NSDictionary *)data
+{
+	NSMutableDictionary *dict = [[NSMutableDictionary alloc] init];
+	
+	[dict setObject:[data objectForKey:@"latitude"] forKey:@"latitude"];
+	[dict setObject:[data objectForKey:@"longitude"] forKey:@"longitude"];
+	
+	self.geocoder = [[CLGeocoder alloc] init];
+	self.placemark = [[CLPlacemark alloc] init];
+	
+	CLLocation *location = [[CLLocation alloc] initWithLatitude:[[data objectForKey:@"latitude"] doubleValue] longitude:[[data objectForKey:@"longitude"] doubleValue]];
+	
+	[self.geocoder reverseGeocodeLocation:location completionHandler:^(NSArray *placemarks, NSError *error) {
+		if (error == nil && [placemarks count] > 0) {
+			self.placemark = [placemarks lastObject];
+			NSString *address = [NSString stringWithFormat:@"%@, %@", self.placemark.thoroughfare, self.placemark.locality];
+			[dict setObject:address forKey:@"address"];
+			[[CarInfoDatabase database] updateTrafficDataWithAddress:dict];
+			[dict release];
+		}
+	}];
 }
 
 #pragma mark View Lifecycle

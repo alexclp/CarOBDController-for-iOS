@@ -58,5 +58,6 @@
 - (void)updateCarDocumentWithData:(NSDictionary *)data;
 - (void)updateCarInfoWithData:(Car *)car;
 - (void)updateToDoWithInfo:(NSDictionary *)data;
+- (void)updateTrafficDataWithAddress:(NSDictionary *)traffic;
 
 @end
