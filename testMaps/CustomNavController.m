@@ -70,6 +70,13 @@
 		NSString *currentDate = [self getCurrentDate];
 		[[CarInfoDatabase database] insertNewSessionWithDate:currentDate];
 		self.sessionID = [[NSString alloc] initWithString:[[CarInfoDatabase database] getSessionID]];
+		
+		NSArray *paths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES);
+		NSString *documentsDirectory = [paths objectAtIndex:0];
+
+		NSString *pathFile = [documentsDirectory stringByAppendingPathComponent:@"connectionstatus.txt"];
+		NSString *status = @"YES";
+		[status writeToFile:pathFile atomically:YES encoding:NSUTF8StringEncoding error:nil];
 	}
 	NSLog(@"DID CONNECT");
 }
@@ -79,6 +86,15 @@
 	self.connected = NO;
 	[self.timer invalidate];
 	[self.locationTimer invalidate];
+	
+	NSArray *paths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES);
+	NSString *documentsDirectory = [paths objectAtIndex:0];
+	
+	NSString *pathFile = [documentsDirectory stringByAppendingPathComponent:@"connectionstatus.txt"];
+	NSString *status = @"NO";
+	[status writeToFile:pathFile atomically:YES encoding:NSUTF8StringEncoding error:nil];
+
+	
 	NSLog(@"DID DISCONNECT");
 }
 
@@ -217,6 +233,13 @@
 	
 	self.connected = NO;
 	[self.timer invalidate];
+	
+	NSArray *paths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES);
+	NSString *documentsDirectory = [paths objectAtIndex:0];
+	
+	NSString *pathFile = [documentsDirectory stringByAppendingPathComponent:@"connectionstatus.txt"];
+	NSString *status = @"NO";
+	[status writeToFile:pathFile atomically:YES encoding:NSUTF8StringEncoding error:nil];
 }
 
 #pragma mark View Lifecycle

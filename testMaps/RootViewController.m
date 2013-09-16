@@ -553,6 +553,7 @@
 	self.view.backgroundColor = [UIColor colorWithPatternImage:[UIImage imageWithContentsOfFile:imagePath]];
 		
 	NSString *score = [[CarInfoDatabase database] getCurrentScore];
+	NSLog(@"score = %@", score);
 	self.skillLevel.progress = score.doubleValue / 100;
 	self.skillLevel.color = [UIColor colorWithRed:20/255.0 green:185/255.0 blue:214/255.0 alpha:1.0];
 	self.scoreLabel.text = [NSString stringWithFormat:@"%@", score];
@@ -565,6 +566,8 @@
 	} else {
 		self.skillLabel.text = @"Advanced";
 	}
+	
+	NSLog(@"score = %@", score);
 	
 	if (score.intValue < 0) {
 		self.scoreLabel.text = @"0%";

@@ -109,7 +109,17 @@
 - (void)applicationDidBecomeActive:(UIApplication *)application
 {
 	// Restart any tasks that were paused (or not yet started) while the application was inactive. If the application was previously in the background, optionally refresh the user interface.
-	[[NSNotificationCenter defaultCenter] postNotificationName:@"StartScan" object:nil];
+	
+	NSArray *paths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES);
+	NSString *documentsDirectory = [paths objectAtIndex:0];
+	
+	NSString *pathFile = [documentsDirectory stringByAppendingPathComponent:@"connectionstatus.txt"];
+	NSString *status = [NSString stringWithContentsOfFile:pathFile encoding:NSUTF8StringEncoding error:nil];
+	
+	if ([status isEqualToString:@"YES"]) {
+		[[NSNotificationCenter defaultCenter] postNotificationName:@"StartScan" object:nil];
+	}
+
 }
 
 - (void)applicationWillTerminate:(UIApplication *)application
