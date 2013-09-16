@@ -45,6 +45,11 @@
 	}
 }
 
+- (void)checkForDatabase
+{
+	[[CarInfoDatabase database] checkIfDatabaseExists];
+}
+
 - (void)viewDidLoad
 {
     [super viewDidLoad];
@@ -57,7 +62,7 @@
 	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(databaseCreated) name:@"DatabaseWasCreated" object:nil];
 	[self.navigationController setNavigationBarHidden:YES];
 	
-	[[CarInfoDatabase database] checkIfDatabaseExists];
+	[self performSelectorInBackground:@selector(checkForDatabase) withObject:nil];
 }
 
 - (void)viewDidAppear:(BOOL)animated

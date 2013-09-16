@@ -119,7 +119,6 @@
 	if ([status isEqualToString:@"YES"]) {
 		[[NSNotificationCenter defaultCenter] postNotificationName:@"StartScan" object:nil];
 	}
-
 }
 
 - (void)applicationWillTerminate:(UIApplication *)application
