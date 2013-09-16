@@ -12,6 +12,7 @@
 #import "IQKeyBoardManager.h"
 #import "CustomNavController.h"
 #import "CarInfoDatabase.h"
+#import "LoadingScreenViewController.h"
 
 #define IS_IPHONE_5 ( fabs( ( double )[ [ UIScreen mainScreen ] bounds ].size.height - ( double )568 ) < DBL_EPSILON )
 
@@ -64,16 +65,20 @@
 		CustomNavController *navCon = nil;
 		
 		if (IS_IPHONE_5) {
-			SettingsViewController *settings = [[SettingsViewController alloc] initWithNibName:@"SettingsViewController" bundle:nil];
-			settings.initialSetup = YES;
-			navCon = [[CustomNavController alloc] initWithRootViewController:settings];
-			[settings release];
+			LoadingScreenViewController *loading = [[LoadingScreenViewController alloc] initWithNibName:@"LoadingScreenViewController" bundle:nil];
+			
+//			SettingsViewController *settings = [[SettingsViewController alloc] initWithNibName:@"SettingsViewController" bundle:nil];
+//			settings.initialSetup = YES;
+			navCon = [[CustomNavController alloc] initWithRootViewController:loading];
+//			[settings release];
+			[loading release];
 		} else {
-			SettingsViewController *settings = [[SettingsViewController alloc] initWithNibName:@"SettingsViewController@3.5" bundle:nil];
-			settings.initialSetup = YES;
-			navCon = [[CustomNavController alloc] initWithRootViewController:settings];
-			[settings release];
-
+			LoadingScreenViewController *loading = [[LoadingScreenViewController alloc] initWithNibName:@"LoadingScreenViewController" bundle:nil];
+//			SettingsViewController *settings = [[SettingsViewController alloc] initWithNibName:@"SettingsViewController@3.5" bundle:nil];
+//			settings.initialSetup = YES;
+			navCon = [[CustomNavController alloc] initWithRootViewController:loading];
+//			[settings release];
+			[loading release];
 		}
 		
 		[self.window addSubview:navCon.view];

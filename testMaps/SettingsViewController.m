@@ -263,9 +263,9 @@
 	if (!self.initialSetup) {
 		[self checkForLastSettings];
 	} else {
-		[SVProgressHUD showWithStatus:@"Configuring database for the first time. This might take a while."];
-		[[CarInfoDatabase database] checkIfDatabaseExists];
-		[SVProgressHUD dismiss];
+//		[SVProgressHUD showWithStatus:@"Configuring database for the first time. This might take a while."];
+//		[[CarInfoDatabase database] checkIfDatabaseExists];
+//		[SVProgressHUD dismiss];
 	}
 
 	self.carMakesPickerView = [[UIPickerView alloc] initWithFrame:CGRectMake(0, 43, 320, 480)];

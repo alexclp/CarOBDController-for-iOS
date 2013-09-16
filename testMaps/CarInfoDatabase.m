@@ -98,6 +98,7 @@ static CarInfoDatabase *database;
 		}
 		sqlite3_close(database);
 	}
+	[[NSNotificationCenter defaultCenter] postNotificationName:@"DatabaseWasCreated" object:nil];
 }
 
 #pragma mark Delete Database

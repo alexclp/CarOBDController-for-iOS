@@ -143,6 +143,8 @@
 		FA75778117BACBDA00083A06 /* CarDocsViewController@3.5.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA75778017BACBDA00083A06 /* CarDocsViewController@3.5.xib */; };
 		FA79348F178EDDE100A46761 /* FindMyCarViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA79348D178EDDE100A46761 /* FindMyCarViewController.m */; };
 		FA793490178EDDE100A46761 /* FindMyCarViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA79348E178EDDE100A46761 /* FindMyCarViewController.xib */; };
+		FA833AEC17E7831D00F535F5 /* LoadingScreenViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA833AEA17E7831D00F535F5 /* LoadingScreenViewController.m */; };
+		FA833AED17E7831D00F535F5 /* LoadingScreenViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA833AEB17E7831D00F535F5 /* LoadingScreenViewController.xib */; };
 		FA849DA117A8859F0027BAE8 /* BSKeyboardControls.m in Sources */ = {isa = PBXBuildFile; fileRef = FA849DA017A8859F0027BAE8 /* BSKeyboardControls.m */; settings = {COMPILER_FLAGS = "-fobjc-arc"; }; };
 		FA849DA717A9389F0027BAE8 /* IQKeyBoardManager.m in Sources */ = {isa = PBXBuildFile; fileRef = FA849DA417A9389F0027BAE8 /* IQKeyBoardManager.m */; };
 		FA849DA817A9389F0027BAE8 /* IQSegmentedNextPrevious.m in Sources */ = {isa = PBXBuildFile; fileRef = FA849DA617A9389F0027BAE8 /* IQSegmentedNextPrevious.m */; };
@@ -334,6 +336,9 @@
 		FA79348C178EDDE100A46761 /* FindMyCarViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = FindMyCarViewController.h; sourceTree = "<group>"; };
 		FA79348D178EDDE100A46761 /* FindMyCarViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = FindMyCarViewController.m; sourceTree = "<group>"; };
 		FA79348E178EDDE100A46761 /* FindMyCarViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = FindMyCarViewController.xib; sourceTree = "<group>"; };
+		FA833AE917E7831D00F535F5 /* LoadingScreenViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = LoadingScreenViewController.h; sourceTree = "<group>"; };
+		FA833AEA17E7831D00F535F5 /* LoadingScreenViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = LoadingScreenViewController.m; sourceTree = "<group>"; };
+		FA833AEB17E7831D00F535F5 /* LoadingScreenViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = LoadingScreenViewController.xib; sourceTree = "<group>"; };
 		FA849D9F17A8859F0027BAE8 /* BSKeyboardControls.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = BSKeyboardControls.h; sourceTree = "<group>"; };
 		FA849DA017A8859F0027BAE8 /* BSKeyboardControls.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = BSKeyboardControls.m; sourceTree = "<group>"; };
 		FA849DA317A9389F0027BAE8 /* IQKeyBoardManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = IQKeyBoardManager.h; sourceTree = "<group>"; };
@@ -511,6 +516,9 @@
 		FA48749E177A51E500F9C023 /* View Controllers */ = {
 			isa = PBXGroup;
 			children = (
+				FA833AE917E7831D00F535F5 /* LoadingScreenViewController.h */,
+				FA833AEA17E7831D00F535F5 /* LoadingScreenViewController.m */,
+				FA833AEB17E7831D00F535F5 /* LoadingScreenViewController.xib */,
 				FA4EBCBA17B468B40088D5C8 /* CustomNavController.h */,
 				FA4EBCBB17B468B40088D5C8 /* CustomNavController.m */,
 				FA96332F1779B5BE00849035 /* RootViewController.h */,
@@ -906,6 +914,7 @@
 				FA2CE4EB17BFAA0B00D834D0 /* db.txt in Resources */,
 				FA4512E117C22776003A9EF4 /* icon.png in Resources */,
 				FA4512E317C22778003A9EF4 /* icon@2x.png in Resources */,
+				FA833AED17E7831D00F535F5 /* LoadingScreenViewController.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -962,6 +971,7 @@
 				FA45ED9817AFD94F003E62BB /* SideSwipeTableViewController.m in Sources */,
 				FA4EBCBC17B468B40088D5C8 /* CustomNavController.m in Sources */,
 				FA2CE4E917BF9F1200D834D0 /* SVProgressHUD.m in Sources */,
+				FA833AEC17E7831D00F535F5 /* LoadingScreenViewController.m in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
