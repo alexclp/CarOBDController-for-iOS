@@ -250,10 +250,6 @@
 
 - (void)viewDidUnload
 {
-	[self.scanTool release], self.scanTool = nil;
-	[self.keyboardControls release], self.keyboardControls = nil;
-	[self.errorCode release], self.errorCode = nil;
-	[self.errorDescrption release], self.errorDescrption = nil;
 	[self.currentCar release], self.currentCar = nil;
 	
 	[super viewDidUnload];
@@ -261,10 +257,6 @@
 
 - (void)dealloc
 {
-	[self.scanTool release], self.scanTool = nil;
-	[self.keyboardControls release], self.keyboardControls = nil;
-	[self.errorCode release], self.errorCode = nil;
-	[self.errorDescrption release], self.errorDescrption = nil;
 	[self.currentCar release], self.currentCar = nil;
 	
 	[super dealloc];
