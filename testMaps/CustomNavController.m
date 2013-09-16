@@ -240,7 +240,7 @@
     [super viewDidLoad];
 	// Do any additional setup after loading the view.
 
-	self.timer = [NSTimer timerWithTimeInterval:50.0 target:self selector:@selector(startScan) userInfo:nil repeats:YES];
+//	self.timer = [NSTimer timerWithTimeInterval:50.0 target:self selector:@selector(startScan) userInfo:nil repeats:YES];
 	
 	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(stopScan) name:@"StopScan" object:nil];
 	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(startScan) name:@"StartScan" object:nil];
@@ -259,9 +259,15 @@
 	self.carData[6] = @"8";
 }
 
+- (void)viewDidAppear:(BOOL)animated
+{
+	[self stopScan];
+	
+	[super viewDidAppear:animated];
+}
+
 - (void)viewDidUnload
 {
-	
 	[super viewDidUnload];
 }
 

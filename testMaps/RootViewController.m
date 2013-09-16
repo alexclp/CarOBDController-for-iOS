@@ -404,7 +404,7 @@
 	if (!self.connected) {
 		[[NSNotificationCenter defaultCenter] postNotificationName:@"StartScan" object:nil];
 		self.connectingTimer = [[NSTimer alloc] init];
-//		self.connectingTimer = [NSTimer scheduledTimerWithTimeInterval:20.0 target:self selector:@selector(failedConnection) userInfo:nil repeats:NO];
+		self.connectingTimer = [NSTimer scheduledTimerWithTimeInterval:15.0 target:self selector:@selector(failedConnection) userInfo:nil repeats:NO];
 		[SVProgressHUD showWithStatus:@"Connecting"];
 	} else {
 		[[NSNotificationCenter defaultCenter] postNotificationName:@"StopScan" object:nil];
@@ -416,6 +416,8 @@
 - (void)failedConnection
 {
 	[SVProgressHUD dismiss];
+	[self.connectingTimer invalidate];
+	self.connected = NO;
 	[[NSNotificationCenter defaultCenter] postNotificationName:@"StopScan" object:nil];
 	UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Alert!" message:@"Failed to connect" delegate:self cancelButtonTitle:@"OK" otherButtonTitles:nil];
 	[alertView show];
