@@ -414,6 +414,8 @@
 //		[SVProgressHUD showWithStatus:@"Connecting"];
 	} else {
 		[[NSNotificationCenter defaultCenter] postNotificationName:@"StopScan" object:nil];
+		[[NSNotificationCenter defaultCenter] postNotificationName:@"StopMonitoringWithoutDevice" object:nil];
+		
 		self.connected = NO;
 		self.connectionStatusImage.image = [UIImage imageNamed:@"Connection-OFF.png"];
 	}
@@ -460,6 +462,7 @@
 - (void)setUpTimeline
 {	
 	NSArray *sessions = [[CarInfoDatabase database] getLastTwoSessions];
+	NSLog(@"sesss = %@", sessions);
 
 	if (sessions.count == 1) {
 		[self setupFirstTimelineFromArray:[[CarInfoDatabase database] getTimelineDataFromSessions:sessions]];
@@ -555,6 +558,7 @@
 		NSLog(@"without device");
 		[[NSNotificationCenter defaultCenter] postNotificationName:@"MonitorWithoutDevice" object:nil];
 		self.connectionStatusImage.image = [UIImage imageNamed:@"Connection-ON"];
+		self.connected = YES;
 	}
 		
 }

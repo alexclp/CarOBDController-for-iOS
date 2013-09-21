@@ -203,6 +203,7 @@
 - (void)writeNewLocation
 {
 	[self getNewLocation];
+	self.carData[1] = [self getCurrentDate];
 	[[CarInfoDatabase database] insertData:self.carData withSessionID:self.sessionID];
 }
 
@@ -256,11 +257,16 @@
 - (void)startMonitoringWithoutDevice
 {
 	self.monitoringTimer = [NSTimer timerWithTimeInterval:5.0 target:self selector:@selector(getSpeedAndLocation) userInfo:nil repeats:YES];
+	self.connected = YES;
+	NSString *currentDate = [self getCurrentDate];
+	[[CarInfoDatabase database] insertNewSessionWithDate:currentDate];
+	self.sessionID = [[NSString alloc] initWithString:[[CarInfoDatabase database] getSessionID]];
 	[self getSpeedAndLocation];
 }
 
 - (void)stopMonitoring
 {
+	self.connected = NO;
 	[self.monitoringTimer invalidate];
 }
 
