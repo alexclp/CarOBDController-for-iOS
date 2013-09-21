@@ -43,6 +43,8 @@ static CarInfoDatabase *database;
 		NSString *databasePath = [[NSString alloc] initWithString:[docsDir stringByAppendingPathComponent:@"CarData.db"]];
 		self.pathToDatabase = [[NSString alloc] initWithString:databasePath];
 		
+		NSLog(@"path = %@", self.pathToDatabase);
+		
 		if (sqlite3_open([sqlDb UTF8String], &database) != SQLITE_OK) {
 			NSLog(@"Failed to open database!");
 		}
@@ -904,7 +906,30 @@ static CarInfoDatabase *database;
 		sqlite3_close(database);
 	}
 	return toAdd.copy;
+}
 
+- (NSArray *)getAllCoordinates
+{
+	sqlite3_stmt *statement;
+	NSMutableArray *toAdd = [[NSMutableArray alloc] init];
+	
+	const char *dbPath = [self.pathToDatabase UTF8String];
+	
+	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
+		const char *query = [@"select lat, lng from trafficdata" UTF8String];
+	
+		if (sqlite3_prepare_v2(database, query, -1, &statement, NULL) == SQLITE_OK) {
+			while (sqlite3_step(statement) == SQLITE_ROW) {
+				NSString *lat = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 0)];
+				NSString *lng = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 1)];
+				CLLocation *location = [[CLLocation alloc] initWithLatitude:lat.doubleValue longitude:lng.doubleValue];
+				[toAdd addObject:location];
+			}
+			sqlite3_finalize(statement);
+		}
+		sqlite3_close(database);
+	}
+	return toAdd.copy;
 }
 
 @end

@@ -7,6 +7,7 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="RootViewController">
             <connections>
+                <outlet property="connectionButton" destination="4018" id="5Uo-fw-erW"/>
                 <outlet property="connectionStatusImage" destination="3792" id="4471"/>
                 <outlet property="dotRow1" destination="2562" id="2781"/>
                 <outlet property="dotRow2" destination="2577" id="2782"/>
@@ -16,6 +17,8 @@
                 <outlet property="fLength" destination="1275" id="1404"/>
                 <outlet property="fSecondAddressLabel" destination="1105" id="1403"/>
                 <outlet property="fSpeed" destination="1296" id="1406"/>
+                <outlet property="kmMonitoredLabel" destination="kLY-yT-au6" id="Uhl-Ig-8iw"/>
+                <outlet property="kmMonitoredTitleLabel" destination="Myj-1R-olU" id="IIq-XI-aOl"/>
                 <outlet property="ownerName" destination="255" id="3016"/>
                 <outlet property="parkingLabel" destination="2853" id="3015"/>
                 <outlet property="regularDays1" destination="2695" id="2720"/>
@@ -29,6 +32,7 @@
                 <outlet property="scoreLabel" destination="3733" id="3736"/>
                 <outlet property="skillLabel" destination="203" id="2851"/>
                 <outlet property="skillLevel" destination="352" id="368"/>
+                <outlet property="skillTitleLabel" destination="208" id="GPD-DS-VMK"/>
                 <outlet property="urgentDays1" destination="2636" id="2718"/>
                 <outlet property="urgentDays2" destination="2687" id="2719"/>
                 <outlet property="urgentToDo1" destination="1798" id="1880"/>
@@ -45,6 +49,19 @@
                     <rect key="frame" x="5" y="5" width="152" height="159"/>
                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                     <subviews>
+                        <label hidden="YES" opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="KM MONITORED" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Myj-1R-olU">
+                            <rect key="frame" x="3" y="-1" width="142" height="21"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            <fontDescription key="fontDescription" name="HelveticaNeue-Medium" family="Helvetica Neue" pointSize="13"/>
+                            <color key="textColor" white="0.66666666666666663" alpha="1" colorSpace="calibratedWhite"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <label hidden="YES" opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="kLY-yT-au6">
+                            <rect key="frame" x="6" y="30" width="83" height="21"/>
+                            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                            <fontDescription key="fontDescription" name="HelveticaNeue" family="Helvetica Neue" pointSize="12"/>
+                            <nil key="highlightedColor"/>
+                        </label>
                         <label opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" text="" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="3733" userLabel="Score Label">
                             <rect key="frame" x="55" y="55" width="50" height="50"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>

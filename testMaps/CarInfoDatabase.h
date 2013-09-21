@@ -7,6 +7,7 @@
 //
 
 #import <Foundation/Foundation.h>
+#import <CoreLocation/CoreLocation.h>
 #import "sqlite3.h"
 
 @class Car;
@@ -54,6 +55,7 @@
 - (NSArray *)getCarMakes;
 - (NSArray *)getCarModelsForMake:(NSString *)make;
 - (NSArray *)getAllFuelTypes;
+- (NSArray *)getAllCoordinates;
 
 - (void)updateCarDocumentWithData:(NSDictionary *)data;
 - (void)updateCarInfoWithData:(Car *)car;

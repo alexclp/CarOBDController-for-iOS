@@ -140,6 +140,9 @@
 	self.setupFirst = YES;
 	
 //	[self updateAddressesFromData:temp.copy];
+	
+	[self updateAddressesForTimeline:1 fromData:locations andAddresses:nil];
+	
 	[temp release];
 }
 
@@ -170,6 +173,9 @@
 	self.setupSecond = YES;
 	
 //	[self updateAddressesFromData:temp.copy];
+	
+	[self updateAddressesForTimeline:2 fromData:locations andAddresses:nil];
+	
 	[temp release];
 }
 
@@ -318,7 +324,7 @@
 - (IBAction)pushFirstSessionMaps:(UIButton *)buttton
 {
 	if (!self.setupFirst) {
-		UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Attention!" message:@"There is no data to show" delegate:self cancelButtonTitle:@"OK" otherButtonTitles:nil];
+		UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Attention!" message:@"There is no data to show" delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil];
 		[alertView show];
 		[alertView release];
 		return;
@@ -333,7 +339,7 @@
 - (IBAction)pushSecondSessionMaps:(UIButton *)button
 {
 	if (!self.setupSecond) {
-		UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Attention!" message:@"There is no data to show" delegate:self cancelButtonTitle:@"OK" otherButtonTitles:nil];
+		UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Attention!" message:@"There is no data to show" delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil];
 		[alertView show];
 		[alertView release];
 		return;
@@ -418,6 +424,14 @@
 		
 		self.connected = NO;
 		self.connectionStatusImage.image = [UIImage imageNamed:@"Connection-OFF.png"];
+		
+		self.skillLabel.hidden = NO;
+		self.scoreLabel.hidden = NO;
+		self.skillLevel.hidden = NO;
+		self.skillTitleLabel.hidden = NO;
+		
+		self.kmMonitoredTitleLabel.hidden = YES;
+		self.kmMonitoredLabel.hidden = YES;
 	}
 }
 
@@ -425,11 +439,16 @@
 {
 	[SVProgressHUD dismiss];
 	[self.connectingTimer invalidate];
+	self.connectingTimer = nil;
+	
 	self.connected = NO;
+
 	[[NSNotificationCenter defaultCenter] postNotificationName:@"StopScan" object:nil];
-	UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Alert!" message:@"Failed to connect" delegate:self cancelButtonTitle:@"OK" otherButtonTitles:nil];
+	UIAlertView *alertView = [[UIAlertView alloc] initWithTitle:@"Alert!" message:@"Failed to connect" delegate:nil cancelButtonTitle:@"OK" otherButtonTitles:nil];
 	[alertView show];
 	[alertView release];
+	
+	self.connectionButton.enabled = YES;
 }
 
 - (void)connectedToOBD
@@ -438,6 +457,8 @@
 	[self.connectingTimer invalidate];
 	self.connected = YES;
 	self.connectionStatusImage.image = [UIImage imageNamed:@"Connection-ON.png"];
+	
+	self.connectionButton.enabled = YES;
 }
 
 - (void)carWasParked
@@ -462,7 +483,6 @@
 - (void)setUpTimeline
 {	
 	NSArray *sessions = [[CarInfoDatabase database] getLastTwoSessions];
-	NSLog(@"sesss = %@", sessions);
 
 	if (sessions.count == 1) {
 		[self setupFirstTimelineFromArray:[[CarInfoDatabase database] getTimelineDataFromSessions:sessions]];
@@ -519,7 +539,7 @@
 	
 	[dF release];
 }
-/*
+
 - (void)updateAddressesFromData:(NSDictionary *)data
 {
 	NSMutableDictionary *dict = [[NSMutableDictionary alloc] init];
@@ -542,7 +562,7 @@
 		}
 	}];
 }
-*/
+
 
 #pragma mark UIAlertView Delegate
 
@@ -554,11 +574,20 @@
 		self.connectingTimer = [[NSTimer alloc] init];
 		self.connectingTimer = [NSTimer scheduledTimerWithTimeInterval:15.0 target:self selector:@selector(failedConnection) userInfo:nil repeats:NO];
 		[SVProgressHUD showWithStatus:@"Connecting"];
+		self.connectionButton.enabled = NO;
 	} else {
 		NSLog(@"without device");
 		[[NSNotificationCenter defaultCenter] postNotificationName:@"MonitorWithoutDevice" object:nil];
 		self.connectionStatusImage.image = [UIImage imageNamed:@"Connection-ON"];
 		self.connected = YES;
+		self.skillLabel.hidden = YES;
+		self.scoreLabel.hidden = YES;
+		self.skillLevel.hidden = YES;
+		self.skillTitleLabel.hidden = YES;
+		
+		self.kmMonitoredLabel.text = [self computeKmMonitored];
+		self.kmMonitoredTitleLabel.hidden = NO;
+		self.kmMonitoredLabel.hidden = NO;
 	}
 		
 }
@@ -607,6 +636,13 @@
 	self.ownerName.text = currentCar.ownerName;
 }
 
+- (NSString *)computeKmMonitored
+{
+	NSArray *coords = [NSArray arrayWithArray:[[CarInfoDatabase database] getAllCoordinates]];
+	
+	return [NSString stringWithFormat:@"%dKM", [self computeDistancesFromArray:coords].intValue / 10000];
+}
+
 - (void)viewWillAppear:(BOOL)animated
 {
 //	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(connectedToOBD) name:@"lala" object:nil];
@@ -616,6 +652,8 @@
 	[self getCarDocs];
 	[self initToDoLabels];
 	[self setUpToDos];
+	
+
 	
 	Car *currentCar = [[CarInfoDatabase database] getCurrentCar];
 	self.ownerName.text = currentCar.ownerName;

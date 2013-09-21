@@ -18,6 +18,9 @@
 
 @property (retain, nonatomic) IBOutlet UIImageView *connectionStatusImage;
 
+@property (retain, nonatomic) IBOutlet UILabel *kmMonitoredLabel;
+@property (retain, nonatomic) IBOutlet UILabel *kmMonitoredTitleLabel;
+
 @property (strong, nonatomic) IBOutlet UILabel *fFirstAddressLabel;
 @property (retain, nonatomic) IBOutlet UILabel *fSecondAddressLabel;
 @property (retain, nonatomic) IBOutlet UILabel *fLength;
@@ -40,6 +43,7 @@
 
 @property (retain, nonatomic) IBOutlet UILabel *scoreLabel;
 @property (retain, nonatomic) IBOutlet UILabel *skillLabel;
+@property (retain, nonatomic) IBOutlet UILabel *skillTitleLabel;
 
 @property (retain, nonatomic) IBOutlet UIImageView *dotRow1;
 @property (retain, nonatomic) IBOutlet UIImageView *dotRow2;
@@ -49,6 +53,8 @@
 @property (retain, nonatomic) IBOutlet UILabel *parkingLabel;
 
 @property (retain, nonatomic) IBOutlet STKSpinnerView *skillLevel;
+
+@property (retain, nonatomic) IBOutlet UIButton *connectionButton;
 
 @property (retain, nonatomic) CLPlacemark *parkingPlacemark;
 

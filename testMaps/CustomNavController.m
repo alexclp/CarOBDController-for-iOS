@@ -179,13 +179,18 @@
   self.lastLocation = newLocation;
   }
   */
+
+	if (self.connected) {
+		[self getSpeedAndLocation];
+	}
+	
     if (newLocation.coordinate.latitude != self.lastLocation.coordinate.latitude &&
         newLocation.coordinate.longitude != self.lastLocation.coordinate.longitude) {
         self.lastLocation = newLocation;
         NSLog(@"New location: %f, %f",
               self.lastLocation.coordinate.latitude,
               self.lastLocation.coordinate.longitude);
-        [self.locationManager stopUpdatingLocation];
+//        [self.locationManager stopUpdatingLocation];
     }
 }
 
@@ -256,6 +261,7 @@
 
 - (void)startMonitoringWithoutDevice
 {
+	self.monitoringTimer = [[NSTimer alloc] init];
 	self.monitoringTimer = [NSTimer timerWithTimeInterval:5.0 target:self selector:@selector(getSpeedAndLocation) userInfo:nil repeats:YES];
 	self.connected = YES;
 	NSString *currentDate = [self getCurrentDate];
