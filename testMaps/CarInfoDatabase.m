@@ -681,8 +681,10 @@ static CarInfoDatabase *database;
 		sqlite3_close(database);
 	}
 	NSLog(@"arr = %@", array);
-	if ([[array objectAtIndex:0] isEqualToString:@"(null)"]) {
-		array = nil;
+	if (array.count > 0) {
+		if ([[array objectAtIndex:0] isEqualToString:@"(null)"]) {
+			array = nil;
+		}
 	}
 	return array.copy;
 }

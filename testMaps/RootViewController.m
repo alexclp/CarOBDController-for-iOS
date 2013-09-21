@@ -120,7 +120,7 @@
 	NSMutableArray *locations = [[NSMutableArray alloc] init];
 	int speedSum = 0;
 	
-	NSArray *addresses = @[@{@"address": [[current objectAtIndex:0] objectForKey:@"address"]}, @{@"address": [[current objectAtIndex:array.count - 1] objectForKey:@"address"]}];
+//	NSArray *addresses = @[@{@"address": [[current objectAtIndex:0] objectForKey:@"address"]}, @{@"address": [[current objectAtIndex:array.count - 1] objectForKey:@"address"]}];
 	
 	NSMutableArray *temp = [[NSMutableArray alloc] init];
 	
@@ -149,7 +149,7 @@
 	NSMutableArray *locations = [[NSMutableArray alloc] init];
 	int speedSum = 0;
 	
-	NSArray *addresses = @[@{@"address": [[current objectAtIndex:0] objectForKey:@"address"]}, @{@"address": [[current objectAtIndex:array.count - 1] objectForKey:@"address"]}];
+//	NSArray *addresses = @[@{@"address": [[current objectAtIndex:0] objectForKey:@"address"]}, @{@"address": [[current objectAtIndex:array.count - 1] objectForKey:@"address"]}];
 	
 	NSMutableArray *temp = [[NSMutableArray alloc] init];
 	
@@ -582,7 +582,7 @@
 	self.view.backgroundColor = [UIColor colorWithPatternImage:[UIImage imageWithContentsOfFile:imagePath]];
 		
 	NSString *score = [[CarInfoDatabase database] getCurrentScore];
-	NSLog(@"score = %@", score);
+
 	self.skillLevel.progress = score.doubleValue / 100;
 	self.skillLevel.color = [UIColor colorWithRed:20/255.0 green:185/255.0 blue:214/255.0 alpha:1.0];
 	self.scoreLabel.text = [NSString stringWithFormat:@"%@", score];
