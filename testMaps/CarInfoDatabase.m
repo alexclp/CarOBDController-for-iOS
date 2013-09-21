@@ -213,7 +213,8 @@ static CarInfoDatabase *database;
 	NSLog(@"path = %s", dbPath);
 
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
-		NSString *insertSQL = [NSString stringWithFormat:@"INSERT INTO CarPark (carID, date, lng, lat, address) VALUES (\"%@\", \"%@\", \"%@\", \"%@\", \"%@\")", [data objectForKey:@"carID"] , [data objectForKey:@"date"], [data objectForKey:@"longitude"], [data objectForKey:@"latitude"], [data objectForKey:@"address"]];
+//		NSString *insertSQL = [NSString stringWithFormat:@"INSERT INTO CarPark (carID, date, lng, lat, address) VALUES (\"%@\", \"%@\", \"%@\", \"%@\", \"%@\")", [data objectForKey:@"carID"] , [data objectForKey:@"date"], [data objectForKey:@"longitude"], [data objectForKey:@"latitude"], [data objectForKey:@"address"]];
+		NSString *insertSQL = [NSString stringWithFormat:@"INSERT INTO CarPark (carID, date, lng, lat) VALUES (\"%@\", \"%@\", \"%@\", \"%@\")", [data objectForKey:@"carID"] , [data objectForKey:@"date"], [data objectForKey:@"longitude"], [data objectForKey:@"latitude"]];
 		const char *insert_stmt = [insertSQL UTF8String];
 		NSLog(@"insert = %s", insert_stmt);
 		
@@ -696,7 +697,8 @@ static CarInfoDatabase *database;
 		sqlite3_stmt *statement;
 		NSMutableArray *arrayToAdd = [[NSMutableArray alloc] init];
 		if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
-			NSString *query = [NSString stringWithFormat:@"select speed, lat, lng, consumption, address from trafficdata where session_id = %@ order by date", session];
+//			NSString *query = [NSString stringWithFormat:@"select speed, lat, lng, consumption, address from trafficdata where session_id = %@ order by date", session];
+			NSString *query = [NSString stringWithFormat:@"select speed, lat, lng, consumption from trafficdata where session_id = %@ order by date", session];
 			const char *query_stmt = [query UTF8String];
 			
 			if (sqlite3_prepare_v2(database, query_stmt, -1, &statement, NULL) == SQLITE_OK) {
@@ -707,14 +709,14 @@ static CarInfoDatabase *database;
 						NSString *lng = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 1)];
 						NSString *lat = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 2)];
 						NSString *consumption = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 3)];
-						NSString *address = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 4)];
+//						NSString *address = [NSString stringWithUTF8String:(char *)sqlite3_column_text(statement, 4)];
 						
 						NSMutableDictionary *dictionary = [[NSMutableDictionary alloc] initWithCapacity:4];
 						[dictionary setObject:speed forKey:@"speed"];
 						[dictionary setObject:lat forKey:@"latitude"];
 						[dictionary setObject:lng forKey:@"longitude"];
 						[dictionary setObject:consumption forKey:@"consumption"];
-						[dictionary setObject:address forKey:@"address"];
+//						[dictionary setObject:address forKey:@"address"];
 						
 						[arrayToAdd addObject:dictionary];
 					}

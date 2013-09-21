@@ -17,6 +17,7 @@
 
 @property (retain, nonatomic) NSTimer *locationTimer;
 @property (retain, nonatomic) CLPlacemark *placemark;
+@property (retain, nonatomic) NSTimer *monitoringTimer;
 
 @end
 
@@ -194,6 +195,7 @@
     NSLog(@"Old location: %f, %f",
           self.lastLocation.coordinate.latitude,
           self.lastLocation.coordinate.longitude);
+	self.carData[4] = [NSString stringWithFormat:@"%f", self.lastLocation.speed];
 	self.carData[3] = [NSString stringWithFormat:@"%f", self.lastLocation.coordinate.latitude];
 	self.carData[2] = [NSString stringWithFormat:@"%f", self.lastLocation.coordinate.longitude];
 }
@@ -242,6 +244,26 @@
 	[status writeToFile:pathFile atomically:YES encoding:NSUTF8StringEncoding error:nil];
 }
 
+#pragma mark Monitoring Without Device
+
+- (void)getSpeedAndLocation
+{
+	[self getNewLocation];
+	[self writeNewLocation];
+	NSLog(@"lalalala");
+}
+
+- (void)startMonitoringWithoutDevice
+{
+	self.monitoringTimer = [NSTimer timerWithTimeInterval:5.0 target:self selector:@selector(getSpeedAndLocation) userInfo:nil repeats:YES];
+	[self getSpeedAndLocation];
+}
+
+- (void)stopMonitoring
+{
+	[self.monitoringTimer invalidate];
+}
+
 #pragma mark View Lifecycle
 
 - (void)viewWillAppear:(BOOL)animated
@@ -267,6 +289,9 @@
 	
 	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(stopScan) name:@"StopScan" object:nil];
 	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(startScan) name:@"StartScan" object:nil];
+	
+	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(startMonitoringWithoutDevice) name:@"MonitorWithoutDevice" object:nil];
+	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(stopMonitoring) name:@"StopMonitoringWithoutDevice" object:nil];
 	
 	self.carData = [[NSMutableArray alloc] initWithObjects:@"", @"", @"", @"", @"", @"", @"", @"", @"", nil];
 	self.carData[0] = @"01";

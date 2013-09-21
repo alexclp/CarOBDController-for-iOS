@@ -12,7 +12,7 @@
 
 @class STKSpinnerView;
 
-@interface RootViewController : UIViewController <CarParkedResponse>
+@interface RootViewController : UIViewController <CarParkedResponse, UIAlertViewDelegate>
 
 @property (retain, nonatomic) IBOutlet UILabel *ownerName;
 

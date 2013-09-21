@@ -139,7 +139,7 @@
 	self.fLength.text = [NSString stringWithFormat:@"%.2f", distance.doubleValue/1000];
 	self.setupFirst = YES;
 	
-	[self updateAddressesFromData:temp.copy];
+//	[self updateAddressesFromData:temp.copy];
 	[temp release];
 }
 
@@ -169,7 +169,7 @@
 	self.sLength.text = [NSString stringWithFormat:@"%.2f", distance.doubleValue/1000];
 	self.setupSecond = YES;
 	
-	[self updateAddressesFromData:temp.copy];
+//	[self updateAddressesFromData:temp.copy];
 	[temp release];
 }
 
@@ -178,8 +178,11 @@
 	CLLocation *firstLocation = [array objectAtIndex:0];
 	CLLocation *lastLocation = [array objectAtIndex:array.count - 1];
 	
-	NSString *firstAddress = [[addresses objectAtIndex:0] objectForKey:@"address"];
-	NSString *secondAddress = [[addresses objectAtIndex:1] objectAtIndex:@"address"];
+//	NSString *firstAddress = [[addresses objectAtIndex:0] objectForKey:@"address"];
+//	NSString *secondAddress = [[addresses objectAtIndex:1] objectForKey:@"address"];
+	
+	NSString *firstAddress = nil;
+	NSString *secondAddress = nil;
 	
 	self.geocoder = [[CLGeocoder alloc] init];
 	self.placemark = [[CLPlacemark alloc] init];
@@ -402,10 +405,13 @@
 - (IBAction)tryConnection:(UIButton *)button
 {
 	if (!self.connected) {
-		[[NSNotificationCenter defaultCenter] postNotificationName:@"StartScan" object:nil];
-		self.connectingTimer = [[NSTimer alloc] init];
-		self.connectingTimer = [NSTimer scheduledTimerWithTimeInterval:15.0 target:self selector:@selector(failedConnection) userInfo:nil repeats:NO];
-		[SVProgressHUD showWithStatus:@"Connecting"];
+		UIAlertView *connectionOptions = [[UIAlertView alloc] initWithTitle:@"Connection options" message:@"Choose your connection option" delegate:self cancelButtonTitle:@"With device" otherButtonTitles:@"Without device", nil];
+		[connectionOptions show];
+		[connectionOptions release];
+//		[[NSNotificationCenter defaultCenter] postNotificationName:@"StartScan" object:nil];
+//		self.connectingTimer = [[NSTimer alloc] init];
+//		self.connectingTimer = [NSTimer scheduledTimerWithTimeInterval:15.0 target:self selector:@selector(failedConnection) userInfo:nil repeats:NO];
+//		[SVProgressHUD showWithStatus:@"Connecting"];
 	} else {
 		[[NSNotificationCenter defaultCenter] postNotificationName:@"StopScan" object:nil];
 		self.connected = NO;
@@ -510,7 +516,7 @@
 	
 	[dF release];
 }
-
+/*
 - (void)updateAddressesFromData:(NSDictionary *)data
 {
 	NSMutableDictionary *dict = [[NSMutableDictionary alloc] init];
@@ -532,6 +538,25 @@
 			[dict release];
 		}
 	}];
+}
+*/
+
+#pragma mark UIAlertView Delegate
+
+- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex
+{
+	if (buttonIndex == 0) {
+		NSLog(@"with device");
+		[[NSNotificationCenter defaultCenter] postNotificationName:@"StartScan" object:nil];
+		self.connectingTimer = [[NSTimer alloc] init];
+		self.connectingTimer = [NSTimer scheduledTimerWithTimeInterval:15.0 target:self selector:@selector(failedConnection) userInfo:nil repeats:NO];
+		[SVProgressHUD showWithStatus:@"Connecting"];
+	} else {
+		NSLog(@"without device");
+		[[NSNotificationCenter defaultCenter] postNotificationName:@"MonitorWithoutDevice" object:nil];
+		self.connectionStatusImage.image = [UIImage imageNamed:@"Connection-ON"];
+	}
+		
 }
 
 #pragma mark View Lifecycle
