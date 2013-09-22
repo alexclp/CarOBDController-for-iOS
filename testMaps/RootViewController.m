@@ -629,9 +629,9 @@
 			self.skillLabel.text = @"Advanced";
 		}
 		
-		if (score.intValue < 0) {
-			self.scoreLabel.text = @"0%";
-			self.skillLabel.text = @"Beginner";
+		if (score.intValue <= 0) {
+			self.scoreLabel.text = @"N/A";
+			self.skillLabel.text = @"N/A";
 		}
 	} else {
 		
@@ -738,9 +738,9 @@
 		self.skillLabel.text = @"Advanced";
 	}
 	
-	if (score.intValue < 0) {
-		self.scoreLabel.text = @"0%";
-		self.skillLabel.text = @"Beginner";
+	if (score.intValue <= 0) {
+		self.scoreLabel.text = @"N/A";
+		self.skillLabel.text = @"N/A";
 	}
 	
 	Car *currentCar = [[CarInfoDatabase database] getCurrentCar];
