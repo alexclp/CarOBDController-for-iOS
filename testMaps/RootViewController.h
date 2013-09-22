@@ -20,6 +20,8 @@
 
 @property (retain, nonatomic) IBOutlet UILabel *kmMonitoredLabel;
 @property (retain, nonatomic) IBOutlet UILabel *kmMonitoredTitleLabel;
+@property (retain, nonatomic) IBOutlet UILabel *speedTitleLabel;
+@property (retain, nonatomic) IBOutlet UILabel *speedLabel;
 
 @property (strong, nonatomic) IBOutlet UILabel *fFirstAddressLabel;
 @property (retain, nonatomic) IBOutlet UILabel *fSecondAddressLabel;
@@ -50,6 +52,8 @@
 @property (retain, nonatomic) IBOutlet UIImageView *dotRow3;
 @property (retain, nonatomic) IBOutlet UIImageView *dotRow4;
 
+@property (retain, nonatomic) IBOutlet UIView *userInfoView;
+
 @property (retain, nonatomic) IBOutlet UILabel *parkingLabel;
 
 @property (retain, nonatomic) IBOutlet STKSpinnerView *skillLevel;
@@ -69,5 +73,7 @@
 - (IBAction)pushErrorViewController:(UIButton *)button;
 - (IBAction)showTimeElapsedFromParking:(UIButton *)button;
 - (IBAction)tryConnection:(UIButton *)button;
+- (IBAction)flipUserInfoView:(UIButton *)button;
+- (IBAction)flipDataHistory:(UIButton *)button;
 
 @end

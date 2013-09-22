@@ -27,6 +27,8 @@
 @property (strong, nonatomic) NSArray *sortedDocs;
 @property (assign, nonatomic) BOOL connected;
 @property (retain, nonatomic) NSTimer *connectingTimer;
+@property (assign, nonatomic) BOOL showingCarModel;
+@property (assign, nonatomic) BOOL showingHistory;
 
 @end
 
@@ -306,6 +308,25 @@
 	return [NSString stringWithFormat:@"%d", distance];
 }
 
+- (NSString *)computeKmMonitored
+{
+	NSArray *coords = [NSArray arrayWithArray:[[CarInfoDatabase database] getAllCoordinates]];
+	
+	return [NSString stringWithFormat:@"%d KM", [self computeDistancesFromArray:coords].intValue / 1000];
+}
+
+- (NSString *)computeAverageSpeed
+{
+	NSArray *speeds = [[CarInfoDatabase database] getAllSpeeds];
+	
+	int sum = 0;
+	for (NSString *speed in speeds) {
+		sum += speed.intValue;
+	}
+	
+	return [NSString stringWithFormat:@"%d KM/H", sum/speeds.count];
+}
+
 #pragma mark User Interaction
 
 - (IBAction)pushSettingsViewController:(UIButton *)button
@@ -563,6 +584,99 @@
 	}];
 }
 
+- (IBAction)flipUserInfoView:(UIButton *)button
+{
+	/*
+	UIView *holderView = [[UIView alloc] initWithFrame:CGRectMake(163, 5.0, 152.0, 130)];
+
+	holderView.backgroundColor = [UIColor greenColor];
+
+	[UIView transitionFromView:self.userInfoView
+						toView:holderView
+					  duration:1.0f
+					   options:UIViewAnimationOptionTransitionFlipFromRight
+					completion:^(BOOL finished) {}];
+	
+	[UIView beginAnimations:nil context:nil];
+	[UIView setAnimationDuration:1.0];
+	[UIView setAnimationTransition:UIViewAnimationTransitionFlipFromLeft forView:self.userInfoView cache:true];
+	 
+	[self.userInfoView removeFromSuperview];
+	[self.view addSubview:holderView];
+	[self.view sendSubviewToBack:self.userInfoView];
+	
+	
+	
+	[UIView commitAnimations];
+	
+	*/
+		
+	if (self.showingCarModel) {
+		self.showingCarModel = NO;
+		self.skillTitleLabel.text = @"SKILL";
+		NSString *score = [[CarInfoDatabase database] getCurrentScore];
+		
+		self.skillLevel.progress = score.doubleValue / 100;
+		self.skillLevel.color = [UIColor colorWithRed:20/255.0 green:185/255.0 blue:214/255.0 alpha:1.0];
+		self.scoreLabel.text = [NSString stringWithFormat:@"%@", score];
+		self.scoreLabel.text = [self.scoreLabel.text stringByAppendingString:@"%"];
+		
+		if (score.intValue <= 50) {
+			self.skillLabel.text = @"Beginner";
+		} else if (score.intValue <= 70) {
+			self.skillLabel.text = @"Intermidiate";
+		} else {
+			self.skillLabel.text = @"Advanced";
+		}
+		
+		if (score.intValue < 0) {
+			self.scoreLabel.text = @"0%";
+			self.skillLabel.text = @"Beginner";
+		}
+	} else {
+		
+		self.showingCarModel = YES;
+		Car *currentCar = [[CarInfoDatabase database] getCurrentCar];
+		
+		NSString *toShow = nil;
+		if ([currentCar.makeName isEqualToString:@"(null)"] && [currentCar.modelName isEqualToString:@"(null)"]) {
+			toShow = @"N/A";
+		} else if ([currentCar.modelName isEqualToString:@"(null)"]) {
+			toShow = [NSString stringWithFormat:@"%@", currentCar.makeName];
+		} else {
+			toShow = [NSString stringWithFormat:@"%@ %@", currentCar.makeName, currentCar.modelName];
+		}
+		self.skillTitleLabel.text = @"CAR";
+		self.skillLabel.text = toShow;
+	}
+}
+
+- (IBAction)flipDataHistory:(UIButton *)button
+{
+	if (self.showingHistory) {
+		self.showingHistory = NO;
+		
+		self.kmMonitoredTitleLabel.hidden = YES;
+		self.kmMonitoredLabel.hidden = YES;
+		self.speedTitleLabel.hidden = YES;
+		self.speedLabel.hidden = YES;
+		self.skillLevel.hidden = NO;
+		self.scoreLabel.hidden = NO;
+	} else {
+		self.showingHistory = YES;
+		
+		self.skillLevel.hidden = YES;
+		self.scoreLabel.hidden = YES;
+		
+		self.kmMonitoredLabel.text = [self computeKmMonitored];
+		self.kmMonitoredTitleLabel.hidden = NO;
+		self.kmMonitoredLabel.hidden = NO;
+		
+		self.speedTitleLabel.hidden = NO;
+		self.speedLabel.hidden = NO;
+		self.speedLabel.text = [self computeAverageSpeed];
+	}
+}
 
 #pragma mark UIAlertView Delegate
 
@@ -589,7 +703,6 @@
 		self.kmMonitoredTitleLabel.hidden = NO;
 		self.kmMonitoredLabel.hidden = NO;
 	}
-		
 }
 
 #pragma mark View Lifecycle
@@ -625,8 +738,6 @@
 		self.skillLabel.text = @"Advanced";
 	}
 	
-	NSLog(@"score = %@", score);
-	
 	if (score.intValue < 0) {
 		self.scoreLabel.text = @"0%";
 		self.skillLabel.text = @"Beginner";
@@ -634,13 +745,6 @@
 	
 	Car *currentCar = [[CarInfoDatabase database] getCurrentCar];
 	self.ownerName.text = currentCar.ownerName;
-}
-
-- (NSString *)computeKmMonitored
-{
-	NSArray *coords = [NSArray arrayWithArray:[[CarInfoDatabase database] getAllCoordinates]];
-	
-	return [NSString stringWithFormat:@"%dKM", [self computeDistancesFromArray:coords].intValue / 10000];
 }
 
 - (void)viewWillAppear:(BOOL)animated
@@ -652,9 +756,7 @@
 	[self getCarDocs];
 	[self initToDoLabels];
 	[self setUpToDos];
-	
 
-	
 	Car *currentCar = [[CarInfoDatabase database] getCurrentCar];
 	self.ownerName.text = currentCar.ownerName;
 	if ([currentCar.ownerName isEqualToString:@"(null)"]) {

@@ -56,6 +56,7 @@
 - (NSArray *)getCarModelsForMake:(NSString *)make;
 - (NSArray *)getAllFuelTypes;
 - (NSArray *)getAllCoordinates;
+- (NSArray *)getAllSpeeds;
 
 - (void)updateCarDocumentWithData:(NSDictionary *)data;
 - (void)updateCarInfoWithData:(Car *)car;
