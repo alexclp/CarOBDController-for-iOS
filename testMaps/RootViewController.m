@@ -311,6 +311,10 @@
 - (NSString *)computeKmMonitored
 {
 	NSArray *coords = [NSArray arrayWithArray:[[CarInfoDatabase database] getAllCoordinates]];
+
+	if (coords.count == 0) {
+		return @"N/A";
+	}
 	
 	return [NSString stringWithFormat:@"%d KM", [self computeDistancesFromArray:coords].intValue / 1000];
 }
@@ -318,6 +322,10 @@
 - (NSString *)computeAverageSpeed
 {
 	NSArray *speeds = [[CarInfoDatabase database] getAllSpeeds];
+
+	if (speeds.count == 0) {
+		return @"N/A";
+	}
 	
 	int sum = 0;
 	for (NSString *speed in speeds) {

@@ -147,6 +147,8 @@
 								   initWithTarget:self
 								   action:@selector(dismissKeyboard)];
 	
+	[self.view addGestureRecognizer:tap];
+	
 	UIColor *whiteColor = [UIColor whiteColor];
 	self.name.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"To Do Name" attributes:@{NSForegroundColorAttributeName: whiteColor}];
 	self.expirationDate.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Expiration Date" attributes:@{NSForegroundColorAttributeName: whiteColor}];
