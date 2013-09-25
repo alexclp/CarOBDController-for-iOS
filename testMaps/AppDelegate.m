@@ -30,6 +30,8 @@
     // Override point for customization after application launch.
     self.window.backgroundColor = [UIColor whiteColor];
 	
+	[IQKeyBoardManager installKeyboardManager];
+	
 	UILocalNotification *aNotification = [launchOptions objectForKey: UIApplicationLaunchOptionsLocalNotificationKey];
 	
     if (aNotification) {
