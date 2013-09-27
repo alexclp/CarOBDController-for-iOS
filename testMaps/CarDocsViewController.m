@@ -108,6 +108,9 @@
 {
 	NSString *title = nil;
 	[self.sortedToDos removeAllObjects];
+	
+	NSMutableDictionary *temp = [NSMutableDictionary dictionaryWithDictionary:self.toDosByTitles];
+	
 	for (NSString *days in self.dates) {
 		if (title) {
 			[self.toDosByTitles removeObjectForKey:title];
@@ -121,6 +124,8 @@
 			}
 		}
 	}
+	
+	self.toDosByTitles = temp;
 //	NSLog(@"sorted 2 = %@", self.sortedToDos);
 }
 
@@ -280,7 +285,10 @@
 	
 	if (index == 0) {
 		AddToDoViewController *vc = [[AddToDoViewController alloc] init];
-		vc.formData = [[NSMutableDictionary alloc] initWithDictionary:[self.toDosByTitles objectForKey:[self.toDosByDates objectForKey:[self.dates objectAtIndex:indexPath.row]]]];
+//		vc.formData = [[NSMutableDictionary alloc] initWithDictionary:[self.toDosByTitles objectForKey:[self.toDosByDates objectForKey:[self.dates objectAtIndex:indexPath.row]]]];
+		NSLog(@"title = %@", [self.toDosByTitles objectForKey:@"sss"]);
+		vc.formData = [[NSMutableDictionary alloc] initWithDictionary:[self.toDosByTitles objectForKey:[self.sortedToDos objectAtIndex:indexPath.row]]];
+		NSLog(@"form = %@", vc.formData);
 		[self.navigationController pushViewController:vc animated:YES];
 		[vc release];
 	} else if (index == 1) {
