@@ -17,13 +17,15 @@
 
 @interface CarDocsViewController ()
 
-@property (strong, nonatomic) NSArray *toDoRaw;
-@property (strong, nonatomic) NSMutableDictionary *toDosByDates;
-@property (strong, nonatomic) NSMutableDictionary *toDosByTitles;
-@property (strong, nonatomic) NSMutableArray *dates;
+@property (retain, nonatomic) NSArray *toDoRaw;
+@property (retain, nonatomic) NSMutableDictionary *toDosByDates;
+@property (retain, nonatomic) NSMutableDictionary *toDosByTitles;
+@property (retain, nonatomic) NSMutableArray *dates;
+@property (retain, nonatomic) NSMutableArray *sortedToDos;
+@property (retain, nonatomic) NSMutableArray *titles;
 
-@property (strong, nonatomic) NSArray *buttonData;
-@property (strong, nonatomic) NSMutableArray *buttons;
+@property (retain, nonatomic) NSArray *buttonData;
+@property (retain, nonatomic) NSMutableArray *buttons;
 
 - (void)setupSideSwipeView;
 
@@ -37,6 +39,7 @@
 @synthesize buttonData;
 @synthesize buttons;
 @synthesize toDosByTitles;
+@synthesize sortedToDos;
 
 - (id)initWithNibName:(NSString *)nibNameOrNil bundle:(NSBundle *)nibBundleOrNil
 {
@@ -101,6 +104,26 @@
 	return [NSString stringWithFormat:@"%d", (int)interval/86400];
 }
 
+- (void)sortToDos
+{
+	NSString *title = nil;
+	[self.sortedToDos removeAllObjects];
+	for (NSString *days in self.dates) {
+		if (title) {
+			[self.toDosByTitles removeObjectForKey:title];
+		}
+		for (NSString *key in self.toDosByTitles) {
+			NSDictionary *value = [self.toDosByTitles objectForKey:key];
+			if ([[value objectForKey:@"days"] isEqualToString:days]) {
+				[self.sortedToDos addObject:[value objectForKey:@"name"]];
+				title = key;
+				break;
+			}
+		}
+	}
+//	NSLog(@"sorted 2 = %@", self.sortedToDos);
+}
+
 - (void)getDataFromDatabase
 {
 	self.toDoRaw = [[NSArray alloc] initWithArray:[[CarInfoDatabase database] getAllToDos]];
@@ -108,6 +131,8 @@
 	self.dates = [[NSMutableArray alloc] init];
 	self.toDosByDates = [[NSMutableDictionary alloc] init];
 	self.toDosByTitles = [[NSMutableDictionary alloc] init];
+	self.titles = [[NSMutableArray alloc] init];
+	self.sortedToDos = [[NSMutableArray alloc] init];
 	
 	for (NSDictionary *toDo in self.toDoRaw) {
 		NSString *days = [self getNumberOfDaysFromDate:[toDo objectForKey:@"expirationDate"]];
@@ -116,9 +141,10 @@
 		NSString *description = [toDo objectForKey:@"description"];
 		NSString *rowID = [toDo objectForKey:@"rowID"];
 		
+		[self.titles addObject:title];
 		[self.dates addObject:days];
 		[self.toDosByDates setObject:title forKey:days];
-		[self.toDosByTitles setObject:@{@"description": description, @"date": expirationDate, @"name": title, @"rowID": rowID} forKey:title];
+		[self.toDosByTitles setObject:@{@"description": description, @"date": expirationDate, @"name": title, @"rowID": rowID, @"days": days} forKey:title];
 	}
 	
 	NSSortDescriptor *descriptor = [[NSSortDescriptor alloc] initWithKey:@"self" ascending:YES];
@@ -126,6 +152,8 @@
 	[descriptor release];
 	
 	self.dates = (NSMutableArray *)[self.dates sortedArrayUsingDescriptors:descriptors];
+	
+	[self sortToDos];
 }
 
 - (void)snoozeToDo:(NSDictionary *)toDo
@@ -232,7 +260,8 @@
 	
 	cell.supressDeleteButton = ![self gestureRecognizersSupported];
 	cell.days.text = [self.dates objectAtIndex:indexPath.row];
-	cell.toDoName.text = [self.toDosByDates objectForKey:[self.dates objectAtIndex:indexPath.row]];
+//	cell.toDoName.text = [self.toDosByDates objectForKey:[self.dates objectAtIndex:indexPath.row]];
+	cell.toDoName.text = [self.sortedToDos objectAtIndex:indexPath.row];
 	if (cell.days.text.intValue < 10) {
 		cell.dot.image = [UIImage imageNamed:@"base@2x.png"];
 	} else {
@@ -303,6 +332,9 @@
 
 - (void)viewDidUnload
 {
+	[self.sortedToDos release], self.sortedToDos = nil;
+	[self.titles release], self.titles = nil;
+//	[self.dates release], self.dates = nil;
 	[self.tableView release], self.tableView = nil;
 	[self.toDoRaw release], self.toDoRaw = nil;
 	[self.toDosByDates release], self.toDosByDates = nil;
@@ -315,6 +347,9 @@
 
 - (void)dealloc
 {
+	[self.sortedToDos release], self.sortedToDos = nil;
+	[self.titles release], self.titles = nil;
+//	[self.dates release], self.dates = nil;
 	[self.tableView release], self.tableView = nil;
 	[self.toDoRaw release], self.toDoRaw = nil;
 	[self.toDosByDates release], self.toDosByDates = nil;

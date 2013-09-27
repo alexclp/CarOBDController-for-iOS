@@ -24,11 +24,13 @@
 @property (strong, nonatomic) CLPlacemark *placemark;
 @property (strong, nonatomic) CLGeocoder *geocoder;
 @property (strong, nonatomic) NSDictionary *dateDocs;
-@property (strong, nonatomic) NSArray *sortedDocs;
+@property (strong, nonatomic) NSMutableArray *sortedDocs;
 @property (assign, nonatomic) BOOL connected;
 @property (retain, nonatomic) NSTimer *connectingTimer;
 @property (assign, nonatomic) BOOL showingCarModel;
 @property (assign, nonatomic) BOOL showingHistory;
+@property (retain, nonatomic) NSMutableArray *days;
+@property (retain, nonatomic) NSMutableDictionary *toDosByTitles;
 
 @end
 
@@ -87,33 +89,63 @@
     return [NSString stringWithFormat:@"%02ih %02im %02is", hours, minutes, seconds];
 }
 
+- (NSString *)getNumberOfDaysFromDate:(NSString *)date
+{
+	NSDateFormatter *formatter = [[NSDateFormatter alloc] init];
+	[formatter setDateFormat:@"dd/MM/yyyy"];
+	
+	NSDate *finalDate = [formatter dateFromString:date];
+	NSTimeInterval interval = [finalDate timeIntervalSinceNow];
+	
+	[formatter release];
+	
+	return [NSString stringWithFormat:@"%d", (int)interval/86400];
+}
+
+- (void)sortToDos
+{
+	[self.sortedDocs removeAllObjects];
+	NSString *title = nil;
+	for (NSString *day in self.days) {
+		if (title) {
+			[self.toDosByTitles removeObjectForKey:title];
+		}
+		for (NSString *key in self.toDosByTitles) {
+			NSDictionary *value = [self.toDosByTitles objectForKey:key];
+			if ([[value objectForKey:@"days"] isEqualToString:day]) {
+				[self.sortedDocs addObject:[value objectForKey:@"name"]];
+				title = key;
+				break;
+			}
+		}
+	}
+//	NSLog(@"sorted = %@", self.sortedDocs);
+}
+
 - (void)getCarDocs
 {
 	NSArray *toDos = [[CarInfoDatabase database] getAllToDos];
 	
-	NSMutableArray *dates = [[NSMutableArray alloc] init];
-	NSMutableDictionary *dictionary = [[NSMutableDictionary alloc] init];
-	
-	NSDateFormatter *dF = [[NSDateFormatter alloc] init];
-	[dF setDateFormat:@"dd/MM/yyyy"];
+	self.days = [[NSMutableArray alloc] init];
+	self.toDosByTitles = [[NSMutableDictionary alloc] init];
+	self.sortedDocs = [[NSMutableArray alloc] init];
 	
 	for (NSDictionary *toDo in toDos) {
-		NSDate *date = [dF dateFromString:[toDo objectForKey:@"expirationDate"]];
-		[dates addObject:date];
-		[dictionary setObject:toDo forKey:date];
+		NSString *days = [self getNumberOfDaysFromDate:[toDo objectForKey:@"expirationDate"]];
+		NSString *expirationDate = [toDo objectForKey:@"expirationDate"];
+		NSString *title = [toDo objectForKey:@"name"];
+		
+		[self.days addObject:days];
+		[self.toDosByTitles setObject:@{@"date": expirationDate, @"name": title, @"days": days} forKey:title];
 	}
-	[dF release];
 	
 	NSSortDescriptor *descriptor = [[NSSortDescriptor alloc] initWithKey:@"self" ascending:YES];
 	NSArray *descriptors = [NSArray arrayWithObject: descriptor];
 	[descriptor release];
 	
-	self.sortedDocs = [[NSArray alloc] init];
-	self.sortedDocs = [dates sortedArrayUsingDescriptors:descriptors];
-	self.dateDocs = [[NSDictionary alloc] initWithDictionary:dictionary.copy];
+	self.days = (NSMutableArray *)[self.days sortedArrayUsingDescriptors:descriptors];
 	
-	[dictionary release];
-	[dates release];
+	[self sortToDos];
 }
 
 - (void)setupFirstTimelineFromArray:(NSArray *)array
@@ -553,12 +585,23 @@
 		UILabel *days = [arrayOfDays objectAtIndex:i];
 		UIImageView *dotImage = [arrayOfDots objectAtIndex:i];
 		
+		/*
 		NSDictionary *todo = [self.dateDocs objectForKey:[self.sortedDocs objectAtIndex:i]];
 		label.text = [todo objectForKey:@"name"];
 		
 		NSDate *date = [dF dateFromString:[todo objectForKey:@"expirationDate"]];
 		NSTimeInterval interval = [date timeIntervalSinceNow];
 		days.text = [NSString stringWithFormat:@"%d", (int)interval/86400];
+		if (days.text.intValue > 10) {
+			dotImage.image = [UIImage imageNamed:@"base_green@2x.png"];
+		} else {
+			dotImage.image = [UIImage imageNamed:@"base@2x.png"];
+		}
+		 */
+		
+		label.text = [self.sortedDocs objectAtIndex:i];
+		days.text = [self.days objectAtIndex:i];
+		
 		if (days.text.intValue > 10) {
 			dotImage.image = [UIImage imageNamed:@"base_green@2x.png"];
 		} else {
@@ -616,7 +659,6 @@
 	
 	
 	[UIView commitAnimations];
-	
 	*/
 		
 	if (self.showingCarModel) {
@@ -785,6 +827,8 @@
 	[self.dateDocs release], self.dateDocs = nil;
 //	[self.sortedDocs release], self.sortedDocs = nil;
 	[self.connectingTimer release], self.connectingTimer = nil;
+	[self.days release], self.days = nil;
+	[self.sortedDocs release], self.sortedDocs = nil;
 	
 	[self.ownerName release], self.ownerName = nil;
 	[self.fFirstAddressLabel release], self.fFirstAddressLabel = nil;
@@ -821,6 +865,8 @@
 	[self.geocoder release], self.geocoder = nil;
 	[self.dateDocs release], self.dateDocs = nil;
 	[self.connectingTimer release], self.connectingTimer = nil;
+	[self.days release], self.days = nil;
+	[self.sortedDocs release], self.sortedDocs = nil;
 	
 	[self.ownerName release], self.ownerName = nil;
 	[self.fFirstAddressLabel release], self.fFirstAddressLabel = nil;

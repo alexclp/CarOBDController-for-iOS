@@ -839,6 +839,7 @@ static CarInfoDatabase *database;
 		}
 		sqlite3_close(database);
 	}
+	NSLog(@"array = %@", arrayToAdd);
 	return arrayToAdd.copy;
 }
 
