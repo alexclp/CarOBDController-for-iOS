@@ -200,7 +200,9 @@
     NSLog(@"Old location: %f, %f",
           self.lastLocation.coordinate.latitude,
           self.lastLocation.coordinate.longitude);
-	self.carData[4] = [NSString stringWithFormat:@"%f", self.lastLocation.speed * 18/5];
+	if (self.lastLocation.speed * 18/5 > 0 || self.lastLocation.speed * 18/5 < 420) {
+		self.carData[4] = [NSString stringWithFormat:@"%f", self.lastLocation.speed * 18/5];
+	}
 	self.carData[3] = [NSString stringWithFormat:@"%f", self.lastLocation.coordinate.latitude];
 	self.carData[2] = [NSString stringWithFormat:@"%f", self.lastLocation.coordinate.longitude];
 }
