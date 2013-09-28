@@ -486,10 +486,13 @@
 		self.connected = NO;
 		self.connectionStatusImage.image = [UIImage imageNamed:@"Connection-OFF.png"];
 		
-		self.skillLabel.hidden = NO;
 		self.scoreLabel.hidden = NO;
 		self.skillLevel.hidden = NO;
-		self.skillTitleLabel.hidden = NO;
+		
+		if (!self.showingCarModel) {
+			self.skillLabel.hidden = NO;
+			self.skillTitleLabel.hidden = NO;
+		}
 		
 		self.compassBackground.hidden = YES;
 		
@@ -710,6 +713,9 @@
 		}
 		self.skillTitleLabel.text = @"CAR";
 		self.skillLabel.text = toShow;
+		
+		self.skillTitleLabel.hidden = NO;
+		self.skillLabel.hidden = NO;
 	}
 }
 

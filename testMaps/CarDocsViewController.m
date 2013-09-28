@@ -346,7 +346,7 @@
 	[self.tableView release], self.tableView = nil;
 	[self.toDoRaw release], self.toDoRaw = nil;
 	[self.toDosByDates release], self.toDosByDates = nil;
-	[self.toDosByTitles release], self.toDosByTitles = nil;
+//	[self.toDosByTitles release], self.toDosByTitles = nil;
 	[self.buttonData release], self.buttonData = nil;
 	[self.buttons release], self.buttons = nil;
 	
@@ -361,7 +361,7 @@
 	[self.tableView release], self.tableView = nil;
 	[self.toDoRaw release], self.toDoRaw = nil;
 	[self.toDosByDates release], self.toDosByDates = nil;
-	[self.toDosByTitles release], self.toDosByTitles = nil;
+//	[self.toDosByTitles release], self.toDosByTitles = nil;
 	[self.buttonData release], self.buttonData = nil;
 	[self.buttons release], self.buttons = nil;
 	
