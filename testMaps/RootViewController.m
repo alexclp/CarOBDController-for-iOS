@@ -486,24 +486,6 @@
 		self.connected = NO;
 		self.connectionStatusImage.image = [UIImage imageNamed:@"Connection-OFF.png"];
 		
-		self.scoreLabel.hidden = NO;
-		self.skillLevel.hidden = NO;
-		
-		if (!self.showingCarModel) {
-			self.skillLabel.hidden = NO;
-			self.skillTitleLabel.hidden = NO;
-		}
-		
-		self.compassBackground.hidden = YES;
-		
-		self.showingHistory = NO;
-		
-		self.kmMonitoredTitleLabel.hidden = YES;
-		self.kmMonitoredLabel.hidden = YES;
-		self.speedTitleLabel.hidden = YES;
-		self.speedLabel.hidden = YES;
-		self.skillLevel.hidden = NO;
-		self.scoreLabel.hidden = NO;
 	}
 }
 
@@ -787,10 +769,26 @@
 		[[NSNotificationCenter defaultCenter] postNotificationName:@"MonitorWithoutDevice" object:nil];
 		self.connectionStatusImage.image = [UIImage imageNamed:@"Connection-ON"];
 		self.connected = YES;
-		self.skillLabel.hidden = YES;
-		self.scoreLabel.hidden = YES;
-		self.skillLevel.hidden = YES;
-		self.skillTitleLabel.hidden = YES;
+		
+		self.showingCarModel = YES;
+		
+		self.carBackground.hidden = NO;
+		
+		Car *currentCar = [[CarInfoDatabase database] getCurrentCar];
+		
+		NSString *toShow = nil;
+		if ([currentCar.makeName isEqualToString:@"(null)"] && [currentCar.modelName isEqualToString:@"(null)"]) {
+			toShow = @"N/A";
+		} else if ([currentCar.modelName isEqualToString:@"(null)"]) {
+			toShow = [NSString stringWithFormat:@"%@", currentCar.makeName];
+		} else {
+			toShow = [NSString stringWithFormat:@"%@ %@", currentCar.makeName, currentCar.modelName];
+		}
+		self.skillTitleLabel.text = @"CAR";
+		self.skillLabel.text = toShow;
+		
+		self.skillTitleLabel.hidden = NO;
+		self.skillLabel.hidden = NO;
 		
 		self.kmMonitoredLabel.text = [self computeKmMonitored];
 		self.kmMonitoredTitleLabel.hidden = NO;
