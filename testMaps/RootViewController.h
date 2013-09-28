@@ -54,6 +54,9 @@
 
 @property (retain, nonatomic) IBOutlet UIView *userInfoView;
 
+@property (retain, nonatomic) IBOutlet UIImageView *compassBackground;
+@property (retain, nonatomic) IBOutlet UIImageView *carBackground;
+
 @property (retain, nonatomic) IBOutlet UILabel *parkingLabel;
 
 @property (retain, nonatomic) IBOutlet STKSpinnerView *skillLevel;

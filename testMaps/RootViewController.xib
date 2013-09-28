@@ -7,6 +7,8 @@
     <objects>
         <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner" customClass="RootViewController">
             <connections>
+                <outlet property="carBackground" destination="zbu-7S-u2W" id="1rz-Hb-26H"/>
+                <outlet property="compassBackground" destination="J7C-ER-H6K" id="8ed-iW-mcJ"/>
                 <outlet property="connectionButton" destination="4018" id="5Uo-fw-erW"/>
                 <outlet property="connectionStatusImage" destination="3792" id="4471"/>
                 <outlet property="dotRow1" destination="2562" id="2781"/>
@@ -52,7 +54,7 @@
                     <rect key="frame" x="5" y="5" width="152" height="159"/>
                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                     <subviews>
-                        <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="BGLeft.png" translatesAutoresizingMaskIntoConstraints="NO" id="J7C-ER-H6K">
+                        <imageView hidden="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="BGLeft.png" translatesAutoresizingMaskIntoConstraints="NO" id="J7C-ER-H6K">
                             <rect key="frame" x="-1" y="27" width="153" height="104"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                         </imageView>
@@ -124,7 +126,7 @@
                     <rect key="frame" x="163" y="5" width="152" height="159"/>
                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                     <subviews>
-                        <imageView userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="BGRight.png" translatesAutoresizingMaskIntoConstraints="NO" id="zbu-7S-u2W">
+                        <imageView hidden="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="BGRight.png" translatesAutoresizingMaskIntoConstraints="NO" id="zbu-7S-u2W">
                             <rect key="frame" x="-1" y="28" width="153" height="104"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                         </imageView>
@@ -808,7 +810,6 @@
         <image name="Find-My-Car.png" width="153" height="30"/>
         <image name="SettingsNewFlat.png" width="304" height="72"/>
         <image name="Time-Tracker-&amp;-Parking.png" width="153" height="69"/>
-        <image name="Timeline-2.png" width="625" height="192"/>
         <image name="Timeline-2.png" width="625" height="192"/>
         <image name="To-Do-Background" width="304" height="191"/>
     </resources>

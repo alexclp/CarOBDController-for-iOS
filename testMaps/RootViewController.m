@@ -663,6 +663,7 @@
 		
 	if (self.showingCarModel) {
 		self.showingCarModel = NO;
+		self.carBackground.hidden = YES;
 		self.skillTitleLabel.text = @"SKILL";
 		NSString *score = [[CarInfoDatabase database] getCurrentScore];
 		
@@ -686,6 +687,9 @@
 	} else {
 		
 		self.showingCarModel = YES;
+		
+		self.carBackground.hidden = NO;
+		
 		Car *currentCar = [[CarInfoDatabase database] getCurrentCar];
 		
 		NSString *toShow = nil;
@@ -704,6 +708,8 @@
 - (IBAction)flipDataHistory:(UIButton *)button
 {
 	if (self.showingHistory) {
+		self.compassBackground.hidden = YES;
+		
 		self.showingHistory = NO;
 		
 		self.kmMonitoredTitleLabel.hidden = YES;
@@ -714,6 +720,8 @@
 		self.scoreLabel.hidden = NO;
 	} else {
 		self.showingHistory = YES;
+		
+		self.compassBackground.hidden = NO;
 		
 		self.skillLevel.hidden = YES;
 		self.scoreLabel.hidden = YES;

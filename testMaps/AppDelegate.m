@@ -32,6 +32,10 @@
 	
 	[IQKeyBoardManager installKeyboardManager];
 	
+//	if ([[[UIDevice currentDevice] systemVersion] doubleValue] >= 7.0) {
+//		[[UIApplication sharedApplication] setStatusBarHidden:YES];
+//	}
+	
 	UILocalNotification *aNotification = [launchOptions objectForKey: UIApplicationLaunchOptionsLocalNotificationKey];
 	
     if (aNotification) {
