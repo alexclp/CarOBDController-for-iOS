@@ -491,8 +491,16 @@
 		self.skillLevel.hidden = NO;
 		self.skillTitleLabel.hidden = NO;
 		
+		self.compassBackground.hidden = YES;
+		
+		self.showingHistory = NO;
+		
 		self.kmMonitoredTitleLabel.hidden = YES;
 		self.kmMonitoredLabel.hidden = YES;
+		self.speedTitleLabel.hidden = YES;
+		self.speedLabel.hidden = YES;
+		self.skillLevel.hidden = NO;
+		self.scoreLabel.hidden = NO;
 	}
 }
 
