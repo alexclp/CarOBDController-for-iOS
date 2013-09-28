@@ -285,26 +285,22 @@
 	
 	if (index == 0) {
 		AddToDoViewController *vc = [[AddToDoViewController alloc] init];
-//		vc.formData = [[NSMutableDictionary alloc] initWithDictionary:[self.toDosByTitles objectForKey:[self.toDosByDates objectForKey:[self.dates objectAtIndex:indexPath.row]]]];
-		NSLog(@"title = %@", [self.toDosByTitles objectForKey:@"sss"]);
 		vc.formData = [[NSMutableDictionary alloc] initWithDictionary:[self.toDosByTitles objectForKey:[self.sortedToDos objectAtIndex:indexPath.row]]];
-		NSLog(@"form = %@", vc.formData);
 		[self.navigationController pushViewController:vc animated:YES];
 		[vc release];
 	} else if (index == 1) {
-		[self snoozeToDo:[self.toDosByTitles objectForKey:[self.toDosByDates objectForKey:[self.dates objectAtIndex:indexPath.row]]]];
+		[self snoozeToDo:[self.toDosByTitles objectForKey:[self.sortedToDos objectAtIndex:indexPath.row]]];
 		[self getDataFromDatabase];
 		[self.tableView reloadData];
 	} else {
 		[self cancelNotificationFromIndexPath:indexPath];
-		[[CarInfoDatabase database] deleteToDoWithData:[self.toDosByTitles objectForKey:[self.toDosByDates objectForKey:[self.dates objectAtIndex:indexPath.row]]]];
+		[[CarInfoDatabase database] deleteToDoWithData:[self.toDosByTitles objectForKey:[self.sortedToDos objectAtIndex:indexPath.row]]];
 		[self getDataFromDatabase];
 		[self.tableView reloadData];
 	}
 	
 	[self removeSideSwipeView:YES];
 }
-
 
 #pragma mark View Lifecycle
 
