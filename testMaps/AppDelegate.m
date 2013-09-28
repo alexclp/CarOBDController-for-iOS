@@ -80,7 +80,7 @@
 //			[settings release];
 			[loading release];
 		}
-		
+		self.window.rootViewController = navCon;
 		[self.window addSubview:navCon.view];
     }
 	

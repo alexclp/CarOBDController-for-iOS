@@ -11,6 +11,7 @@
 #import "SettingsViewController.h"
 #import "CarInfoDatabase.h"
 #import "RootViewController.h"
+#import "IQKeyBoardManager.h"
 
 #define IS_IPHONE_5 ( fabs( ( double )[ [ UIScreen mainScreen ] bounds ].size.height - ( double )568 ) < DBL_EPSILON )
 
