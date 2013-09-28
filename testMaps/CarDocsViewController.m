@@ -126,7 +126,8 @@
 	}
 	
 	self.toDosByTitles = temp;
-//	NSLog(@"sorted 2 = %@", self.sortedToDos);
+	NSLog(@"sorted 2 = %@", self.sortedToDos);
+	NSLog(@"days = %@", self.dates);
 }
 
 - (void)getDataFromDatabase
@@ -152,11 +153,18 @@
 		[self.toDosByTitles setObject:@{@"description": description, @"date": expirationDate, @"name": title, @"rowID": rowID, @"days": days} forKey:title];
 	}
 	
-	NSSortDescriptor *descriptor = [[NSSortDescriptor alloc] initWithKey:@"self" ascending:YES];
-	NSArray *descriptors = [NSArray arrayWithObject: descriptor];
-	[descriptor release];
+	NSMutableArray *tempArray = [NSMutableArray array];
+	for (NSString *day in self.dates) {
+		[tempArray addObject:[NSNumber numberWithDouble:day.doubleValue]];
+	}
+
+	NSSortDescriptor *lowestToHighest = [NSSortDescriptor sortDescriptorWithKey:@"self" ascending:YES];
+	tempArray = (NSMutableArray *)[tempArray sortedArrayUsingDescriptors:[NSArray arrayWithObject:lowestToHighest]];
 	
-	self.dates = (NSMutableArray *)[self.dates sortedArrayUsingDescriptors:descriptors];
+	[self.dates removeAllObjects];
+	for (NSNumber *days in tempArray) {
+		[self.dates addObject:[NSString stringWithFormat:@"%@", days]];
+	}
 	
 	[self sortToDos];
 }

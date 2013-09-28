@@ -139,11 +139,19 @@
 		[self.toDosByTitles setObject:@{@"date": expirationDate, @"name": title, @"days": days} forKey:title];
 	}
 	
-	NSSortDescriptor *descriptor = [[NSSortDescriptor alloc] initWithKey:@"self" ascending:YES];
-	NSArray *descriptors = [NSArray arrayWithObject: descriptor];
-	[descriptor release];
+	NSMutableArray *tempArray = [NSMutableArray array];
+	for (NSString *day in self.days) {
+		[tempArray addObject:[NSNumber numberWithDouble:day.doubleValue]];
+	}
 	
-	self.days = (NSMutableArray *)[self.days sortedArrayUsingDescriptors:descriptors];
+	NSSortDescriptor *lowestToHighest = [NSSortDescriptor sortDescriptorWithKey:@"self" ascending:YES];
+	tempArray = (NSMutableArray *)[tempArray sortedArrayUsingDescriptors:[NSArray arrayWithObject:lowestToHighest]];
+	
+	[self.days removeAllObjects];
+	for (NSNumber *day in tempArray) {
+		[self.days addObject:[NSString stringWithFormat:@"%@", day]];
+	}
+
 	
 	[self sortToDos];
 }
