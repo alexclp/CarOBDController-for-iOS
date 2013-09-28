@@ -868,7 +868,8 @@ static CarInfoDatabase *database;
 		}
 		sqlite3_close(database);
 	}
-	return [toAdd allObjects];
+	NSArray *temp = [[toAdd allObjects] sortedArrayUsingSelector:@selector(localizedCaseInsensitiveCompare:)];
+	return temp;
 }
 
 - (NSArray *)getCarModelsForMake:(NSString *)make
