@@ -44,6 +44,10 @@ static IQKeyBoardManager *kbManager;
             [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(textViewDidBeginEditing:) name:UITextViewTextDidBeginEditingNotification object:nil];
             [[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(textViewdDidEndEditing:) name:UITextViewTextDidEndEditingNotification object:nil];
             animationDuration = 0.25;
+			
+//			NSLog(@"lala");
+			
+			[[NSNotificationCenter defaultCenter] postNotificationName:@"KeyboardInstalled" object:nil];
         });
     }
     return self;

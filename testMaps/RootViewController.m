@@ -716,6 +716,27 @@
 - (IBAction)flipDataHistory:(UIButton *)button
 {
 	if (self.showingHistory) {
+		
+		NSString *score = [[CarInfoDatabase database] getCurrentScore];
+		
+		self.skillLevel.progress = score.doubleValue / 100;
+		self.skillLevel.color = [UIColor colorWithRed:20/255.0 green:185/255.0 blue:214/255.0 alpha:1.0];
+		self.scoreLabel.text = [NSString stringWithFormat:@"%@", score];
+		self.scoreLabel.text = [self.scoreLabel.text stringByAppendingString:@"%"];
+		
+		if (score.intValue <= 50) {
+			self.skillLabel.text = @"Beginner";
+		} else if (score.intValue <= 70) {
+			self.skillLabel.text = @"Intermidiate";
+		} else {
+			self.skillLabel.text = @"Advanced";
+		}
+		
+		if (score.intValue <= 0) {
+			self.scoreLabel.text = @"N/A";
+			self.skillLabel.text = @"N/A";
+		}
+	
 		self.compassBackground.hidden = YES;
 		
 		self.showingHistory = NO;
@@ -789,6 +810,7 @@
 	NSString *imagePath = [[NSBundle mainBundle] pathForResource:@"Evoque-Background@2x" ofType:@"png"];
 	self.view.backgroundColor = [UIColor colorWithPatternImage:[UIImage imageWithContentsOfFile:imagePath]];
 		
+	/*
 	NSString *score = [[CarInfoDatabase database] getCurrentScore];
 
 	self.skillLevel.progress = score.doubleValue / 100;
@@ -813,6 +835,38 @@
 	
 	Car *currentCar = [[CarInfoDatabase database] getCurrentCar];
 	self.ownerName.text = currentCar.ownerName;
+	*/
+	
+	self.carBackground.hidden = NO;
+	
+	Car *currentCar = [[CarInfoDatabase database] getCurrentCar];
+	
+	NSString *toShow = nil;
+	if ([currentCar.makeName isEqualToString:@"(null)"] && [currentCar.modelName isEqualToString:@"(null)"]) {
+		toShow = @"N/A";
+	} else if ([currentCar.modelName isEqualToString:@"(null)"]) {
+		toShow = [NSString stringWithFormat:@"%@", currentCar.makeName];
+	} else {
+		toShow = [NSString stringWithFormat:@"%@ %@", currentCar.makeName, currentCar.modelName];
+	}
+	self.skillTitleLabel.text = @"CAR";
+	self.skillLabel.text = toShow;
+	
+	self.showingHistory = YES;
+	self.showingCarModel = YES;
+	
+	self.compassBackground.hidden = NO;
+	
+	self.skillLevel.hidden = YES;
+	self.scoreLabel.hidden = YES;
+	
+	self.kmMonitoredLabel.text = [self computeKmMonitored];
+	self.kmMonitoredTitleLabel.hidden = NO;
+	self.kmMonitoredLabel.hidden = NO;
+	
+	self.speedTitleLabel.hidden = NO;
+	self.speedLabel.hidden = NO;
+	self.speedLabel.text = [self computeAverageSpeed];
 }
 
 - (void)viewWillAppear:(BOOL)animated

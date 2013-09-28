@@ -10,10 +10,14 @@
 #import "SVProgressHUD.h"
 #import "SettingsViewController.h"
 #import "CarInfoDatabase.h"
+#import "RootViewController.h"
 
 #define IS_IPHONE_5 ( fabs( ( double )[ [ UIScreen mainScreen ] bounds ].size.height - ( double )568 ) < DBL_EPSILON )
 
 @interface LoadingScreenViewController ()
+
+@property (assign, nonatomic) BOOL finishedCreatingDatabase;
+@property (assign, nonatomic) BOOL finishedCreatingKeyboardTools;
 
 @end
 
@@ -30,19 +34,33 @@
 
 - (void)databaseCreated
 {
-	[SVProgressHUD dismiss];
-	
-	if (IS_IPHONE_5) {
-		SettingsViewController *settings = [[SettingsViewController alloc] initWithNibName:@"SettingsViewController" bundle:nil];
-		settings.initialSetup = YES;
-		[self.navigationController pushViewController:settings animated:NO];
-		[settings release];
-	} else {
-		SettingsViewController *settings = [[SettingsViewController alloc] initWithNibName:@"SettingsViewController@3.5" bundle:nil];
-		settings.initialSetup = YES;
-		[self.navigationController pushViewController:settings animated:NO];
-		[settings release];
-	}
+	self.finishedCreatingDatabase = YES;
+	[self pushSettings];
+}
+
+- (void)keyboardToolsCreated
+{
+	self.finishedCreatingKeyboardTools = YES;
+	[self pushSettings];
+}
+
+- (void)pushSettings
+{
+//	if (self.finishedCreatingKeyboardTools && self.finishedCreatingDatabase) {
+		[SVProgressHUD dismiss];
+		
+		if (IS_IPHONE_5) {
+			SettingsViewController *settings = [[SettingsViewController alloc] initWithNibName:@"SettingsViewController" bundle:nil];
+			settings.initialSetup = YES;
+			[self.navigationController pushViewController:settings animated:NO];
+			[settings release];
+		} else {
+			SettingsViewController *settings = [[SettingsViewController alloc] initWithNibName:@"SettingsViewController@3.5" bundle:nil];
+			settings.initialSetup = YES;
+			[self.navigationController pushViewController:settings animated:NO];
+			[settings release];
+		}
+//	}
 }
 
 - (void)checkForDatabase
@@ -60,6 +78,7 @@
 	[[NSNotificationCenter defaultCenter] postNotificationName:@"StopScan" object:nil];
 	
 	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(databaseCreated) name:@"DatabaseWasCreated" object:nil];
+	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(keyboardToolsCreated) name:@"KeyboardInstalled" object:nil];
 	[self.navigationController setNavigationBarHidden:YES];
 	
 	[self performSelectorInBackground:@selector(checkForDatabase) withObject:nil];
