@@ -215,8 +215,8 @@ static CarInfoDatabase *database;
 	NSLog(@"path = %s", dbPath);
 
 	if (sqlite3_open(dbPath, &database) == SQLITE_OK) {
-//		NSString *insertSQL = [NSString stringWithFormat:@"INSERT INTO CarPark (carID, date, lng, lat, address) VALUES (\"%@\", \"%@\", \"%@\", \"%@\", \"%@\")", [data objectForKey:@"carID"] , [data objectForKey:@"date"], [data objectForKey:@"longitude"], [data objectForKey:@"latitude"], [data objectForKey:@"address"]];
-		NSString *insertSQL = [NSString stringWithFormat:@"INSERT INTO CarPark (carID, date, lng, lat) VALUES (\"%@\", \"%@\", \"%@\", \"%@\")", [data objectForKey:@"carID"] , [data objectForKey:@"date"], [data objectForKey:@"longitude"], [data objectForKey:@"latitude"]];
+		NSString *insertSQL = [NSString stringWithFormat:@"INSERT INTO CarPark (carID, date, lng, lat, address) VALUES (\"%@\", \"%@\", \"%@\", \"%@\", \"%@\")", [data objectForKey:@"carID"] , [data objectForKey:@"date"], [data objectForKey:@"longitude"], [data objectForKey:@"latitude"], [data objectForKey:@"address"]];
+//		NSString *insertSQL = [NSString stringWithFormat:@"INSERT INTO CarPark (carID, date, lng, lat) VALUES (\"%@\", \"%@\", \"%@\", \"%@\")", [data objectForKey:@"carID"] , [data objectForKey:@"date"], [data objectForKey:@"longitude"], [data objectForKey:@"latitude"]];
 		const char *insert_stmt = [insertSQL UTF8String];
 		NSLog(@"insert = %s", insert_stmt);
 		

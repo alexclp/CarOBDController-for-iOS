@@ -18,7 +18,7 @@
 
 @end
 
-@interface FindMyCarViewController : UIViewController
+@interface FindMyCarViewController : UIViewController <MKMapViewDelegate>
 
 @property (retain, nonatomic) NSDictionary *coordinates;
 @property (retain, nonatomic) CLLocationManager *locationManager;

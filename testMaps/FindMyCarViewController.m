@@ -106,6 +106,8 @@
 			self.parkingPlacemark = [placemarks lastObject];
 			[dictionary setObject:[NSString stringWithFormat:@"%@ %@", self.parkingPlacemark.subThoroughfare, self.parkingPlacemark.thoroughfare] forKey:@"address"];
 			
+			NSLog(@"address = %@", [dictionary objectForKey:@"address"]);
+			
 			//	Writing to database next
 			[[CarInfoDatabase database] insertParkingSpotWithData:dictionary];
 			[dictionary release];
@@ -127,6 +129,13 @@
 - (void)showAnnotationOnScreen
 {
 	self.coordinates = [[NSDictionary alloc] initWithDictionary:[[CarInfoDatabase database] getParkingSpot]];
+	
+	NSLog(@"coord = %@", self.coordinates);
+	
+	if (self.coordinates.count == 0) {
+		self.mapView.showsUserLocation = YES;
+		return;
+	}
 	
 	CLLocationCoordinate2D zoomLocation;
 	zoomLocation.latitude = [[self.coordinates objectForKey:@"latitude"] doubleValue];
@@ -151,6 +160,16 @@
 	[self.view setNeedsDisplay];
 }
 
+-(void)mapView:(MKMapView *)mapView didUpdateUserLocation:(MKUserLocation *)userLocation
+{
+    MKCoordinateRegion mapRegion;
+    mapRegion.center = self.mapView.userLocation.coordinate;
+    mapRegion.span.latitudeDelta = 0.2;
+    mapRegion.span.longitudeDelta = 0.2;
+	
+    [self.mapView setRegion:mapRegion animated: YES];
+}
+
 #pragma mark View Lifecycle
 
 - (void)viewDidLoad
@@ -158,12 +177,13 @@
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
 	
+	self.mapView.delegate = self;
+	
 	self.locationManager = [[CLLocationManager alloc] init];
 	self.locationManager.distanceFilter = kCLDistanceFilterNone; // whenever we move
     self.locationManager.desiredAccuracy = kCLLocationAccuracyBest; // 100 m
     [self.locationManager startUpdatingLocation];
 
-	
 	[self showAnnotationOnScreen];
 }
 
