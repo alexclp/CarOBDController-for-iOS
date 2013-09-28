@@ -155,6 +155,10 @@
 		FA9633411779DFC600849035 /* SubclassSessionCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA9633401779DFC600849035 /* SubclassSessionCell.xib */; };
 		FAA5077D179D5F760019330F /* To-Do-Background in Resources */ = {isa = PBXBuildFile; fileRef = FAA5077C179D5F760019330F /* To-Do-Background */; };
 		FAA50780179D67800019330F /* CarDocument.m in Sources */ = {isa = PBXBuildFile; fileRef = FAA5077F179D67800019330F /* CarDocument.m */; };
+		FAD1870017F6C15E0051CCED /* BGLeft.png in Resources */ = {isa = PBXBuildFile; fileRef = FAD186FC17F6C15E0051CCED /* BGLeft.png */; };
+		FAD1870117F6C15E0051CCED /* BGLeft@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FAD186FD17F6C15E0051CCED /* BGLeft@2x.png */; };
+		FAD1870217F6C15E0051CCED /* BGRight.png in Resources */ = {isa = PBXBuildFile; fileRef = FAD186FE17F6C15E0051CCED /* BGRight.png */; };
+		FAD1870317F6C15E0051CCED /* BGRight@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FAD186FF17F6C15E0051CCED /* BGRight@2x.png */; };
 		FAE083EB179579CE00B321FB /* STKSpinnerView.m in Sources */ = {isa = PBXBuildFile; fileRef = FAE083EA179579CE00B321FB /* STKSpinnerView.m */; };
 /* End PBXBuildFile section */
 
@@ -356,6 +360,10 @@
 		FAA5077C179D5F760019330F /* To-Do-Background */ = {isa = PBXFileReference; lastKnownFileType = file; path = "To-Do-Background"; sourceTree = SOURCE_ROOT; };
 		FAA5077E179D67800019330F /* CarDocument.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CarDocument.h; sourceTree = "<group>"; };
 		FAA5077F179D67800019330F /* CarDocument.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CarDocument.m; sourceTree = "<group>"; };
+		FAD186FC17F6C15E0051CCED /* BGLeft.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = BGLeft.png; sourceTree = "<group>"; };
+		FAD186FD17F6C15E0051CCED /* BGLeft@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "BGLeft@2x.png"; sourceTree = "<group>"; };
+		FAD186FE17F6C15E0051CCED /* BGRight.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = BGRight.png; sourceTree = "<group>"; };
+		FAD186FF17F6C15E0051CCED /* BGRight@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "BGRight@2x.png"; sourceTree = "<group>"; };
 		FAE083E9179579CE00B321FB /* STKSpinnerView.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = STKSpinnerView.h; sourceTree = "<group>"; };
 		FAE083EA179579CE00B321FB /* STKSpinnerView.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = STKSpinnerView.m; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -388,6 +396,10 @@
 				FA09EA7B17A0858D0042878C /* Docs Design */,
 				FA45EDC417B052E1003E62BB /* To-Do.png */,
 				FA45EDC517B052E1003E62BB /* To-Do@2x.png */,
+				FAD186FC17F6C15E0051CCED /* BGLeft.png */,
+				FAD186FD17F6C15E0051CCED /* BGLeft@2x.png */,
+				FAD186FE17F6C15E0051CCED /* BGRight.png */,
+				FAD186FF17F6C15E0051CCED /* BGRight@2x.png */,
 				FA8F7B9F17BA3B0900D36D0A /* Add-To-Do.png */,
 				FA45EDC017B051A9003E62BB /* Description.png */,
 				FA45EDC117B051A9003E62BB /* Description@2x.png */,
@@ -857,6 +869,7 @@
 				FA07A86D179CB43000E81A39 /* Header-BG@2x.png in Resources */,
 				FA07A871179CB43000E81A39 /* line.png in Resources */,
 				FA07A872179CB43000E81A39 /* line@2x.png in Resources */,
+				FAD1870217F6C15E0051CCED /* BGRight.png in Resources */,
 				FA07A873179CB43000E81A39 /* Time-Tracker-&-Parking.png in Resources */,
 				FA07A874179CB43000E81A39 /* Time-Tracker-&-Parking@2x.png in Resources */,
 				FA07A875179CB43000E81A39 /* Timeline.png in Resources */,
@@ -867,6 +880,7 @@
 				FA09EA9217A1D99F0042878C /* Action-Tab@2x.png in Resources */,
 				FA09EA9317A1D99F0042878C /* BG-To-Do-Green-Big.png in Resources */,
 				FA09EA9417A1D99F0042878C /* BG-To-Do-Green-Big@2x.png in Resources */,
+				FAD1870317F6C15E0051CCED /* BGRight@2x.png in Resources */,
 				FA09EA9517A1D99F0042878C /* base-Green.png in Resources */,
 				FA09EA9617A1D99F0042878C /* base-Green@2x.png in Resources */,
 				FA09EA9717A1D99F0042878C /* BG-To-Do-Big.png in Resources */,
@@ -897,6 +911,7 @@
 				FA45EDBF17B05185003E62BB /* Due-Date@2x.png in Resources */,
 				FA45EDC217B051A9003E62BB /* Description.png in Resources */,
 				FA45EDC317B051A9003E62BB /* Description@2x.png in Resources */,
+				FAD1870017F6C15E0051CCED /* BGLeft.png in Resources */,
 				FA45EDC617B052E1003E62BB /* To-Do.png in Resources */,
 				FA45EDC717B052E1003E62BB /* To-Do@2x.png in Resources */,
 				FA45EDC917B14094003E62BB /* Park-Get-Directions.png in Resources */,
@@ -911,6 +926,7 @@
 				FA8F7BA017BA3B0900D36D0A /* Add-To-Do.png in Resources */,
 				FA75778117BACBDA00083A06 /* CarDocsViewController@3.5.xib in Resources */,
 				FA2CE4E817BF9F1200D834D0 /* SVProgressHUD.bundle in Resources */,
+				FAD1870117F6C15E0051CCED /* BGLeft@2x.png in Resources */,
 				FA2CE4EB17BFAA0B00D834D0 /* db.txt in Resources */,
 				FA4512E117C22776003A9EF4 /* icon.png in Resources */,
 				FA4512E317C22778003A9EF4 /* icon@2x.png in Resources */,
