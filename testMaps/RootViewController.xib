@@ -54,8 +54,8 @@
                     <rect key="frame" x="5" y="5" width="152" height="159"/>
                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                     <subviews>
-                        <imageView hidden="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="BGLeft.png" translatesAutoresizingMaskIntoConstraints="NO" id="J7C-ER-H6K">
-                            <rect key="frame" x="-1" y="27" width="153" height="104"/>
+                        <imageView hidden="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="compass.png" translatesAutoresizingMaskIntoConstraints="NO" id="J7C-ER-H6K">
+                            <rect key="frame" x="-1" y="15" width="153" height="124"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                         </imageView>
                         <label hidden="YES" opaque="NO" clipsSubviews="YES" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="KM MONITORED" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Myj-1R-olU">
@@ -126,7 +126,7 @@
                     <rect key="frame" x="163" y="5" width="152" height="159"/>
                     <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                     <subviews>
-                        <imageView hidden="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="BGRight.png" translatesAutoresizingMaskIntoConstraints="NO" id="zbu-7S-u2W">
+                        <imageView hidden="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="car.png" translatesAutoresizingMaskIntoConstraints="NO" id="zbu-7S-u2W">
                             <rect key="frame" x="-1" y="28" width="153" height="104"/>
                             <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                         </imageView>
@@ -803,14 +803,15 @@
         </view>
     </objects>
     <resources>
-        <image name="BGLeft.png" width="153" height="104"/>
-        <image name="BGRight.png" width="153" height="105"/>
         <image name="Connection-OFF.png" width="307" height="73"/>
         <image name="Error-Code.png" width="312" height="64"/>
         <image name="Find-My-Car.png" width="153" height="30"/>
         <image name="SettingsNewFlat.png" width="304" height="72"/>
         <image name="Time-Tracker-&amp;-Parking.png" width="153" height="69"/>
         <image name="Timeline-2.png" width="625" height="192"/>
+        <image name="Timeline-2.png" width="625" height="192"/>
         <image name="To-Do-Background" width="304" height="191"/>
+        <image name="car.png" width="275" height="163"/>
+        <image name="compass.png" width="230" height="201"/>
     </resources>
 </document>

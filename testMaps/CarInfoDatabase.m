@@ -800,7 +800,13 @@ static CarInfoDatabase *database;
 		}
 		sqlite3_close(database);
 	}
+	if (rpmt.doubleValue == 0) {
+		return @"0";
+	}
 	double score = rpmo.doubleValue/rpmt.doubleValue*100;
+	if (isnan(score)) {
+		return @"0";
+	}
 	return [NSString stringWithFormat:@"%d", 100 - (int)score];
 }
 

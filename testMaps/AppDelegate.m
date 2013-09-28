@@ -32,10 +32,6 @@
 	
 	[IQKeyBoardManager installKeyboardManager];
 	
-//	if ([[[UIDevice currentDevice] systemVersion] doubleValue] >= 7.0) {
-//		[[UIApplication sharedApplication] setStatusBarHidden:YES];
-//	}
-	
 	UILocalNotification *aNotification = [launchOptions objectForKey: UIApplicationLaunchOptionsLocalNotificationKey];
 	
     if (aNotification) {
@@ -44,12 +40,11 @@
 		[[UIApplication sharedApplication] cancelLocalNotification:aNotification];
     }
 
-	
 	// Disable screen dimming and eventually locking the screen
 	
 	[[UIApplication sharedApplication] setIdleTimerDisabled:YES];
 	
-	[IQKeyBoardManager installKeyboardManager];
+//	[IQKeyBoardManager installKeyboardManager];
 	
 	// Checking if it's the first launch of app
 	

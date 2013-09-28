@@ -788,6 +788,8 @@
 	self.scoreLabel.text = [NSString stringWithFormat:@"%@", score];
 	self.scoreLabel.text = [self.scoreLabel.text stringByAppendingString:@"%"];
 	
+	NSLog(@"score = %d", score.intValue);
+	
 	if (score.intValue <= 50) {
 		self.skillLabel.text = @"Beginner";
 	} else if (score.intValue <= 70) {
