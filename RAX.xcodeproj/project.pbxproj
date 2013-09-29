@@ -50,6 +50,9 @@
 		FA0C0B9117A3EF38002295F8 /* SubclassToDoCell.m in Sources */ = {isa = PBXBuildFile; fileRef = FA0C0B9017A3EF38002295F8 /* SubclassToDoCell.m */; };
 		FA0C0B9317A3EFA9002295F8 /* SubclassToDoCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA0C0B9217A3EFA9002295F8 /* SubclassToDoCell.xib */; };
 		FA281DDF17F8B88E00448232 /* FindMyCarViewController@3.5.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA281DDE17F8B88E00448232 /* FindMyCarViewController@3.5.xib */; };
+		FA281DE717F8BD0C00448232 /* libTestFlight.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FA281DE117F8BD0C00448232 /* libTestFlight.a */; };
+		FA281DE817F8BD0C00448232 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = FA281DE217F8BD0C00448232 /* README.md */; };
+		FA281DE917F8BD0C00448232 /* release_notes.md in Resources */ = {isa = PBXBuildFile; fileRef = FA281DE317F8BD0C00448232 /* release_notes.md */; };
 		FA2C7223179DC62F00C30F6C /* base_green@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA2C7222179DC62E00C30F6C /* base_green@2x.png */; };
 		FA2CE4E817BF9F1200D834D0 /* SVProgressHUD.bundle in Resources */ = {isa = PBXBuildFile; fileRef = FA2CE4E517BF9F1200D834D0 /* SVProgressHUD.bundle */; };
 		FA2CE4E917BF9F1200D834D0 /* SVProgressHUD.m in Sources */ = {isa = PBXBuildFile; fileRef = FA2CE4E717BF9F1200D834D0 /* SVProgressHUD.m */; settings = {COMPILER_FLAGS = "-fobjc-arc"; }; };
@@ -213,6 +216,12 @@
 		FA0C0B9017A3EF38002295F8 /* SubclassToDoCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SubclassToDoCell.m; sourceTree = "<group>"; };
 		FA0C0B9217A3EFA9002295F8 /* SubclassToDoCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = SubclassToDoCell.xib; sourceTree = "<group>"; };
 		FA281DDE17F8B88E00448232 /* FindMyCarViewController@3.5.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = "FindMyCarViewController@3.5.xib"; sourceTree = "<group>"; };
+		FA281DE117F8BD0C00448232 /* libTestFlight.a */ = {isa = PBXFileReference; lastKnownFileType = archive.ar; path = libTestFlight.a; sourceTree = "<group>"; };
+		FA281DE217F8BD0C00448232 /* README.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = README.md; sourceTree = "<group>"; };
+		FA281DE317F8BD0C00448232 /* release_notes.md */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text; path = release_notes.md; sourceTree = "<group>"; };
+		FA281DE417F8BD0C00448232 /* TestFlight.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TestFlight.h; sourceTree = "<group>"; };
+		FA281DE517F8BD0C00448232 /* TestFlight+AsyncLogging.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "TestFlight+AsyncLogging.h"; sourceTree = "<group>"; };
+		FA281DE617F8BD0C00448232 /* TestFlight+ManualSessions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "TestFlight+ManualSessions.h"; sourceTree = "<group>"; };
 		FA2C7222179DC62E00C30F6C /* base_green@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "base_green@2x.png"; sourceTree = "<group>"; };
 		FA2CE4E517BF9F1200D834D0 /* SVProgressHUD.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; path = SVProgressHUD.bundle; sourceTree = "<group>"; };
 		FA2CE4E617BF9F1200D834D0 /* SVProgressHUD.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SVProgressHUD.h; sourceTree = "<group>"; };
@@ -382,6 +391,7 @@
 				FA456047178902720032C867 /* AddressBook.framework in Frameworks */,
 				FA4560451789026E0032C867 /* AddressBookUI.framework in Frameworks */,
 				FA55B1321775CED10019DF23 /* CFNetwork.framework in Frameworks */,
+				FA281DE717F8BD0C00448232 /* libTestFlight.a in Frameworks */,
 				FA55B1301775CECA0019DF23 /* QuartzCore.framework in Frameworks */,
 				FA55B12E1775CEBD0019DF23 /* ExternalAccessory.framework in Frameworks */,
 				FA55B0E11775BFB40019DF23 /* libsqlite3.dylib in Frameworks */,
@@ -495,6 +505,19 @@
 				FA0C0B9217A3EFA9002295F8 /* SubclassToDoCell.xib */,
 			);
 			name = "ToDo Cell";
+			sourceTree = "<group>";
+		};
+		FA281DE017F8BCFE00448232 /* TestFlightAppSDK */ = {
+			isa = PBXGroup;
+			children = (
+				FA281DE117F8BD0C00448232 /* libTestFlight.a */,
+				FA281DE217F8BD0C00448232 /* README.md */,
+				FA281DE317F8BD0C00448232 /* release_notes.md */,
+				FA281DE417F8BD0C00448232 /* TestFlight.h */,
+				FA281DE517F8BD0C00448232 /* TestFlight+AsyncLogging.h */,
+				FA281DE617F8BD0C00448232 /* TestFlight+ManualSessions.h */,
+			);
+			name = TestFlightAppSDK;
 			sourceTree = "<group>";
 		};
 		FA2CE4E417BF9EF200D834D0 /* SVProgressHud */ = {
@@ -757,6 +780,7 @@
 		FA9633391779DE2A00849035 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
+				FA281DE017F8BCFE00448232 /* TestFlightAppSDK */,
 				FA2CE4E417BF9EF200D834D0 /* SVProgressHud */,
 				FA45ED9217AFD915003E62BB /* iDev Recipes (Swiping) */,
 				FA849DA217A9388C0027BAE8 /* KeyboardManager */,
@@ -887,6 +911,7 @@
 				FA2C7223179DC62F00C30F6C /* base_green@2x.png in Resources */,
 				FAD1870917F6E8E70051CCED /* compass.png in Resources */,
 				FA09EA9117A1D99F0042878C /* Action-Tab.png in Resources */,
+				FA281DE817F8BD0C00448232 /* README.md in Resources */,
 				FA281DDF17F8B88E00448232 /* FindMyCarViewController@3.5.xib in Resources */,
 				FA09EA9217A1D99F0042878C /* Action-Tab@2x.png in Resources */,
 				FA09EA9317A1D99F0042878C /* BG-To-Do-Green-Big.png in Resources */,
@@ -908,6 +933,7 @@
 				FA36A2F317A7E00400471018 /* Error@2x.png in Resources */,
 				FA36A2F417A7E00400471018 /* Evoque-Background-Blur.png in Resources */,
 				FA36A2F517A7E00400471018 /* Evoque-Background-Blur@2x.png in Resources */,
+				FA281DE917F8BD0C00448232 /* release_notes.md in Resources */,
 				FA36A2FE17A7ED0D00471018 /* Car-Make.png in Resources */,
 				FA36A2FF17A7ED0D00471018 /* Car-Make@2x.png in Resources */,
 				FA36A30017A7ED0D00471018 /* Driver.png in Resources */,
@@ -1084,6 +1110,10 @@
 				GCC_PREFIX_HEADER = "testMaps/RAX-Prefix.pch";
 				INFOPLIST_FILE = "testMaps/RAX-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					/Developer/Projects/testMaps/testMaps,
+				);
 				PRODUCT_NAME = RAX;
 				PROVISIONING_PROFILE = "";
 				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";
@@ -1104,6 +1134,10 @@
 				GCC_PREFIX_HEADER = "testMaps/RAX-Prefix.pch";
 				INFOPLIST_FILE = "testMaps/RAX-Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 6.0;
+				LIBRARY_SEARCH_PATHS = (
+					"$(inherited)",
+					/Developer/Projects/testMaps/testMaps,
+				);
 				PRODUCT_NAME = RAX;
 				PROVISIONING_PROFILE = "";
 				"PROVISIONING_PROFILE[sdk=iphoneos*]" = "";
