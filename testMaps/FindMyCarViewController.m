@@ -10,6 +10,7 @@
 #import "CarInfoDatabase.h"
 
 #define METERS_PER_MILE 1609.344
+#define IS_IPHONE_5 ( fabs( ( double )[ [ UIScreen mainScreen ] bounds ].size.height - ( double )568 ) < DBL_EPSILON )
 
 @interface FindMyCarViewController ()
 
@@ -164,8 +165,8 @@
 {
     MKCoordinateRegion mapRegion;
     mapRegion.center = self.mapView.userLocation.coordinate;
-    mapRegion.span.latitudeDelta = 0.2;
-    mapRegion.span.longitudeDelta = 0.2;
+    mapRegion.span.latitudeDelta = 0.001;
+    mapRegion.span.longitudeDelta = 0.001;
 	
     [self.mapView setRegion:mapRegion animated: YES];
 }
@@ -183,6 +184,8 @@
 	self.locationManager.distanceFilter = kCLDistanceFilterNone; // whenever we move
     self.locationManager.desiredAccuracy = kCLLocationAccuracyBest; // 100 m
     [self.locationManager startUpdatingLocation];
+	
+	
 
 	[self showAnnotationOnScreen];
 }

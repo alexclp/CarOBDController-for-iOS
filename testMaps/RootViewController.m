@@ -422,10 +422,17 @@
 
 - (IBAction)pushParkingViewController:(UIButton *)button
 {
-	FindMyCarViewController *vc = [[FindMyCarViewController alloc] init];
-	vc.delegate = self;
-	[self.navigationController pushViewController:vc animated:YES];
-	[vc release];
+	if (IS_IPHONE_5) {
+		FindMyCarViewController *vc = [[FindMyCarViewController alloc] initWithNibName:@"FindMyCarViewController" bundle:nil];
+		vc.delegate = self;
+		[self.navigationController pushViewController:vc animated:YES];
+		[vc release];
+	} else {
+		FindMyCarViewController *vc = [[FindMyCarViewController alloc] initWithNibName:@"FindMyCarViewController@3.5" bundle:nil];
+		vc.delegate = self;
+		[self.navigationController pushViewController:vc animated:YES];
+		[vc release];
+	}
 }
 
 - (IBAction)pushDocsViewController:(UIButton *)button

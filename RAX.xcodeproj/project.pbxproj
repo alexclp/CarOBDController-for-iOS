@@ -49,6 +49,7 @@
 		FA0C0B8E17A3EF18002295F8 /* ToDoCustomCell.m in Sources */ = {isa = PBXBuildFile; fileRef = FA0C0B8D17A3EF18002295F8 /* ToDoCustomCell.m */; };
 		FA0C0B9117A3EF38002295F8 /* SubclassToDoCell.m in Sources */ = {isa = PBXBuildFile; fileRef = FA0C0B9017A3EF38002295F8 /* SubclassToDoCell.m */; };
 		FA0C0B9317A3EFA9002295F8 /* SubclassToDoCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA0C0B9217A3EFA9002295F8 /* SubclassToDoCell.xib */; };
+		FA281DDF17F8B88E00448232 /* FindMyCarViewController@3.5.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA281DDE17F8B88E00448232 /* FindMyCarViewController@3.5.xib */; };
 		FA2C7223179DC62F00C30F6C /* base_green@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA2C7222179DC62E00C30F6C /* base_green@2x.png */; };
 		FA2CE4E817BF9F1200D834D0 /* SVProgressHUD.bundle in Resources */ = {isa = PBXBuildFile; fileRef = FA2CE4E517BF9F1200D834D0 /* SVProgressHUD.bundle */; };
 		FA2CE4E917BF9F1200D834D0 /* SVProgressHUD.m in Sources */ = {isa = PBXBuildFile; fileRef = FA2CE4E717BF9F1200D834D0 /* SVProgressHUD.m */; settings = {COMPILER_FLAGS = "-fobjc-arc"; }; };
@@ -211,6 +212,7 @@
 		FA0C0B8F17A3EF38002295F8 /* SubclassToDoCell.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SubclassToDoCell.h; sourceTree = "<group>"; };
 		FA0C0B9017A3EF38002295F8 /* SubclassToDoCell.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SubclassToDoCell.m; sourceTree = "<group>"; };
 		FA0C0B9217A3EFA9002295F8 /* SubclassToDoCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = SubclassToDoCell.xib; sourceTree = "<group>"; };
+		FA281DDE17F8B88E00448232 /* FindMyCarViewController@3.5.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = "FindMyCarViewController@3.5.xib"; sourceTree = "<group>"; };
 		FA2C7222179DC62E00C30F6C /* base_green@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "base_green@2x.png"; sourceTree = "<group>"; };
 		FA2CE4E517BF9F1200D834D0 /* SVProgressHUD.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; path = SVProgressHUD.bundle; sourceTree = "<group>"; };
 		FA2CE4E617BF9F1200D834D0 /* SVProgressHUD.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SVProgressHUD.h; sourceTree = "<group>"; };
@@ -546,6 +548,7 @@
 				FA79348C178EDDE100A46761 /* FindMyCarViewController.h */,
 				FA79348D178EDDE100A46761 /* FindMyCarViewController.m */,
 				FA79348E178EDDE100A46761 /* FindMyCarViewController.xib */,
+				FA281DDE17F8B88E00448232 /* FindMyCarViewController@3.5.xib */,
 				FA55B0C51775B68B0019DF23 /* MapViewController.h */,
 				FA55B0C61775B68B0019DF23 /* MapViewController.m */,
 				FA55B0C71775B68B0019DF23 /* MapViewController.xib */,
@@ -884,6 +887,7 @@
 				FA2C7223179DC62F00C30F6C /* base_green@2x.png in Resources */,
 				FAD1870917F6E8E70051CCED /* compass.png in Resources */,
 				FA09EA9117A1D99F0042878C /* Action-Tab.png in Resources */,
+				FA281DDF17F8B88E00448232 /* FindMyCarViewController@3.5.xib in Resources */,
 				FA09EA9217A1D99F0042878C /* Action-Tab@2x.png in Resources */,
 				FA09EA9317A1D99F0042878C /* BG-To-Do-Green-Big.png in Resources */,
 				FA09EA9417A1D99F0042878C /* BG-To-Do-Green-Big@2x.png in Resources */,
