@@ -13,6 +13,7 @@
 #import "CustomNavController.h"
 #import "CarInfoDatabase.h"
 #import "LoadingScreenViewController.h"
+#import "TestFlight.h"
 
 #define IS_IPHONE_5 ( fabs( ( double )[ [ UIScreen mainScreen ] bounds ].size.height - ( double )568 ) < DBL_EPSILON )
 
@@ -26,6 +27,9 @@
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
+	[TestFlight setDeviceIdentifier:[[UIDevice currentDevice] uniqueIdentifier]];
+	[TestFlight takeOff:@"40a2c7ef-1549-4155-83a0-9a6684cfc05d"];
+	
 	[IQKeyBoardManager installKeyboardManager];
     self.window = [[[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]] autorelease];
 	

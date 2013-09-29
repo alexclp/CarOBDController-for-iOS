@@ -180,11 +180,6 @@
     </objects>
     <resources>
         <image name="Car-Make.png" width="256" height="50"/>
-        <image name="Car-Make.png" width="256" height="50"/>
-        <image name="Car-Make.png" width="256" height="50"/>
-        <image name="Car-Make.png" width="256" height="50"/>
-        <image name="Car-Make.png" width="256" height="50"/>
-        <image name="Driver.png" width="256" height="50"/>
         <image name="Driver.png" width="256" height="50"/>
         <image name="Save-Button.png" width="256" height="50"/>
         <image name="Year.png" width="256" height="50"/>

@@ -53,6 +53,7 @@
 		FA281DE717F8BD0C00448232 /* libTestFlight.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FA281DE117F8BD0C00448232 /* libTestFlight.a */; };
 		FA281DE817F8BD0C00448232 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = FA281DE217F8BD0C00448232 /* README.md */; };
 		FA281DE917F8BD0C00448232 /* release_notes.md in Resources */ = {isa = PBXBuildFile; fileRef = FA281DE317F8BD0C00448232 /* release_notes.md */; };
+		FA281DEB17F8BD6300448232 /* libz.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = FA281DEA17F8BD6300448232 /* libz.dylib */; };
 		FA2C7223179DC62F00C30F6C /* base_green@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA2C7222179DC62E00C30F6C /* base_green@2x.png */; };
 		FA2CE4E817BF9F1200D834D0 /* SVProgressHUD.bundle in Resources */ = {isa = PBXBuildFile; fileRef = FA2CE4E517BF9F1200D834D0 /* SVProgressHUD.bundle */; };
 		FA2CE4E917BF9F1200D834D0 /* SVProgressHUD.m in Sources */ = {isa = PBXBuildFile; fileRef = FA2CE4E717BF9F1200D834D0 /* SVProgressHUD.m */; settings = {COMPILER_FLAGS = "-fobjc-arc"; }; };
@@ -222,6 +223,7 @@
 		FA281DE417F8BD0C00448232 /* TestFlight.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = TestFlight.h; sourceTree = "<group>"; };
 		FA281DE517F8BD0C00448232 /* TestFlight+AsyncLogging.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "TestFlight+AsyncLogging.h"; sourceTree = "<group>"; };
 		FA281DE617F8BD0C00448232 /* TestFlight+ManualSessions.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = "TestFlight+ManualSessions.h"; sourceTree = "<group>"; };
+		FA281DEA17F8BD6300448232 /* libz.dylib */ = {isa = PBXFileReference; lastKnownFileType = "compiled.mach-o.dylib"; name = libz.dylib; path = usr/lib/libz.dylib; sourceTree = SDKROOT; };
 		FA2C7222179DC62E00C30F6C /* base_green@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "base_green@2x.png"; sourceTree = "<group>"; };
 		FA2CE4E517BF9F1200D834D0 /* SVProgressHUD.bundle */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.plug-in"; path = SVProgressHUD.bundle; sourceTree = "<group>"; };
 		FA2CE4E617BF9F1200D834D0 /* SVProgressHUD.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SVProgressHUD.h; sourceTree = "<group>"; };
@@ -388,6 +390,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				FA281DEB17F8BD6300448232 /* libz.dylib in Frameworks */,
 				FA456047178902720032C867 /* AddressBook.framework in Frameworks */,
 				FA4560451789026E0032C867 /* AddressBookUI.framework in Frameworks */,
 				FA55B1321775CED10019DF23 /* CFNetwork.framework in Frameworks */,
@@ -618,6 +621,7 @@
 		FA55B0A71775B6790019DF23 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				FA281DEA17F8BD6300448232 /* libz.dylib */,
 				FA456046178902720032C867 /* AddressBook.framework */,
 				FA4560441789026E0032C867 /* AddressBookUI.framework */,
 				FA55B1311775CED00019DF23 /* CFNetwork.framework */,
