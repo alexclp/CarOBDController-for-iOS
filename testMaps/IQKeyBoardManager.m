@@ -9,6 +9,12 @@
 #import "IQKeyBoardManager.h"
 #import "IQSegmentedNextPrevious.h"
 
+#define SYSTEM_VERSION_EQUAL_TO(v)                  ([[[UIDevice currentDevice] systemVersion] compare:v options:NSNumericSearch] == NSOrderedSame)
+#define SYSTEM_VERSION_GREATER_THAN(v)              ([[[UIDevice currentDevice] systemVersion] compare:v options:NSNumericSearch] == NSOrderedDescending)
+#define SYSTEM_VERSION_GREATER_THAN_OR_EQUAL_TO(v)  ([[[UIDevice currentDevice] systemVersion] compare:v options:NSNumericSearch] != NSOrderedAscending)
+#define SYSTEM_VERSION_LESS_THAN(v)                 ([[[UIDevice currentDevice] systemVersion] compare:v options:NSNumericSearch] == NSOrderedAscending)
+#define SYSTEM_VERSION_LESS_THAN_OR_EQUAL_TO(v)     ([[[UIDevice currentDevice] systemVersion] compare:v options:NSNumericSearch] != NSOrderedDescending)
+
 //Singleton object.
 static IQKeyBoardManager *kbManager;
 
@@ -336,7 +342,15 @@ static IQKeyBoardManager *kbManager;
     }
 
     //Setting rootViewController frame to it's original position.
-    [self setRootViewFrame:[[UIScreen mainScreen] applicationFrame]];
+	
+	CGRect screenFrame = [[UIScreen mainScreen] applicationFrame];
+	CGRect frameToReturn = CGRectMake(screenFrame.origin.x, screenFrame.origin.y - 20, screenFrame.size.width, screenFrame.size.height);
+	
+	if (SYSTEM_VERSION_GREATER_THAN_OR_EQUAL_TO(@"7.0")) {
+		[self setRootViewFrame:frameToReturn];
+	} else {
+		[self setRootViewFrame:[[UIScreen mainScreen] applicationFrame]];
+	}
 }
 
 //UIKeyboard Did shown. Adjusting RootViewController's frame according to device orientation.
