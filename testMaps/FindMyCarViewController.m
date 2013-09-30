@@ -163,7 +163,7 @@
 	[self.view setNeedsDisplay];
 }
 
--(void)mapView:(MKMapView *)mapView didUpdateUserLocation:(MKUserLocation *)userLocation
+- (void)mapView:(MKMapView *)mapView didUpdateUserLocation:(MKUserLocation *)userLocation
 {
     MKCoordinateRegion mapRegion;
     mapRegion.center = self.mapView.userLocation.coordinate;
@@ -185,14 +185,15 @@
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
 	
-	self.mapView.delegate = self;
+//	self.mapView = [[MKMapView alloc] init];
+//	self.mapView.delegate = self;
+	
+	[self.mapView setCenterCoordinate:self.mapView.userLocation.location.coordinate animated:YES];
 	
 	self.locationManager = [[CLLocationManager alloc] init];
 	self.locationManager.distanceFilter = kCLDistanceFilterNone; // whenever we move
     self.locationManager.desiredAccuracy = kCLLocationAccuracyBest; // 100 m
     [self.locationManager startUpdatingLocation];
-	
-	
 
 	[self showAnnotationOnScreen];
 }
@@ -219,6 +220,7 @@
 {
 	[self.coordinates release], self.coordinates = nil;
 	[self.locationManager release], self.locationManager = nil;
+//	[self.mapView release], self.mapView = nil;
 	
 	[super viewDidUnload];
 }
@@ -227,6 +229,7 @@
 {
 	[self.coordinates release], self.coordinates = nil;
 	[self.locationManager release], self.locationManager = nil;
+//	[self.mapView release], self.mapView = nil;
 	
 	[super dealloc];
 }

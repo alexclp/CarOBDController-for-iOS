@@ -114,6 +114,7 @@
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
 	
+	self.mapView = [[MKMapView alloc] init];
 	self.geoCoder = [[CLGeocoder alloc] init];
 	self.placeMark = [[CLPlacemark alloc] init];
 	
@@ -179,7 +180,7 @@
 
 - (void)viewDidUnload
 {
-//	[self.mapView release], self.mapView = nil;
+	[self.mapView release], self.mapView = nil;
 	[self.routeView release], self.routeView = nil;
 	[self.carDataArray release], self.carDataArray = nil;
 	[self.session release], self.session = nil;
@@ -190,7 +191,7 @@
 
 - (void)dealloc
 {
-//	[self.mapView release], self.mapView = nil;
+	[self.mapView release], self.mapView = nil;
 	[self.routeView release], self.routeView = nil;
 	[self.carDataArray release], self.carDataArray = nil;
 	[self.session release], self.session = nil;
