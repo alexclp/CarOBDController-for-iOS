@@ -130,6 +130,11 @@
 
 #pragma mark BSKeyboardControls
 
+- (UIStatusBarStyle)preferredStatusBarStyle
+{
+	return UIStatusBarStyleLightContent;
+}
+
 - (void)textViewDidBeginEditing:(UITextView *)textView
 {
 //    [self.keyboardControls setActiveField:textView];
