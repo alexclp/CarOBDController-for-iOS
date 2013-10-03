@@ -33,6 +33,15 @@
 @property (retain, nonatomic) IBOutlet UITextField *ownerName;
 @property (retain, nonatomic) IBOutlet UITextField *mechanicNumber;
 
+@property (retain, nonatomic) IBOutlet UIImageView *makeImage;
+@property (retain, nonatomic) IBOutlet UIImageView *modelImage;
+@property (retain, nonatomic) IBOutlet UIImageView *fuelImage;
+@property (retain, nonatomic) IBOutlet UIImageView *carYearImage;
+@property (retain, nonatomic) IBOutlet UIImageView *vinCodeImage;
+@property (retain, nonatomic) IBOutlet UIImageView *chasisCodeImage;
+@property (retain, nonatomic) IBOutlet UIImageView *ownerNameImage;
+@property (retain, nonatomic) IBOutlet UIImageView *mechanicNumberImage;
+
 @property (retain, nonatomic) IBOutlet UIPickerView *carMakesPickerView;
 @property (retain, nonatomic) IBOutlet UIPickerView *carModelPickerView;
 @property (retain, nonatomic) IBOutlet UIPickerView *fuelTypesPickerView;

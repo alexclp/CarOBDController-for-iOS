@@ -185,8 +185,8 @@
     [super viewDidLoad];
     // Do any additional setup after loading the view from its nib.
 	
-//	self.mapView = [[MKMapView alloc] init];
-//	self.mapView.delegate = self;
+	self.mapView = [[MKMapView alloc] init];
+	self.mapView.delegate = self;
 	
 	[self.mapView setCenterCoordinate:self.mapView.userLocation.location.coordinate animated:YES];
 	
@@ -220,7 +220,7 @@
 {
 	[self.coordinates release], self.coordinates = nil;
 	[self.locationManager release], self.locationManager = nil;
-//	[self.mapView release], self.mapView = nil;
+	[self.mapView release], self.mapView = nil;
 	
 	[super viewDidUnload];
 }
@@ -229,7 +229,7 @@
 {
 	[self.coordinates release], self.coordinates = nil;
 	[self.locationManager release], self.locationManager = nil;
-//	[self.mapView release], self.mapView = nil;
+	[self.mapView release], self.mapView = nil;
 	
 	[super dealloc];
 }
