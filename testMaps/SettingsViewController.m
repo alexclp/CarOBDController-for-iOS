@@ -247,14 +247,14 @@
 //	self.ownerName.frame = CGRectMake(152, 414, 194, 25);
 //	self.mechanicNumber.frame = CGRectMake(152, 472, 194, 25);
 	
-//	self.makeName.frame = self.makeImage.frame;
-//	self.modelName.frame = self.modelName.frame;
-//	self.fuelType.frame = self.fuelImage.frame;
-//	self.vinCode.frame = self.vinCode.frame;
-//	self.chasisCode.frame = self.chasisCodeImage.frame;
-//	self.carYear.frame = self.carYearImage.frame;
-//	self.ownerName.frame = self.ownerNameImage.frame;
-//	self.mechanicNumber.frame = self.mechanicNumberImage.frame;
+	self.makeName.frame = self.makeImage.frame;
+	self.modelName.frame = self.modelName.frame;
+	self.fuelType.frame = self.fuelImage.frame;
+	self.vinCode.frame = self.vinCode.frame;
+	self.chasisCode.frame = self.chasisCodeImage.frame;
+	self.carYear.frame = self.carYearImage.frame;
+	self.ownerName.frame = self.ownerNameImage.frame;
+	self.mechanicNumber.frame = self.mechanicNumberImage.frame;
 
 }
 
@@ -329,6 +329,7 @@
 //	[self.keyboardControls setDelegate:self];
 	
 	if (IS_IPHONE_5) {
+	} else {
 		[self tweakTextFields];
 	}
 }

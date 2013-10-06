@@ -103,6 +103,7 @@
 		FA4874AC177C860600F9C023 /* CarErrorViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA4874AA177C860500F9C023 /* CarErrorViewController.m */; };
 		FA4874AD177C860600F9C023 /* CarErrorViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA4874AB177C860500F9C023 /* CarErrorViewController.xib */; };
 		FA4EBCBC17B468B40088D5C8 /* CustomNavController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA4EBCBB17B468B40088D5C8 /* CustomNavController.m */; };
+		FA52D52E1801ADFD0042F4E2 /* AddToDoViewController@3.5.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA52D52D1801ADFD0042F4E2 /* AddToDoViewController@3.5.xib */; };
 		FA55B0A91775B6790019DF23 /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA55B0A81775B6790019DF23 /* UIKit.framework */; };
 		FA55B0AB1775B6790019DF23 /* Foundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA55B0AA1775B6790019DF23 /* Foundation.framework */; };
 		FA55B0AD1775B6790019DF23 /* CoreGraphics.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA55B0AC1775B6790019DF23 /* CoreGraphics.framework */; };
@@ -280,6 +281,7 @@
 		FA4874AB177C860500F9C023 /* CarErrorViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = CarErrorViewController.xib; sourceTree = "<group>"; };
 		FA4EBCBA17B468B40088D5C8 /* CustomNavController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = CustomNavController.h; sourceTree = "<group>"; };
 		FA4EBCBB17B468B40088D5C8 /* CustomNavController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = CustomNavController.m; sourceTree = "<group>"; };
+		FA52D52D1801ADFD0042F4E2 /* AddToDoViewController@3.5.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = "AddToDoViewController@3.5.xib"; sourceTree = "<group>"; };
 		FA55B0A51775B6790019DF23 /* RAX.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RAX.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		FA55B0A81775B6790019DF23 /* UIKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = UIKit.framework; path = System/Library/Frameworks/UIKit.framework; sourceTree = SDKROOT; };
 		FA55B0AA1775B6790019DF23 /* Foundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Foundation.framework; path = System/Library/Frameworks/Foundation.framework; sourceTree = SDKROOT; };
@@ -585,6 +587,7 @@
 				FA0C0B8117A2976B002295F8 /* AddToDoViewController.h */,
 				FA0C0B8217A2976B002295F8 /* AddToDoViewController.m */,
 				FA0C0B8317A2976B002295F8 /* AddToDoViewController.xib */,
+				FA52D52D1801ADFD0042F4E2 /* AddToDoViewController@3.5.xib */,
 				FA4874A9177C860500F9C023 /* CarErrorViewController.h */,
 				FA4874AA177C860500F9C023 /* CarErrorViewController.m */,
 				FA4874AB177C860500F9C023 /* CarErrorViewController.xib */,
@@ -953,6 +956,7 @@
 				FA45EDC217B051A9003E62BB /* Description.png in Resources */,
 				FA45EDC317B051A9003E62BB /* Description@2x.png in Resources */,
 				FAD1870017F6C15E0051CCED /* BGLeft.png in Resources */,
+				FA52D52E1801ADFD0042F4E2 /* AddToDoViewController@3.5.xib in Resources */,
 				FA45EDC617B052E1003E62BB /* To-Do.png in Resources */,
 				FA45EDC717B052E1003E62BB /* To-Do@2x.png in Resources */,
 				FA45EDC917B14094003E62BB /* Park-Get-Directions.png in Resources */,

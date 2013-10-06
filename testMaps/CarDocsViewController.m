@@ -15,6 +15,7 @@
 #define BUTTON_LEFT_MARGIN 10.0
 #define BUTTON_SPACING 25.0
 #define NSLog(__FORMAT__, ...) TFLog((@"%s [Line %d] " __FORMAT__), __PRETTY_FUNCTION__, __LINE__, ##__VA_ARGS__)
+#define IS_IPHONE_5 ( fabs( ( double )[ [ UIScreen mainScreen ] bounds ].size.height - ( double )568 ) < DBL_EPSILON )
 
 @interface CarDocsViewController ()
 
@@ -226,7 +227,14 @@
 
 - (IBAction)addDoc:(UIButton *)button
 {
-	AddToDoViewController *vc = [[AddToDoViewController alloc] init];
+	AddToDoViewController *vc = nil;
+	
+	if (IS_IPHONE_5) {
+		vc = [[AddToDoViewController alloc] initWithNibName:@"AddToDoViewController" bundle:nil];
+	} else {
+		vc = [[AddToDoViewController alloc] initWithNibName:@"AddToDoViewController@3.5" bundle:nil];
+	}
+	
 	vc.delegate = self;
 	
 	[self.navigationController pushViewController:vc animated:YES];
@@ -292,9 +300,15 @@
 	NSUInteger index = [self.buttons indexOfObject:button];
 	NSIndexPath *indexPath = [tableView indexPathForCell:sideSwipeCell];
 	
+	AddToDoViewController *vc = nil;
+	
 	if (index == 0) {
-		AddToDoViewController *vc = [[AddToDoViewController alloc] init];
-		vc.formData = [[NSMutableDictionary alloc] initWithDictionary:[self.toDosByTitles objectForKey:[self.sortedToDos objectAtIndex:indexPath.row]]];
+		if (IS_IPHONE_5) {
+			vc = [[AddToDoViewController alloc] initWithNibName:@"AddToDoViewController" bundle:nil];
+		} else {
+			vc = [[AddToDoViewController alloc] initWithNibName:@"AddToDoViewController@3.5" bundle:nil];
+		}
+ 		vc.formData = [[NSMutableDictionary alloc] initWithDictionary:[self.toDosByTitles objectForKey:[self.sortedToDos objectAtIndex:indexPath.row]]];
 		[self.navigationController pushViewController:vc animated:YES];
 		[vc release];
 	} else if (index == 1) {
