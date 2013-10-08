@@ -331,11 +331,7 @@
 //	[self setKeyboardControls:self.keyboardControls];
 //	[self.keyboardControls setDelegate:self];
 	
-	if (IS_IPHONE_5) {
-		[self tweakTextFields];
-	} else {
-		[self tweakTextFields];
-	}
+	[self tweakTextFields];
 }
 
 - (void)viewWillDisappear:(BOOL)animated
