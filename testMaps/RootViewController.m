@@ -451,9 +451,15 @@
 
 - (IBAction)pushErrorViewController:(UIButton *)button
 {
-	CarErrorViewController *vc = [[CarErrorViewController alloc] init];
-	[self.navigationController pushViewController:vc animated:YES];
-	[vc release];
+	if (IS_IPHONE_5) {
+		CarErrorViewController *vc = [[CarErrorViewController alloc] initWithNibName:@"CarErrorViewController" bundle:nil];
+		[self.navigationController pushViewController:vc animated:YES];
+		[vc release];
+	} else {
+		CarErrorViewController *vc = [[CarErrorViewController alloc] initWithNibName:@"CarErrorViewController@3.5" bundle:nil];
+		[self.navigationController pushViewController:vc animated:YES];
+		[vc release];
+	}
 }
 
 - (IBAction)showTimeElapsedFromParking:(UIButton *)button

@@ -92,6 +92,7 @@ static CarInfoDatabase *database;
 		char *errorMessage;
 		
 		NSString *appFile = [[NSBundle mainBundle] pathForResource:@"db" ofType:@"txt"];
+		
 		NSString *createStatement = [NSString stringWithContentsOfFile:appFile encoding:NSUTF8StringEncoding error:nil];
 		const char *sql_stmt = [createStatement UTF8String];
 		
@@ -99,9 +100,12 @@ static CarInfoDatabase *database;
 			NSLog(@"Creating database...");
 		} else {
 			NSLog(@"Failed to create database");
+			NSLog(@"%d", sqlite3_exec(database, sql_stmt, NULL, NULL, &errorMessage));
+			NSLog(@"error = %s", errorMessage);
 		}
 		sqlite3_close(database);
 	}
+	
 	[[NSNotificationCenter defaultCenter] postNotificationName:@"DatabaseWasCreated" object:nil];
 }
 

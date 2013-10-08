@@ -367,7 +367,7 @@
 	[self.sortedToDos release], self.sortedToDos = nil;
 	[self.titles release], self.titles = nil;
 //	[self.dates release], self.dates = nil;
-	[self.tableView release], self.tableView = nil;
+//	[self.tableView release], self.tableView = nil;
 	[self.toDoRaw release], self.toDoRaw = nil;
 	[self.toDosByDates release], self.toDosByDates = nil;
 //	[self.toDosByTitles release], self.toDosByTitles = nil;
@@ -382,7 +382,7 @@
 	[self.sortedToDos release], self.sortedToDos = nil;
 	[self.titles release], self.titles = nil;
 //	[self.dates release], self.dates = nil;
-	[self.tableView release], self.tableView = nil;
+//	[self.tableView release], self.tableView = nil;
 	[self.toDoRaw release], self.toDoRaw = nil;
 	[self.toDosByDates release], self.toDosByDates = nil;
 //	[self.toDosByTitles release], self.toDosByTitles = nil;
