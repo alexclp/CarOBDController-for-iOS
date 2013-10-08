@@ -27,7 +27,6 @@
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-	[TestFlight setDeviceIdentifier:[[UIDevice currentDevice] uniqueIdentifier]];
 	[TestFlight takeOff:@"40a2c7ef-1549-4155-83a0-9a6684cfc05d"];
 	
 	[IQKeyBoardManager installKeyboardManager];

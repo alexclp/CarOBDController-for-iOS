@@ -20,13 +20,11 @@
 				<string>Icon120x120</string>
 				<string>Icon114x114</string>
 				<string>Icon57x57</string>
-				<string>icon.png</string>
-				<string>icon@2x.png</string>
 			</array>
 		</dict>
 	</dict>
 	<key>CFBundleIdentifier</key>
-	<string>com.alexandruclapa.${PRODUCT_NAME:rfc1034identifier}</string>
+	<string>com.alexandruclapa.rax</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
