@@ -238,24 +238,27 @@
 
 - (void)tweakTextFields
 {
-//	self.makeName.frame = CGRectMake(100, 60, 194, 25);
-//	self.modelName.frame = CGRectMake(152, 124, 194, 25);
-//	self.fuelType.frame = CGRectMake(152, 182, 194, 25);
-//	self.vinCode.frame = CGRectMake(152, 240, 194, 25);
-//	self.chasisCode.frame = CGRectMake(152, 298, 194, 25);
-//	self.carYear.frame = CGRectMake(152, 356, 194, 25);
-//	self.ownerName.frame = CGRectMake(152, 414, 194, 25);
-//	self.mechanicNumber.frame = CGRectMake(152, 472, 194, 25);
-	
-	self.makeName.frame = self.makeImage.frame;
-	self.modelName.frame = self.modelName.frame;
-	self.fuelType.frame = self.fuelImage.frame;
-	self.vinCode.frame = self.vinCode.frame;
-	self.chasisCode.frame = self.chasisCodeImage.frame;
-	self.carYear.frame = self.carYearImage.frame;
-	self.ownerName.frame = self.ownerNameImage.frame;
-	self.mechanicNumber.frame = self.mechanicNumberImage.frame;
-
+	if (IS_IPHONE_5) {
+		self.makeImage.frame = CGRectMake(33, 41, 255, 50);
+		self.modelImage.frame = CGRectMake(33, 99, 255, 50);
+		self.fuelImage.frame = CGRectMake(33, 157, 255, 50);
+		self.vinCodeImage.frame = CGRectMake(33, 215, 255, 50);
+		self.chasisCodeImage.frame = CGRectMake(33, 273, 255, 50);
+		self.carYearImage.frame = CGRectMake(33, 331, 255, 50);
+		self.ownerNameImage.frame = CGRectMake(33, 389, 255, 50);
+		self.mechanicNumberImage.frame = CGRectMake(33, 447, 255, 50);
+		self.doneButtonImage.frame = CGRectMake(33, 505, 255, 50);
+	} else {
+		self.makeImage.frame = CGRectMake(33, 8, 255, 50);
+		self.modelImage.frame = CGRectMake(33, 60, 255, 50);
+		self.fuelImage.frame = CGRectMake(33, 113, 255, 50);
+		self.vinCodeImage.frame = CGRectMake(33, 164, 255, 50);
+		self.chasisCodeImage.frame = CGRectMake(33, 217, 255, 50);
+		self.carYearImage.frame = CGRectMake(33, 270, 255, 50);
+		self.ownerNameImage.frame = CGRectMake(33, 323, 255, 50);
+		self.mechanicNumberImage.frame = CGRectMake(33, 376, 255, 50);
+		self.doneButtonImage.frame = CGRectMake(33, 505, 426, 50);
+	}
 }
 
 - (UIStatusBarStyle)preferredStatusBarStyle
@@ -329,6 +332,7 @@
 //	[self.keyboardControls setDelegate:self];
 	
 	if (IS_IPHONE_5) {
+		[self tweakTextFields];
 	} else {
 		[self tweakTextFields];
 	}

@@ -41,6 +41,7 @@
 @property (retain, nonatomic) IBOutlet UIImageView *chasisCodeImage;
 @property (retain, nonatomic) IBOutlet UIImageView *ownerNameImage;
 @property (retain, nonatomic) IBOutlet UIImageView *mechanicNumberImage;
+@property (retain, nonatomic) IBOutlet UIImageView *doneButtonImage;
 
 @property (retain, nonatomic) IBOutlet UIPickerView *carMakesPickerView;
 @property (retain, nonatomic) IBOutlet UIPickerView *carModelPickerView;

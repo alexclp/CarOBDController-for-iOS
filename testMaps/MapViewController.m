@@ -163,7 +163,7 @@
 	
 	NSLog(@"size = %d", self.view.frame.size.height);
 	
-	
+	/*
 	CGRect imageViewFrame = CGRectMake(5.0, self.view.frame.size.height - 55, 310.0, 36.0);
 	CGRect kmTitleLabelFrame = CGRectMake(10.0, self.view.frame.size.height - 70, 42.0, 21.0);
 	
@@ -179,7 +179,8 @@
 	[history addSubview:kmTitleLabel];
 	
 	[self.mapView addSubview:history];
-	
+	 
+	*/
 }
 
 - (void)viewWillAppear:(BOOL)animated
