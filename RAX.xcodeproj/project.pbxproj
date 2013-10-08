@@ -80,8 +80,8 @@
 		FA42056217B5102200DFA005 /* Connection-ON.png in Resources */ = {isa = PBXBuildFile; fileRef = FA42056117B5101E00DFA005 /* Connection-ON.png */; };
 		FA42056417B5126100DFA005 /* Timeline-2.png in Resources */ = {isa = PBXBuildFile; fileRef = FA42056317B5125D00DFA005 /* Timeline-2.png */; };
 		FA44A0FD17902B1D00232CF5 /* location.gpx in Resources */ = {isa = PBXBuildFile; fileRef = FA44A0FC17902B1D00232CF5 /* location.gpx */; };
-		FA4512E117C22776003A9EF4 /* icon.png in Resources */ = {isa = PBXBuildFile; fileRef = FA4512E017C22776003A9EF4 /* icon.png */; };
-		FA4512E317C22778003A9EF4 /* icon@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA4512E217C22778003A9EF4 /* icon@2x.png */; };
+		FA4512E117C22776003A9EF4 /* Icon57x57.png in Resources */ = {isa = PBXBuildFile; fileRef = FA4512E017C22776003A9EF4 /* Icon57x57.png */; };
+		FA4512E317C22778003A9EF4 /* Icon114x114@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA4512E217C22778003A9EF4 /* Icon114x114@2x.png */; };
 		FA4560421788B44D0032C867 /* SettingsViewController.m in Sources */ = {isa = PBXBuildFile; fileRef = FA4560401788B44D0032C867 /* SettingsViewController.m */; };
 		FA4560431788B44D0032C867 /* SettingsViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA4560411788B44D0032C867 /* SettingsViewController.xib */; };
 		FA4560451789026E0032C867 /* AddressBookUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA4560441789026E0032C867 /* AddressBookUI.framework */; };
@@ -149,6 +149,10 @@
 		FA57D33D18049DB600623C76 /* Default-568h@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA57D33A18049DB600623C76 /* Default-568h@2x.png */; };
 		FA57D33E18049DB600623C76 /* Default.png in Resources */ = {isa = PBXBuildFile; fileRef = FA57D33B18049DB600623C76 /* Default.png */; };
 		FA57D33F18049DB600623C76 /* Default@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA57D33C18049DB600623C76 /* Default@2x.png */; };
+		FA57D3451804A1E200623C76 /* Icon29x29.png in Resources */ = {isa = PBXBuildFile; fileRef = FA57D3411804A1E200623C76 /* Icon29x29.png */; };
+		FA57D3461804A1E200623C76 /* Icon58x58@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA57D3421804A1E200623C76 /* Icon58x58@2x.png */; };
+		FA57D3471804A1E200623C76 /* Icon80x80@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA57D3431804A1E200623C76 /* Icon80x80@2x.png */; };
+		FA57D3481804A1E200623C76 /* Icon120x120@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA57D3441804A1E200623C76 /* Icon120x120@2x.png */; };
 		FA6E0C2717B9923300283C26 /* RootViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA6E0C2617B9923300283C26 /* RootViewController.xib */; };
 		FA6E0C2917B9A07200283C26 /* SettingsViewController@3.5.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA6E0C2817B9A07200283C26 /* SettingsViewController@3.5.xib */; };
 		FA75778117BACBDA00083A06 /* CarDocsViewController@3.5.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA75778017BACBDA00083A06 /* CarDocsViewController@3.5.xib */; };
@@ -257,8 +261,8 @@
 		FA42056117B5101E00DFA005 /* Connection-ON.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Connection-ON.png"; sourceTree = "<group>"; };
 		FA42056317B5125D00DFA005 /* Timeline-2.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Timeline-2.png"; sourceTree = "<group>"; };
 		FA44A0FC17902B1D00232CF5 /* location.gpx */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.xml; path = location.gpx; sourceTree = "<group>"; };
-		FA4512E017C22776003A9EF4 /* icon.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon.png; sourceTree = "<group>"; };
-		FA4512E217C22778003A9EF4 /* icon@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "icon@2x.png"; sourceTree = "<group>"; };
+		FA4512E017C22776003A9EF4 /* Icon57x57.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon57x57.png; sourceTree = "<group>"; };
+		FA4512E217C22778003A9EF4 /* Icon114x114@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon114x114@2x.png"; sourceTree = "<group>"; };
 		FA45603F1788B44D0032C867 /* SettingsViewController.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = SettingsViewController.h; sourceTree = "<group>"; };
 		FA4560401788B44D0032C867 /* SettingsViewController.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = SettingsViewController.m; sourceTree = "<group>"; };
 		FA4560411788B44D0032C867 /* SettingsViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = SettingsViewController.xib; sourceTree = "<group>"; };
@@ -361,6 +365,10 @@
 		FA57D33A18049DB600623C76 /* Default-568h@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-568h@2x.png"; sourceTree = "<group>"; };
 		FA57D33B18049DB600623C76 /* Default.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Default.png; sourceTree = "<group>"; };
 		FA57D33C18049DB600623C76 /* Default@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default@2x.png"; sourceTree = "<group>"; };
+		FA57D3411804A1E200623C76 /* Icon29x29.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Icon29x29.png; sourceTree = "<group>"; };
+		FA57D3421804A1E200623C76 /* Icon58x58@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon58x58@2x.png"; sourceTree = "<group>"; };
+		FA57D3431804A1E200623C76 /* Icon80x80@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon80x80@2x.png"; sourceTree = "<group>"; };
+		FA57D3441804A1E200623C76 /* Icon120x120@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Icon120x120@2x.png"; sourceTree = "<group>"; };
 		FA6E0C2617B9923300283C26 /* RootViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = RootViewController.xib; sourceTree = "<group>"; };
 		FA6E0C2817B9A07200283C26 /* SettingsViewController@3.5.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = "SettingsViewController@3.5.xib"; sourceTree = "<group>"; };
 		FA75778017BACBDA00083A06 /* CarDocsViewController@3.5.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = "CarDocsViewController@3.5.xib"; sourceTree = "<group>"; };
@@ -614,11 +622,13 @@
 		FA55B09C1775B6790019DF23 = {
 			isa = PBXGroup;
 			children = (
-				FA57D33A18049DB600623C76 /* Default-568h@2x.png */,
-				FA57D33B18049DB600623C76 /* Default.png */,
-				FA57D33C18049DB600623C76 /* Default@2x.png */,
-				FA4512E217C22778003A9EF4 /* icon@2x.png */,
-				FA4512E017C22776003A9EF4 /* icon.png */,
+				FA57D3401804A16300623C76 /* Splash */,
+				FA4512E217C22778003A9EF4 /* Icon114x114@2x.png */,
+				FA4512E017C22776003A9EF4 /* Icon57x57.png */,
+				FA57D3411804A1E200623C76 /* Icon29x29.png */,
+				FA57D3421804A1E200623C76 /* Icon58x58@2x.png */,
+				FA57D3431804A1E200623C76 /* Icon80x80@2x.png */,
+				FA57D3441804A1E200623C76 /* Icon120x120@2x.png */,
 				FA2CE4EA17BFAA0B00D834D0 /* db.txt */,
 				FA45EDCC17B14575003E62BB /* car-park.gpx */,
 				FA44A0FC17902B1D00232CF5 /* location.gpx */,
@@ -779,6 +789,16 @@
 			path = Utils;
 			sourceTree = "<group>";
 		};
+		FA57D3401804A16300623C76 /* Splash */ = {
+			isa = PBXGroup;
+			children = (
+				FA57D33A18049DB600623C76 /* Default-568h@2x.png */,
+				FA57D33B18049DB600623C76 /* Default.png */,
+				FA57D33C18049DB600623C76 /* Default@2x.png */,
+			);
+			name = Splash;
+			sourceTree = "<group>";
+		};
 		FA849D9E17A8855D0027BAE8 /* BSKeyboardControls */ = {
 			isa = PBXGroup;
 			children = (
@@ -926,6 +946,7 @@
 				FA07A868179CB43000E81A39 /* Evoque-Background.png in Resources */,
 				FA07A869179CB43000E81A39 /* Evoque-Background@2x.png in Resources */,
 				FA07A86A179CB43000E81A39 /* Find-My-Car.png in Resources */,
+				FA57D3481804A1E200623C76 /* Icon120x120@2x.png in Resources */,
 				FA07A86B179CB43000E81A39 /* Find-My-Car@2x.png in Resources */,
 				FA07A86C179CB43000E81A39 /* Header-BG.png in Resources */,
 				FA07A86D179CB43000E81A39 /* Header-BG@2x.png in Resources */,
@@ -958,6 +979,7 @@
 				FA36A2EF17A7E00400471018 /* Call-Mechanic@2x.png in Resources */,
 				FA36A2F017A7E00400471018 /* Error-Description.png in Resources */,
 				FA36A2F117A7E00400471018 /* Error-Description@2x.png in Resources */,
+				FA57D3471804A1E200623C76 /* Icon80x80@2x.png in Resources */,
 				FA57D33D18049DB600623C76 /* Default-568h@2x.png in Resources */,
 				FA57D33918033AD100623C76 /* Trip-History@2x.png in Resources */,
 				FA36A2F217A7E00400471018 /* Error.png in Resources */,
@@ -972,6 +994,7 @@
 				FA36A30217A7ED0D00471018 /* Save-Button.png in Resources */,
 				FA36A30317A7ED0D00471018 /* Save-Button@2x.png in Resources */,
 				FA36A30417A7ED0D00471018 /* Year.png in Resources */,
+				FA57D3451804A1E200623C76 /* Icon29x29.png in Resources */,
 				FA36A30517A7ED0D00471018 /* Year@2x.png in Resources */,
 				FA45EDBA17B01D24003E62BB /* Action-To-Do.png in Resources */,
 				FA45EDBB17B01D24003E62BB /* Action-To-Do@2x.png in Resources */,
@@ -991,6 +1014,7 @@
 				FA42056217B5102200DFA005 /* Connection-ON.png in Resources */,
 				FA42056417B5126100DFA005 /* Timeline-2.png in Resources */,
 				FA36BEB417B8FC0800157177 /* RootViewController@3.5.xib in Resources */,
+				FA57D3461804A1E200623C76 /* Icon58x58@2x.png in Resources */,
 				FA6E0C2717B9923300283C26 /* RootViewController.xib in Resources */,
 				FA6E0C2917B9A07200283C26 /* SettingsViewController@3.5.xib in Resources */,
 				FA8F7BA017BA3B0900D36D0A /* Add-To-Do.png in Resources */,
@@ -999,8 +1023,8 @@
 				FAD1870117F6C15E0051CCED /* BGLeft@2x.png in Resources */,
 				FAD1870717F6E8540051CCED /* car.png in Resources */,
 				FA2CE4EB17BFAA0B00D834D0 /* db.txt in Resources */,
-				FA4512E117C22776003A9EF4 /* icon.png in Resources */,
-				FA4512E317C22778003A9EF4 /* icon@2x.png in Resources */,
+				FA4512E117C22776003A9EF4 /* Icon57x57.png in Resources */,
+				FA4512E317C22778003A9EF4 /* Icon114x114@2x.png in Resources */,
 				FA833AED17E7831D00F535F5 /* LoadingScreenViewController.xib in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
