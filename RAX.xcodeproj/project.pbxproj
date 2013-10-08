@@ -146,6 +146,9 @@
 		FA55B1321775CED10019DF23 /* CFNetwork.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA55B1311775CED00019DF23 /* CFNetwork.framework */; };
 		FA57D33818033AD100623C76 /* Trip-History.png in Resources */ = {isa = PBXBuildFile; fileRef = FA57D33618033AD100623C76 /* Trip-History.png */; };
 		FA57D33918033AD100623C76 /* Trip-History@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA57D33718033AD100623C76 /* Trip-History@2x.png */; };
+		FA57D33D18049DB600623C76 /* Default-568h@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA57D33A18049DB600623C76 /* Default-568h@2x.png */; };
+		FA57D33E18049DB600623C76 /* Default.png in Resources */ = {isa = PBXBuildFile; fileRef = FA57D33B18049DB600623C76 /* Default.png */; };
+		FA57D33F18049DB600623C76 /* Default@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA57D33C18049DB600623C76 /* Default@2x.png */; };
 		FA6E0C2717B9923300283C26 /* RootViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA6E0C2617B9923300283C26 /* RootViewController.xib */; };
 		FA6E0C2917B9A07200283C26 /* SettingsViewController@3.5.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA6E0C2817B9A07200283C26 /* SettingsViewController@3.5.xib */; };
 		FA75778117BACBDA00083A06 /* CarDocsViewController@3.5.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA75778017BACBDA00083A06 /* CarDocsViewController@3.5.xib */; };
@@ -355,6 +358,9 @@
 		FA55B1311775CED00019DF23 /* CFNetwork.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CFNetwork.framework; path = System/Library/Frameworks/CFNetwork.framework; sourceTree = SDKROOT; };
 		FA57D33618033AD100623C76 /* Trip-History.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Trip-History.png"; sourceTree = "<group>"; };
 		FA57D33718033AD100623C76 /* Trip-History@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Trip-History@2x.png"; sourceTree = "<group>"; };
+		FA57D33A18049DB600623C76 /* Default-568h@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default-568h@2x.png"; sourceTree = "<group>"; };
+		FA57D33B18049DB600623C76 /* Default.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = Default.png; sourceTree = "<group>"; };
+		FA57D33C18049DB600623C76 /* Default@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Default@2x.png"; sourceTree = "<group>"; };
 		FA6E0C2617B9923300283C26 /* RootViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = RootViewController.xib; sourceTree = "<group>"; };
 		FA6E0C2817B9A07200283C26 /* SettingsViewController@3.5.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = "SettingsViewController@3.5.xib"; sourceTree = "<group>"; };
 		FA75778017BACBDA00083A06 /* CarDocsViewController@3.5.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = "CarDocsViewController@3.5.xib"; sourceTree = "<group>"; };
@@ -608,6 +614,9 @@
 		FA55B09C1775B6790019DF23 = {
 			isa = PBXGroup;
 			children = (
+				FA57D33A18049DB600623C76 /* Default-568h@2x.png */,
+				FA57D33B18049DB600623C76 /* Default.png */,
+				FA57D33C18049DB600623C76 /* Default@2x.png */,
 				FA4512E217C22778003A9EF4 /* icon@2x.png */,
 				FA4512E017C22776003A9EF4 /* icon.png */,
 				FA2CE4EA17BFAA0B00D834D0 /* db.txt */,
@@ -891,6 +900,7 @@
 				FA55B0BB1775B6790019DF23 /* Default.png in Resources */,
 				FA55B0BD1775B6790019DF23 /* Default@2x.png in Resources */,
 				FA55B0BF1775B6790019DF23 /* Default-568h@2x.png in Resources */,
+				FA57D33E18049DB600623C76 /* Default.png in Resources */,
 				FA55B0C91775B68B0019DF23 /* MapViewController.xib in Resources */,
 				FA9633411779DFC600849035 /* SubclassSessionCell.xib in Resources */,
 				FA4874A3177A680000F9C023 /* CarDocsViewController.xib in Resources */,
@@ -948,6 +958,7 @@
 				FA36A2EF17A7E00400471018 /* Call-Mechanic@2x.png in Resources */,
 				FA36A2F017A7E00400471018 /* Error-Description.png in Resources */,
 				FA36A2F117A7E00400471018 /* Error-Description@2x.png in Resources */,
+				FA57D33D18049DB600623C76 /* Default-568h@2x.png in Resources */,
 				FA57D33918033AD100623C76 /* Trip-History@2x.png in Resources */,
 				FA36A2F217A7E00400471018 /* Error.png in Resources */,
 				FA36A2F317A7E00400471018 /* Error@2x.png in Resources */,
@@ -973,6 +984,7 @@
 				FA45EDC617B052E1003E62BB /* To-Do.png in Resources */,
 				FA45EDC717B052E1003E62BB /* To-Do@2x.png in Resources */,
 				FA45EDC917B14094003E62BB /* Park-Get-Directions.png in Resources */,
+				FA57D33F18049DB600623C76 /* Default@2x.png in Resources */,
 				FA45EDCD17B14575003E62BB /* car-park.gpx in Resources */,
 				FA42055D17B5052100DFA005 /* Connection-OFF.png in Resources */,
 				FA42056017B5059200DFA005 /* SettingsNewFlat.png in Resources */,
