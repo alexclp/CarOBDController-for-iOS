@@ -243,7 +243,7 @@
 					if (error == nil && [placemarks count] > 0) {
 						self.placemark = [placemarks lastObject];
 						self.fFirstAddressLabel.text = [NSString stringWithFormat:@"%@, %@", self.placemark.thoroughfare, self.placemark.locality];
-						if ([self.fFirstAddressLabel.text isEqualToString:@"(null), (null)"]) {
+						if ([self.fFirstAddressLabel.text isEqualToString:@"(null), (null)"] || [self.fFirstAddressLabel.text rangeOfString:@"(null)"].location != NSNotFound) {
 							self.fFirstAddressLabel.text = [NSString stringWithFormat:@"%f, %f", firstLocation.coordinate.latitude, firstLocation.coordinate.longitude];
 						}
 					} else {
@@ -266,7 +266,7 @@
 					if (error == nil && [placemarks count] > 0) {
 						self.placemark = [placemarks lastObject];
 						self.fSecondAddressLabel.text = [NSString stringWithFormat:@"%@, %@", self.placemark.thoroughfare, self.placemark.locality];
-						if ([self.fSecondAddressLabel.text isEqualToString:@"(null), (null)"]) {
+						if ([self.fSecondAddressLabel.text isEqualToString:@"(null), (null)"] || [self.fSecondAddressLabel.text rangeOfString:@"(null)"].location != NSNotFound) {
 							self.fSecondAddressLabel.text = [NSString stringWithFormat:@"%f, %f", lastLocation.coordinate.latitude, lastLocation.coordinate.longitude];
 						}
 					} else {
@@ -288,7 +288,7 @@
 					if (error == nil && [placemarks count] > 0) {
 						self.placemark = [placemarks lastObject];
 						self.sFirstAddressLabel.text = [NSString stringWithFormat:@"%@, %@", self.placemark.thoroughfare, self.placemark.locality];
-						if ([self.sFirstAddressLabel.text isEqualToString:@"(null), (null)"]) {
+						if ([self.sFirstAddressLabel.text isEqualToString:@"(null), (null)"] || [self.sFirstAddressLabel.text rangeOfString:@"(null)"].location != NSNotFound) {
 							self.sFirstAddressLabel.text = [NSString stringWithFormat:@"%f, %f", firstLocation.coordinate.latitude, firstLocation.coordinate.longitude];
 						}
 					} else {
@@ -311,7 +311,7 @@
 					if (error == nil && [placemarks count] > 0) {
 						self.placemark = [placemarks lastObject];
 						self.sSecondAddressLabel.text = [NSString stringWithFormat:@"%@, %@", self.placemark.thoroughfare, self.placemark.locality];
-						if ([self.sSecondAddressLabel.text isEqualToString:@"(null), (null)"]) {
+						if ([self.sSecondAddressLabel.text isEqualToString:@"(null), (null)"] || [self.sSecondAddressLabel.text rangeOfString:@"(null)"].location != NSNotFound) {
 							self.sSecondAddressLabel.text = [NSString stringWithFormat:@"%f, %f", lastLocation.coordinate.latitude, lastLocation.coordinate.longitude];
 						}
 					} else {
@@ -834,33 +834,6 @@
 	
 	NSString *imagePath = [[NSBundle mainBundle] pathForResource:@"Evoque-Background@2x" ofType:@"png"];
 	self.view.backgroundColor = [UIColor colorWithPatternImage:[UIImage imageWithContentsOfFile:imagePath]];
-		
-	/*
-	NSString *score = [[CarInfoDatabase database] getCurrentScore];
-
-	self.skillLevel.progress = score.doubleValue / 100;
-	self.skillLevel.color = [UIColor colorWithRed:20/255.0 green:185/255.0 blue:214/255.0 alpha:1.0];
-	self.scoreLabel.text = [NSString stringWithFormat:@"%@", score];
-	self.scoreLabel.text = [self.scoreLabel.text stringByAppendingString:@"%"];
-	
-	NSLog(@"score = %d", score.intValue);
-	
-	if (score.intValue <= 50) {
-		self.skillLabel.text = @"Beginner";
-	} else if (score.intValue <= 70) {
-		self.skillLabel.text = @"Intermidiate";
-	} else {
-		self.skillLabel.text = @"Advanced";
-	}
-	
-	if (score.intValue <= 0) {
-		self.scoreLabel.text = @"N/A";
-		self.skillLabel.text = @"N/A";
-	}
-	
-	Car *currentCar = [[CarInfoDatabase database] getCurrentCar];
-	self.ownerName.text = currentCar.ownerName;
-	*/
 	
 	self.carBackground.hidden = NO;
 	
