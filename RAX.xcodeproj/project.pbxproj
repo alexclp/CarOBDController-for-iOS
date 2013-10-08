@@ -144,6 +144,8 @@
 		FA55B12E1775CEBD0019DF23 /* ExternalAccessory.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA55B12D1775CEBD0019DF23 /* ExternalAccessory.framework */; };
 		FA55B1301775CECA0019DF23 /* QuartzCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA55B12F1775CECA0019DF23 /* QuartzCore.framework */; };
 		FA55B1321775CED10019DF23 /* CFNetwork.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FA55B1311775CED00019DF23 /* CFNetwork.framework */; };
+		FA57D33818033AD100623C76 /* Trip-History.png in Resources */ = {isa = PBXBuildFile; fileRef = FA57D33618033AD100623C76 /* Trip-History.png */; };
+		FA57D33918033AD100623C76 /* Trip-History@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA57D33718033AD100623C76 /* Trip-History@2x.png */; };
 		FA6E0C2717B9923300283C26 /* RootViewController.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA6E0C2617B9923300283C26 /* RootViewController.xib */; };
 		FA6E0C2917B9A07200283C26 /* SettingsViewController@3.5.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA6E0C2817B9A07200283C26 /* SettingsViewController@3.5.xib */; };
 		FA75778117BACBDA00083A06 /* CarDocsViewController@3.5.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA75778017BACBDA00083A06 /* CarDocsViewController@3.5.xib */; };
@@ -351,6 +353,8 @@
 		FA55B12D1775CEBD0019DF23 /* ExternalAccessory.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = ExternalAccessory.framework; path = System/Library/Frameworks/ExternalAccessory.framework; sourceTree = SDKROOT; };
 		FA55B12F1775CECA0019DF23 /* QuartzCore.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = QuartzCore.framework; path = System/Library/Frameworks/QuartzCore.framework; sourceTree = SDKROOT; };
 		FA55B1311775CED00019DF23 /* CFNetwork.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CFNetwork.framework; path = System/Library/Frameworks/CFNetwork.framework; sourceTree = SDKROOT; };
+		FA57D33618033AD100623C76 /* Trip-History.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Trip-History.png"; sourceTree = "<group>"; };
+		FA57D33718033AD100623C76 /* Trip-History@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Trip-History@2x.png"; sourceTree = "<group>"; };
 		FA6E0C2617B9923300283C26 /* RootViewController.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = RootViewController.xib; sourceTree = "<group>"; };
 		FA6E0C2817B9A07200283C26 /* SettingsViewController@3.5.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = "SettingsViewController@3.5.xib"; sourceTree = "<group>"; };
 		FA75778017BACBDA00083A06 /* CarDocsViewController@3.5.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = "CarDocsViewController@3.5.xib"; sourceTree = "<group>"; };
@@ -439,6 +443,8 @@
 				FA36A2E617A7E00400471018 /* Call-Mechanic.png */,
 				FA36A2E717A7E00400471018 /* Call-Mechanic@2x.png */,
 				FA36A2E817A7E00400471018 /* Error-Description.png */,
+				FA57D33618033AD100623C76 /* Trip-History.png */,
+				FA57D33718033AD100623C76 /* Trip-History@2x.png */,
 				FA36A2E917A7E00400471018 /* Error-Description@2x.png */,
 				FA36A2EA17A7E00400471018 /* Error.png */,
 				FA36A2EB17A7E00400471018 /* Error@2x.png */,
@@ -853,6 +859,11 @@
 			attributes = {
 				LastUpgradeCheck = 0460;
 				ORGANIZATIONNAME = "Alexandru Clapa";
+				TargetAttributes = {
+					FA55B0A41775B6790019DF23 = {
+						DevelopmentTeam = Q3V7L8YK8G;
+					};
+				};
 			};
 			buildConfigurationList = FA55B0A01775B6790019DF23 /* Build configuration list for PBXProject "RAX" */;
 			compatibilityVersion = "Xcode 3.2";
@@ -899,6 +910,7 @@
 				FA07A863179CB43000E81A39 /* BG-To-Do@2x.png in Resources */,
 				FA07A864179CB43000E81A39 /* config.png in Resources */,
 				FA07A865179CB43000E81A39 /* config@2x.png in Resources */,
+				FA57D33818033AD100623C76 /* Trip-History.png in Resources */,
 				FA07A866179CB43000E81A39 /* Error-Code.png in Resources */,
 				FA07A867179CB43000E81A39 /* Error-Code@2x.png in Resources */,
 				FA07A868179CB43000E81A39 /* Evoque-Background.png in Resources */,
@@ -936,6 +948,7 @@
 				FA36A2EF17A7E00400471018 /* Call-Mechanic@2x.png in Resources */,
 				FA36A2F017A7E00400471018 /* Error-Description.png in Resources */,
 				FA36A2F117A7E00400471018 /* Error-Description@2x.png in Resources */,
+				FA57D33918033AD100623C76 /* Trip-History@2x.png in Resources */,
 				FA36A2F217A7E00400471018 /* Error.png in Resources */,
 				FA36A2F317A7E00400471018 /* Error@2x.png in Resources */,
 				FA36A2F417A7E00400471018 /* Evoque-Background-Blur.png in Resources */,

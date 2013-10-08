@@ -132,7 +132,7 @@
 		
 		
 		// CREATE THE ANNOTATIONS AND ADD THEM TO THE MAP
-		CSMapAnnotation* annotation = nil;
+		CSMapAnnotation *annotation = nil;
 		
 		// create the start annotation and add it to the array
 		annotation = [[[CSMapAnnotation alloc] initWithCoordinate:[[points objectAtIndex:0] coordinate]
@@ -160,6 +160,25 @@
 	self.backButton.titleLabel.text = @"";
 	self.backButton.frame = CGRectMake(248.0, 9.0, 52.0, 49.0);
 	[self.mapView addSubview:self.backButton];
+	
+	NSLog(@"size = %d", self.view.frame.size.height);
+	
+	
+	CGRect imageViewFrame = CGRectMake(5.0, self.view.frame.size.height - 55, 310.0, 36.0);
+	CGRect kmTitleLabelFrame = CGRectMake(10.0, self.view.frame.size.height - 70, 42.0, 21.0);
+	
+	UIImageView *history = [[UIImageView alloc] initWithFrame:imageViewFrame];
+	history.image = [UIImage imageNamed:@"Trip-History.png"];
+
+	UILabel *kmTitleLabel = [[UILabel alloc] initWithFrame:kmTitleLabelFrame];
+	kmTitleLabel.text = @"KM";
+	kmTitleLabel.font = [UIFont fontWithName:@"HelveticaNeue-Medium" size:12.0];
+	kmTitleLabel.textAlignment = NSTextAlignmentCenter;
+	kmTitleLabel.textColor = [UIColor whiteColor];
+	
+	[history addSubview:kmTitleLabel];
+	
+	[self.mapView addSubview:history];
 	
 }
 
