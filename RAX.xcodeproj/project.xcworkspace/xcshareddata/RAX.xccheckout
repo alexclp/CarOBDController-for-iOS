@@ -5,36 +5,36 @@
 	<key>IDESourceControlProjectFavoriteDictionaryKey</key>
 	<false/>
 	<key>IDESourceControlProjectIdentifier</key>
-	<string>0D18B14B-D443-4836-8FDC-35E7636E52FE</string>
+	<string>1152F491-7858-4334-8873-26EC72334B79</string>
 	<key>IDESourceControlProjectName</key>
 	<string>RAX</string>
 	<key>IDESourceControlProjectOriginsDictionary</key>
 	<dict>
-		<key>1ACA3925-E119-4840-95B5-DEB7B5534444</key>
-		<string>https://github.com/alexclp/CarOBDController-for-iOS.git</string>
+		<key>B7F8C0ED-297A-4820-A4AA-DF0E30A6529C</key>
+		<string>https://github.com/alexclp/CarOBDController-for-iOS</string>
 	</dict>
 	<key>IDESourceControlProjectPath</key>
 	<string>RAX.xcodeproj/project.xcworkspace</string>
 	<key>IDESourceControlProjectRelativeInstallPathDictionary</key>
 	<dict>
-		<key>1ACA3925-E119-4840-95B5-DEB7B5534444</key>
+		<key>B7F8C0ED-297A-4820-A4AA-DF0E30A6529C</key>
 		<string>../..</string>
 	</dict>
 	<key>IDESourceControlProjectURL</key>
-	<string>https://github.com/alexclp/CarOBDController-for-iOS.git</string>
+	<string>https://github.com/alexclp/CarOBDController-for-iOS</string>
 	<key>IDESourceControlProjectVersion</key>
 	<integer>110</integer>
 	<key>IDESourceControlProjectWCCIdentifier</key>
-	<string>1ACA3925-E119-4840-95B5-DEB7B5534444</string>
+	<string>B7F8C0ED-297A-4820-A4AA-DF0E30A6529C</string>
 	<key>IDESourceControlProjectWCConfigurations</key>
 	<array>
 		<dict>
 			<key>IDESourceControlRepositoryExtensionIdentifierKey</key>
 			<string>public.vcs.git</string>
 			<key>IDESourceControlWCCIdentifierKey</key>
-			<string>1ACA3925-E119-4840-95B5-DEB7B5534444</string>
+			<string>B7F8C0ED-297A-4820-A4AA-DF0E30A6529C</string>
 			<key>IDESourceControlWCCName</key>
-			<string>testMaps</string>
+			<string>CarOBDController-for-iOS</string>
 		</dict>
 	</array>
 </dict>

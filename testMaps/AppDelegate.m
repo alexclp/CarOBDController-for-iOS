@@ -27,7 +27,7 @@
 
 - (BOOL)application:(UIApplication *)application didFinishLaunchingWithOptions:(NSDictionary *)launchOptions
 {
-	[TestFlight takeOff:@"40a2c7ef-1549-4155-83a0-9a6684cfc05d"];
+//	[TestFlight takeOff:@"40a2c7ef-1549-4155-83a0-9a6684cfc05d"];
 	
 	[IQKeyBoardManager installKeyboardManager];
     self.window = [[[UIWindow alloc] initWithFrame:[[UIScreen mainScreen] bounds]] autorelease];

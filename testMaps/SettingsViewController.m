@@ -15,7 +15,6 @@
 
 #define kOFFSET_FOR_KEYBOARD 80.0
 #define IS_IPHONE_5 ( fabs( ( double )[ [ UIScreen mainScreen ] bounds ].size.height - ( double )568 ) < DBL_EPSILON )
-#define NSLog(__FORMAT__, ...) TFLog((@"%s [Line %d] " __FORMAT__), __PRETTY_FUNCTION__, __LINE__, ##__VA_ARGS__)
 
 @interface SettingsViewController ()
 
@@ -97,7 +96,7 @@
 
 	if ([self.carInfo.chasisCode isEqualToString:@"(null)"]) {
 		self.chasisCode.text = nil;
-		self.chasisCode.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Chasis code" attributes:@{NSForegroundColorAttributeName: whiteColor}];
+		self.chasisCode.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Chassis code" attributes:@{NSForegroundColorAttributeName: whiteColor}];
 	}
 
 	if ([self.carInfo.ownerName isEqualToString:@"(null)"]) {
@@ -285,7 +284,7 @@
 	self.modelName.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Model name" attributes:@{NSForegroundColorAttributeName: whiteColor}];
 	self.fuelType.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Fuel type" attributes:@{NSForegroundColorAttributeName: whiteColor}];
 	self.vinCode.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Vin code" attributes:@{NSForegroundColorAttributeName: whiteColor}];
-	self.chasisCode.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Chasis code" attributes:@{NSForegroundColorAttributeName: whiteColor}];
+	self.chasisCode.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Chassis code" attributes:@{NSForegroundColorAttributeName: whiteColor}];
 	self.carYear.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Car year" attributes:@{NSForegroundColorAttributeName: whiteColor}];
 	self.ownerName.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Owner name" attributes:@{NSForegroundColorAttributeName: whiteColor}];
 	self.mechanicNumber.attributedPlaceholder = [[NSAttributedString alloc] initWithString:@"Mechanic phone no" attributes:@{NSForegroundColorAttributeName: whiteColor}];

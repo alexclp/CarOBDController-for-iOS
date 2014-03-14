@@ -50,7 +50,6 @@
 		FA0C0B9117A3EF38002295F8 /* SubclassToDoCell.m in Sources */ = {isa = PBXBuildFile; fileRef = FA0C0B9017A3EF38002295F8 /* SubclassToDoCell.m */; };
 		FA0C0B9317A3EFA9002295F8 /* SubclassToDoCell.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA0C0B9217A3EFA9002295F8 /* SubclassToDoCell.xib */; };
 		FA281DDF17F8B88E00448232 /* FindMyCarViewController@3.5.xib in Resources */ = {isa = PBXBuildFile; fileRef = FA281DDE17F8B88E00448232 /* FindMyCarViewController@3.5.xib */; };
-		FA281DE717F8BD0C00448232 /* libTestFlight.a in Frameworks */ = {isa = PBXBuildFile; fileRef = FA281DE117F8BD0C00448232 /* libTestFlight.a */; };
 		FA281DE817F8BD0C00448232 /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = FA281DE217F8BD0C00448232 /* README.md */; };
 		FA281DE917F8BD0C00448232 /* release_notes.md in Resources */ = {isa = PBXBuildFile; fileRef = FA281DE317F8BD0C00448232 /* release_notes.md */; };
 		FA281DEB17F8BD6300448232 /* libz.dylib in Frameworks */ = {isa = PBXBuildFile; fileRef = FA281DEA17F8BD6300448232 /* libz.dylib */; };
@@ -414,7 +413,6 @@
 				FA456047178902720032C867 /* AddressBook.framework in Frameworks */,
 				FA4560451789026E0032C867 /* AddressBookUI.framework in Frameworks */,
 				FA55B1321775CED10019DF23 /* CFNetwork.framework in Frameworks */,
-				FA281DE717F8BD0C00448232 /* libTestFlight.a in Frameworks */,
 				FA55B1301775CECA0019DF23 /* QuartzCore.framework in Frameworks */,
 				FA55B12E1775CEBD0019DF23 /* ExternalAccessory.framework in Frameworks */,
 				FA55B0E11775BFB40019DF23 /* libsqlite3.dylib in Frameworks */,

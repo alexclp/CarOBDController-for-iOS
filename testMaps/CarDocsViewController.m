@@ -14,7 +14,6 @@
 
 #define BUTTON_LEFT_MARGIN 10.0
 #define BUTTON_SPACING 25.0
-#define NSLog(__FORMAT__, ...) TFLog((@"%s [Line %d] " __FORMAT__), __PRETTY_FUNCTION__, __LINE__, ##__VA_ARGS__)
 #define IS_IPHONE_5 ( fabs( ( double )[ [ UIScreen mainScreen ] bounds ].size.height - ( double )568 ) < DBL_EPSILON )
 
 @interface CarDocsViewController ()
