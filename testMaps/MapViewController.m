@@ -159,7 +159,7 @@
 	self.backButton.frame = CGRectMake(248.0, 9.0, 52.0, 49.0);
 	[self.mapView addSubview:self.backButton];
 	
-	NSLog(@"size = %d", self.view.frame.size.height);
+	NSLog(@"size = %f", self.view.frame.size.height);
 	
 	/*
 	CGRect imageViewFrame = CGRectMake(5.0, self.view.frame.size.height - 55, 310.0, 36.0);

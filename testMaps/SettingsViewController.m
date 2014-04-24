@@ -143,22 +143,22 @@
 		self.makeName.text = [self.carMakesArray objectAtIndex:row];
 		self.carInfo.makeName = [self.carMakesArray objectAtIndex:row];
 		if (row >= 10) {
-			self.carInfo.carMakeID = [NSString stringWithFormat:@"%d", row+1];
+			self.carInfo.carMakeID = [NSString stringWithFormat:@"%ld", row+1];
 		} else {
-			self.carInfo.carMakeID = [NSString stringWithFormat:@"0%d", row+1];
+			self.carInfo.carMakeID = [NSString stringWithFormat:@"0%ld", row+1];
 		}
 	} else if ([pickerView isEqual:self.carModelPickerView]) {
 		self.modelName.text = [self.carModelsArray objectAtIndex:row];
 		self.carInfo.modelName = [self.carModelsArray objectAtIndex:row];
 		if (row >= 10) {
-			self.carInfo.carModelID = [NSString stringWithFormat:@"%d", row+1];
+			self.carInfo.carModelID = [NSString stringWithFormat:@"%ld", row+1];
 		} else {
-			self.carInfo.carModelID = [NSString stringWithFormat:@"0%d", row+1];
+			self.carInfo.carModelID = [NSString stringWithFormat:@"0%ld", row+1];
 		}
 	} else if ([pickerView isEqual:self.fuelTypesPickerView]) {
 		self.fuelType.text = [self.fuelTypesArray objectAtIndex:row];
 		self.carInfo.fuelType = [self.fuelTypesArray objectAtIndex:row];
-		self.carInfo.fuelID = [NSString stringWithFormat:@"0%d", row+1];
+		self.carInfo.fuelID = [NSString stringWithFormat:@"0%ld", row+1];
 	}
 }
 

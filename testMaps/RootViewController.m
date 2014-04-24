@@ -86,7 +86,7 @@
     NSInteger seconds = ti % 60;
     NSInteger minutes = (ti / 60) % 60;
     NSInteger hours = (ti / 3600);
-    return [NSString stringWithFormat:@"%02ih %02im %02is", hours, minutes, seconds];
+    return [NSString stringWithFormat:@"%02lih %02lim %02lis", (long)hours, (long)minutes, (long)seconds];
 }
 
 - (NSString *)getNumberOfDaysFromDate:(NSString *)date
@@ -177,7 +177,7 @@
 		[temp addObject:@{@"longitude": lng, @"latitude": lat}];
 	}
 	NSString *distance = [self computeDistancesFromArray:locations];
-	self.fSpeed.text = [NSString stringWithFormat:@"%d", speedSum/current.count];
+	self.fSpeed.text = [NSString stringWithFormat:@"%lu", speedSum/current.count];
 	self.fLength.text = [NSString stringWithFormat:@"%.2f", distance.doubleValue/1000];
 	self.setupFirst = YES;
 	
@@ -210,7 +210,7 @@
 	}
 	
 	NSString *distance = [self computeDistancesFromArray:locations];
-	self.sSpeed.text = [NSString stringWithFormat:@"%d", speedSum/current.count];
+	self.sSpeed.text = [NSString stringWithFormat:@"%lu", speedSum/current.count];
 	self.sLength.text = [NSString stringWithFormat:@"%.2f", distance.doubleValue/1000];
 	self.setupSecond = YES;
 	
@@ -372,7 +372,7 @@
 		sum += speed.intValue;
 	}
 	
-	return [NSString stringWithFormat:@"%d KM/H", sum/speeds.count];
+	return [NSString stringWithFormat:@"%lu KM/H", sum/speeds.count];
 }
 
 #pragma mark User Interaction
