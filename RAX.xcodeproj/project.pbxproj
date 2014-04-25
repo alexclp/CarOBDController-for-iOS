@@ -8,6 +8,8 @@
 
 /* Begin PBXBuildFile section */
 		0FEF8993190A369F00DE4BB9 /* DrivingStyleAnalyzer.m in Sources */ = {isa = PBXBuildFile; fileRef = 0FEF8992190A369F00DE4BB9 /* DrivingStyleAnalyzer.m */; };
+		0FEF8995190A371F00DE4BB9 /* CoreMotion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0FEF8994190A371F00DE4BB9 /* CoreMotion.framework */; };
+		0FEF8998190A6E1A00DE4BB9 /* MotionManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 0FEF8997190A6E1A00DE4BB9 /* MotionManager.m */; };
 		FA07A85A179CB43000E81A39 /* Base-UL.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A83D179CB43000E81A39 /* Base-UL.png */; };
 		FA07A85B179CB43000E81A39 /* Base-UL@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A83E179CB43000E81A39 /* Base-UL@2x.png */; };
 		FA07A85C179CB43000E81A39 /* Base-UR.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A83F179CB43000E81A39 /* Base-UR.png */; };
@@ -182,6 +184,9 @@
 /* Begin PBXFileReference section */
 		0FEF8991190A369F00DE4BB9 /* DrivingStyleAnalyzer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DrivingStyleAnalyzer.h; sourceTree = "<group>"; };
 		0FEF8992190A369F00DE4BB9 /* DrivingStyleAnalyzer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DrivingStyleAnalyzer.m; sourceTree = "<group>"; };
+		0FEF8994190A371F00DE4BB9 /* CoreMotion.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMotion.framework; path = System/Library/Frameworks/CoreMotion.framework; sourceTree = SDKROOT; };
+		0FEF8996190A6E1A00DE4BB9 /* MotionManager.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = MotionManager.h; sourceTree = "<group>"; };
+		0FEF8997190A6E1A00DE4BB9 /* MotionManager.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = MotionManager.m; sourceTree = "<group>"; };
 		FA07A83D179CB43000E81A39 /* Base-UL.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Base-UL.png"; sourceTree = "<group>"; };
 		FA07A83E179CB43000E81A39 /* Base-UL@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Base-UL@2x.png"; sourceTree = "<group>"; };
 		FA07A83F179CB43000E81A39 /* Base-UR.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Base-UR.png"; sourceTree = "<group>"; };
@@ -412,6 +417,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0FEF8995190A371F00DE4BB9 /* CoreMotion.framework in Frameworks */,
 				FA281DEB17F8BD6300448232 /* libz.dylib in Frameworks */,
 				FA456047178902720032C867 /* AddressBook.framework in Frameworks */,
 				FA4560451789026E0032C867 /* AddressBookUI.framework in Frameworks */,
@@ -570,6 +576,8 @@
 		FA48749D177A51DC00F9C023 /* Model */ = {
 			isa = PBXGroup;
 			children = (
+				0FEF8996190A6E1A00DE4BB9 /* MotionManager.h */,
+				0FEF8997190A6E1A00DE4BB9 /* MotionManager.m */,
 				0FEF8991190A369F00DE4BB9 /* DrivingStyleAnalyzer.h */,
 				0FEF8992190A369F00DE4BB9 /* DrivingStyleAnalyzer.m */,
 				FA55B0D61775BD3B0019DF23 /* CarInfoDatabase.h */,
@@ -647,6 +655,7 @@
 		FA55B0A71775B6790019DF23 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				0FEF8994190A371F00DE4BB9 /* CoreMotion.framework */,
 				FA281DEA17F8BD6300448232 /* libz.dylib */,
 				FA456046178902720032C867 /* AddressBook.framework */,
 				FA4560441789026E0032C867 /* AddressBookUI.framework */,
@@ -1067,6 +1076,7 @@
 				FA55B11A1775CDEA0019DF23 /* FLScanTool.m in Sources */,
 				FA55B11B1775CDEA0019DF23 /* FLScanToolCommand.m in Sources */,
 				FA55B11C1775CDEA0019DF23 /* FLScanToolController.m in Sources */,
+				0FEF8998190A6E1A00DE4BB9 /* MotionManager.m in Sources */,
 				FA55B11D1775CDEA0019DF23 /* FLScanToolResponse.m in Sources */,
 				FA55B11E1775CDEA0019DF23 /* FLScanToolResponseParser.m in Sources */,
 				FA55B11F1775CDEA0019DF23 /* FLWifiScanTool.m in Sources */,

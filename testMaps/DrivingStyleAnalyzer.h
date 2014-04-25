@@ -7,7 +7,12 @@
 //
 
 #import <Foundation/Foundation.h>
+#import <CoreMotion/CoreMotion.h>
 
 @interface DrivingStyleAnalyzer : NSObject
+
+@property (retain, nonatomic) NSString *RPM;
+
+- (void)checkStyle;
 
 @end
