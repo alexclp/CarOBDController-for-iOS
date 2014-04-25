@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0FEF8993190A369F00DE4BB9 /* DrivingStyleAnalyzer.m in Sources */ = {isa = PBXBuildFile; fileRef = 0FEF8992190A369F00DE4BB9 /* DrivingStyleAnalyzer.m */; };
 		FA07A85A179CB43000E81A39 /* Base-UL.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A83D179CB43000E81A39 /* Base-UL.png */; };
 		FA07A85B179CB43000E81A39 /* Base-UL@2x.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A83E179CB43000E81A39 /* Base-UL@2x.png */; };
 		FA07A85C179CB43000E81A39 /* Base-UR.png in Resources */ = {isa = PBXBuildFile; fileRef = FA07A83F179CB43000E81A39 /* Base-UR.png */; };
@@ -179,6 +180,8 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0FEF8991190A369F00DE4BB9 /* DrivingStyleAnalyzer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DrivingStyleAnalyzer.h; sourceTree = "<group>"; };
+		0FEF8992190A369F00DE4BB9 /* DrivingStyleAnalyzer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DrivingStyleAnalyzer.m; sourceTree = "<group>"; };
 		FA07A83D179CB43000E81A39 /* Base-UL.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Base-UL.png"; sourceTree = "<group>"; };
 		FA07A83E179CB43000E81A39 /* Base-UL@2x.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Base-UL@2x.png"; sourceTree = "<group>"; };
 		FA07A83F179CB43000E81A39 /* Base-UR.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = "Base-UR.png"; sourceTree = "<group>"; };
@@ -567,6 +570,8 @@
 		FA48749D177A51DC00F9C023 /* Model */ = {
 			isa = PBXGroup;
 			children = (
+				0FEF8991190A369F00DE4BB9 /* DrivingStyleAnalyzer.h */,
+				0FEF8992190A369F00DE4BB9 /* DrivingStyleAnalyzer.m */,
 				FA55B0D61775BD3B0019DF23 /* CarInfoDatabase.h */,
 				FA55B0D71775BD3B0019DF23 /* CarInfoDatabase.m */,
 				FA55B1221775CE550019DF23 /* Car.h */,
@@ -1069,6 +1074,7 @@
 				FA55B1211775CDEA0019DF23 /* NSStreamAdditions.m in Sources */,
 				FA55B1291775CE550019DF23 /* Car.m in Sources */,
 				FA9633321779B5BE00849035 /* RootViewController.m in Sources */,
+				0FEF8993190A369F00DE4BB9 /* DrivingStyleAnalyzer.m in Sources */,
 				FA96333C1779DF8300849035 /* SessionCustomCell.m in Sources */,
 				FA96333F1779DFB300849035 /* SubclassSessionCell.m in Sources */,
 				FA4874A2177A680000F9C023 /* CarDocsViewController.m in Sources */,

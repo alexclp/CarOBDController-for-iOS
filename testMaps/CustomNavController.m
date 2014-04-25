@@ -141,8 +141,14 @@
 			
 			NSLog(@"RPM = %@", [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:YES], [sensor metricUnitString]]);
 			
+			if ([self.carData[5] intValue] > 4500) {
+				// Driving too aggresively
+				
+				
+			}
+			
 		} else if(response.pid == 0x0D) {
-			//			Update Speed display
+			// Update Speed display
 			
 			self.carData[4] = [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:YES], [sensor metricUnitString]];
 			
