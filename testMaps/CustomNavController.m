@@ -12,6 +12,7 @@
 #import "FLLogging.h"
 
 #import "CarInfoDatabase.h"
+#import "DrivingStyleAnalyzer.h"
 
 @interface CustomNavController ()
 
@@ -35,6 +36,19 @@
         // Custom initialization
     }
     return self;
+}
+
+- (CMMotionManager *)motionManager
+{
+	CMMotionManager *motionManager = nil;
+	
+	DrivingStyleAnalyzer *analyzer = [[DrivingStyleAnalyzer alloc] init];
+	
+	if ([analyzer respondsToSelector:@selector(motionManager)]) {
+		motionManager = [analyzer motionManager];
+	}
+	
+	return motionManager;
 }
 
 - (NSString *)getCurrentDate
@@ -95,6 +109,7 @@
 	NSString *status = @"NO";
 	[status writeToFile:pathFile atomically:YES encoding:NSUTF8StringEncoding error:nil];
 
+	[self.motionManager stopAccelerometerUpdates];
 	
 	NSLog(@"DID DISCONNECT");
 }
@@ -116,6 +131,7 @@
 										 [NSNumber numberWithInt:0x0C], // Engine RPM
 										 [NSNumber numberWithInt:0x0D], // Vehicle Speed
 										 nil]];
+	[self startMotionDetect];
 }
 
 
@@ -239,6 +255,29 @@
 	[scanTool startScan];
 }
 
+- (void)startMotionDetect
+{
+	[self.motionManager startAccelerometerUpdatesToQueue:[[NSOperationQueue alloc] init]
+											 withHandler:^(CMAccelerometerData *data, NSError *error) {
+		dispatch_async(dispatch_get_main_queue(), ^{
+			
+			// GETTING DATA
+			
+			NSString *x = [NSString stringWithFormat:@"%f", data.acceleration.x];
+			NSString *y = [NSString stringWithFormat:@"%f", data.acceleration.y];
+			NSString *z = [NSString stringWithFormat:@"%f", data.acceleration.z];
+			
+			BOOL ok = NO;
+			
+			if (!ok) {
+				// do something to notify
+			}
+													 
+		 });
+	 }];
+	
+}
+
 - (void)stopScan
 {
 	if (scanTool.isWifiScanTool) {
@@ -282,6 +321,7 @@
 	self.connected = NO;
 	[self.monitoringTimer invalidate];
 }
+
 
 #pragma mark View Lifecycle
 

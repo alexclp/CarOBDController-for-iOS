@@ -9,6 +9,7 @@
 #import <UIKit/UIKit.h>
 #import "FLScanTool.h"
 #import <CoreLocation/CoreLocation.h>
+#import <CoreMotion/CoreMotion.h>
 
 @interface CustomNavController : UINavigationController <FLScanToolDelegate, CLLocationManagerDelegate>
 
