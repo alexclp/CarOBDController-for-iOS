@@ -10,9 +10,10 @@
 #import <CoreMotion/CoreMotion.h>
 
 @interface DrivingStyleAnalyzer : NSObject
+{
+	CMMotionManager *motionManager;
+}
 
-@property (retain, nonatomic) NSString *RPM;
-
-- (void)checkStyle;
+@property (readonly, nonatomic) CMMotionManager *motionManager;
 
 @end

@@ -18,29 +18,10 @@ int spikeZCount = 0;
 
 - (CMMotionManager *)motionManager
 {
-	CMMotionManager *motionManager = nil;
-	
-	MotionManager *instance = [[MotionManager alloc] init];
-	
-	if ([instance respondsToSelector:@selector(motionManager)]) {
-		motionManager = [instance motionManager];
+	if (!motionManager) {
+		motionManager = [[CMMotionManager alloc] init];
 	}
-	
 	return motionManager;
-}
-
-- (void)checkStyle
-{
-	
-}
-
-- (BOOL)aggressiveAcceleration
-{
-	BOOL toReturn = NO;
-	
-	
-	
-	return toReturn;
 }
 
 @end
