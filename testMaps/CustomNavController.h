@@ -10,8 +10,9 @@
 #import "FLScanTool.h"
 #import <CoreLocation/CoreLocation.h>
 #import <CoreMotion/CoreMotion.h>
+#import <AVFoundation/AVFoundation.h>
 
-@interface CustomNavController : UINavigationController <FLScanToolDelegate, CLLocationManagerDelegate>
+@interface CustomNavController : UINavigationController <FLScanToolDelegate, CLLocationManagerDelegate, UIAlertViewDelegate>
 
 @property (strong, nonatomic) FLScanTool *scanTool;
 
@@ -24,5 +25,7 @@
 
 @property (assign, nonatomic) BOOL connected;
 @property (strong, nonatomic) NSTimer *timer;
+
+@property (strong, nonatomic) AVAudioPlayer *audioPlayer;
 
 @end

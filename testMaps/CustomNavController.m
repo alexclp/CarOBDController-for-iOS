@@ -60,6 +60,29 @@
 	return stringFromDate;
 }
 
+#pragma mark Alerting the User
+
+- (void)alertView:(UIAlertView *)alertView clickedButtonAtIndex:(NSInteger)buttonIndex
+{
+	if (buttonIndex == 0) {
+		[self.audioPlayer stop];
+		[self.audioPlayer release];
+	}
+}
+
+- (void)alertUser
+{
+	NSURL *url = [NSURL fileURLWithPath:[NSString stringWithFormat:@"%@/foo.mp3", [[NSBundle mainBundle] resourcePath]]];
+	
+    NSError *error;
+    UIAlertView *alert = [[UIAlertView alloc] initWithTitle:@"Caution!" message:@"Driving too aggressively" delegate:self cancelButtonTitle:@"OK" otherButtonTitles:nil];
+	self.audioPlayer = [[AVAudioPlayer alloc] initWithContentsOfURL:url error:&error];
+    self.audioPlayer.numberOfLoops = 1;
+    [self.audioPlayer play];
+    [alert show];
+	[alert release];
+}
+
 #pragma mark FLScanTool Delegate Methods
 
 - (void)scanDidStart:(FLScanTool*)scanTool
@@ -156,12 +179,6 @@
 			self.carData[5] = [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:YES], [sensor metricUnitString]];
 			
 			NSLog(@"RPM = %@", [NSString stringWithFormat:@"%@ %@", [sensor valueStringForMeasurement1:YES], [sensor metricUnitString]]);
-			
-			if ([self.carData[5] intValue] > 4500) {
-				// Driving too aggresively
-				
-				
-			}
 			
 		} else if(response.pid == 0x0D) {
 			// Update Speed display
@@ -263,14 +280,18 @@
 			
 			// GETTING DATA
 			
-			NSString *x = [NSString stringWithFormat:@"%f", data.acceleration.x];
 			NSString *y = [NSString stringWithFormat:@"%f", data.acceleration.y];
 			NSString *z = [NSString stringWithFormat:@"%f", data.acceleration.z];
 			
-			BOOL ok = NO;
 			
-			if (!ok) {
-				// do something to notify
+			if ([self.carData[5] doubleValue] > 4200) {
+				// check acceleremeter data if ok
+				
+				if (z.doubleValue < -0.6 && y.doubleValue > 0.4) {
+					// alert user
+					
+					[[NSNotificationCenter defaultCenter] postNotificationName:@"AggressiveDriving" object:nil];
+				}
 			}
 													 
 		 });
@@ -335,6 +356,7 @@
 {
 	[[NSNotificationCenter defaultCenter] removeObserver:self name:@"StopScan" object:nil];
 	[[NSNotificationCenter defaultCenter] removeObserver:self name:@"StartScan" object:nil];
+	[[NSNotificationCenter defaultCenter] removeObserver:self name:@"AggressiveDriving" object:nil];
 	
 	[super viewWillDisappear:animated];
 }
@@ -348,6 +370,7 @@
 	
 	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(stopScan) name:@"StopScan" object:nil];
 	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(startScan) name:@"StartScan" object:nil];
+	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(alertUser) name:@"AggressiveDriving" object:nil];
 	
 	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(startMonitoringWithoutDevice) name:@"MonitorWithoutDevice" object:nil];
 	[[NSNotificationCenter defaultCenter] addObserver:self selector:@selector(stopMonitoring) name:@"StopMonitoringWithoutDevice" object:nil];

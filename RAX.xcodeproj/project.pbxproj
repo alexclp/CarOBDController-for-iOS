@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0F37FB00191AA0430026EC3A /* AVFoundation.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0F37FAFF191AA0430026EC3A /* AVFoundation.framework */; };
 		0FEF8993190A369F00DE4BB9 /* DrivingStyleAnalyzer.m in Sources */ = {isa = PBXBuildFile; fileRef = 0FEF8992190A369F00DE4BB9 /* DrivingStyleAnalyzer.m */; };
 		0FEF8995190A371F00DE4BB9 /* CoreMotion.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0FEF8994190A371F00DE4BB9 /* CoreMotion.framework */; };
 		0FEF8998190A6E1A00DE4BB9 /* MotionManager.m in Sources */ = {isa = PBXBuildFile; fileRef = 0FEF8997190A6E1A00DE4BB9 /* MotionManager.m */; };
@@ -182,6 +183,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0F37FAFF191AA0430026EC3A /* AVFoundation.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AVFoundation.framework; path = System/Library/Frameworks/AVFoundation.framework; sourceTree = SDKROOT; };
 		0FEF8991190A369F00DE4BB9 /* DrivingStyleAnalyzer.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; path = DrivingStyleAnalyzer.h; sourceTree = "<group>"; };
 		0FEF8992190A369F00DE4BB9 /* DrivingStyleAnalyzer.m */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.objc; path = DrivingStyleAnalyzer.m; sourceTree = "<group>"; };
 		0FEF8994190A371F00DE4BB9 /* CoreMotion.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = CoreMotion.framework; path = System/Library/Frameworks/CoreMotion.framework; sourceTree = SDKROOT; };
@@ -417,6 +419,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0F37FB00191AA0430026EC3A /* AVFoundation.framework in Frameworks */,
 				0FEF8995190A371F00DE4BB9 /* CoreMotion.framework in Frameworks */,
 				FA281DEB17F8BD6300448232 /* libz.dylib in Frameworks */,
 				FA456047178902720032C867 /* AddressBook.framework in Frameworks */,
@@ -655,6 +658,7 @@
 		FA55B0A71775B6790019DF23 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
+				0F37FAFF191AA0430026EC3A /* AVFoundation.framework */,
 				0FEF8994190A371F00DE4BB9 /* CoreMotion.framework */,
 				FA281DEA17F8BD6300448232 /* libz.dylib */,
 				FA456046178902720032C867 /* AddressBook.framework */,
