@@ -651,30 +651,6 @@
 
 - (IBAction)flipUserInfoView:(UIButton *)button
 {
-	/*
-	UIView *holderView = [[UIView alloc] initWithFrame:CGRectMake(163, 5.0, 152.0, 130)];
-
-	holderView.backgroundColor = [UIColor greenColor];
-
-	[UIView transitionFromView:self.userInfoView
-						toView:holderView
-					  duration:1.0f
-					   options:UIViewAnimationOptionTransitionFlipFromRight
-					completion:^(BOOL finished) {}];
-	
-	[UIView beginAnimations:nil context:nil];
-	[UIView setAnimationDuration:1.0];
-	[UIView setAnimationTransition:UIViewAnimationTransitionFlipFromLeft forView:self.userInfoView cache:true];
-	 
-	[self.userInfoView removeFromSuperview];
-	[self.view addSubview:holderView];
-	[self.view sendSubviewToBack:self.userInfoView];
-	
-	
-	
-	[UIView commitAnimations];
-	*/
-		
 	if (self.showingCarModel) {
 		self.showingCarModel = NO;
 		self.carBackground.hidden = YES;
@@ -732,14 +708,6 @@
 		self.skillLevel.color = [UIColor colorWithRed:20/255.0 green:185/255.0 blue:214/255.0 alpha:1.0];
 		self.scoreLabel.text = [NSString stringWithFormat:@"%@", score];
 		self.scoreLabel.text = [self.scoreLabel.text stringByAppendingString:@"%"];
-		
-		if (score.intValue <= 50) {
-			self.skillLabel.text = @"Beginner";
-		} else if (score.intValue <= 70) {
-			self.skillLabel.text = @"Intermidiate";
-		} else {
-			self.skillLabel.text = @"Advanced";
-		}
 		
 		if (score.intValue <= 0) {
 			self.scoreLabel.text = @"N/A";
